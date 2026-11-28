@@ -255,6 +255,13 @@ exists. The named strains look like the Chinese (TFCN) set. **I have not matched
 have not read the folder's methods. It should be reused, not redone: first, check the assay protocol is the one we will use for
 the 40-strain set, so the pilot strains can be pooled with the new ones.
 
+**Owner decision (2026-11-28): reuse the pilot.** The strain-to-genome mapping already exists in the same project:
+`Biofilm/Strain_Metadata/02_output/final_rmuc_with_genome_names.csv` (216 *R. mucilaginosa* strains, collection ID, original
+strain ID, genome name such as `TFCN_134A-3`; one strain, 25-332D-2, is marked "GENOME NOT FOUND") and
+`master_strain_metadata.csv` (country, environment). The S1 to S21 labels in `Book_Assay_3.csv` still have to be tied to these names
+for the 10 strains not named in `Biofilm_Results_Table.csv`; the assay script `01_codes/biofilm_assay.py` holds the S-to-well mapping and
+the protocol to compare against the new assay.
+
 **Genomes for the NRRL strains** (owner: already sequenced): Rodeo has only 7 NRRL genomes and BFD has 3 NRRL *Rhodotorula*
 (*babjevae* Y-17696, *paludigena* Y-12924, *sphaerocarpa* Y-7192), so the NRRL *R. mucilaginosa* genomes are somewhere else.
 `Rmuc_popgen_NRRLY2510` (a population-genomics project around NRRL Y-2510) is a candidate. Location to be confirmed with the owner.
