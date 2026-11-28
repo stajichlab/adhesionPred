@@ -112,9 +112,32 @@ them as weak evidence.
 - If the Pangenome's full run is usable, Tier A reads from it directly and the 55-genome run is used for Tier B only.
 - The two methods are cross-checked on the shortlist: a candidate that the two disagree on is flagged, not dropped.
 
-## Steps
+## Step 0 findings (2026-11-28)
 
-### Step 0. Inventory (decides how much of the rest is feasible)
+Code and results are on branch `rhodotorula-step0-outgroups` (`analysis/rhodotorula_mucilage/outgroup_set.py`, tests, and
+`docs/reports/data/rhodotorula_step0_2026-11-28/`).
+
+1. **Outgroup set.** From BFD (529 Pucciniomycotina rows, 478 with BUSCO), the declared rules give **54 genomes at BUSCO gate 85**
+   (57 at gate 80). That is more than the "about 40" first guessed. The gate and caps are mine and unsigned. 43 genomes have no BUSCO
+   summary and were left out, not examined.
+2. **Focal and outgroup proteomes come from different pipelines, and that is confirmed.** Rodeo's 280 proteomes are symlinks to
+   funannotate `predict_results`; BFD has its own pipeline. The two share exactly one strain by name (*R. sphaerocarpa* NRRL Y-7192:
+   6,110 proteins in Rodeo, 6,281 in BFD, a 3% difference). So a proteome-only comparison across the focal/outgroup boundary mixes
+   annotation methods. The assembly-level search in Step 2 (miniprot or tblastn of each candidate against every outgroup assembly)
+   is needed for Tier B as well as Tier A, and the OrthoFinder run should be read with that in mind.
+3. **NRRL genomes.** `ExtremeRhodotorula_DraftGenomes/asm_stats.tsv` lists 7 NRRL assemblies (Y-12923, Y-17376, Y-2474, Y-2504,
+   Y-2510, Y-7192, Y-7196). NRRL Y-2510 is the *R. mucilaginosa* reference of the population-genomics project
+   (`Population_Genomics/Rhodotorula_mucilaginosa_NRRLY2510`, with GFF3). Which of the seven are *R. mucilaginosa* is not confirmed.
+4. **A population-genomics and SNP-GWAS resource already exists** in that project: about 219 strains with a joint VCF, SNP tree,
+   structure, population assignments (`Rmuc_PopAssigned.csv`) and a GWAS directory (`keep_strains_pheno_geno.tsv`, GEMMA/LMM).
+   Population assignments are the natural way to choose the 40 strains across the species and to model population structure in
+   the association. The SNP GWAS tests variants against a single reference; our gene-content association is a different question
+   and does not duplicate it.
+5. **Pilot labels.** The S1 to S21 labels of the biofilm pilot have names for S1 to S11 only
+   (`Biofilm_Results_Table.csv`). S12 to S21 carry only an environment label in the files I read. The key for those ten is
+   needed from the person who ran the assay.
+
+### Step 0 (original statement, kept for reference). Inventory (decides how much of the rest is feasible)
 - **Observed 2026-11-28 (read-only):** the full-run directory `Rhodotorula_Pangenome/Data/Results/orthofinder/Results_Nov18`
   contains `Log.txt` and `WorkingDirectory` but **no `Orthogroups/` directory**, so the full 276-genome orthogroup table does
   not exist there as of today. The 37-genome subset is the only confirmed table.
