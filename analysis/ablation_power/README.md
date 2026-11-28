@@ -89,3 +89,14 @@ One bug found during development is worth remembering, because it is easy to rei
 and the component-augmented model **must be fitted at the same regularisation**. Fitting the bar
 with a tuned C while components ran at a fixed C=1.0 made a pure-noise component appear to cost
 0.15 concordance. `choose_bar` returns its per-fold C for exactly this reason, and two tests pin it.
+
+## Learning curve
+
+The curation table in the calibration report extrapolates the minimum detectable sensitivity as
+1/sqrt(N) in positive families and was validated only at N = 33. `run_learning_curve.py` measures
+the exponent instead: nested subsamples of the positive clusters in the scorable folds (k = 12, 18, 24
+with several random draws, plus the full 33), the binary-signal power curve re-run at every point with
+the bar re-chosen, then a log-log fit with a bootstrap interval. Submit with `learning_curve.sbatch`
+(same pinning and refusals as `power.sbatch`). Only positives are removed; every negative is kept. The
+module `learning_curve.py` holds the subsampling and the fit, with tests in
+`tests/ablation_power/test_learning_curve.py` and an end-to-end toy run in `test_run_learning_curve.py`.
