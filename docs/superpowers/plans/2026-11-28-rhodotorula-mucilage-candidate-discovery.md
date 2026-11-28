@@ -308,3 +308,5 @@ phylogeny-aware. The Step 5 curated seed and the Step 4 shortlist stay unchanged
 
 
 **Pilot assay status (owner, 2026-11-28).** The pilot used ethanol-solubilised crystal violet (confirmed by the owner). The S-label to strain key for S11 to S21 is unknown to the owner and will be asked of Juhita; S1 to S10 are also unconfirmed. Until then the pilot is not usable for strain-level work. Still to ask: replicates per strain, and whether readings were growth-normalised.
+
+**S11 identified (owner, 2026-11-28).** Pilot S11 (`Clinical`, OD 2.08) is DH4148, a bloodstream isolate from Dartmouth-Hitchcock. The Biofilm strain table lists it as Collection ID 334 (JES-025-001), with a genome at `/rhome/jdhar007/shared/projects/Rhodotorula/Rmuc_DH4148/JD/ncbi_final_run` (a separate project, not in Rodeo). Still unnamed: S12 to S21.
