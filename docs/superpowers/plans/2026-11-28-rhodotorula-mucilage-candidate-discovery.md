@@ -305,3 +305,6 @@ phylogeny-aware. The Step 5 curated seed and the Step 4 shortlist stay unchanged
    the strain count and on how much phenotype spread there is.)
 2. Is any in-house RNA-seq coming, and under what conditions?
 3. Confirm the ISS strain names in `genomes.csv` against the thesis table.
+
+
+**Pilot assay status (owner, 2026-11-28).** The pilot used ethanol-solubilised crystal violet (confirmed by the owner). The S-label to strain key for S11 to S21 is unknown to the owner and will be asked of Juhita; S1 to S10 are also unconfirmed. Until then the pilot is not usable for strain-level work. Still to ask: replicates per strain, and whether readings were growth-normalised.
