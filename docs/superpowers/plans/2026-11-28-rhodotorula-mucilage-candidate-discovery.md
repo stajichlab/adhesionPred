@@ -66,6 +66,52 @@ What the survey found, and what it does not settle:
 - Genome-level caveats from that repo bear directly on Step 2: hybrid diploids (about 15-16k proteins) and four
   large genomes (11-14k genes) inflate copy number and can fake presence; classify on presence/absence for those.
 
+## Genome set for the two-level subtraction (proposal)
+
+Source: the BFD project table `/bigdata/stajichlab/shared/projects/BFD/Fungi_BFD/samples.csv` (24,606 genomes, with
+taxonomy columns; 529 are Pucciniomycotina: 261 Sporidiobolales, 160 Pucciniales, 39 Microbotryales,
+about 35 Cystobasidiomycetes, about 25 other). Proteomes are in `input/pep`, and BUSCO is in
+`results/genome_stats`. All BFD proteomes come from one annotation pipeline, which is the point: absence calls
+across the focal/outgroup boundary are only believable when both sides were annotated the same way.
+Per working rule 5 the PopSeq metadata is the source of truth; BFD's table is what I read. The relation between the two
+tables is to be confirmed in Step 0, and a missing field goes to a PopSeq issue.
+
+**Focal set (existing, from the Pangenome and Rodeo work):** one representative per *Rhodotorula* species plus the
+*R. mucilaginosa* strains of interest. Check each one's annotation provenance first. The Pangenome notes record a
+mixed 2023/2024 gene-model set (L-044), and 411 of Rodeo's *R. mucilaginosa* are not in BFD (125 are), so they
+may not share BFD's pipeline. If they don't, the Tier B comparison uses BFD copies or re-annotated copies of the focal species.
+
+**Outgroup set for Tier B (about 40 proteomes, one per species, spread across the lineages):**
+
+| lineage | genera available in BFD (species) | take |
+|---|---|---|
+| Sporidiobolales, not *Rhodotorula* (closest) | *Rhodosporidiobolus* (azoricus, colostri, fluvialis, lusitaniae, microsporus, nylandii, odoratus, poonsookiae, ruineniae), *Sporobolomyces* (roseus, salmonicolor, pararoseus, johnsonii, koalae, others) | 5 + 5 |
+| Cystobasidiomycetes | *Cystobasidium* (minutum, slooffiae, ongulense, pallidum, tubakii, onofrii), *Erythrobasidium* (3), *Naohidea*, *Cystastrum*, *Symmetrospora* (2) | about 9 |
+| other Microbotryomycetes | *Leucosporidium* (3 spp.), *Glaciozyma* (3), *Phenoliferia* (3), *Meredithblackwellia*, *Heterogastridium*, *Curvibasidium*, *Pseudohyphozyma*, *Reniforma*, *Trigonosporomyces*, *Microbotryum* (2 of about 10 spp.) | about 14 |
+| Agaricostilbomycetes | *Kondoa* (2), *Cystobasidiopsis*, *Sterigmatomyces*, *Kurtzmanomyces* | 4 |
+| deeper Pucciniomycotina | *Mixia*, *Atractiella*, *Classicula*, *Phyllozyma*, *Tritirachium* | 5 |
+| Pucciniales (far outgroup) | *Puccinia* (79 genomes), *Phakopsora* (51), *Melampsora*, *Hemileia*, others | 2 to 3 |
+
+Selection rules, declared before looking at results: **one genome per species**, with the highest BUSCO among
+those that pass a completeness gate (the gate value is chosen from the BUSCO distribution in Step 0, not guessed here);
+**no metagenome-assembled genomes** (names containing `bin`, `MAG`, `CONCOCT`); **no genus-level duplicates beyond
+the table's counts**, so *Microbotryum* (39 genomes) and *Puccinia* do not dominate. The closest relatives
+(*Rhodosporidiobolus* and *Sporobolomyces*) are the informative ones for Tier B, because a *Rhodotorula*-only gene
+absent from them is the strongest case. The deep outgroups are there to root, not to subtract.
+
+Pucciniales proteomes are large and annotated differently from yeasts; keep at most three, and treat absence from
+them as weak evidence.
+
+**Clustering approach, my recommendation:**
+- **OrthoFinder** on one set of about 55 proteomes: 12 to 15 focal *Rhodotorula* representatives (one per species) plus the
+  outgroups above. That is the same size as the existing 43-genome subset run, so it is cheap, and it gives
+  gene trees, duplications and HOGs, which Tier B needs for "expanded in *Rhodotorula*".
+- **MMseqs2** (cluster or easy-search against the OrthoFinder representatives) to place every other *Rhodotorula*
+  proteome, including the 411 *R. mucilaginosa*, onto those orthogroups. This answers Tier A at full strain count
+  without a 500-genome OrthoFinder run, and the Pangenome's own table answers it independently for the subset.
+- If the Pangenome's full run is usable, Tier A reads from it directly and the 55-genome run is used for Tier B only.
+- The two methods are cross-checked on the shortlist: a candidate that the two disagree on is flagged, not dropped.
+
 ## Steps
 
 ### Step 0. Inventory (decides how much of the rest is feasible)
