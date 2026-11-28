@@ -118,7 +118,7 @@ Code and results are on branch `rhodotorula-step0-outgroups` (`analysis/rhodotor
 `docs/reports/data/rhodotorula_step0_2026-11-28/`).
 
 1. **Outgroup set.** From BFD (529 Pucciniomycotina rows, 478 with BUSCO), the declared rules give **54 genomes at BUSCO gate 85**
-   (57 at gate 80). That is more than the "about 40" first guessed. The gate and caps are mine and unsigned. 43 genomes have no BUSCO
+   (57 at gate 80). That is more than the "about 40" first guessed. **Owner signed gate 80 on 2026-11-28** (57 genomes, `outgroups_gate80.tsv`; it adds the deep lineages *Atractiella*, *Classicula*, *Reniforma*). The genus caps (4 per genus, 3 rusts) were not objected to. 43 genomes have no BUSCO
    summary and were left out, not examined.
 2. **Focal and outgroup proteomes come from different pipelines, and that is confirmed.** Rodeo's 280 proteomes are symlinks to
    funannotate `predict_results`; BFD has its own pipeline. The two share exactly one strain by name (*R. sphaerocarpa* NRRL Y-7192:
