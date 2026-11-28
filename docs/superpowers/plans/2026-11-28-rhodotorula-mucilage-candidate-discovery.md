@@ -126,6 +126,8 @@ them as weak evidence.
   and have different gene models, concentrated in the *non-mucilaginosa* species. Those are exactly Tier A's exclusion
   set, so absence there can be a gene-model artefact. The miniprot assembly-level search in Step 2 is therefore required for
   Tier A, not optional.
+- **Owner decision (2026-11-28): if the Pangenome project's full-run orthogroups cannot be recovered, we run our own clustering**
+  (the roughly 55-proteome OrthoFinder plus MMseqs2 placement below). Cona is not blocking.
 - **First, ask the owner of the Pangenome repo (or check its `Results_*` directory) whether the full 276-genome
   orthogroup table is finished and usable.** If so, Tier A and Tier B are queries on it plus a handful of extra
   Pucciniomycotina proteomes placed by a reference-based step (miniprot or per-gene search, as in that repo's own
@@ -242,6 +244,20 @@ Therefore the phenotype arm is **within *R. mucilaginosa*, at strain level**, an
   Source of isolation is confounded with lineage and with assay batch, so the collection is a model term, not just
   a label.
 - ISS, DBVPG and the Chinese strains have genomes in the Rodeo/Pangenome work, so phenotype joins to orthogroups directly.
+
+**An in-house biofilm pilot already exists** (read-only survey, 2026-11-28): `/bigdata/stajichlab/shared/projects/Rhodotorula/Biofilm`
+(owner jdhar007), with `00_input`, `Strain_Metadata`, `Flask_Growth_Assays`, `YPD_growth_curve` (23 strains, 72 h) and
+`Genomics_PCA`. `Book_Assay_3.csv` lists 21 strains (S1 to S21) with an ethanol-solubilised crystal-violet OD and an
+environment label (marsh/tidal flat, plant, insect, soil, snow/ice, food, clinical); OD runs from 0.80 to 2.58, a threefold spread
+(ranking is unreplicated in the table I read, SDs are in the other files). `Biofilm_Results_Table.csv` gives 11 of them with strain names
+(for example 130D-4, 17-334Y-2, 102C-2, 3M-1-1, JES-25-001) and a growth-normalised "SBF" value, and an acetic-acid elution variant
+exists. The named strains look like the Chinese (TFCN) set. **I have not matched the 21 to Rodeo genomes**, and I
+have not read the folder's methods. It should be reused, not redone: first, check the assay protocol is the one we will use for
+the 40-strain set, so the pilot strains can be pooled with the new ones.
+
+**Genomes for the NRRL strains** (owner: already sequenced): Rodeo has only 7 NRRL genomes and BFD has 3 NRRL *Rhodotorula*
+(*babjevae* Y-17696, *paludigena* Y-12924, *sphaerocarpa* Y-7192), so the NRRL *R. mucilaginosa* genomes are somewhere else.
+`Rmuc_popgen_NRRLY2510` (a population-genomics project around NRRL Y-2510) is a candidate. Location to be confirmed with the owner.
 
 Design cautions, to be settled before the assay is run:
 - The ISS strains probably share ancestry, and the thesis suggests the isolation medium (PDA, R2A, blood agar) affects
