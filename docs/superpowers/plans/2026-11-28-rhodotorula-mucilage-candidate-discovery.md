@@ -115,6 +115,9 @@ them as weak evidence.
 ## Steps
 
 ### Step 0. Inventory (decides how much of the rest is feasible)
+- **Observed 2026-11-28 (read-only):** the full-run directory `Rhodotorula_Pangenome/Data/Results/orthofinder/Results_Nov18`
+  contains `Log.txt` and `WorkingDirectory` but **no `Orthogroups/` directory**, so the full 276-genome orthogroup table does
+  not exist there as of today. The 37-genome subset is the only confirmed table.
 - **First, ask the owner of the Pangenome repo (or check its `Results_*` directory) whether the full 276-genome
   orthogroup table is finished and usable.** If so, Tier A and Tier B are queries on it plus a handful of extra
   Pucciniomycotina proteomes placed by a reference-based step (miniprot or per-gene search, as in that repo's own
@@ -222,7 +225,15 @@ Therefore the phenotype arm is **within *R. mucilaginosa*, at strain level**, an
   3 *aff. mucilaginosa*, and non-*mucilaginosa* species (7 *dairenensis*, 3 *glutinis*, 3 *kratochvilovae*, 3
   *paludigena*, 2 *diobovata*, 2 *graminis*, 2 *toruloides*, others). The same assay on the non-*mucilaginosa* DBVPG
   strains would give a **species contrast in one lab and one protocol**, which the literature cannot supply.
-- Both sets have genomes in the Rodeo/Pangenome work, so phenotype joins to orthogroups directly.
+- **Chinese strains** (owner, 2026-11-28; Rodeo `Strain_Summary.csv` Origin = China, 177 genomes: 127 *R. mucilaginosa*, 12
+  *paludigena*, 8 *toruloides*, and others; collection prefixes TFCN 173, CHIFNET 30, XJ 3).
+- **NRRL (US collection)** (owner): Rodeo has only **7** NRRL genomes (Origin America), one per species and only one
+  *R. mucilaginosa*. Unless the NRRL strains to be assayed are already sequenced elsewhere, most of them have no genome
+  and either need sequencing or cannot enter the association. To be confirmed with the owner.
+- Four sources in all (ISS, DBVPG, China, NRRL), aim of about 40 *R. mucilaginosa* strains plus some from other species.
+  Source of isolation is confounded with lineage and with assay batch, so the collection is a model term, not just
+  a label.
+- ISS, DBVPG and the Chinese strains have genomes in the Rodeo/Pangenome work, so phenotype joins to orthogroups directly.
 
 Design cautions, to be settled before the assay is run:
 - The ISS strains probably share ancestry, and the thesis suggests the isolation medium (PDA, R2A, blood agar) affects
