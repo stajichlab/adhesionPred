@@ -218,7 +218,7 @@ Therefore the phenotype arm is **within *R. mucilaginosa*, at strain level**, an
   (doi 10.1016/j.lssr.2025.01.002) reports increased capsule in ISS *Rhodotorula* against ATCC controls (abstract only
   read). About 30 genomes with ISS-style names (`IF#S[WG]-...`) are in Rodeo's `genomes.csv`, all *R. mucilaginosa*;
   they have **not** yet been matched one-to-one to the thesis strains.
-- **DBVPG strains** (Italian collection, UCR/Perugia-style names). Rodeo has 119 DBVPG genomes: 84 *R. mucilaginosa*,
+- **DBVPG strains** (Italian culture collection). Rodeo has 119 DBVPG genomes: 84 *R. mucilaginosa*,
   3 *aff. mucilaginosa*, and non-*mucilaginosa* species (7 *dairenensis*, 3 *glutinis*, 3 *kratochvilovae*, 3
   *paludigena*, 2 *diobovata*, 2 *graminis*, 2 *toruloides*, others). The same assay on the non-*mucilaginosa* DBVPG
   strains would give a **species contrast in one lab and one protocol**, which the literature cannot supply.
