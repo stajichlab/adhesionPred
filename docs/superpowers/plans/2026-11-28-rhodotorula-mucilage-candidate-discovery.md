@@ -202,8 +202,41 @@ clusters, several draws each), with a fixture test first, then fit the exponent.
 at a pinned commit, after the owner's go-ahead. It bears on how much curation is worth, not on this plan's
 steps; do not let it block Step 0.
 
+## Strain-level phenotype arm (owner decision, 2026-11-28)
+
+The species-level mucilage contrast cannot be taken from the literature. Nunes et al. 2013 (doi 10.1128/AAC.01647-12)
+measured crystal-violet biofilm on polystyrene for 61 isolates: *R. minuta* (n=2) and *R. mucilaginosa* (n=51) were
+"medium" (A570 0.543, 0.449), *R. glutinis*, *R. dairenensis*, *R. pallida* and *C. slooffiae* "low" (< 0.160), with only
+one or two isolates for each low species. *R. minuta* is as high as *R. mucilaginosa*, so the biofilm phenotype is not
+species-private, and within *R. mucilaginosa* it varies widely (clinical 0.497 +/- 0.353, environmental 0.210 +/- 0.109,
+P = 0.04, one isolate at 1.739). That measures attachment to plastic, not mucilage. No empirical mucilage data exist yet.
+
+Therefore the phenotype arm is **within *R. mucilaginosa*, at strain level**, and the owner will phenotype a subset:
+
+- **ISS strains.** Daudu 2020 (Cal Poly Pomona thesis; Paperpile `Daudu2020-wn`) gives crystal-violet biofilm
+  (A590, days 0/1/3) for 32 ISS *R. mucilaginosa*; day 3 spans 0.17 to 1.08. Wilson et al. 2025
+  (doi 10.1016/j.lssr.2025.01.002) reports increased capsule in ISS *Rhodotorula* against ATCC controls (abstract only
+  read). About 30 genomes with ISS-style names (`IF#S[WG]-...`) are in Rodeo's `genomes.csv`, all *R. mucilaginosa*;
+  they have **not** yet been matched one-to-one to the thesis strains.
+- **DBVPG strains** (Italian collection, UCR/Perugia-style names). Rodeo has 119 DBVPG genomes: 84 *R. mucilaginosa*,
+  3 *aff. mucilaginosa*, and non-*mucilaginosa* species (7 *dairenensis*, 3 *glutinis*, 3 *kratochvilovae*, 3
+  *paludigena*, 2 *diobovata*, 2 *graminis*, 2 *toruloides*, others). The same assay on the non-*mucilaginosa* DBVPG
+  strains would give a **species contrast in one lab and one protocol**, which the literature cannot supply.
+- Both sets have genomes in the Rodeo/Pangenome work, so phenotype joins to orthogroups directly.
+
+Design cautions, to be settled before the assay is run:
+- The ISS strains probably share ancestry, and the thesis suggests the isolation medium (PDA, R2A, blood agar) affects
+  the result, so isolation medium is recorded per strain and the phylogeny enters the model (the Pangenome notes
+  already use Pagel/Blomberg-style phylogenetic signal and a Scoary-style plan).
+- Assay in replicate with a no-cell control; the thesis table shows no replicate structure.
+- Pair the crystal-violet biofilm with at least one matrix readout (capsule stain, mucoidy, or secreted
+  polysaccharide), since attachment and mucilage are different traits.
+
+Step 6 becomes: association of orthogroup presence/absence and repeat-rich protein features with strain phenotype,
+phylogeny-aware. The Step 5 curated seed and the Step 4 shortlist stay unchanged; the phenotype arm is the validation they lack.
+
 ## Open questions for the owner
-1. Is the sister-lineage set for Tier A known, i.e. which *Rhodotorula* species should count as "less mucilaginous"?
-   If the phenotype is not known per species, Tier A treats all other *Rhodotorula* as the exclusion set and the
-   phenotype contrast is left to interpretation.
-2. Is there any in-house RNA-seq coming, and what conditions? This sets whether Step 6 is a plan or a hope.
+1. Which assay readouts, how many replicates, and how many strains in the subset? (The association's power depends on
+   the strain count and on how much phenotype spread there is.)
+2. Is any in-house RNA-seq coming, and under what conditions?
+3. Confirm the ISS strain names in `genomes.csv` against the thesis table.
