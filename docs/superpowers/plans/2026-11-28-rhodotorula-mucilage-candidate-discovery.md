@@ -118,6 +118,14 @@ them as weak evidence.
 - **Observed 2026-11-28 (read-only):** the full-run directory `Rhodotorula_Pangenome/Data/Results/orthofinder/Results_Nov18`
   contains `Log.txt` and `WorkingDirectory` but **no `Orthogroups/` directory**, so the full 276-genome orthogroup table does
   not exist there as of today. The 37-genome subset is the only confirmed table.
+  All 80,089 DIAMOND result files are on disk, and the post-DIAMOND job (32459487) ran for 43,037 s and finished, but its log
+  says it wrote the results to `/scratch/cona002/32459487/wd/OrthoFinder/Results_Nov25/`. Per-job scratch is cleared when the
+  job ends, so unless the script copied them back (I found no `Results_Nov25` under the project), **the full-run orthogroups
+  may have been lost**. Ask Cona before assuming either way. Regenerating needs only the post step, not the DIAMOND searches.
+- **Annotation caveat (Pangenome learning L-044):** 90 of the 282 draft genomes were re-predicted without RNA-seq training
+  and have different gene models, concentrated in the *non-mucilaginosa* species. Those are exactly Tier A's exclusion
+  set, so absence there can be a gene-model artefact. The miniprot assembly-level search in Step 2 is therefore required for
+  Tier A, not optional.
 - **First, ask the owner of the Pangenome repo (or check its `Results_*` directory) whether the full 276-genome
   orthogroup table is finished and usable.** If so, Tier A and Tier B are queries on it plus a handful of extra
   Pucciniomycotina proteomes placed by a reference-based step (miniprot or per-gene search, as in that repo's own
