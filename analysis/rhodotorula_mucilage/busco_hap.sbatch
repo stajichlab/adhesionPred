@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #SBATCH --job-name=busco_hap
-#SBATCH --partition=short
+#SBATCH --partition=exfab
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=16G
 #SBATCH --time=02:00:00
