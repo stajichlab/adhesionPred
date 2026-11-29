@@ -108,7 +108,7 @@ def better(row):
     return (-c, d, row["proteome"])
 
 
-def select(rows, min_complete=90.0, max_proteins=9000, exclude=()):
+def select(rows, min_complete=90.0, max_proteins=9000, exclude=(), drop_flagged=False):
     """Return (chosen, notes). Chosen rows get 'role' and 'flag'."""
     eligible = [
         r
@@ -126,7 +126,7 @@ def select(rows, min_complete=90.0, max_proteins=9000, exclude=()):
         clean = [r for r in pool if not is_flagged(r, max_proteins)]
         if clean:
             return min(clean, key=better), ""
-        if pool:
+        if pool and not drop_flagged:
             return min(pool, key=better), "inflated_or_hybrid"
         return None, ""
 
@@ -137,6 +137,8 @@ def select(rows, min_complete=90.0, max_proteins=9000, exclude=()):
         if species == MUC:
             continue
         pick, flag = best(by_species[species])
+        if pick is None:
+            continue
         chosen.append({**pick, "role": "species_rep", "flag": flag})
 
     muc = by_species.get(MUC, [])
@@ -158,6 +160,9 @@ def select(rows, min_complete=90.0, max_proteins=9000, exclude=()):
         if pop in covered:
             continue
         pick, flag = best([r for r in muc if r["pop"] == pop])
+        if pick is None:
+            notes.setdefault("pops_without_clean_proteome", []).append(pop)
+            continue
         chosen.append({**pick, "role": "pop_rep", "flag": flag})
     notes["muc_without_pop"] = sum(1 for r in muc if not r["pop"])
     return chosen, notes
@@ -195,6 +200,11 @@ def main(argv=None):
     p.add_argument("--min-complete", type=float, default=90.0)
     p.add_argument("--max-proteins", type=int, default=9000)
     p.add_argument(
+        "--drop-flagged",
+        action="store_true",
+        help="leave out species and clusters whose only proteomes are inflated or doubled",
+    )
+    p.add_argument(
         "--exclude", action="append", default=[], help="proteome name to drop (repeatable)"
     )
     args = p.parse_args(argv)
@@ -202,7 +212,9 @@ def main(argv=None):
         print(f"FATAL: {args.out} exists; nothing is overwritten", file=sys.stderr)
         raise SystemExit(1)
     rows = load(args.genomes, args.pep_dir, args.busco_dir, args.pop)
-    chosen, notes = select(rows, args.min_complete, args.max_proteins, set(args.exclude))
+    chosen, notes = select(
+        rows, args.min_complete, args.max_proteins, set(args.exclude), args.drop_flagged
+    )
     write(args.out, chosen)
     print(f"proteomes read: {len(rows)}; selected {len(chosen)}; notes: {notes}")
     return 0

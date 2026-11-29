@@ -129,3 +129,15 @@ def test_exclude_drops_a_proteome_before_selection():
     ]
     chosen, _ = fs.select(rows, exclude={"a"})
     assert chosen[0]["proteome"] == "b"
+
+
+def test_drop_flagged_leaves_out_species_and_clusters_with_only_doubled_proteomes():
+    m = fs.MUC
+    rows = [
+        row("bar", "Rhodotorula bar", "s", "", 12000, 92.0),
+        row("ok", m, "x", "1", 7000, 97.0),
+        row("dbl", m, "y", "5", 14000, 98.0, 90.0),
+    ]
+    chosen, notes = fs.select(rows, drop_flagged=True)
+    assert [r["proteome"] for r in chosen] == ["ok"]
+    assert notes["pops_without_clean_proteome"] == ["5"]
