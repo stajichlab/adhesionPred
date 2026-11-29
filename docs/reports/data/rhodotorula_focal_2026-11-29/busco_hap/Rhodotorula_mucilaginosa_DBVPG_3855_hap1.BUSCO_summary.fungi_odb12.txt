@@ -1,0 +1,17 @@
+# BUSCO version is: 6.1.0 
+# The lineage dataset is: fungi_odb12 (Creation date: 2025-07-01, number of genomes: 144, number of BUSCOs: 1122)
+# Summarized benchmarking in BUSCO notation for file /bigdata/stajichlab/shared/projects/Rhodotorula/Rhodotorula_Rodeo/input/pep/Rhodotorula_mucilaginosa_DBVPG_3855_hap1.proteins.fa
+# BUSCO was run in mode: proteins
+
+	***** Results: *****
+
+	C:81.6%[S:81.6%,D:0.1%],F:1.2%,M:17.2%,n:1122	   
+	916	Complete BUSCOs (C)			   
+	915	Complete and single-copy BUSCOs (S)	   
+	1	Complete and duplicated BUSCOs (D)	   
+	13	Fragmented BUSCOs (F)			   
+	193	Missing BUSCOs (M)			   
+	1122	Total BUSCO groups searched		   
+
+Dependencies and versions:
+	hmmsearch: 3.4
