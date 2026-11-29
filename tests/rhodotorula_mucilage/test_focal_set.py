@@ -52,13 +52,18 @@ def test_gate_and_non_rhodotorula_and_missing_busco_excluded():
     assert chosen == [] and notes["no_species"] == 1
 
 
-def test_hap_name_counts_as_flagged():
+def test_doubled_busco_is_flagged_and_a_haplotype_stands_in():
+    m = fs.MUC
     rows = [
-        row("M_hap1", "Rhodotorula foo", "s1", "", 7000, 99.0),
-        row("M_ok", "Rhodotorula foo", "s2", "", 7000, 95.0),
+        row("S_diploid", m, "S", "5", 7000, 98.5, 93.9),
+        row("S_hap1", m, "S", "5", 7000, 97.0, 0.4),
     ]
     chosen, _ = fs.select(rows)
-    assert chosen[0]["proteome"] == "M_ok"
+    assert [(r["proteome"], r["flag"]) for r in chosen] == [("S_hap1", "")]
+
+
+def test_match_strain_ignores_hap_suffix():
+    assert fs.match_strain("Old_X_1_hap1", [("A b", "X_1")]) == ("A b", "X_1")
 
 
 def test_muc_reference_then_one_per_uncovered_pop():
@@ -85,6 +90,7 @@ def test_main_end_to_end_and_no_overwrite(tmp_path):
     pep = tmp_path / "pep"
     busco = tmp_path / "busco"
     pep.mkdir()
+    (tmp_path / "empty").mkdir()
     busco.mkdir()
     (pep / "Old_name_S1.proteins.fa").write_text(">a\nM\n>b\nM\n")
     (busco / "Old_name_S1.BUSCO_summary.fungi_odb12.txt").write_text("C:96.0%[S:95.0%,D:1.0%]")
@@ -96,6 +102,8 @@ def test_main_end_to_end_and_no_overwrite(tmp_path):
         str(tmp_path / "g.csv"),
         "--pep-dir",
         str(pep),
+        "--busco-dir",
+        str(tmp_path / "empty"),
         "--busco-dir",
         str(busco),
         "--pop",

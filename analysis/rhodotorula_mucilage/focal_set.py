@@ -9,7 +9,8 @@ Rules (declared before looking at which genomes pass):
   * Only genus Rhodotorula. Rodeo's own outgroups (Cystobasidium, Pseudomicrostroma, Curvibasidium,
     Sporobolomyces) are left to the BFD outgroup set.
   * A proteome needs BUSCO complete >= --min-complete.
-  * Hybrid or inflated proteomes (a "_hap" name, or more than --max-proteins) are not used unless a
+  * Hybrid or inflated proteomes (more than --max-proteins, or BUSCO duplicated above 10 percent) are
+    not used unless a
     species has nothing else; then the best one is taken and flagged.
   * One proteome per non-mucilaginosa species or lineage: highest BUSCO complete, ties to fewer duplicated.
   * R. mucilaginosa: the reference strain, then the best proteome of each population cluster of the
@@ -51,8 +52,12 @@ def count_fasta(path):
     return n
 
 
+HAP_SUFFIX = re.compile(r"_hap\d+$")
+
+
 def match_strain(name, strains):
     """The genomes.csv row whose strain ends the proteome name (longest match wins)."""
+    name = HAP_SUFFIX.sub("", name)
     best = None
     for species, strain in strains:
         if name.endswith("_" + strain.replace(" ", "_")) and (
@@ -62,7 +67,7 @@ def match_strain(name, strains):
     return best
 
 
-def load(genomes_csv, pep_dir, busco_dir, pop_csv):
+def load(genomes_csv, pep_dir, busco_dirs, pop_csv):
     with open(genomes_csv, newline="", encoding="utf-8-sig") as handle:
         strains = [(r["Species"], r["Strain"]) for r in csv.DictReader(handle)]
     with open(pop_csv, newline="", encoding="utf-8-sig") as handle:
@@ -74,10 +79,11 @@ def load(genomes_csv, pep_dir, busco_dir, pop_csv):
         name = fname[: -len(".proteins.fa")]
         hit = match_strain(name, strains)
         busco = None
-        bpath = os.path.join(busco_dir, f"{name}.BUSCO_summary.fungi_odb12.txt")
-        if os.path.exists(bpath):
-            with open(bpath) as handle:
-                busco = parse_busco(handle.read())
+        for busco_dir in busco_dirs:
+            bpath = os.path.join(busco_dir, f"{name}.BUSCO_summary.fungi_odb12.txt")
+            if busco is None and os.path.exists(bpath):
+                with open(bpath) as handle:
+                    busco = parse_busco(handle.read())
         rows.append(
             {
                 "proteome": name,
@@ -91,8 +97,10 @@ def load(genomes_csv, pep_dir, busco_dir, pop_csv):
     return rows
 
 
-def is_flagged(row, max_proteins):
-    return "_hap" in row["proteome"] or row["n_proteins"] > max_proteins
+def is_flagged(row, max_proteins, max_dup=10.0):
+    """Inflated or doubled: too many proteins, or BUSCO duplicated above max_dup percent."""
+    dup = row["busco"][1] if row["busco"] else 0.0
+    return row["n_proteins"] > max_proteins or dup > max_dup
 
 
 def better(row):
@@ -178,7 +186,9 @@ def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--genomes", required=True)
     p.add_argument("--pep-dir", required=True)
-    p.add_argument("--busco-dir", required=True)
+    p.add_argument(
+        "--busco-dir", required=True, action="append", help="repeatable; first match wins"
+    )
     p.add_argument("--pop", required=True)
     p.add_argument("--out", required=True)
     p.add_argument("--min-complete", type=float, default=90.0)
