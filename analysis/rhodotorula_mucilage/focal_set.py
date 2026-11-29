@@ -108,12 +108,13 @@ def better(row):
     return (-c, d, row["proteome"])
 
 
-def select(rows, min_complete=90.0, max_proteins=9000):
+def select(rows, min_complete=90.0, max_proteins=9000, exclude=()):
     """Return (chosen, notes). Chosen rows get 'role' and 'flag'."""
     eligible = [
         r
         for r in rows
-        if r["species"]
+        if r["proteome"] not in exclude
+        and r["species"]
         and r["species"].startswith("Rhodotorula ")
         and r["busco"] is not None
         and r["busco"][0] >= min_complete
@@ -193,12 +194,15 @@ def main(argv=None):
     p.add_argument("--out", required=True)
     p.add_argument("--min-complete", type=float, default=90.0)
     p.add_argument("--max-proteins", type=int, default=9000)
+    p.add_argument(
+        "--exclude", action="append", default=[], help="proteome name to drop (repeatable)"
+    )
     args = p.parse_args(argv)
     if os.path.exists(args.out):
         print(f"FATAL: {args.out} exists; nothing is overwritten", file=sys.stderr)
         raise SystemExit(1)
     rows = load(args.genomes, args.pep_dir, args.busco_dir, args.pop)
-    chosen, notes = select(rows, args.min_complete, args.max_proteins)
+    chosen, notes = select(rows, args.min_complete, args.max_proteins, set(args.exclude))
     write(args.out, chosen)
     print(f"proteomes read: {len(rows)}; selected {len(chosen)}; notes: {notes}")
     return 0

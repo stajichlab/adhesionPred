@@ -120,3 +120,12 @@ def test_main_end_to_end_and_no_overwrite(tmp_path):
         assert exc.code == 1
     else:
         raise AssertionError("overwrote")
+
+
+def test_exclude_drops_a_proteome_before_selection():
+    rows = [
+        row("a", "Rhodotorula foo", "s1", "", 7000, 99.0),
+        row("b", "Rhodotorula foo", "s2", "", 7000, 95.0),
+    ]
+    chosen, _ = fs.select(rows, exclude={"a"})
+    assert chosen[0]["proteome"] == "b"
