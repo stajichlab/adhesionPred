@@ -9,7 +9,11 @@
 # Summaries are named like the BFD/Rodeo ones so focal_set.py can read them with --busco-dir.
 # Work happens in $SCRATCH (cleared at job end); only the summaries are kept.
 set -euo pipefail
-module load busco/6.1.0
+# `module load busco/6.1.0` runs `conda activate --stack`, which the cluster conda rejects inside a job,
+# so the module's environment is put on PATH directly.
+BUSCO_ENV=/opt/linux/rocky/8.x/x86_64/pkgs/busco/6.1.0/env
+test -x "$BUSCO_ENV/bin/busco" || { echo "FATAL: no busco in $BUSCO_ENV"; exit 1; }
+export PATH="$BUSCO_ENV/bin:$PATH"
 PEP=/bigdata/stajichlab/shared/projects/Rhodotorula/Rhodotorula_Rodeo/input/pep
 LIN=/srv/projects/db/BUSCO/v12/lineages/fungi_odb12
 OUT=${OUT:?set OUT to the result directory}
