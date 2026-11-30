@@ -55,7 +55,7 @@ def read_groups(path, classes):
             raise SubtractError(f"columns not in manifest: {missing[:3]}")
         for row in reader:
             genes = {}
-            for col, cell in zip(cols, row[1:], strict=False):
+            for col, cell in zip(cols, row[1:]):  # noqa: B905 (HPCC python3 is older than 3.10)
                 items = [g.strip() for g in cell.split(", ") if g.strip()]
                 if items:
                     genes[col] = items
