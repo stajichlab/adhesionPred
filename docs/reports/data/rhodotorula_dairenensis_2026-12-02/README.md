@@ -27,6 +27,13 @@ Ranked by how directly the evidence points at wrinkle, and by how easy the edit 
 
 Not found in this comparison: hydrophobins and carotenoid enzymes by Pfam name (regex returned none; the Pfam names may differ); a FLO11-like GPI/Ser-Thr protein with strain-specific presence (six GPI/Ser-Thr/long proteins in 3773, all present in every strain).
 
+## Gene trees of the duplicated chitin synthases (gene_trees/)
+MAFFT alignments and IQ-TREE trees (-m MFP, 1000 ultrafast bootstraps) of OG0000196 (myosin-motor CHS), OG0000611 (CHS4-type), OG0000016 (class I CHS) and OG0004192 (FKS1), built from the 13 proteomes (HPCC job 32635065, trees.sbatch).
+- FKS1 is single copy in all 13 genomes: no duplication.
+- OG0000196: the scaffold_53 copies (DBVPG3773_006005, 3769_005660, 3853_005260, 3771_005674) are identical proteins, group with the Y-2504/TFCN copies, and their nearest outside relatives are the *R. mucilaginosa* copies DBVPG3381_002166 and DBVPG5225_000684 (support 100, ~0.045 substitutions/site). *R. mucilaginosa* also has three copies, so the duplication predates the species split. OG0000611 shows the same pattern.
+- Reading: an old paralog lost in the smooth DBVPG strains, not a gain by hybridization. No *dairenensis* copy nests inside another species' copies. Not excluded: a hybrid origin, which needs the 69-proteome set and an outgroup.
+- Caveats: near-clonal strains give zero-length branches, arbitrary rooting, several nodes with support below 90; the pairid.tsv identity averages are skewed by diobovata sequences and gaps. A codon-level dS for the paralog pairs would be cleaner.
+
 ## Caveats
 - With four wrinkle strains and three to five comparators in a near-clonal set, any association is a lead, not a result; scaffold_53's match to group B could be chance with only seven informative strains.
 - Y-2504 and TFCN carry both blocks and are unphenotyped: if they are smooth, presence of the blocks cannot be sufficient for wrinkle.
