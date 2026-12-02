@@ -20,7 +20,7 @@ Ranked by how directly the evidence points at wrinkle, and by how easy the edit 
 |---|---|---|---|---|
 | 1 | DBVPG3773_006005 (OG0000196, scaffold_53) | myosin-motor chitin synthase, second copy | duplicate present in all four wrinkle strains, one copy in smooth DBVPG strains; cell-wall chitin | paralog pair: delete the extra copy only; test in a wrinkle strain |
 | 2 | scaffold_53 as a block (46 genes) | accessory block | perfectly matches group B | large deletion; first confirm it is real |
-| 3 | OG0000151 (PF21671 CPL1-like x4, scaffold_27) | the known Rhodotorula adhesin-domain family | present in 3771, 3773 only | four tandem-ish copies: needs multi-copy deletion |
+| 3 | OG0000151 (PF21671 CPL1-like; 3 of its 4 copies on scaffold_27) | the known Rhodotorula adhesin-domain family | present in 3771, 3773 only | four copies: needs a multi-copy deletion |
 | 4 | DBVPG3773_004334 (OG0000611, CHS4-type) | chitin synthase, other copy on scaffold_43 | scaffold_27 copy absent in smooth strains | paralog pair |
 | 5 | FKS1 (DBVPG3773_005474, single copy) | beta-1,3-glucan synthase | wall core | essential; use a conditional or promoter-swap allele, not a knockout |
 | 6 | OG0000016 class I chitin synthases (5 copies) | chitin | redundant, all strains | poor first target |
