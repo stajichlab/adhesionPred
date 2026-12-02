@@ -1,0 +1,39 @@
+# Pixi environment for IDPFold (https://github.com/Junjie-Zhu/IDPFold, commit ba40f40): the authors' pins.
+# Python 3.10, torch 2.0.1 (PyPI wheel, CUDA 11.7 bundled), lightning 2.1.2, torchmetrics 0.11.4.
+# torch 2.0.1 has no kernels for Blackwell GPUs: run on A100 nodes (--gres=gpu:a100:1).
+[workspace]
+name = "idpfold-torch20"
+channels = ["conda-forge"]
+platforms = ["linux-64"]
+
+[dependencies]
+python = "3.10.*"
+pip = "*"
+packaging = "<25"
+numpy = "1.24.*"
+scipy = "*"
+pandas = "1.5.*"
+matplotlib-base = "*"
+seaborn-base = "*"
+biopython = "*"
+tqdm = "*"
+git = "*"
+
+[pypi-dependencies]
+torch = "==2.0.1"
+torchmetrics = "==0.11.4"
+lightning = "==2.1.2"
+lightning-utilities = "*"
+hydra-core = "==1.3.2"
+omegaconf = "==2.3.0"
+rootutils = "==1.0.7"
+hydra-colorlog = "==1.2.0"  # configs/hydra/default.yaml selects job_logging=colorlog
+colorlog = "*"
+ml-collections = "==0.1.1"
+fair-esm = "==2.0.0"
+biotite = "==0.37.0"
+dm-tree = "==0.1.8"
+einops = "==0.7.0"
+rich = "*"
+python-dotenv = "*"
+gdown = "*"
