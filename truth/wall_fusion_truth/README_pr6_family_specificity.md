@@ -2,7 +2,7 @@
 
 Owner decisions of 2026-10-22: **1.** the candidate list is the union of a Pfam hit that covers at least 0.5 of the sequence and a
 best hit with an E-value of 1e-30 or better (both limits inclusive): 26 clusters, 30 families
-(`docs/reports/data/pr6_family_candidates_2026-10-22/`). **2.** Every candidate family gets a specificity test BEFORE any panel
+(`report_data/pr6_family_candidates_2026-10-22/`). **2.** Every candidate family gets a specificity test BEFORE any panel
 addition: nothing enters the active panel without a `family_measure.tsv` row and the owner's sign-off, and `narrow_ok` stays `no` until
 the owner signs it.
 
@@ -16,7 +16,7 @@ and refuses the two committed paths (tests: `tests/wall_fusion_truth/test_pr6_fa
 |---|---|
 | `pr6_family_specificity.py` | stdlib. `candidates` (the rule, offline), `summarize` (the tables from the `hmmsearch` output), `convert` (dry-run proposal of `family_measure.tsv` rows). |
 | `pr6_family_specificity.sbatch` | HPCC job (DRAFT, NOT SUBMITTED): pin check, inputs check, `hmmfetch` of the 30 models, `hmmsearch --cut_ga` over six FASTA files, `summarize`. |
-| `docs/reports/data/pr6_family_candidates_2026-10-22/` | the committed candidate tables. The job makes them again and stops if one differs. |
+| `report_data/pr6_family_candidates_2026-10-22/` | the committed candidate tables. The job makes them again and stops if one differs. |
 
 ## What is searched, and what is counted
 
@@ -41,7 +41,7 @@ and refuses the two committed paths (tests: `tests/wall_fusion_truth/test_pr6_fa
 
 0. **Locally, offline (safe, already done for the committed tables):**
    `python3 -I truth/wall_fusion_truth/pr6_family_specificity.py candidates --out /new/empty/dir` and compare with
-   `docs/reports/data/pr6_family_candidates_2026-10-22/` (the tests do this).
+   `report_data/pr6_family_candidates_2026-10-22/` (the tests do this).
 1. **HPCC, update the clone** (a write): `git -C $B/adhesionPred-kiss53 pull --ff-only origin main`; it must print the merge commit of this PR and the
    tree must be clean (`status --short` prints nothing).
 2. **Submit** (a write; no new staging is expected: `kiss_sequences.faa` with its hash is already at `$W/in`, the rest is in the clone and the

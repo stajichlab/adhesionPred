@@ -13,7 +13,7 @@
 
 ## 2. The member set (recounted from the committed TSVs)
 
-`pr6_hyd1_members.py` reads `docs/reports/data/pr6_drift_check_2026-10-22/drift_hits.tsv` and `hits_manifest.tsv`. A hit is a member when its class is `supported_homolog`, its **query** coverage is >= 0.5 (owner decision 4b) and it has a named fine clade. Counts (the unit tests recompute them from the files):
+`pr6_hyd1_members.py` reads `report_data/pr6_drift_check_2026-10-22/drift_hits.tsv` and `hits_manifest.tsv`. A hit is a member when its class is `supported_homolog`, its **query** coverage is >= 0.5 (owner decision 4b) and it has a named fine clade. Counts (the unit tests recompute them from the files):
 
 | Item | n |
 |---|---|

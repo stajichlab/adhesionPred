@@ -1,7 +1,7 @@
 #!/usr/bin/env python3.12
 """Join scan.hits.tsv, full_pfam_ga_hits.tsv, uniprot_features.tsv, the committed shipped-model scores
 (explorations/model_review/s288c_scores.tsv) and the committed S288C sorting-hat rows
-(docs/reports/data/sorting_hat/classifier_check/curated_label_check.rows.tsv) into summary.tsv.
+(report_data/sorting_hat/classifier_check/curated_label_check.rows.tsv) into summary.tsv.
 Nothing is re-scored here. Run from this directory."""
 
 import collections
@@ -24,7 +24,7 @@ sc = {
 }
 rows = {}
 for r in csv.DictReader(
-    open(R + "docs/reports/data/sorting_hat/classifier_check/curated_label_check.rows.tsv"),
+    open(R + "report_data/sorting_hat/classifier_check/curated_label_check.rows.tsv"),
     delimiter="\t",
 ):
     if r["accession"] == "E9P9G2":

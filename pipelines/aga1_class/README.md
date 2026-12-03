@@ -52,7 +52,7 @@ The AIUPred job stops on a node without CUDA unless `ALLOW_CPU=yes` is exported 
 
 PredGPI's raw `predgpi_raw.gff3` is read directly by the converter (no adapter file); `--lengths` is required for it. The
 disorder block is explicit: give `--disorder FILE --disorder-tool T`, or `--no-disorder` (the disorder columns are then left out,
-never zero). The SignalP + PredGPI run of 2026-10-24 used `--no-disorder` (`docs/reports/data/aga1_prediction_step_2026-10-24/`); the disorder tables of the same day are in `docs/reports/data/aga1_disorder_2026-10-24/`.
+never zero). The SignalP + PredGPI run of 2026-10-24 used `--no-disorder` (`report_data/aga1_prediction_step_2026-10-24/`); the disorder tables of the same day are in `report_data/aga1_disorder_2026-10-24/`.
 
 ```
 python3 -I pipelines/aga1_class/convert_predictions.py --manifest pipelines/aga1_class/manifest_accessions.txt \

@@ -1,7 +1,7 @@
 # Hydrophobin extended level: L5 evaluation and aligner comparison
 
 *2026-10-08. Branch `hydrophobin-validation` (local, not pushed). Freeze commit `f1986e2` (`truth/hydrophobin_truth/freeze.json`). Spec revision 4, plan revision 2.
-Tables: `docs/reports/data/sorting_hat/hydrophobin_ext/` (`l5_results.json`, `pfam_missed_clusters.tsv`, `aligner_comparison.tsv`). Leave-cluster-out numbers are labelled
+Tables: `report_data/sorting_hat/hydrophobin_ext/` (`l5_results.json`, `pfam_missed_clusters.tsv`, `aligner_comparison.tsv`). Leave-cluster-out numbers are labelled
 `partial`: the author saw the Pfam-missed entries before the freeze. Negatives are assumed. Every number comes from the scripts in `truth/hydrophobin_truth/`.*
 
 ## 1. Relaxed Pfam level (frozen: seven hydrophobin-class Pfam models, `hmmsearch --nobias`, 2.6 bits, R0 called, at least 8 cysteines)

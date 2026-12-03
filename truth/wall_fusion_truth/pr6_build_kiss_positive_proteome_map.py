@@ -14,8 +14,8 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import pr6_kiss_proteome_map as pm  # noqa: E402
 
-RECORD = ROOT / "docs/reports/data/pr6_family_specificity_results_2026-10-24"
-MEMBERS = ROOT / "docs/reports/data/kiss_cluster_split_2026-10-22/members_split.tsv"
+RECORD = ROOT / "report_data/pr6_family_specificity_results_2026-10-24"
+MEMBERS = ROOT / "report_data/kiss_cluster_split_2026-10-22/members_split.tsv"
 UNIPROT_NAME = "kiss_positives_uniprot_2026_03.tsv"
 MAP_NAME = "kiss_positive_proteome_map.tsv"
 

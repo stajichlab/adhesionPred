@@ -119,9 +119,9 @@ python3 -I pipelines/aga1_class/convert_predictions.py --manifest NEW_DIR/manife
 python pipelines/aga1_class/feature_classifier.py features --proteins proteins.tsv --predictions predictions.tsv \
   --stalk stalk.tsv --rep14 rep14.tsv --raw MERGED/aiupred/disorder_raw.txt --out features.tsv
 python pipelines/aga1_class/feature_classifier.py apply --train-features \
-  docs/reports/data/aga1_feature_classifier_2026-10-25/features.tsv --new-features features.tsv --model rf --out scores_rf.tsv
+  report_data/aga1_feature_classifier_2026-10-25/features.tsv --new-features features.tsv --model rf --out scores_rf.tsv
 python3 -I pipelines/aga1_class/proteome_summary.py --features features.tsv --scores rf=scores_rf.tsv ... \
-  --oof docs/reports/data/aga1_feature_classifier_2026-10-25/oof_scores.tsv ... --out-dir SUMMARY
+  --oof report_data/aga1_feature_classifier_2026-10-25/oof_scores.tsv ... --out-dir SUMMARY
 ```
 
 (`stalk.tsv` comes from `stalk_features.py --raw ... --manifest ... --out stalk.tsv`; `lengths.tsv` and `proteins.tsv` come from the

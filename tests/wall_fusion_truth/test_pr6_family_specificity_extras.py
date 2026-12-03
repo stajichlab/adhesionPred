@@ -13,9 +13,9 @@ ROOT = Path(__file__).resolve().parents[2]
 WF = ROOT / "truth/wall_fusion_truth"
 SBATCH = WF / "pr6_family_specificity_extras.sbatch"
 LIST = WF / "pr6_family_specificity_extras_list.tsv"
-COMMITTED = ROOT / "docs/reports/data/pr6_family_extras_candidates_2026-10-24"
-FIRST_CAND = ROOT / "docs/reports/data/pr6_family_candidates_2026-10-22"
-SCAN = ROOT / "docs/reports/data/pr6_pfam_scan_2026-10-22/scan_per_cluster.tsv"
+COMMITTED = ROOT / "report_data/pr6_family_extras_candidates_2026-10-24"
+FIRST_CAND = ROOT / "report_data/pr6_family_candidates_2026-10-22"
+SCAN = ROOT / "report_data/pr6_pfam_scan_2026-10-22/scan_per_cluster.tsv"
 MEASURE = ROOT / "resources/sorting_hat/family_measure.tsv"
 TABLE = ROOT / "resources/sorting_hat/family_table.tsv"
 ACCS = ["PF27678", "PF09346", "PF02544"]
@@ -359,7 +359,7 @@ def test_sbatch_follows_the_job_conventions():
         and "N_POS_EXP=132" in code
         and "N_NEG_EXP=161" in code
     )
-    assert "CAND=docs/reports/data/pr6_family_extras_candidates_2026-10-24" in code
+    assert "CAND=report_data/pr6_family_extras_candidates_2026-10-24" in code
 
 
 def test_the_pinned_counts_match_the_committed_tables():

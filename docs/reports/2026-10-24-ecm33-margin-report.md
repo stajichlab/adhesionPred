@@ -1,6 +1,6 @@
 # Ecm33 custom model: how far scores sit from the cutoff
 
-*2026-10-24. Author: Claude Code (claude-sonnet-5-5). Built only from tables already committed (no search, no HPCC, no SLURM). Numbers come from `truth/wall_fusion_truth/ecm33_margin_tables.py` (writes the small tables in `docs/reports/data/ecm33_margin_report_2026-10-24/`) and are recomputed by `tests/wall_fusion_truth/test_ecm33_model_card.py`. Model card: `resources/custom_models/ecm33_all_2026-10-23/MODEL_CARD.md`.*
+*2026-10-24. Author: Claude Code (claude-sonnet-5-5). Built only from tables already committed (no search, no HPCC, no SLURM). Numbers come from `truth/wall_fusion_truth/ecm33_margin_tables.py` (writes the small tables in `report_data/ecm33_margin_report_2026-10-24/`) and are recomputed by `tests/wall_fusion_truth/test_ecm33_model_card.py`. Model card: `resources/custom_models/ecm33_all_2026-10-23/MODEL_CARD.md`.*
 
 **This report does NOT change the cutoff (29.6 bits), the model, any freeze, call, tier, panel or `narrow_ok`.** A real recalibration needs a new held-out set and a new signed freeze (section 7).
 

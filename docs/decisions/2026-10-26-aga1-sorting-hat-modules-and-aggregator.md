@@ -4,7 +4,7 @@
 
 **Goal:** Make the AGA1-class predictors (PredGPI, AIUPred, the broad and narrow rule flags, the feature classifier) modules and calls of `cellsurface_sorting_hat`, with statuses, and add `cellsurface_sorting_hat_aggregate`, which turns the outputs of many runs plus a grouping of taxa into tables, a Markdown report and static figures.
 
-**Architecture:** Three wrappers in `src/cellsurface_sorting_hat/modules/` (`gpi.py`, `disorder.py`, `aga1_model.py`) registered in `modules/cli.py`; a signed thresholds table `resources/sorting_hat/aga1_model_thresholds.tsv`; six calls in `categories.yaml`; status files under `docs/reports/data/sorting_hat/call_status/`; a new `src/cellsurface_sorting_hat/aggregate/` package with its own CLI. The engine does not run tools and gets no clade logic. No scikit-learn or matplotlib import in the engine or the wrappers; matplotlib is imported only by the aggregator figure code.
+**Architecture:** Three wrappers in `src/cellsurface_sorting_hat/modules/` (`gpi.py`, `disorder.py`, `aga1_model.py`) registered in `modules/cli.py`; a signed thresholds table `resources/sorting_hat/aga1_model_thresholds.tsv`; six calls in `categories.yaml`; status files under `report_data/sorting_hat/call_status/`; a new `src/cellsurface_sorting_hat/aggregate/` package with its own CLI. The engine does not run tools and gets no clade logic. No scikit-learn or matplotlib import in the engine or the wrappers; matplotlib is imported only by the aggregator figure code.
 
 **Tech Stack:** Python 3.11+, PyYAML, standard library for the wrappers; pandas or csv for the aggregator; matplotlib for figures (already a dependency); pytest; ruff 0.3.5 (CI pin).
 
@@ -66,7 +66,7 @@ Files: `modules/disorder.py`, `modules/cli.py` (`disorder`), `tests/cellsurface_
 
 Files: `resources/sorting_hat/aga1_model_thresholds.tsv`, `src/cellsurface_sorting_hat/modules/aga1_thresholds.py` (loader and validator), `modules/aga1_model.py`, `modules/cli.py` (`aga1_model`), tests under `tests/cellsurface_sorting_hat/modules/`.
 
-- [ ] Table (columns in the spec 2.3): rows Saccharomycotina (taxon 147537; 4891 is the class Saccharomycetes and does not contain C. albicans, C. auris or C. parapsilosis) logreg 0.56834, rf 0.25448, gboost 0.11414, `calibrated=yes` with the exact meaning of the spec, signed by the owner, date 2026-10-26, evidence `docs/reports/data/aga1_proteome_test_2026-10-25/thresholds.tsv`; fallback rows for taxon 1 with the same values and `calibrated=no`.
+- [ ] Table (columns in the spec 2.3): rows Saccharomycotina (taxon 147537; 4891 is the class Saccharomycetes and does not contain C. albicans, C. auris or C. parapsilosis) logreg 0.56834, rf 0.25448, gboost 0.11414, `calibrated=yes` with the exact meaning of the spec, signed by the owner, date 2026-10-26, evidence `report_data/aga1_proteome_test_2026-10-25/thresholds.tsv`; fallback rows for taxon 1 with the same values and `calibrated=no`.
 - [ ] Validator tests: header exact; one row per (clade, model); the three models present for every clade; thresholds numeric in (0, 1); `calibrated` is yes or no; a signed row needs `signed_by` and `signed_date`; duplicate (clade, model) stops; the Saccharomycotina values equal the committed record `thresholds.tsv` (a test reads both).
 - [ ] Wrapper tests (synthetic score table): the deepest ancestor row is chosen with `Lineage.ancestors`; a taxon outside Saccharomycotina gets the fallback row and `calibrated=no`; a taxon not in `nodes.dmp` stops (`TaxonError`); 2-of-3 logic at each combination; a score exactly equal to the threshold counts as at or above; a missing score gives `error`; module rows carry `thr_*`, `threshold_clade`, `calibrated`.
 - [ ] Identity tests: changing a threshold in the table, or one byte of the score table, changes `artefact_hash` in the run record; `params` lists the model names and the rule.
@@ -90,12 +90,12 @@ Files: `src/cellsurface_sorting_hat/categories.yaml`, `docs/design/class_descrip
 
 ## Task 7: Local engine run on the 10 proteomes (acceptance) and statuses
 
-Files: `pipelines/sorting_hat_run/run_aga1_modules_local.sh` (documented, no SLURM), `docs/reports/data/sorting_hat/call_status/<species>/...json`, `docs/reports/data/aga1_sorting_hat_acceptance_2026-10-26/` (record + README with hashes), tests.
+Files: `pipelines/sorting_hat_run/run_aga1_modules_local.sh` (documented, no SLURM), `report_data/sorting_hat/call_status/<species>/...json`, `report_data/aga1_sorting_hat_acceptance_2026-10-26/` (record + README with hashes), tests.
 
 - [ ] Script: for each proteome, build module tables with the new wrappers from the committed or locally held tool outputs (SignalP via the existing `signalp` wrapper, repeat14, PredGPI, AIUPred, the classifier score tables of PR 149, 151) and run the engine; modules without a table (Pfam, TM, allergen) stay absent and give `not_assessable`. If the full Pfam and TMHMM arrays have finished, add the `pfam` and `tm` modules for the family-table calls (optional, noted in the record).
 - [ ] Acceptance test (committed small expected counts): the engine's call counts per proteome equal the flag counts of `pipelines/aga1_class/` (broad rule 11, 25, 25, 10, 14, 7, 8, 2, 2, 28; narrow 5, 6, 4, 2, 5, 3, 2, 0, 1, 9 for the 10 proteomes of the records; the exact list is read from the committed `summary_by_species.tsv` files), and `model_surface_candidate` equals "2 of 3 models and a signal peptide" of `proteome_summary.py`. Any difference is a bug in a wrapper or a call.
 - [ ] Count UniProt GPI feature coverage in the 850 table (`uniprot_gpi_feature`); decide `gpi_anchored_protein` measured or `unvalidated` and state the numbers in the record.
-- [ ] Truth tables for *S. cerevisiae* and *C. albicans* from `docs/reports/data/aga1_class_scoping/proteins.tsv` (id, label 1 for tier A, 0 for hard negatives and background, cluster); run the engine on the truth proteins; `calibrate truth --call-status` for `gpi_long_disorder_protein` with `--taxa 4932` and `--taxa 5476`, `--leakage tuned_on_truth`, `--negative-basis assumed`, notes as in the spec; commit the status files; a test loads them and checks status `smoke` and that they are valid for the committed config hash.
+- [ ] Truth tables for *S. cerevisiae* and *C. albicans* from `report_data/aga1_class_scoping/proteins.tsv` (id, label 1 for tier A, 0 for hard negatives and background, cluster); run the engine on the truth proteins; `calibrate truth --call-status` for `gpi_long_disorder_protein` with `--taxa 4932` and `--taxa 5476`, `--leakage tuned_on_truth`, `--negative-basis assumed`, notes as in the spec; commit the status files; a test loads them and checks status `smoke` and that they are valid for the committed config hash.
 - [ ] Re-run Task 6's golden check and the CLASSES test (the cited status files appear in `CLASSES.md`; regenerate it).
 - [ ] Commit; open WP 4 PR.
 
@@ -120,7 +120,7 @@ Files: `aggregate/report.py`, `aggregate/figures.py`, tests.
 
 ## Task 10: First aggregate report and docs
 
-- [ ] Run `cellsurface_sorting_hat_aggregate` on the 10 proteomes with `--rank class` and a small group table (Saccharomycotina yeasts, *Candida* clade, Aspergilli, Coccidioides, Basidiomycota) as an owner-overridable example; commit the tables, report and figures with a README (command, inputs, hashes) under `docs/reports/data/aga1_aggregate_2026-10-26/`.
+- [ ] Run `cellsurface_sorting_hat_aggregate` on the 10 proteomes with `--rank class` and a small group table (Saccharomycotina yeasts, *Candida* clade, Aspergilli, Coccidioides, Basidiomycota) as an owner-overridable example; commit the tables, report and figures with a README (command, inputs, hashes) under `report_data/aga1_aggregate_2026-10-26/`.
 - [ ] Read the report for what it can and cannot say (unvalidated counts, uncalibrated model call outside yeast, absent Pfam and TM modules unless the arrays finished) and write those lines into the report's known limits if the tool did not already.
 - [ ] Update `README.md` (new calls, the aggregator command, general text only) and `docs/design/TECHNICAL-NOTES.md` (conventions, the thresholds table, the acceptance counts); update `AGENTS.md` with the contribution record.
 - [ ] Commit; open WP 6 PR.

@@ -5,7 +5,7 @@ Per aligner and per search option (default filters, --nobias): per-fold cutoffs 
 leave-cluster-out recall of T2 proteins and Pfam-missed clusters, test hard-negative call rates (all-cluster HMM), recovery of the
 Jensen proteins that Pfam misses, and alignment diagnostics. The numbers come from held-out members, so they are exploratory:
 a change of aligner would be a new freeze judged on data not used here.
-Usage: aligner_compare.py --dir truth/hydrophobin_truth --out docs/reports/data/sorting_hat/hydrophobin_ext
+Usage: aligner_compare.py --dir truth/hydrophobin_truth --out report_data/sorting_hat/hydrophobin_ext
 """
 
 import argparse

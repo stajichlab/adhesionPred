@@ -1,6 +1,6 @@
 # Cross-clade domain search, round 1 (strategy A)
 
-Plan and background: `docs/reports/2026-11-25-plm-survey-rhodotorula-adhesion.md` (section 2A). Round 1 ran on 2026-11-26 (results: `docs/reports/data/crossclade_domain_search_round1_2026-11-26/`); every HPCC step
+Plan and background: `docs/reports/2026-11-25-plm-survey-rhodotorula-adhesion.md` (section 2A). Round 1 ran on 2026-11-26 (results: `report_data/crossclade_domain_search_round1_2026-11-26/`); every HPCC step
 needs the owner's go-ahead.
 
 ## Question
@@ -12,7 +12,7 @@ search and the current sorting-hat rules miss?
 
 **Targets:** *R. toruloides* NP11 (8,160 proteins) and *C. neoformans* H99 (7,427), taken from the staged proteomes of the non-yeast test
 (`_workdir/nonyeast_test/in`), so the accessions match the committed surface flags
-(`docs/reports/data/aga1_nonyeast_test_2026-10-26/all_proteins_flags.tsv`).
+(`report_data/aga1_nonyeast_test_2026-10-26/all_proteins_flags.tsv`).
 
 **Two query panels** (`queries.tsv`; each query is its Pfam domain, InterPro envelope ± 10 residues):
 
@@ -52,7 +52,7 @@ E ≤ 1e-3 whose E-value is also below the best decoy E-value of that query goes
 | `queries.tsv` | committed | the 14 queries, panel, Pfam domain |
 | `build_inputs.py` | HPCC login node (about 30 small HTTPS requests) | crops the query domains, writes 51 decoys per query (reversal + window shuffles), extracts the target proteomes, fetches the PF21671 reference; output outside the repo |
 | `search.sbatch` | SLURM, `exfab` (1 Ada 6000) | ProstT5 3Di, Foldseek and MMseqs2 searches, provenance |
-| `summarize.py` | HPCC (seconds) | `hits.tsv`, `summary.tsv`, `per_query.tsv` (no sequences); copied to `docs/reports/data/` afterwards |
+| `summarize.py` | HPCC (seconds) | `hits.tsv`, `summary.tsv`, `per_query.tsv` (no sequences); copied to `report_data/` afterwards |
 | `tests/crossclade_domain_search/` | anywhere | fixture tests (offline) |
 
 ## Commands (one go-ahead per step)
@@ -78,7 +78,7 @@ sbatch --export=ALL,PROJ_ROOT=$P,CODE_COMMIT=$(git -C $P rev-parse HEAD),IN=$W/i
 
 # 4. summary (seconds; needs Python >= 3.10, the HPCC default python3 is 3.9)
 /usr/bin/python3.12 -I explorations/crossclade_domain_search/summarize.py --inputs $W/in --results $W/round1 \
-  --flags docs/reports/data/aga1_nonyeast_test_2026-10-26/all_proteins_flags.tsv --out $W/round1_summary
+  --flags report_data/aga1_nonyeast_test_2026-10-26/all_proteins_flags.tsv --out $W/round1_summary
 ```
 
 ## Round 2: real AlphaFold models, three structure methods (built 2026-11-26)

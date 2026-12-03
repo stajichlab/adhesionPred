@@ -1,6 +1,6 @@
 # Discovery pass on the secretome: Onygenales and Aspergillaceae against a Pezizomycotina background
 
-*2026-10-10 (revised later the same day with the Mann-Whitney correction, the Pfam-free cluster test, the pathogen contrast, the second-proteome check and the *Aspergillus* supplement). Claude Code (claude-sonnet-5-5). Spec: `docs/decisions/2026-10-09-secretome-discovery-pass-design.md` (rev 3, passed review 2). Tables: `docs/reports/data/sorting_hat/secretome_discovery/`. This report describes associations between clades and Pfam families. It makes no call, measures no sensitivity or specificity, and does not show function.*
+*2026-10-10 (revised later the same day with the Mann-Whitney correction, the Pfam-free cluster test, the pathogen contrast, the second-proteome check and the *Aspergillus* supplement). Claude Code (claude-sonnet-5-5). Spec: `docs/decisions/2026-10-09-secretome-discovery-pass-design.md` (rev 3, passed review 2). Tables: `report_data/sorting_hat/secretome_discovery/`. This report describes associations between clades and Pfam families. It makes no call, measures no sensitivity or specificity, and does not show function.*
 
 ## What was done
 

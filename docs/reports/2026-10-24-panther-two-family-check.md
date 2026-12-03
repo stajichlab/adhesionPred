@@ -1,6 +1,6 @@
 # Hand check of two PANTHER families: PTHR46430 and PTHR35192 (2026-10-24)
 
-Read-only desk research. Public InterPro and UniProt web services and four PubMed abstracts. No model was run, nothing here says how well any model performs, and no freeze, call, tier or panel was changed. Tables and exact API calls: `docs/reports/data/panther_two_family_check/` (README there).
+Read-only desk research. Public InterPro and UniProt web services and four PubMed abstracts. No model was run, nothing here says how well any model performs, and no freeze, call, tier or panel was changed. Tables and exact API calls: `report_data/panther_two_family_check/` (README there).
 
 Terms, once each. **PANTHER**: a database of protein families defined by hidden Markov models (HMMs, statistical profiles of a protein family), grouped into families (PTHRnnnnn) and subfamilies (PTHRnnnnn:SFnn). **Pfam**: another HMM database, of protein domains. **InterPro**: a portal that merges the member databases and lists which entries match a protein. **Swiss-Prot (reviewed)**: the hand-curated part of UniProt. **Sel1-like repeat (Sel1, PF08238)**: a short ~36 residue repeat that stacks into a curved helical surface; related to the tetratricopeptide repeat (TPR); found in many unrelated proteins. **Fine clade**: the clade rule of the project (class for Pezizomycotina and Basidiomycota, subphylum for other Ascomycota, phylum otherwise). **Kiss cluster**: a cluster of the Kiss 2019 gene list used as truth set.
 

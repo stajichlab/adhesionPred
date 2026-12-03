@@ -5419,7 +5419,7 @@ Expected: one line per proteome. RS prints 9,910 and the Fungi_5k Af293 file 9,1
 
 For S288C, make a second FASTA without the dubious ORFs (headers that contain `Dubious ORF`) and run both; report calls with and without them.
 
-- [ ] **Step 4: Commit nothing** (the files are under `_workdir`, which is git-ignored). Copy the provenance JSON files to `docs/reports/data/sorting_hat/provenance/` for Task 15.
+- [ ] **Step 4: Commit nothing** (the files are under `_workdir`, which is git-ignored). Copy the provenance JSON files to `report_data/sorting_hat/provenance/` for Task 15.
 
 ### Task 12: First end-to-end run on A. fumigatus Af293 (HPCC)
 
@@ -5576,11 +5576,11 @@ The run that produced `calls.long.tsv.gz` must contain the truth proteins. Use `
 
 - [ ] **Step 5: Commit the family table change and the review tables only**
 
-Copy the `*.specificity.tsv` files to `docs/reports/data/sorting_hat/specificity/` first.
+Copy the `*.specificity.tsv` files to `report_data/sorting_hat/specificity/` first.
 
 ```bash
 git branch --show-current   # must print sorting-hat-modules
-git add resources/sorting_hat/family_table.tsv docs/reports/data/sorting_hat/specificity
+git add resources/sorting_hat/family_table.tsv report_data/sorting_hat/specificity
 git commit -m "analysis(sorting-hat): Pfam specificity review tables; family table sign-offs
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
@@ -5626,10 +5626,10 @@ Expected: the number of identical sequences and, per call, how many agree. This 
 
 - [ ] **Step 3: Report-only panel check, one call per proteome**
 
-Make `docs/reports/data/sorting_hat/panel.tsv` (columns `protein`, `call`, `variant`, `expected`, `source`, `tuning`) from the panel of spec section 4, with the renamed calls: SOWgp (`tandem_repeat_protein`, `cocci_specificity_rank_top15`; tuning `tuned` for the repeat detectors, which were set on it); Als1 and Flo11 (`tandem_repeat_protein`); Ag2/PRA and Rbt5 (`wall_family_domain`); RodA and CalA (`wall_family_domain`); Gel1 (`signal_peptide_protein` only); Asp f 1, Asp f 2 and Asp f 34 (`iuis_allergen_homolog`; tuning `in_reference`: they are in the reference set, so the expected result is guaranteed); at least one cross-species allergen row (a non-*Aspergillus* fungal protein with published IgE reactivity whose species is absent from the reference set); Hsp60 (`known_miss`). Each row needs the protein ID of the proteome it is in and a source (PMID or table row). A protein that is not in the proteome that was run gets `not_in_run`. Run the command once per proteome:
+Make `report_data/sorting_hat/panel.tsv` (columns `protein`, `call`, `variant`, `expected`, `source`, `tuning`) from the panel of spec section 4, with the renamed calls: SOWgp (`tandem_repeat_protein`, `cocci_specificity_rank_top15`; tuning `tuned` for the repeat detectors, which were set on it); Als1 and Flo11 (`tandem_repeat_protein`); Ag2/PRA and Rbt5 (`wall_family_domain`); RodA and CalA (`wall_family_domain`); Gel1 (`signal_peptide_protein` only); Asp f 1, Asp f 2 and Asp f 34 (`iuis_allergen_homolog`; tuning `in_reference`: they are in the reference set, so the expected result is guaranteed); at least one cross-species allergen row (a non-*Aspergillus* fungal protein with published IgE reactivity whose species is absent from the reference set); Hsp60 (`known_miss`). Each row needs the protein ID of the proteome it is in and a source (PMID or table row). A protein that is not in the proteome that was run gets `not_in_run`. Run the command once per proteome:
 
 ```bash
-cellsurface_sorting_hat_calibrate panel --calls-long <out>/calls.long.tsv.gz --panel docs/reports/data/sorting_hat/panel.tsv
+cellsurface_sorting_hat_calibrate panel --calls-long <out>/calls.long.tsv.gz --panel report_data/sorting_hat/panel.tsv
 ```
 
 Expected: one line per panel row and a summary on stderr (`agree`, `disagree`, `not_in_run`, `known_miss`, `excluded_leakage`). Nothing is gated on the result; list every disagreement in the report with the reason.
@@ -5639,7 +5639,7 @@ Expected: one line per panel row and a summary on stderr (`agree`, `disagree`, `
 ### Task 15: Calibration and run report
 
 **Files:**
-- Create: `docs/reports/2026-10-05-sorting-hat-run-and-calibration.md`, `docs/reports/data/sorting_hat/provenance/*.json`, `docs/reports/data/sorting_hat/panel.tsv`
+- Create: `docs/reports/2026-10-05-sorting-hat-run-and-calibration.md`, `report_data/sorting_hat/provenance/*.json`, `report_data/sorting_hat/panel.tsv`
 
 **Interfaces:**
 - Consumes: the numbers from Tasks 11 to 14.
@@ -5664,7 +5664,7 @@ Sections, each filled from a command above (copy the numbers, do not retype them
 
 ```bash
 git branch --show-current   # must print sorting-hat-modules
-git add docs/reports/2026-10-05-sorting-hat-run-and-calibration.md docs/reports/data/sorting_hat
+git add docs/reports/2026-10-05-sorting-hat-run-and-calibration.md report_data/sorting_hat
 git commit -m "docs: sorting hat run and calibration report
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"

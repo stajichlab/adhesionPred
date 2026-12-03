@@ -115,7 +115,7 @@ them as weak evidence.
 ## Step 0 findings (2026-11-28)
 
 Code and results are on branch `rhodotorula-step0-outgroups` (`analysis/rhodotorula_mucilage/outgroup_set.py`, tests, and
-`docs/reports/data/rhodotorula_step0_2026-11-28/`).
+`report_data/rhodotorula_step0_2026-11-28/`).
 
 1. **Outgroup set.** From BFD (529 Pucciniomycotina rows, 478 with BUSCO), the declared rules give **54 genomes at BUSCO gate 85**
    (57 at gate 80). That is more than the "about 40" first guessed. **Owner signed gate 80 on 2026-11-28** (57 genomes, `outgroups_gate80.tsv`; it adds the deep lineages *Atractiella*, *Classicula*, *Reniforma*). The genus caps (4 per genus, 3 rusts) were not objected to. 43 genomes have no BUSCO

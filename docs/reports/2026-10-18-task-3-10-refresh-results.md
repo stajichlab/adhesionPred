@@ -1,6 +1,6 @@
 # Task 3.10: results of the refresh of the sorting hat runs
 
-*2026-10-18. Author: Claude Code (claude-sonnet-5-5). Plan: `docs/decisions/2026-10-17-sorting-hat-review-fixes-and-wall-fusion-testing.md`, Task 3.10. Scripts: `pipelines/sorting_hat/refresh_3_10/`. Run records: `docs/reports/data/sorting_hat/runs_2026-10-17_pr3/`. Research use only.*
+*2026-10-18. Author: Claude Code (claude-sonnet-5-5). Plan: `docs/decisions/2026-10-17-sorting-hat-review-fixes-and-wall-fusion-testing.md`, Task 3.10. Scripts: `pipelines/sorting_hat/refresh_3_10/`. Run records: `report_data/sorting_hat/runs_2026-10-17_pr3/`. Research use only.*
 
 ## 1. What was run and why
 
@@ -33,7 +33,7 @@ Job IDs, states and times were read from `sacct` on 2026-10-17. The first round 
 
 The stop point of S1 was: A. nidulans (taxon 162425) must stay `estimated`, and taxa 4932, 5476, 746128, 5207 and 5270 must stay `smoke`. The new R0 file shows exactly this. A. nidulans has 163 negatives in 150 clusters (and 109 positives in 100 clusters). The five other species are `smoke`.
 
-The file is identical in the four work directories. One copy is committed at `docs/reports/data/sorting_hat/call_status/R0/step1_rule@R0.json` (sha256 `285818ddb8d9466d761e56ecb5509f61d157521e01408e186518f83c8513bf7d`). It carries a `leakage_exception` for every entry; without it the status would be capped at `smoke`. See the README in that directory. The repo loader accepts the file.
+The file is identical in the four work directories. One copy is committed at `report_data/sorting_hat/call_status/R0/step1_rule@R0.json` (sha256 `285818ddb8d9466d761e56ecb5509f61d157521e01408e186518f83c8513bf7d`). It carries a `leakage_exception` for every entry; without it the status would be capped at `smoke`. See the README in that directory. The repo loader accepts the file.
 
 Note: the plan does not contain a table of the S1 numbers. I compared the file with the numbers given in the task (163 and 150 for A. nidulans, status per taxon). They match.
 
@@ -45,7 +45,7 @@ Update 2026-10-18: fixed in PR #96 (issue #93). An absent species-limited module
 
 ## 5. The repeat call
 
-The two new status files are `tandem_repeat_protein.owner_definition.config-of-2026-10-17-pr3.json` in `docs/reports/data/sorting_hat/call_status/Scer_S288C/` and `.../Calb_SC5314/`.
+The two new status files are `tandem_repeat_protein.owner_definition.config-of-2026-10-17-pr3.json` in `report_data/sorting_hat/call_status/Scer_S288C/` and `.../Calb_SC5314/`.
 
 | species | sensitivity [95% interval] | specificity [95% interval] | positives | negatives | status |
 |---|---|---|---|---|---|

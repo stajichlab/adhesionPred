@@ -33,7 +33,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-CANDIDATES = ROOT / "docs/reports/data/ecm33_independent_set_candidates/candidates.tsv"
+CANDIDATES = ROOT / "report_data/ecm33_independent_set_candidates/candidates.tsv"
 URL = "https://rest.uniprot.org/uniref/{id}.fasta"
 USER_AGENT = "adhesionPred-ecm33-eval-fetch/1.0 (jason.stajich@ucr.edu; read-only, one request per cluster id)"
 ID_RE = re.compile(r"^UniRef50_[A-Za-z0-9_-]+$")

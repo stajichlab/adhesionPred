@@ -1,4 +1,4 @@
-"""Record test for docs/reports/data/aga1_prediction_step_2026-10-24/ (real SignalP 6 and PredGPI outputs, 850 proteins).
+"""Record test for report_data/aga1_prediction_step_2026-10-24/ (real SignalP 6 and PredGPI outputs, 850 proteins).
 
 The table, the raw files and the README hashes are real data; the fixtures of build_record_table below are SYNTHETIC.
 """
@@ -14,7 +14,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-REC = ROOT / "docs/reports/data/aga1_prediction_step_2026-10-24"
+REC = ROOT / "report_data/aga1_prediction_step_2026-10-24"
 TABLE = REC / "aga1_signalp_predgpi.tsv"
 
 
@@ -37,7 +37,7 @@ def rows():
 def test_table_matches_manifest_and_proteins(rows):
     manifest = (ROOT / "pipelines/aga1_class/manifest_accessions.txt").read_text().split()
     assert [r["accession"] for r in rows] == manifest and len(rows) == 850
-    with (ROOT / "docs/reports/data/aga1_class_scoping/proteins.tsv").open(newline="") as fh:
+    with (ROOT / "report_data/aga1_class_scoping/proteins.tsv").open(newline="") as fh:
         prot = {r["accession"]: r for r in csv.DictReader(fh, delimiter="\t")}
     for r in rows:
         assert r["role"] == prot[r["accession"]]["role"]

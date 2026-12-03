@@ -1,6 +1,6 @@
 # AGA1-class flags and classifiers on four non-yeast proteomes and *C. parapsilosis*
 
-Date: 2026-10-26. Records and hashes: `docs/reports/data/aga1_nonyeast_test_2026-10-26/` and `docs/reports/data/aga1_cpar_test_2026-10-26/`.
+Date: 2026-10-26. Records and hashes: `report_data/aga1_nonyeast_test_2026-10-26/` and `report_data/aga1_cpar_test_2026-10-26/`.
 Same pipeline as the five-yeast test (`2026-10-25-aga1-proteome-test.md`).
 
 ## Declared before the run (nothing was retuned)

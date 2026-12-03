@@ -7,7 +7,7 @@ Tests each family of `resources/sorting_hat/family_table.tsv` (24 families; the 
 - the 56 scan proteomes (raw Pfam tables of `_workdir/fungi_scan/`).
 
 Method: `hmmfetch` the 24 models by name from Pfam 38.2 (`.../2026-01-27-Pfam38.2/Pfam-A.hmm`), `hmmsearch --cut_ga` on each FASTA, then `family_tests.py`.
-Output: `docs/reports/data/sorting_hat/family_tests/family_tests.tsv`.
+Output: `report_data/sorting_hat/family_tests/family_tests.tsv`.
 
 Limits. The E2 labels were made partly from the same Pfam families (family-defined, README of the curated table), so E2 hits are circular and are not sensitivity. The positives are not clustered, so E1 hit counts are protein counts. There are no estimated sensitivity or specificity numbers here.
 

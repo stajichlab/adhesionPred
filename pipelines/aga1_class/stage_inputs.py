@@ -1,6 +1,6 @@
 """Stage the input FASTA of the AGA1-class prediction step (local, deterministic, stdlib only).
 
-Reads the 850 accessions of docs/reports/data/aga1_class_scoping/proteins.tsv, takes each sequence from the committed
+Reads the 850 accessions of report_data/aga1_class_scoping/proteins.tsv, takes each sequence from the committed
 truth/controls/*/sequences.faa or the OUT-OF-REPO UniProt cache of the scoping study (same helper as the scoping scripts) and
 writes, into a NEW directory outside the repo:
   aga1_proteins.faa (+ .sha256), lengths.tsv (accession, length, n_nonstandard, source), count.txt.
@@ -18,9 +18,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-PROTEINS = ROOT / "docs/reports/data/aga1_class_scoping/proteins.tsv"
+PROTEINS = ROOT / "report_data/aga1_class_scoping/proteins.tsv"
 MANIFEST = HERE / "manifest_accessions.txt"
-SCOPING_SCRIPTS = ROOT / "docs/reports/data/aga1_class_scoping/scripts"
+SCOPING_SCRIPTS = ROOT / "report_data/aga1_class_scoping/scripts"
 STANDARD = set("ACDEFGHIKLMNPQRSTVWY")
 N_EXPECTED = 850
 

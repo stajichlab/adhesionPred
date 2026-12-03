@@ -14,7 +14,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[2]
 WF = ROOT / "truth/wall_fusion_truth"
 SBATCH = WF / "pr6_drift_check.sbatch"
-RECORD = ROOT / "docs/reports/data/pr6_gap_uniref50_2026-10-22"
+RECORD = ROOT / "report_data/pr6_gap_uniref50_2026-10-22"
 
 
 def load(name):

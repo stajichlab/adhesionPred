@@ -4,7 +4,7 @@
 Inputs (made by hmmsearch --cut_ga with the family HMMs, see README.md): domtbl files for the adhesin positives,
 the shared hard negatives and the scan proteomes. Output: family_tests.tsv (one row per family) in --out.
 This is a descriptive test of each family: counts, no estimated sensitivity or specificity (see README.md).
-Usage: family_tests.py --work _workdir/family_tests --out docs/reports/data/sorting_hat/family_tests
+Usage: family_tests.py --work _workdir/family_tests --out report_data/sorting_hat/family_tests
 """
 
 import argparse

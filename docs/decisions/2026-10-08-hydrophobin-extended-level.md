@@ -89,7 +89,7 @@ Acceptance: tests pass under A and B (counts stated in the commit); `freeze.json
 
 ## L5. Evaluation (after the freeze)
 
-Files: `truth/hydrophobin_truth/evaluate.py`, `tests/hydrophobin_truth/test_evaluate.py`, tables in `docs/reports/data/sorting_hat/hydrophobin_ext/`.
+Files: `truth/hydrophobin_truth/evaluate.py`, `tests/hydrophobin_truth/test_evaluate.py`, tables in `report_data/sorting_hat/hydrophobin_ext/`.
 0. First: re-derive the spec section 1 numbers (relaxed Pfam at 8.5 and 15 bits, with and without `--nobias`, extra calls per proteome, which of the 9 and 6 clusters). If a number differs, **report it and keep going**; it cannot change the freeze.
 1. Test first: recovery per cluster by the spec definition; `u`; the HMM decision rule (u of 0 or 1 gives "not testable"; u of 2 or more gives ceil(u/2)); fixtures for each branch.
 2. Leave-one-cluster-out: Pfam GA (with and without the R0 and cysteine conditions), relaxed Pfam, `cys8_pattern`, HMM. Recall by cluster and by accession with Wilson intervals, labelled `partial`.

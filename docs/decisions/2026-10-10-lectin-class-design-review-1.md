@@ -12,12 +12,12 @@ The spec must not go to the owner as it is. The reason is the biology and litera
 
 | Fact | Check | Result |
 |---|---|---|
-| F1 | `docs/reports/data/sorting_hat/family_tests/family_tests.tsv` rows PF10528, PF07691 | Counts match (12/54, 1/41, 3/14, 0, 1, 42, 9; 9/54, 1/41, 8/14, 0, 4, 128, 32). Note: that file says GLEYA `active=no`. `resources/sorting_hat/family_table.tsv` says `active=yes` (2026-10-09). The spec's "active" claim is correct, but it cites the wrong file for it. |
+| F1 | `report_data/sorting_hat/family_tests/family_tests.tsv` rows PF10528, PF07691 | Counts match (12/54, 1/41, 3/14, 0, 1, 42, 9; 9/54, 1/41, 8/14, 0, 4, 128, 32). Note: that file says GLEYA `active=no`. `resources/sorting_hat/family_table.tsv` says `active=yes` (2026-10-09). The spec's "active" claim is correct, but it cites the wrong file for it. |
 | F2 | `_workdir/family_tests/lectin_*.domtbl` | 16 GLEYA and 18 PA14 protein-model pairs on positives. Hard negatives: G2WSY1 (GLEYA) and Q4WA69, Q4WL79, Q4WLY1, Q4WU49 (PA14). Match. |
 | F3 | `truth/controls/hard-negatives-shared/controls.tsv` | Five rows are N2. Glucosidases are HN0069, G2WSY1 is HN0018, CNE1 J9VLH0 is N1 (HN0033). 137 N1 rows in 76 clusters. N1 clusters per species: *S. cerevisiae* 16, *A. fumigatus* 15. Match. |
 | F4 | `_workdir/discovery/pfam_names.tsv`, case-insensitive grep | 74. Match. |
 | F5 | Independent recount over all 653 `pools.tsv.gz` files with `explorations/fungi_scan/selection_discovery.tsv` for groups (my own script) | Pool totals: S 436,120 (U 422,071 + S-only 14,049). Every protein and genus count in F5 matches, including LysM 1,797 / 1,698 and 26 / 7 / 478. M1 union: 68 in pool S, 63 in pool U, no overlap between M1 models. Match. |
-| F6 | `docs/reports/data/sorting_hat/secretome_discovery/families_U_onygenales.tsv` | PF21691 6/27 q 0.01347; PF07938 6/27 q 0.01628; PF18647 15/27 q 0.02608. Match. |
+| F6 | `report_data/sorting_hat/secretome_discovery/families_U_onygenales.tsv` | PF21691 6/27 q 0.01347; PF07938 6/27 q 0.01628; PF18647 15/27 q 0.02608. Match. |
 | F7 | `GA` lines in `/srv/projects/db/pfam/2026-01-27-Pfam38.2/Pfam-A.hmm` | All 16 values match. Extra fact: PF07938 Fungal_lectin has `NSEQ 3` (three seed sequences). PF21691 LDL has 14, PF07367 FB_lectin 12, PF21595 CCL2-like 17. |
 | F9 | `truth/lectin_class_spec/unilectin_fungal_sequences.tsv` | 57 rows, sum of `n_pdb_structures` 197, 19 classes, 36 species names. Match. |
 | F10 | Re-fetched the 56 UniProt sequences (rest.uniprot.org, 2026-10-10) and re-ran `mmseqs easy-cluster --min-seq-id 0.3 -c 0.5` (MMseqs2 17-b804f) | 33 clusters. The partition is identical to the `cluster30` column. After the three exclusions: 43 sequences, 25 clusters. Ascomycota: 12 sequences, 8 clusters. Match. |

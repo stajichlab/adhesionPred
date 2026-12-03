@@ -20,7 +20,7 @@ Plan: `docs/decisions/2026-10-22-pr6-custom-hmms-design.md`, decision 1 and sect
 | `hit_other_pfam` | a GA hit to a family outside the 39-model panel | dropped from the custom list. Proposal column: `add_to_panel_proposal` if the best family covers at least 0.5 of one member's sequence (union of the alignment intervals / sequence length; **a provisional proposal for the owner, not a decision**), else `partial_domain_for_owner` (the hit may be one generic domain of a larger protein) |
 | `hit_panel_model` | a GA hit to one of the 39 panel models | reported LOUDLY (stderr banner, `panel_hits.tsv`, `summary.txt`). Not an error: a cluster is missed by the models of its own slice and a model of another slice can still hit it |
 
-**Expected from the baseline (check, not assume).** `docs/reports/data/kiss_baseline_2026-10-22/members_hits.tsv` shows two members of missed clusters hit by a panel model of another slice: Q59SF7 (pir1, cluster KS0082, PF22799 PIR1-like_C) and Q4WLB9 (cfmA, cluster KS0116, PF05730 CFEM). The hmmscan run must therefore report at least these two as `hit_panel_model`; if it does not, the two tools disagree and that is a finding to report.
+**Expected from the baseline (check, not assume).** `report_data/kiss_baseline_2026-10-22/members_hits.tsv` shows two members of missed clusters hit by a panel model of another slice: Q59SF7 (pir1, cluster KS0082, PF22799 PIR1-like_C) and Q4WLB9 (cfmA, cluster KS0116, PF05730 CFEM). The hmmscan run must therefore report at least these two as `hit_panel_model`; if it does not, the two tools disagree and that is a finding to report.
 
 ## Outputs (a new `$OUT`)
 
@@ -59,4 +59,4 @@ Only the `no_pfam_hit` clusters (`custom_targets.tsv`) go to step 6.1 (one model
 
 ## Result of the run
 
-The run of job 30235946 (2026-10-22, code `ebb29a9`) is recorded in `docs/reports/data/pr6_pfam_scan_2026-10-22/` (tables, provenance and a README; the raw domain tables stay on HPCC) and described in `docs/reports/2026-10-22-pr6-pfam-scan.md`. It found 2 clusters hit by a panel model (KS0082 and KS0116, the two of the baseline), 38 hit by another Pfam family and 4 with no Pfam hit. The use of the 38 is an open owner decision.
+The run of job 30235946 (2026-10-22, code `ebb29a9`) is recorded in `report_data/pr6_pfam_scan_2026-10-22/` (tables, provenance and a README; the raw domain tables stay on HPCC) and described in `docs/reports/2026-10-22-pr6-pfam-scan.md`. It found 2 clusters hit by a panel model (KS0082 and KS0116, the two of the baseline), 38 hit by another Pfam family and 4 with no Pfam hit. The use of the 38 is an open owner decision.

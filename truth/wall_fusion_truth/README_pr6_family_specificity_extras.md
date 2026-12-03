@@ -17,9 +17,9 @@ with a PANTHER family of 1,000+ fungal proteins. **This work changes no tier, no
 
 Why these three: each is the Pfam handle of a wall cluster that the first run could not reach (BIG1_C covers 17 percent of the query; the three
 hits miss both limits of the rule), and each sits in a large fungal PANTHER family, so a working specific model would cover many proteins. The
-order is the owner's. The names and E-values are read from `docs/reports/data/pr6_pfam_scan_2026-10-22/scan_per_cluster.tsv`; `read_extras` and
+order is the owner's. The names and E-values are read from `report_data/pr6_pfam_scan_2026-10-22/scan_per_cluster.tsv`; `read_extras` and
 `check_against_scan` stop if the list, its order, a name, an accession, a cluster, an E-value or a coverage differs from the committed scan, or if a hit
-meets the Pfam rule (then it belongs to the first run). The PANTHER columns come from `docs/reports/data/panther_family_scoping/family_summary.tsv`
+meets the Pfam rule (then it belongs to the first run). The PANTHER columns come from `report_data/panther_family_scoping/family_summary.tsv`
 and are metadata (`extras_metadata.tsv`): they are not a filter and not truth.
 
 ## The test (the same as the first run)
@@ -38,7 +38,7 @@ sequence of the cluster is P38678; whether it hits `SMI1_KNR4` is a result of th
 | `pr6_family_specificity_extras_list.tsv` | the owner-approved list (accession, name, cluster, gene, PANTHER family, scan E-value and coverage, expected, note) |
 | `pr6_family_specificity_extras.py` | `candidates` (list + scan -> the four candidate files of the first run's format + `extras_metadata.tsv`), `check-models`, `summarize`, `convert` (dry run) |
 | `pr6_family_specificity_extras.sbatch` | HPCC job, DRAFT, NOT SUBMITTED: pin check, inputs check, `hmmfetch -f` of 3 names, `check-models`, `hmmsearch --cut_ga` over six FASTA files, `summarize` |
-| `docs/reports/data/pr6_family_extras_candidates_2026-10-24/` | the committed candidate tables; the job makes them again and stops if one differs |
+| `report_data/pr6_family_extras_candidates_2026-10-24/` | the committed candidate tables; the job makes them again and stops if one differs |
 
 ## Run order (all commands NOT run; each HPCC step waits for the owner's explicit go-ahead)
 

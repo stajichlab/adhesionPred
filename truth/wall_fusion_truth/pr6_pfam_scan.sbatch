@@ -17,7 +17,7 @@
 #   $IN/kiss_sequences.faa (+ .sha256)   the same file as in the cluster-split and baseline jobs (293 sequences);
 #                                        already staged at .../_workdir/kiss_cluster_split/in/. No new staging.
 #   $PROJ_ROOT (a clone at CODE_COMMIT)  holds the rest, all committed: the Task 5.4 record
-#                                        docs/reports/data/kiss_baseline_2026-10-22/clusters_missed.tsv (the 44 clusters and
+#                                        report_data/kiss_baseline_2026-10-22/clusters_missed.tsv (the 44 clusters and
 #                                        their member accessions), the cluster record, the groups table of the spec and
 #                                        the two model lists. The clone must contain the merge of the PRs that hold these.
 # Pfam: PFAM_HMM (default the `current` link) must resolve to a directory named *Pfam$PFAM_RELEASE; sha256 as in the
@@ -44,8 +44,8 @@ TMP="${SCRATCH:?SCRATCH is not set; run this as a SLURM job}/pr6_pfam_scan.$$"
 trap 'rm -rf "$TMP"' EXIT
 THREADS="${SLURM_CPUS_PER_TASK:-4}"
 WF=truth/wall_fusion_truth
-BASE=docs/reports/data/kiss_baseline_2026-10-22
-REC=docs/reports/data/kiss_cluster_split_2026-10-22
+BASE=report_data/kiss_baseline_2026-10-22
+REC=report_data/kiss_cluster_split_2026-10-22
 GROUPS_DIR=docs/decisions/2026-10-22-pr6-custom-hmms-data
 MODELS=explorations/wall_fusion_report/wall_fusion_models.tsv
 FAMILY=resources/sorting_hat/family_table.tsv

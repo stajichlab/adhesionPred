@@ -5,7 +5,7 @@
 ## 0. What I ran
 
 - `sha256sum src/cellsurface_sorting_hat/categories.yaml` gives `8c32064a…`.
-- I read all status files under `_workdir/sorting_hat/*/status/` and `docs/reports/data/sorting_hat/call_status/` (Python, `json`).
+- I read all status files under `_workdir/sorting_hat/*/status/` and `report_data/sorting_hat/call_status/` (Python, `json`).
 - I read the latest stored runs: `_workdir/sorting_hat/Scer_S288C/out_attach/` (config `8c32064a…`) and `_workdir/sorting_hat/Cimm_RS/out_hyd/` (config `fd397b94…`).
 - I ran a synthetic engine check (scratchpad `rule3.py`, `/usr/bin/python3.12`). It calls `engine.call_eligible`, `engine.evaluate` with status hooks, and `engine.collect_evidence` with `pfam_adhesion.families` added.
 - `PYTHONPATH=src /usr/bin/python3.12 -m pytest tests/cellsurface_sorting_hat -q`: 818 passed, 7 skipped. The run left `git status` unchanged.
@@ -20,8 +20,8 @@
 - No cell of the "Status today" column cites a file.
 - Fix: add a line that names the branch and commit the table describes. Add a source column. The sources are:
   - R0: `_workdir/sorting_hat/*/status/step1_rule@R0.json`. *A. nidulans* (taxon 162425) is `estimated`. Taxa 4932, 5476, 746128, 5207 and 5270 are `smoke`.
-  - Repeat: `docs/reports/data/sorting_hat/call_status/{Scer_S288C,Calb_SC5314}/tandem_repeat_protein.owner_definition.config-with-surface-attachment.json`.
-  - Hydrophobin: `docs/reports/data/sorting_hat/call_status/hydrophobin/pfam_hydrophobin.*.json` (8 files).
+  - Repeat: `report_data/sorting_hat/call_status/{Scer_S288C,Calb_SC5314}/tandem_repeat_protein.owner_definition.config-with-surface-attachment.json`.
+  - Hydrophobin: `report_data/sorting_hat/call_status/hydrophobin/pfam_hydrophobin.*.json` (8 files).
 - The values in the table match these files. I checked 0.435 / 0.987 and 0.462 / 0.976, and the 8 hydrophobin proteomes.
 
 **2. MINOR. A status holds for each work directory and taxon, not for each call. The latest stored S288C run shows the repeat call as `unvalidated`.**
@@ -93,7 +93,7 @@
 - Fix:
   - State the reason in M2d.
   - Run M2d right after M2a.
-  - Copy the new files to `docs/reports/data/sorting_hat/call_status/*/` with a new suffix.
+  - Copy the new files to `report_data/sorting_hat/call_status/*/` with a new suffix.
   - Forbid edits to `categories.yaml` in M2b and M2c. The header comment on lines 1-2 points to the stale §3.4 and is tempting to edit.
   - Note that O1 (b) or (c), and M5, will require the re-measurement again.
 
@@ -104,7 +104,7 @@
 - But "measured where" in a static yaml repeats the status files. Those files sit in git-ignored work directories, so CI cannot check them.
 - After M2b there are three texts that state meanings: the orchestrator §3.4 table, `_known_limits`, and `docs/design/CLASSES.md`.
 - Fix:
-  - "Measured where" should cite committed files, for example `docs/reports/data/sorting_hat/call_status/...`. The test should check that each cited path exists.
+  - "Measured where" should cite committed files, for example `report_data/sorting_hat/call_status/...`. The test should check that each cited path exists.
   - Name where the generator lives and confirm that CI runs the test.
   - Make the §3.4 table point to `docs/design/CLASSES.md`. Keep the "Known limits, printed in the report header" block and its 9 items, because `test_outputs.py` parses that block up to the next `### `.
 

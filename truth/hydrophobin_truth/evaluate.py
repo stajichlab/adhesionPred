@@ -3,7 +3,7 @@
 
 Refuses to run unless the freeze commit is an ancestor of HEAD and freeze.json is unchanged. Negatives are assumed (absent
 annotation). Leave-cluster-out numbers are labelled `partial`: the author saw the Pfam-missed entries before the freeze.
-Usage: evaluate.py --dir truth/hydrophobin_truth --out docs/reports/data/sorting_hat/hydrophobin_ext
+Usage: evaluate.py --dir truth/hydrophobin_truth --out report_data/sorting_hat/hydrophobin_ext
 """
 
 import argparse

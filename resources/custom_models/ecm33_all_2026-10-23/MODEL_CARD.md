@@ -25,7 +25,7 @@ It is a **report-only** model for the wall/fusion report: it lists proteins that
 
 ## 3. How it was built
 
-[`docs/reports/2026-10-23-pr6-ecm33-build.md`, `docs/reports/data/pr6_ecm33_build_2026-10-23/`]
+[`docs/reports/2026-10-23-pr6-ecm33-build.md`, `report_data/pr6_ecm33_build_2026-10-23/`]
 
 1. Members: phmmer (a one-protein search) with the Kiss Ecm33 Q5AGC4 (Candida albicans) against UniRef50 release 2025_03. A hit is a member if E <= 1e-5, the protein is fungal and has a fine clade. Result: **481 members in 19 clades** (the 681 raw hits included 195 non-fungal ones, never members; `members/summary.txt`).
 2. Alignment: MAFFT 7.505 with L-INS-i, all 481 sequences.

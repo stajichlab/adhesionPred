@@ -13,9 +13,9 @@ MODEL = ROOT / "resources/custom_models/ecm33_all_2026-10-23"
 CARD = MODEL / "MODEL_CARD.md"
 COUNT = ROOT / "docs/reports/2026-10-24-ecm33-curated-ortholog-count.md"
 MARGIN = ROOT / "docs/reports/2026-10-24-ecm33-margin-report.md"
-ORTH = ROOT / "docs/reports/data/ecm33_curated_orthologs"
-BUILD = ROOT / "docs/reports/data/pr6_ecm33_build_2026-10-23"
-EVAL = ROOT / "docs/reports/data/pr6_ecm33_independent_eval_2026-10-24"
+ORTH = ROOT / "report_data/ecm33_curated_orthologs"
+BUILD = ROOT / "report_data/pr6_ecm33_build_2026-10-23"
+EVAL = ROOT / "report_data/pr6_ecm33_independent_eval_2026-10-24"
 MODEL_SHA = "9a6e2c812540b0b1892f081611bf4044ec674bc524d68f5c6fc3d16001c50937"
 
 
@@ -103,7 +103,7 @@ def test_card_numbers_recompute():
 def test_ortholog_table_and_count():
     cand = [
         r
-        for r in _tsv(ROOT / "docs/reports/data/ecm33_independent_set_candidates/candidates.tsv")
+        for r in _tsv(ROOT / "report_data/ecm33_independent_set_candidates/candidates.tsv")
         if r["tier"] == "T1_swissprot"
     ]
     assert len(cand) == 13
@@ -193,9 +193,9 @@ def test_margin_tables_recompute_from_committed_tables(tmp_path):
     m.main(out)
     for name in ("heldout_margins.tsv", "proteome_margins.tsv", "eval_histogram.txt"):
         assert (out / name).read_text() == (
-            ROOT / "docs/reports/data/ecm33_margin_report_2026-10-24" / name
+            ROOT / "report_data/ecm33_margin_report_2026-10-24" / name
         ).read_text()
     text = MARGIN.read_text()
     assert (
-        ROOT / "docs/reports/data/ecm33_margin_report_2026-10-24/eval_histogram.txt"
+        ROOT / "report_data/ecm33_margin_report_2026-10-24/eval_histogram.txt"
     ).read_text().strip() in text

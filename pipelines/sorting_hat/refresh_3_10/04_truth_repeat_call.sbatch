@@ -1,7 +1,7 @@
 #!/bin/bash -l
 # Task 3.10, job 4 (run on HPCC on 2026-10-17; results: docs/reports/2026-10-18-task-3-10-refresh-results.md): `calibrate truth --call-status` for tandem_repeat_protein, as in M2d and M5b2
 # (owner definition of 2026-10-08, truth_v3). An ARRAY job: task 0 = Scer_S288C (taxon 4932), task 1 = Calb_SC5314 (taxon 5476).
-# Same inputs and parameters as the committed files docs/reports/data/sorting_hat/call_status/<proteome>/
+# Same inputs and parameters as the committed files report_data/sorting_hat/call_status/<proteome>/
 # tandem_repeat_protein.owner_definition.json: the truth file truth_v3.<proteome>.tsv, the calibration set name
 # repeat_motif_definition_<S288C|Calb>, --leakage tuned_on_truth, --negative-basis assumed (the negatives are
 # assumed from an absent annotation, so 'curated' would be wrong), --n-boot 2000 --seed 1 (the defaults), and the

@@ -6,7 +6,7 @@ and NO SEQUENCE (ids, clades, scores and counts only). Spec: docs/decisions/2026
 (decisions 2, 3, 4, 5, 7; sections 4.1 to 4.4).
 
 Input
-  --homologs   gap_homologs.tsv.gz of the round 2 record (docs/reports/data/pr6_gap_uniref50_2026-10-22/): one row per hit of
+  --homologs   gap_homologs.tsv.gz of the round 2 record (report_data/pr6_gap_uniref50_2026-10-22/): one row per hit of
                the phmmer (one pass) and jackhmmer searches of the four gap queries against UniRef50 2025_03, with the
                fine clade of the hit's taxon (`clade_fine`, empty when the taxon has none) and `where`
                (self | inside_clade | outside_clade | non_fungal | no_taxid).

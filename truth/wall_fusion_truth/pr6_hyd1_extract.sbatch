@@ -5,7 +5,7 @@
 # ($PROJ_ROOT/truth/wall_fusion_truth/pr6_hyd1_freeze.json, frozen: true) for the training-rule reading and the external held-out set (the sequences of
 # those curated proteins are cut from truth/hydrophobin_truth/positives_t2t3.faa and clustered together with the members, ext_cluster.tsv). Nothing is scored.
 # Needs the owner's go-ahead for EACH step before it is submitted (D21). Heavy work is a SLURM job. $SCRATCH is the temporary directory.
-# Inputs: $PROJ_ROOT (a clone at CODE_COMMIT) with docs/reports/data/pr6_drift_check_2026-10-22/{drift_hits,hits_manifest}.tsv and the Kiss control set
+# Inputs: $PROJ_ROOT (a clone at CODE_COMMIT) with report_data/pr6_drift_check_2026-10-22/{drift_hits,hits_manifest}.tsv and the Kiss control set
 #   (A0ACE4KFX7 is read from truth/controls/wall-fusion-kiss2019/sequences.faa); $UNIREF50 (default the 2025_03 file, size checked).
 # Modules: seqkit/2.4.0, MMseqs2/17-b804f. Resources NOT MEASURED (about 30 members; one pass over 28.8 GB by seqkit): a guess.
 # Submit: sbatch --export=ALL,PROJ_ROOT=/path/to/clone,CODE_COMMIT=<sha>,OUT=/path/to/new_outdir \
@@ -25,7 +25,7 @@ TMP="${SCRATCH:?SCRATCH is not set; run this as a SLURM job}/pr6_hyd1_extract.$$
 trap 'rm -rf "$TMP"' EXIT
 THREADS="${SLURM_CPUS_PER_TASK:-4}"
 WF=truth/wall_fusion_truth
-DRIFT=docs/reports/data/pr6_drift_check_2026-10-22
+DRIFT=report_data/pr6_drift_check_2026-10-22
 CTRL=truth/controls/wall-fusion-kiss2019
 QUERY=A0ACE4KFX7
 PY=/usr/bin/python3.12

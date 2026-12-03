@@ -24,8 +24,8 @@ Owner decisions of 2026-10-23 are recorded in `pr6_hyd1_freeze_PROPOSED.json` (`
 Local check first (no HPCC):
 ```
 python3 -I truth/wall_fusion_truth/pr6_hyd1_members.py \
-  --drift-hits docs/reports/data/pr6_drift_check_2026-10-22/drift_hits.tsv \
-  --hits-manifest docs/reports/data/pr6_drift_check_2026-10-22/hits_manifest.tsv --out /path/new_dir
+  --drift-hits report_data/pr6_drift_check_2026-10-22/drift_hits.tsv \
+  --hits-manifest report_data/pr6_drift_check_2026-10-22/hits_manifest.tsv --out /path/new_dir
 ```
 Expected: 30 members (query + 29) in 4 clades; 3 excluded; units Sordariomycetes `unit`, Dothideomycetes `unit`, Leotiomycetes `too_few_members`, Eurotiomycetes `kiss_single` (reading `total`).
 
@@ -50,4 +50,4 @@ HPCC resources and run times (guesses); `hmmfetch -f` by model name for the eigh
 
 ## Result of the build (2026-10-23)
 
-Pre-check 30321490, extract 30325384 and build array 30335767 (10 tasks, code `9f4843b`, freeze sha256 `65ed9bb6...552ff2`) all ran; the report ran locally. No unit is testable (u_indep at most 2 against `min_u` 3; Sordariomycetes under cluster30 is not buildable, 4 training sequences). The relaxed hydrophobin comparator already recovers most held-out members (for example 19 of 19 Sordariomycetes under `none`), the Kiss unit (n = 1) is recovered, and every cell is descriptive. Record: `docs/reports/data/pr6_hyd1_like_2026-10-23/`; report: `docs/reports/2026-10-23-pr6-hyd1-like-build.md`.
+Pre-check 30321490, extract 30325384 and build array 30335767 (10 tasks, code `9f4843b`, freeze sha256 `65ed9bb6...552ff2`) all ran; the report ran locally. No unit is testable (u_indep at most 2 against `min_u` 3; Sordariomycetes under cluster30 is not buildable, 4 training sequences). The relaxed hydrophobin comparator already recovers most held-out members (for example 19 of 19 Sordariomycetes under `none`), the Kiss unit (n = 1) is recovered, and every cell is descriptive. Record: `report_data/pr6_hyd1_like_2026-10-23/`; report: `docs/reports/2026-10-23-pr6-hyd1-like-build.md`.

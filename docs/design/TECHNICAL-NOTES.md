@@ -148,12 +148,12 @@ each run at the default gate variant (`R0`), one taxon per run, and refuses mixe
 Status of a (proteome, call) cell is the weakest status among the called records, else `not_called`. A cell with fewer than half of its
 proteins assessable is flagged `low_assessable` and left out of the group rate summaries (an OR with an unassessable input makes the rate
 1,000 per 1,000 by construction). Figures are deterministic PNGs. First report on 10 proteomes:
-`docs/reports/data/aga1_aggregate_2026-10-26/` (limits in its README). Not yet done: orthogroups, diversity and duplication, genome
+`report_data/aga1_aggregate_2026-10-26/` (limits in its README). Not yet done: orthogroups, diversity and duplication, genome
 context, phylogenetic statistics, a scale-out runner, an interactive page.
 
 Second report with the Pfam, TMHMM and repeat02 modules added (`pipelines/sorting_hat_run/aga1_domain_modules.py`):
-`docs/reports/data/aga1_aggregate_domains_2026-10-26/`. Remaining NA calls: those that need the allergen BLAST and antigen lookup.
+`report_data/aga1_aggregate_domains_2026-10-26/`. Remaining NA calls: those that need the allergen BLAST and antigen lookup.
 
 Third report with the allergen and antigen modules (`pipelines/sorting_hat_run/aga1_allergen_antigen_modules.py`, local BLASTP, no HPCC):
-`docs/reports/data/aga1_aggregate_allergen_antigen_2026-10-26/`. `iuis_allergen_homolog` stays not assessable (no active allergen Pfam family).
+`report_data/aga1_aggregate_allergen_antigen_2026-10-26/`. `iuis_allergen_homolog` stays not assessable (no active allergen Pfam family).
 

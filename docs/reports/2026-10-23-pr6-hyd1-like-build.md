@@ -1,6 +1,6 @@
 # PR 6 hyd1_like build: held-out recall of a custom hyd1_like model
 
-*2026-10-23. Author: Claude Code (claude-sonnet-5-5). Run record: `docs/reports/data/pr6_hyd1_like_2026-10-23/` (README there lists the jobs and files). Freeze: `truth/wall_fusion_truth/pr6_hyd1_freeze.json` (signed 2026-10-23, #132). Spec: `docs/decisions/2026-10-22-pr6-custom-hmms-design.md`. Earlier ecm33 record: `2026-10-23-pr6-ecm33-build.md`.*
+*2026-10-23. Author: Claude Code (claude-sonnet-5-5). Run record: `report_data/pr6_hyd1_like_2026-10-23/` (README there lists the jobs and files). Freeze: `truth/wall_fusion_truth/pr6_hyd1_freeze.json` (signed 2026-10-23, #132). Spec: `docs/decisions/2026-10-22-pr6-custom-hmms-design.md`. Earlier ecm33 record: `2026-10-23-pr6-ecm33-build.md`.*
 
 Status: every cell is `descriptive`. A custom model is report-only. No call, tier, panel, status or `narrow_ok` changes with this record.
 

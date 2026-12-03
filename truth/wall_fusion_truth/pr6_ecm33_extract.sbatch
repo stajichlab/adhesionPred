@@ -9,7 +9,7 @@
 #
 # Inputs:
 #   $PROJ_ROOT (a clone at CODE_COMMIT)  holds everything else, all committed: the round 2 record
-#                                        docs/reports/data/pr6_gap_uniref50_2026-10-22/gap_homologs.tsv.gz and the Kiss control set
+#                                        report_data/pr6_gap_uniref50_2026-10-22/gap_homologs.tsv.gz and the Kiss control set
 #                                        (Q5AGC4 is read from truth/controls/wall-fusion-kiss2019/sequences.faa). The clone must contain
 #                                        the merge of the PR that holds the round 2 record.
 #   $UNIREF50                            the UniRef50 2025_03 FASTA (default /srv/projects/db/Uniprot/2025_03/uniref50.fasta). Its size
@@ -39,7 +39,7 @@ TMP="${SCRATCH:?SCRATCH is not set; run this as a SLURM job}/pr6_ecm33_extract.$
 trap 'rm -rf "$TMP"' EXIT
 THREADS="${SLURM_CPUS_PER_TASK:-4}"
 WF=truth/wall_fusion_truth
-REC=docs/reports/data/pr6_gap_uniref50_2026-10-22
+REC=report_data/pr6_gap_uniref50_2026-10-22
 CTRL=truth/controls/wall-fusion-kiss2019
 
 fail() { echo "FATAL: $*" >&2; exit 1; }

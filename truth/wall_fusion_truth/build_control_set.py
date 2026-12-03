@@ -551,7 +551,7 @@ UNVERIFIED_HEAD_SPLIT = """# Notes that are not checked
 *Written by `build_control_set.py` (Task 5.2, updated with the Task 5.3 cluster split).*
 
 - **Clusters.** `clusters.tsv` holds MMseqs2 clusters (30% identity, 50% coverage; job 30229366,
-  record in `docs/reports/data/kiss_cluster_split_2026-10-22/`). The clusters were made over the
+  record in `report_data/kiss_cluster_split_2026-10-22/`). The clusters were made over the
   132 controls and the 161 shared negatives together; a cluster that holds both is
   `mixed_pos_neg` in `clusters_split.tsv`. The independent unit is this cluster, not the Kiss
   `cluster_number` (kept in `kiss_cluster_number`).
@@ -593,8 +593,8 @@ BUILD_CMD = "python3 -I truth/wall_fusion_truth/build_control_set.py"
 BUILD_CMD_SPLIT = (
     BUILD_CMD
     + " --date 2026-10-22 \\\n"
-    + "    --clusters-tsv docs/reports/data/kiss_cluster_split_2026-10-22/clusters.tsv \\\n"
-    + "    --split-members docs/reports/data/kiss_cluster_split_2026-10-22/members_split.tsv"
+    + "    --clusters-tsv report_data/kiss_cluster_split_2026-10-22/clusters.tsv \\\n"
+    + "    --split-members report_data/kiss_cluster_split_2026-10-22/members_split.tsv"
 )
 
 
@@ -679,7 +679,7 @@ before you use a row:
 The script is offline and deterministic (two runs give the same bytes). It reads
 `truth/wall_fusion_truth/results/{{row_mapping,organism_resolution}}.tsv`,
 `results/query_cache.json` (the UniProt sequences) and the Kiss table. It never reads the JGI
-files. {"Without `--clusters-tsv` and `--split-members` the clusters are the Kiss proxy and `leakage` is `unknown`. After Task 5.3 run it again with both (written by `seed_split.py`)." if proxy else "This copy was built with `--clusters-tsv` and `--split-members` from the Task 5.3 job (record `docs/reports/data/kiss_cluster_split_2026-10-22/`); without them the clusters are the Kiss proxy and `leakage` is `unknown`."}
+files. {"Without `--clusters-tsv` and `--split-members` the clusters are the Kiss proxy and `leakage` is `unknown`. After Task 5.3 run it again with both (written by `seed_split.py`)." if proxy else "This copy was built with `--clusters-tsv` and `--split-members` from the Task 5.3 job (record `report_data/kiss_cluster_split_2026-10-22/`); without them the clusters are the Kiss proxy and `leakage` is `unknown`."}
 
 Check: `python3 -m cellsurface_sorting_hat.controls truth/controls/wall-fusion-kiss2019`
 (with `PYTHONPATH=src`).

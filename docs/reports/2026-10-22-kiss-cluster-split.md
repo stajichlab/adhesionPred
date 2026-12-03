@@ -1,6 +1,6 @@
 # Kiss 2019 control set: cluster split (Task 5.3)
 
-*2026-10-22. Author: Claude Code (claude-sonnet-5-5). Record: `docs/reports/data/kiss_cluster_split_2026-10-22/` (job 30229366). Every number below was recomputed from `clusters_split.tsv`, `members_split.tsv` and `clade_floors.tsv` of that record. No recall, sensitivity or other performance number is made here (that is Task 5.4).*
+*2026-10-22. Author: Claude Code (claude-sonnet-5-5). Record: `report_data/kiss_cluster_split_2026-10-22/` (job 30229366). Every number below was recomputed from `clusters_split.tsv`, `members_split.tsv` and `clade_floors.tsv` of that record. No recall, sensitivity or other performance number is made here (that is Task 5.4).*
 
 ## 1. What was clustered
 

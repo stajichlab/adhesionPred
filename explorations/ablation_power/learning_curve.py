@@ -1,6 +1,6 @@
 """Learning curve for the power calibration: how does the detectable effect shrink with more truth?
 
-The curation table in `docs/reports/data/ablation_calibration_2026-11-27/curation_requirement.md`
+The curation table in `report_data/ablation_calibration_2026-11-27/curation_requirement.md`
 extrapolated the minimum detectable sensitivity as 1/sqrt(N) in independent positive families,
 and validated it only at today's size (N = 33). Every number past 33 families rests on that
 exponent, so this module measures it instead: re-run the binary-signal power curve on nested

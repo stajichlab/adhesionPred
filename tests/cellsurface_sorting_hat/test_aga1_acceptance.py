@@ -24,8 +24,8 @@ def load(path, name):
 
 acc = load("pipelines/sorting_hat_run/aga1_acceptance.py", "aga1_acceptance")
 truth = load("pipelines/sorting_hat_run/aga1_status_truth.py", "aga1_status_truth")
-REC = ROOT / "docs/reports/data/aga1_sorting_hat_acceptance_2026-10-26"
-STATUS = ROOT / "docs/reports/data/sorting_hat/call_status/aga1_850"
+REC = ROOT / "report_data/aga1_sorting_hat_acceptance_2026-10-26"
+STATUS = ROOT / "report_data/sorting_hat/call_status/aga1_850"
 MEMBERS = {"A1": "SpA", "A2": "SpA", "B1": "SpB"}
 
 
@@ -120,7 +120,7 @@ def test_species_table_covers_the_ten_proteomes_once():
         "aga1_nonyeast_test_2026-10-26",
         "aga1_cpar_test_2026-10-26",
     ):
-        with (ROOT / "docs/reports/data" / folder / "summary_by_species.tsv").open(
+        with (ROOT / "report_data" / folder / "summary_by_species.tsv").open(
             newline=""
         ) as fh:
             assert {r["species"] for r in csv.DictReader(fh, delimiter="\t")} <= set(taxa)

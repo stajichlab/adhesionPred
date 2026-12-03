@@ -1,6 +1,6 @@
 # PANTHER (via InterPro) as a source of comprehensive, independent family definitions: scoping
 
-*2026-10-23. Author: Claude Code (claude-sonnet-5-5). Scoping only: no HPCC or SLURM step, no model scored, no sequence downloaded, and nothing here says how well any model performs. Tables, scripts and the exact API calls with dates: `docs/reports/data/panther_family_scoping/` (README there). Earlier work this builds on: `docs/reports/2026-10-23-ecm33-independent-set-scoping.md` (PTHR31018 only).*
+*2026-10-23. Author: Claude Code (claude-sonnet-5-5). Scoping only: no HPCC or SLURM step, no model scored, no sequence downloaded, and nothing here says how well any model performs. Tables, scripts and the exact API calls with dates: `report_data/panther_family_scoping/` (README there). Earlier work this builds on: `docs/reports/2026-10-23-ecm33-independent-set-scoping.md` (PTHR31018 only).*
 
 ## 1. Answer in short
 
@@ -17,7 +17,7 @@ PANTHER score field: InterPro gives one value per protein per family match, an E
 
 ## 3. (a) The 44 clusters the Pfam panel missed
 
-`missed44_cluster_panther.tsv`. Classes are those of the step 6.0 scan (`docs/reports/data/pr6_pfam_scan_2026-10-22/`).
+`missed44_cluster_panther.tsv`. Classes are those of the step 6.0 scan (`report_data/pr6_pfam_scan_2026-10-22/`).
 
 | Class (step 6.0) | Clusters | PANTHER family for at least one UniProt accession | JGI-only (not testable here) | UniProt accession, no PANTHER family |
 |---|---|---|---|---|

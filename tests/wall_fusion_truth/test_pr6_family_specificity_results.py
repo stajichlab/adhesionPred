@@ -9,9 +9,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-REC = ROOT / "docs/reports/data/pr6_family_specificity_results_2026-10-24"
+REC = ROOT / "report_data/pr6_family_specificity_results_2026-10-24"
 REPORT = ROOT / "docs/reports/2026-10-24-pr6-family-specificity-results.md"
-MEMBERS = ROOT / "docs/reports/data/kiss_cluster_split_2026-10-22/members_split.tsv"
+MEMBERS = ROOT / "report_data/kiss_cluster_split_2026-10-22/members_split.tsv"
 SCRIPT = ROOT / "truth/wall_fusion_truth/pr6_family_specificity_results_summary.py"
 
 

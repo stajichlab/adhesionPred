@@ -4,7 +4,7 @@
 
 ## Why this step
 
-The owner chose nested labels for the AGA1-class study: a broad flag ("Ser/Thr-rich GPI cell-wall glycoprotein": SED1, DAN4, TIR family and the narrow positives) and a narrow flag ("flocculin/adhesin-like", tier A). UniProt annotation cannot define the broad flag (GPI and signal annotation cover about half of tier A: at S+T of at least 0.35 only 17 of 35 tier A and 8 of 172 hard negatives pass). So the owner decided to predict first and define the flag from the predictions afterwards. This step produces the predictions for the 850 proteins of `docs/reports/data/aga1_class_scoping/proteins.tsv`. It does **not** define the broad flag; that is the owner's decision after seeing counts.
+The owner chose nested labels for the AGA1-class study: a broad flag ("Ser/Thr-rich GPI cell-wall glycoprotein": SED1, DAN4, TIR family and the narrow positives) and a narrow flag ("flocculin/adhesin-like", tier A). UniProt annotation cannot define the broad flag (GPI and signal annotation cover about half of tier A: at S+T of at least 0.35 only 17 of 35 tier A and 8 of 172 hard negatives pass). So the owner decided to predict first and define the flag from the predictions afterwards. This step produces the predictions for the 850 proteins of `report_data/aga1_class_scoping/proteins.tsv`. It does **not** define the broad flag; that is the owner's decision after seeing counts.
 
 ## What will be run
 

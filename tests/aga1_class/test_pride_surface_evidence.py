@@ -15,7 +15,7 @@ spec = importlib.util.spec_from_file_location(
 )
 pr = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(pr)
-REC = ROOT / "docs/reports/data/aga1_pride_conidial_surface_2026-10-26"
+REC = ROOT / "report_data/aga1_pride_conidial_surface_2026-10-26"
 
 XML = """<?xml version="1.0"?>
 <protein_summary xmlns="http://regis-web.systemsbiology.net/protXML">

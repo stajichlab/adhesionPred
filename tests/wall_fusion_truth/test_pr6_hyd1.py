@@ -14,7 +14,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 WF = ROOT / "truth/wall_fusion_truth"
-DRIFT = ROOT / "docs/reports/data/pr6_drift_check_2026-10-22"
+DRIFT = ROOT / "report_data/pr6_drift_check_2026-10-22"
 PROPOSED = WF / "pr6_hyd1_freeze_PROPOSED.json"
 
 
@@ -305,7 +305,7 @@ def test_the_proposed_freeze_is_a_proposal_and_matches_the_decisions():
     assert fz["comparators"]["jackhmmer_seed_ceiling"].startswith("jackhmmer")
     assert fz["frozen"] is False and fz["owner_signature"] is None  # the owner signs, not the code
     assert fz["evalue_db_size"] == 70198728  # the round 2 provenance
-    prov = (ROOT / "docs/reports/data/pr6_gap_uniref50_2026-10-22/provenance.txt").read_text()
+    prov = (ROOT / "report_data/pr6_gap_uniref50_2026-10-22/provenance.txt").read_text()
     assert "uniprot_fasta_sequences: 70198728" in prov
 
 

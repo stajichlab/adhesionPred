@@ -14,7 +14,7 @@ All hydrophobin statuses are `smoke`. The 8-cysteine rescue with the published s
 ## Owner decisions waiting
 1. Rescue: leave out (default) or build a data-derived spacing from the 122 Pfam-positive T2 entries, freeze it, and test it on the 9 no-model entries (report section 8).
 2. PRs: #75 (CFEM and hydrophobin activation) puts hydrophobin hits in `wall_family_domain`. The module split is on this branch. Merge order: #76, #75, then this branch (it already contains #76).
-3. Review the 22 unlabelled Pfam hydrophobin calls (`docs/reports/data/sorting_hat/hydrophobin/review_lists.tsv`, list `pfam_call_not_positive`) to add labels.
+3. Review the 22 unlabelled Pfam hydrophobin calls (`report_data/sorting_hat/hydrophobin/review_lists.tsv`, list `pfam_call_not_positive`) to add labels.
 4. HsbA (`hsba_domain`) has no truth set. Decide whether it is worth one.
 
 ## Not done

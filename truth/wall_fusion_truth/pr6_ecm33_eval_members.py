@@ -3,7 +3,7 @@
 
 DRAFT, not run on HPCC. Stdlib only; `python3 -I`. It reads committed tables (candidates.tsv of the scoping, members.tsv of the build) and
 writes tables and id lists. It writes NO sequence, no call, no status, no tier, no family_measure row (the custom model is report-only).
-Scoping: docs/reports/2026-10-23-ecm33-independent-set-scoping.md; candidates: docs/reports/data/ecm33_independent_set_candidates/.
+Scoping: docs/reports/2026-10-23-ecm33-independent-set-scoping.md; candidates: report_data/ecm33_independent_set_candidates/.
 
 Test set (every choice is a PROPOSAL until the owner signs truth/wall_fusion_truth/pr6_ecm33_eval_freeze.json)
   - candidates.tsv rows with overlap_with_training == new_cluster: 725 proteins in 187 UniRef50 clusters (recounted here, not copied).

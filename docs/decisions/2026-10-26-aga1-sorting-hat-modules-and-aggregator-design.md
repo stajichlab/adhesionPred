@@ -57,7 +57,7 @@ A signed data table in the style of `family_table.tsv`. Columns: `clade_taxon` (
 `basis` (how it was set), `calibrated` (yes / no), `signed_by`, `signed_date`, `evidence` (path of the report or record).
 
 Initial rows: Saccharomycotina (taxon 147537; 4891 is the class Saccharomycetes and does not contain C. albicans, C. auris or C. parapsilosis) for each model, value = the score at which the 850 labelled negatives have a 3.5% false-positive rate, out of fold
-(logreg 0.56834, rf 0.25448, gboost 0.11414; `docs/reports/data/aga1_proteome_test_2026-10-25/thresholds.tsv`), `calibrated=yes` meaning "set from yeast out-of-fold scores of the labelled 850 (a mixed set: 21 of 35 tier A are Saccharomycotina)", not a validated false-positive rate for the clade; and a fallback row
+(logreg 0.56834, rf 0.25448, gboost 0.11414; `report_data/aga1_proteome_test_2026-10-25/thresholds.tsv`), `calibrated=yes` meaning "set from yeast out-of-fold scores of the labelled 850 (a mixed set: 21 of 35 tier A are Saccharomycotina)", not a validated false-positive rate for the clade; and a fallback row
 for taxon 1 (all other taxa) with the same values and `calibrated=no`. The wrapper picks the row of the deepest clade that is an ancestor of the protein's taxon (or the taxon itself);
 the engine's `taxonomy.py` supplies the lineage. If no row matches, the wrapper stops. The chosen threshold, clade and `calibrated` flag are written into every module row, so a
 report states which calibration produced each call. Adding a calibrated clade after the hand-check is adding signed rows; no code changes.

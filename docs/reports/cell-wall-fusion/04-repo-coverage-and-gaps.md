@@ -79,7 +79,7 @@ The same report states the design finding: GPI remodeling enzymes and hydrolases
 
 - AGA1 and SAG1 are E1 adhesin rows (`truth/curated/adhesins/adhesins.tsv:38,45`). AGA1, AGA2, SAG1 and FIG2 are among the 9 "known adhesins" of the S288C check (`docs/design/model-review/2026-09-27-review-and-framework-plan.md:152`).
 - SAG1 hits Candida_ALS_N PF11766 (`docs/reports/2026-10-07-pfam-family-proposals.md:41`). [corrected 2026-10-17, see 07 rows 4, 5, 8: confirmed, score 244.9; PF05792 (Candida_ALS) does not hit SAG1 (none at GA, none at E 10)]
-- A CGD gene headline says a Candida protein is "repressed during the mating process" (`docs/reports/data/sorting_hat/specificity/Calb_SC5314/cgd_gene_names.json:12`). It is a gene annotation and not a class.
+- A CGD gene headline says a Candida protein is "repressed during the mating process" (`report_data/sorting_hat/specificity/Calb_SC5314/cgd_gene_names.json:12`). It is a gene annotation and not a class.
 
 Fusion membrane proteins (Fus1, Prm1, Fig1, Hap2) appear in no table.
 

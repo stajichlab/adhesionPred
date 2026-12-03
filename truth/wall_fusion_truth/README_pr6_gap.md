@@ -2,7 +2,7 @@
 
 *2026-10-22. Author: Claude Code (claude-sonnet-5-5). Spec: `docs/decisions/2026-10-22-pr6-custom-hmms-design.md` (decisions 3, 5, 7). Nothing here has run on HPCC; no SLURM job was submitted.*
 
-The whole-Pfam scan (step 6.0, record in `docs/reports/data/pr6_pfam_scan_2026-10-22/`) left four of the 44 missed clusters with no Pfam hit. Decision 3 of 2026-10-22: search for outside homologs of these four, build a model only where the training rule is met, and list the rest as `not_buildable` known gaps. Decision 7 sets the rule: at least 5 sequences in at least 2 clades outside the held-out unit (provisional).
+The whole-Pfam scan (step 6.0, record in `report_data/pr6_pfam_scan_2026-10-22/`) left four of the 44 missed clusters with no Pfam hit. Decision 3 of 2026-10-22: search for outside homologs of these four, build a model only where the training rule is met, and list the rest as `not_buildable` known gaps. Decision 7 sets the rule: at least 5 sequences in at least 2 clades outside the held-out unit (provisional).
 
 | Cluster | Gene | Query | Slice | Held-out clade (fine) |
 |---|---|---|---|---|
@@ -78,11 +78,11 @@ No model is built (that is step 6.3, only for a `buildable` target, with its own
 
 ## Result of round 1 (job 30260197, Swiss-Prot 2025_03)
 
-Run on 2026-10-22 with the owner's go-ahead: code `6f8aa83`, `UNIPROT_FASTA=/srv/projects/db/Uniprot/2025_03/uniprot_sprot.fasta` (reviewed entries only, 573,661 sequences; the open item 1 above is settled for this round), the default taxdump `/bigdata/stajichlab/jstajich/projects/adhesionPred/_workdir/sorting_hat/taxdump` (it existed; open item 2 settled), `short`, 8 cores, 16 GB: COMPLETED in 2 min 16 s, so the 2-hour request was not needed (open item 3 settled for these inputs). The parsers read the real HMMER 3.4 output (open item 5 settled). Result: all four targets `not_buildable` (hyd1_like 1 outside sequence, aga1 0, ece1 0, ecm33 4 outside sequences in 2 clades, one short of the minimum of 5). The Ecm33 check: `PF12454` is below its GA for both Q5AGC4 (score 5.5) and P38248 (0.6) against a GA of 23.2. The record is `docs/reports/data/pr6_gap_swissprot_2026-10-22/`, the note `docs/reports/2026-10-22-pr6-gap-search-swissprot.md`. A second round on UniRef50 2025_03 is the owner's decision; its query set is not chosen yet.
+Run on 2026-10-22 with the owner's go-ahead: code `6f8aa83`, `UNIPROT_FASTA=/srv/projects/db/Uniprot/2025_03/uniprot_sprot.fasta` (reviewed entries only, 573,661 sequences; the open item 1 above is settled for this round), the default taxdump `/bigdata/stajichlab/jstajich/projects/adhesionPred/_workdir/sorting_hat/taxdump` (it existed; open item 2 settled), `short`, 8 cores, 16 GB: COMPLETED in 2 min 16 s, so the 2-hour request was not needed (open item 3 settled for these inputs). The parsers read the real HMMER 3.4 output (open item 5 settled). Result: all four targets `not_buildable` (hyd1_like 1 outside sequence, aga1 0, ece1 0, ecm33 4 outside sequences in 2 clades, one short of the minimum of 5). The Ecm33 check: `PF12454` is below its GA for both Q5AGC4 (score 5.5) and P38248 (0.6) against a GA of 23.2. The record is `report_data/pr6_gap_swissprot_2026-10-22/`, the note `docs/reports/2026-10-22-pr6-gap-search-swissprot.md`. A second round on UniRef50 2025_03 is the owner's decision; its query set is not chosen yet.
 
 ## Result of round 2 (job 30262455, UniRef50 2025_03)
 
-Run on 2026-10-22 with the owner's go-ahead: code `e11808b`, `sbatch -p batch --time=8:00:00 -c 8 --mem=16G`, `UNIPROT_FASTA=/srv/projects/db/Uniprot/2025_03/uniref50.fasta` (70,198,728 sequences, sha256 `bc52bdd6…`), COMPLETED in 3 h 19 min. Statuses: ecm33 `buildable` (379 outside fungal sequences with `phmmer`, 19 clade labels), hyd1_like `buildable` but marginal (5 outside sequences, 1 named clade plus the `(no clade)` bucket that the script counts as a clade), aga1 and ece1 `buildable_iterated_only` (drift flag: not buildable until a drift check is done). Record: `docs/reports/data/pr6_gap_uniref50_2026-10-22/`; report: `docs/reports/2026-10-22-pr6-gap-search-uniref50.md`. UniRef50 is about 122 times larger than Swiss-Prot, so round 1 and round 2 counts are not strictly comparable.
+Run on 2026-10-22 with the owner's go-ahead: code `e11808b`, `sbatch -p batch --time=8:00:00 -c 8 --mem=16G`, `UNIPROT_FASTA=/srv/projects/db/Uniprot/2025_03/uniref50.fasta` (70,198,728 sequences, sha256 `bc52bdd6…`), COMPLETED in 3 h 19 min. Statuses: ecm33 `buildable` (379 outside fungal sequences with `phmmer`, 19 clade labels), hyd1_like `buildable` but marginal (5 outside sequences, 1 named clade plus the `(no clade)` bucket that the script counts as a clade), aga1 and ece1 `buildable_iterated_only` (drift flag: not buildable until a drift check is done). Record: `report_data/pr6_gap_uniref50_2026-10-22/`; report: `docs/reports/2026-10-22-pr6-gap-search-uniref50.md`. UniRef50 is about 122 times larger than Swiss-Prot, so round 1 and round 2 counts are not strictly comparable.
 
 ## Clade rule fix after round 2 (2026-10-22, owner choice c)
 
@@ -90,7 +90,7 @@ Round 2 counted the `(no clade)` bucket (fungal hits with no assigned fine clade
 `buildable` on a one-pass set of 3 hits in Sordariomycetes plus 2 hits with no assigned clade. `pr6_gap_summary.py` now
 counts named clades only for the 2-clade condition and for the strict column; sequences without a clade still count in
 the total. `pr6_gap_rederive.py` re-derives the round 2 verdicts from the committed record without searching again; the
-result is in `docs/reports/data/pr6_gap_uniref50_2026-10-22_rederived/`. Only hyd1_like changes: the one-pass set no
+result is in `report_data/pr6_gap_uniref50_2026-10-22_rederived/`. Only hyd1_like changes: the one-pass set no
 longer meets the rule (5 sequences, 1 named clade) but the iterated set does (43 sequences in 3 named clades), so it
 becomes `buildable_iterated_only`, with the same drift flag as aga1 and ece1. ecm33 stays `buildable`. The committed run
 record of job 30262455 is not edited. The drift check of aga1, ece1 and hyd1_like is in `README_pr6_drift.md`.

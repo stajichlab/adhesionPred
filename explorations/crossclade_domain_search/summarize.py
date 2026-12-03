@@ -5,7 +5,7 @@ accession are dropped (self and paralog queries, so the H99 panel cannot score i
 local-window shuffles per query, from build_inputs.py) are searched like the queries; all their hits are kept and counted as false hits.
 
   python3 -I explorations/crossclade_domain_search/summarize.py --inputs /path/build_inputs_out --results /path/search_out \
-      --flags docs/reports/data/aga1_nonyeast_test_2026-10-26/all_proteins_flags.tsv --out /path/NEW_DIR
+      --flags report_data/aga1_nonyeast_test_2026-10-26/all_proteins_flags.tsv --out /path/NEW_DIR
 
 Writes hits.tsv (every query hit at E <= 0.1, with target coordinates, coverage and surface flags), decoy_hits.tsv (every decoy hit at
 E <= 0.1), summary.tsv (method x panel x cut-off: distinct targets hit, decoy hits and decoys with a hit, targets with a signal peptide or

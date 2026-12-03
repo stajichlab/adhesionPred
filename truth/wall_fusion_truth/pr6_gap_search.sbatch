@@ -61,7 +61,7 @@ TMP="${SCRATCH:?SCRATCH is not set; run this as a SLURM job}/pr6_gap_search.$$"
 trap 'rm -rf "$TMP"' EXIT
 THREADS="${SLURM_CPUS_PER_TASK:-8}"
 WF=truth/wall_fusion_truth
-SCAN=docs/reports/data/pr6_pfam_scan_2026-10-22
+SCAN=report_data/pr6_pfam_scan_2026-10-22
 NEG=truth/controls/hard-negatives-shared
 
 fail() { echo "FATAL: $*" >&2; exit 1; }

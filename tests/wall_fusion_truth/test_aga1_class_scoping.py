@@ -1,4 +1,4 @@
-"""Tests of the AGA1-class scoping study tables (docs/reports/data/aga1_class_scoping/).
+"""Tests of the AGA1-class scoping study tables (report_data/aga1_class_scoping/).
 
 Checks: the tables exist; no sequence is committed; counts recompute from the committed truth and control files with an
 independent re-implementation of the pre-declared rules; a few baseline numbers recompute from features.tsv (stdlib).
@@ -10,7 +10,7 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-D = ROOT / "docs/reports/data/aga1_class_scoping"
+D = ROOT / "report_data/aga1_class_scoping"
 RCT = ROOT / "truth/calibration_truth/repeat_call_truth"
 CTRL = ROOT / "truth/controls"
 

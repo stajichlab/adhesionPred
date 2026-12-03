@@ -47,7 +47,7 @@ committed. Every number below was computed by the reviewer with the commands in 
 | m3 | RESOLVED | Bit scores and the 9-sequence search are stated (1.3). The "no hit" for 4 proteins depends on the bias filter (N2). |
 | m4 | RESOLVED | Six T2 entries listed (6.2). Reviewer-checked: 6, 6, 7, 7, 7, 7 Cys; all six have a Pfam GA domain hit. |
 | m5 | RESOLVED | 6.6. |
-| m6 | RESOLVED | L6b; "added", not "replaces" (4.1). The only call status files on disk are `tandem_repeat_protein` (`_workdir/sorting_hat/Calb_SC5314/status/calls`, `docs/reports/data/sorting_hat/call_status/`), so L6b covers them. |
+| m6 | RESOLVED | L6b; "added", not "replaces" (4.1). The only call status files on disk are `tandem_repeat_protein` (`_workdir/sorting_hat/Calb_SC5314/status/calls`, `report_data/sorting_hat/call_status/`), so L6b covers them. |
 | m7 | PARTIAL | L1b reviews T2 text. What happens to a flagged entry (dropped before L2 or kept) is not said (N13). |
 | m8 | RESOLVED | Section 8. |
 | m9 | RESOLVED | 3.2 rule 2. |

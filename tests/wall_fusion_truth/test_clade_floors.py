@@ -54,7 +54,7 @@ def test_levels_are_separate():
 
 
 def test_committed_table_is_what_the_script_makes():
-    rec = ROOT / "docs/reports/data/kiss_cluster_split_2026-10-22"
+    rec = ROOT / "report_data/kiss_cluster_split_2026-10-22"
     import csv
 
     with open(rec / "clusters_split.tsv", newline="") as fh:

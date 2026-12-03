@@ -1,4 +1,4 @@
-"""Record test for docs/reports/data/aga1_disorder_2026-10-24/ (real AIUPred and IUPred3 results, 850 proteins)."""
+"""Record test for report_data/aga1_disorder_2026-10-24/ (real AIUPred and IUPred3 results, 850 proteins)."""
 
 import csv
 import hashlib
@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-REC = ROOT / "docs/reports/data/aga1_disorder_2026-10-24"
+REC = ROOT / "report_data/aga1_disorder_2026-10-24"
 TOOLS = ("aiupred", "iupred3")
 
 
@@ -28,7 +28,7 @@ def test_table_covers_manifest_and_names_the_tool(tool):
 
 
 def test_signalp_and_gpi_columns_match_the_earlier_record():
-    earlier = ROOT / "docs/reports/data/aga1_prediction_step_2026-10-24/aga1_signalp_predgpi.tsv"
+    earlier = ROOT / "report_data/aga1_prediction_step_2026-10-24/aga1_signalp_predgpi.tsv"
     with earlier.open(newline="") as fh:
         base = {r["accession"]: r for r in csv.DictReader(fh, delimiter="\t")}
     for tool in TOOLS:

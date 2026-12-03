@@ -106,8 +106,8 @@ def test_cli_writes_default_200_and_refuses_overwrite(tmp_path):
     assert bad.returncode == 1 and "FATAL" in bad.stderr and not (tmp_path / "x.tsv").exists()
 
 
-REC = ROOT / "docs/reports/data/aga1_broad_flag_2026-10-24"
-RECORD = ROOT / "docs/reports/data/aga1_disorder_2026-10-24/aga1_signalp_predgpi_aiupred.tsv"
+REC = ROOT / "report_data/aga1_broad_flag_2026-10-24"
+RECORD = ROOT / "report_data/aga1_disorder_2026-10-24/aga1_signalp_predgpi_aiupred.tsv"
 
 
 def _table(path):

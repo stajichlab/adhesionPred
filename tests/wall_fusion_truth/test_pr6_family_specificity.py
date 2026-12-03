@@ -13,10 +13,10 @@ import pytest
 ROOT = Path(__file__).resolve().parents[2]
 WF = ROOT / "truth/wall_fusion_truth"
 SBATCH = WF / "pr6_family_specificity.sbatch"
-CAND = ROOT / "docs/reports/data/pr6_family_candidates_2026-10-22"
-SCAN = ROOT / "docs/reports/data/pr6_pfam_scan_2026-10-22/scan_per_cluster.tsv"
-MISSED = ROOT / "docs/reports/data/kiss_baseline_2026-10-22/clusters_missed.tsv"
-PROPOSALS = ROOT / "docs/reports/data/pr6_pfam_scan_2026-10-22/panel_proposals.tsv"
+CAND = ROOT / "report_data/pr6_family_candidates_2026-10-22"
+SCAN = ROOT / "report_data/pr6_pfam_scan_2026-10-22/scan_per_cluster.tsv"
+MISSED = ROOT / "report_data/kiss_baseline_2026-10-22/clusters_missed.tsv"
+PROPOSALS = ROOT / "report_data/pr6_pfam_scan_2026-10-22/panel_proposals.tsv"
 MEASURE = ROOT / "resources/sorting_hat/family_measure.tsv"
 TABLE = ROOT / "resources/sorting_hat/family_table.tsv"
 INPUTS = ROOT / "pipelines/sorting_hat/refresh_3_10/inputs.tsv"
@@ -529,7 +529,7 @@ def test_the_pinned_counts_match_the_committed_tables():
         k: int(v)
         for k, v in re.findall(r"^(N_POS_EXP|N_NEG_EXP|N_FAM_EXP)=(\d+)", SBATCH.read_text(), re.M)
     }
-    split = tsv(ROOT / "docs/reports/data/kiss_cluster_split_2026-10-22/members_split.tsv")
+    split = tsv(ROOT / "report_data/kiss_cluster_split_2026-10-22/members_split.tsv")
     assert n["N_POS_EXP"] == len([r for r in split if r["class"] == "positive"]) == 132
     assert (
         n["N_NEG_EXP"] == len(tsv(ROOT / "truth/controls/hard-negatives-shared/controls.tsv")) == 161

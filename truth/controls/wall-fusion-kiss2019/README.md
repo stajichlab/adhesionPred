@@ -71,14 +71,14 @@ before you use a row:
 
 ```
 python3 -I truth/wall_fusion_truth/build_control_set.py --date 2026-10-22 \
-    --clusters-tsv docs/reports/data/kiss_cluster_split_2026-10-22/clusters.tsv \
-    --split-members docs/reports/data/kiss_cluster_split_2026-10-22/members_split.tsv
+    --clusters-tsv report_data/kiss_cluster_split_2026-10-22/clusters.tsv \
+    --split-members report_data/kiss_cluster_split_2026-10-22/members_split.tsv
 ```
 
 The script is offline and deterministic (two runs give the same bytes). It reads
 `truth/wall_fusion_truth/results/{row_mapping,organism_resolution}.tsv`,
 `results/query_cache.json` (the UniProt sequences) and the Kiss table. It never reads the JGI
-files. This copy was built with `--clusters-tsv` and `--split-members` from the Task 5.3 job (record `docs/reports/data/kiss_cluster_split_2026-10-22/`); without them the clusters are the Kiss proxy and `leakage` is `unknown`.
+files. This copy was built with `--clusters-tsv` and `--split-members` from the Task 5.3 job (record `report_data/kiss_cluster_split_2026-10-22/`); without them the clusters are the Kiss proxy and `leakage` is `unknown`.
 
 Check: `python3 -m cellsurface_sorting_hat.controls truth/controls/wall-fusion-kiss2019`
 (with `PYTHONPATH=src`).

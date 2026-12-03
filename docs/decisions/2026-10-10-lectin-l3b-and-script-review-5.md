@@ -20,7 +20,7 @@
 | BLASTP (ncbi-blast 2.17.0+) of `six.faa` against `fleA_Q4WW81.faa` | Identical to `blastp_six_vs_FleA.tsv` (identity 38.39 to 44.70%, aligned 311 to 323 aa, E 4.49e-64 to 7.84e-79). One extra HSP for *O. corvina* (24.3%, 214 aa, E 8.4e-9) is not in the table. This does not change F27. |
 | The six sequences against their source FASTA (`six.tsv` paths); FleA against current UniProt Q4WW81 | All six identical (lengths 327 to 356). FleA identical (MD5 of the sequence). |
 | Script on *C. neoformans* H99, *C. immitis* RS, *A. fumigatus* Af293 (`_workdir/sorting_hat/*.faa`) | The method note "RicinB_lectin_2 in C. neoformans H99" is true: 3 proteins at sequence GA, 1 at domain GA. |
-| Archive hashes `docs/reports/data/lectin_l3b/archive_sha256.txt` | 39 of 39 files OK. |
+| Archive hashes `report_data/lectin_l3b/archive_sha256.txt` | 39 of 39 files OK. |
 | `bash -n` on the sbatch file; `set -euo pipefail` with `module load hmmer/3.4` | Both OK. No `BASH_SOURCE`, no path from the script location. |
 
 ## A. L3b report and spec edits

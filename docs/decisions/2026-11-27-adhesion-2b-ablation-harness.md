@@ -119,7 +119,7 @@ I recommend (1) and will write the plan against it unless told otherwise.
 
 ### P4. The AGA1 feature classifier was fitted on 40% of the benchmark, and cannot be scored on it
 
-Checked 2026-11-27 against `docs/reports/data/aga1_feature_classifier_2026-10-25/features.tsv`. The
+Checked 2026-11-27 against `report_data/aga1_feature_classifier_2026-10-25/features.tsv`. The
 classifier was fitted on 596 proteins (role `class_positive` tier A, plus `hard_negative` and
 `background_assumed_negative`). **66 of the benchmark's 166 scored proteins are among them**, with
 the labels agreeing — benchmark `positive` ↔ AGA1 `class_positive/A`, benchmark `hard_negative` ↔
@@ -243,7 +243,7 @@ protocol), `metrics.py` (AP, recall at a given FPR, paired cluster bootstrap), `
 loop), `run_ablation.py` (CLI). Tests in `tests/ablation_harness/`, added to the no-torch CI job.
 
 **PR 2 — calibration report.** Step 0 above, run on the HPCC, written to
-`docs/reports/data/ablation_calibration_<date>/` with the minimum detectable improvement stated in
+`report_data/ablation_calibration_<date>/` with the minimum detectable improvement stated in
 the README.
 
 **PR 3 — first real components.** The cheap ones with no external dependency (`disorder`, `repeats`,

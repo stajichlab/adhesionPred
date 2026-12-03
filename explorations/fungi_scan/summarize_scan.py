@@ -3,7 +3,7 @@
 
 Reads <workdir>/out/calls.long.tsv.gz and the Pfam module tables of each proteome in selection.tsv and run_list.tsv.
 Writes proteome_summary.tsv, family_summary.tsv, attachment_basis.tsv and attachment_candidates.tsv in --out.
-Usage: summarize_scan.py --dir explorations/fungi_scan --out docs/reports/data/sorting_hat/fungi_scan
+Usage: summarize_scan.py --dir explorations/fungi_scan --out report_data/sorting_hat/fungi_scan
 """
 
 import argparse

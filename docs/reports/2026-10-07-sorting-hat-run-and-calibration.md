@@ -4,7 +4,7 @@ Research use only. This is not a regulatory allergenicity assessment and not a d
 
 Allergen source: WHO/IUIS Allergen Nomenclature Sub-Committee (allergen.org), extract of 2026-10-04, 111 sequences from 27 species used after cleaning.
 
-*2026-10-07. Plan 2, Tasks 11 to 15. Branch `sorting-hat-run-report`. Everything here was run on the UCR HPCC on 2026-10-06 and 2026-10-07. All data files are under `docs/reports/data/sorting_hat/`. The person who wrote this did not review any Pfam hit or any call as a biologist. Where a section says "not reviewed", a reviewer must do it.*
+*2026-10-07. Plan 2, Tasks 11 to 15. Branch `sorting-hat-run-report`. Everything here was run on the UCR HPCC on 2026-10-06 and 2026-10-07. All data files are under `report_data/sorting_hat/`. The person who wrote this did not review any Pfam hit or any call as a biologist. Where a section says "not reviewed", a reviewer must do it.*
 
 ## 0. Summary
 

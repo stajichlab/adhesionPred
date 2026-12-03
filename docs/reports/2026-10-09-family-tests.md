@@ -1,6 +1,6 @@
 # Test of the 14 inactive Pfam families (and the 10 active ones for reference)
 
-*2026-10-09. Claude Code (claude-sonnet-5-5). Method, inputs and limits: `explorations/family_tests/README.md`. Table: `docs/reports/data/sorting_hat/family_tests/family_tests.tsv`. This is a descriptive test. It gives counts, not estimated sensitivity or specificity. E2 positives are family-defined and are not counted as evidence of sensitivity.*
+*2026-10-09. Claude Code (claude-sonnet-5-5). Method, inputs and limits: `explorations/family_tests/README.md`. Table: `report_data/sorting_hat/family_tests/family_tests.tsv`. This is a descriptive test. It gives counts, not estimated sensitivity or specificity. E2 positives are family-defined and are not counted as evidence of sensitivity.*
 
 ## What the numbers are
 

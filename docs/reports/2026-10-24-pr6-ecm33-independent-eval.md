@@ -1,6 +1,6 @@
 # PR 6 ecm33 independent-set evaluation: the custom Ecm33 model against PANTHER
 
-*2026-10-24. Author: Claude Code (claude-sonnet-5-5). Run record: `docs/reports/data/pr6_ecm33_independent_eval_2026-10-24/` (README there lists jobs, pins and files). Freeze: `truth/wall_fusion_truth/pr6_ecm33_eval_freeze.json` (signed 2026-10-23, sha256 `22e6727879f9847b166b3ccdc75ceb702a87589b504983c5208589ee1dffc270`, merged #130). Design: `truth/wall_fusion_truth/README_pr6_ecm33_eval.md`. Earlier build record: `2026-10-23-pr6-ecm33-build.md`.*
+*2026-10-24. Author: Claude Code (claude-sonnet-5-5). Run record: `report_data/pr6_ecm33_independent_eval_2026-10-24/` (README there lists jobs, pins and files). Freeze: `truth/wall_fusion_truth/pr6_ecm33_eval_freeze.json` (signed 2026-10-23, sha256 `22e6727879f9847b166b3ccdc75ceb702a87589b504983c5208589ee1dffc270`, merged #130). Design: `truth/wall_fusion_truth/README_pr6_ecm33_eval.md`. Earlier build record: `2026-10-23-pr6-ecm33-build.md`.*
 
 Status: the verdict is `not testable (u < 3): u = 1`; every other cell is `headline` or `descriptive`, none is `estimated`. The custom model stays report-only. No call, tier, panel, `narrow_ok` or status changes with this record.
 

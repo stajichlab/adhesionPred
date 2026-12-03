@@ -1,6 +1,6 @@
 # PR 6: custom profile HMMs for what Pfam misses, with leave-clade-out
 
-*2026-10-22. Author: Claude Code (claude-sonnet-5-5). Status: owner decisions recorded (section 7, final 2026-10-22); the body follows them. This is the own spec that the plan (section "PR 6") requires before work starts. Plan: `docs/decisions/2026-10-17-sorting-hat-review-fixes-and-wall-fusion-testing.md`. Decisions already made by the owner: D8, D9, D19, D20 (2026-10-17 spec) and the Kiss decisions of 2026-10-22 (`docs/reports/2026-10-18-kiss-feasibility.md`, section 10). Numbers below were recomputed from `candidate_groups.tsv` (this folder's `2026-10-22-pr6-custom-hmms-data/`), the Task 5.4 outputs (job 30233470, `recall_by_slice.tsv`, `clusters_missed.tsv`) and the cluster record (`docs/reports/data/kiss_cluster_split_2026-10-22/`).*
+*2026-10-22. Author: Claude Code (claude-sonnet-5-5). Status: owner decisions recorded (section 7, final 2026-10-22); the body follows them. This is the own spec that the plan (section "PR 6") requires before work starts. Plan: `docs/decisions/2026-10-17-sorting-hat-review-fixes-and-wall-fusion-testing.md`. Decisions already made by the owner: D8, D9, D19, D20 (2026-10-17 spec) and the Kiss decisions of 2026-10-22 (`docs/reports/2026-10-18-kiss-feasibility.md`, section 10). Numbers below were recomputed from `candidate_groups.tsv` (this folder's `2026-10-22-pr6-custom-hmms-data/`), the Task 5.4 outputs (job 30233470, `recall_by_slice.tsv`, `clusters_missed.tsv`) and the cluster record (`report_data/kiss_cluster_split_2026-10-22/`).*
 
 ## 1. What the Task 5.4 baseline showed
 
@@ -139,7 +139,7 @@ PR order: **6a** this spec merged; **6b** tests first, the tier-derivation chang
 
 ## 7b. Owner decisions after the step 6.0 scan (final, 2026-10-22)
 
-Step 6.0 (job 30235946, record in `docs/reports/data/pr6_pfam_scan_2026-10-22/`, note `docs/reports/2026-10-22-pr6-pfam-scan.md`) found: of the 44 missed clusters, 2 hit a panel model, 38 hit another Pfam family and 4 have no Pfam hit. The owner decided how to use this:
+Step 6.0 (job 30235946, record in `report_data/pr6_pfam_scan_2026-10-22/`, note `docs/reports/2026-10-22-pr6-pfam-scan.md`) found: of the 44 missed clusters, 2 hit a panel model, 38 hit another Pfam family and 4 have no Pfam hit. The owner decided how to use this:
 
 | # | Decision |
 |---|---|

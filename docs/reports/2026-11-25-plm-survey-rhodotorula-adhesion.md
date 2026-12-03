@@ -6,7 +6,7 @@ search done by a sub-agent, then spot-checked (section 6 says which items were c
 ## Why this survey
 
 The sorting hat was built and tuned on ascomycete adhesins. In the AGA1 acceptance run of 2026-10-26
-(`docs/reports/data/aga1_sorting_hat_acceptance_2026-10-26/`), the two basidiomycetes got almost no calls:
+(`report_data/aga1_sorting_hat_acceptance_2026-10-26/`), the two basidiomycetes got almost no calls:
 
 | Species | Proteins | Broad (`ser_thr_gpi_wall_candidate`) | Narrow (`flocculin_like_candidate`) | Model (`model_surface_candidate`) |
 |---|---|---|---|---|

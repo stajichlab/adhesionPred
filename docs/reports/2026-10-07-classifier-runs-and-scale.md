@@ -1,6 +1,6 @@
 # Sorting hat: runs with PA14 active, a check against curated labels, and the overall scale
 
-*2026-10-07. Exploratory. Everything here is descriptive. No call except `signal_peptide_protein[R0]` has a measured accuracy, and that one only where the status column says so. Data: `docs/reports/data/sorting_hat/classifier_check/` and `.../runs/`. Research use only; domain and similarity calls are evidence, not adhesin, allergen or antigen calls.*
+*2026-10-07. Exploratory. Everything here is descriptive. No call except `signal_peptide_protein[R0]` has a measured accuracy, and that one only where the status column says so. Data: `report_data/sorting_hat/classifier_check/` and `.../runs/`. Research use only; domain and similarity calls are evidence, not adhesin, allergen or antigen calls.*
 
 ## 1. What was run
 

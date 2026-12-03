@@ -3,7 +3,7 @@
 *Written by `build_control_set.py` (Task 5.2, updated with the Task 5.3 cluster split).*
 
 - **Clusters.** `clusters.tsv` holds MMseqs2 clusters (30% identity, 50% coverage; job 30229366,
-  record in `docs/reports/data/kiss_cluster_split_2026-10-22/`). The clusters were made over the
+  record in `report_data/kiss_cluster_split_2026-10-22/`). The clusters were made over the
   132 controls and the 161 shared negatives together; a cluster that holds both is
   `mixed_pos_neg` in `clusters_split.tsv`. The independent unit is this cluster, not the Kiss
   `cluster_number` (kept in `kiss_cluster_number`).

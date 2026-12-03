@@ -11,7 +11,7 @@
 #   $IN/kiss_sequences.faa (+ .sha256)   the same file as in the cluster-split job (293 sequences: 132 controls, 161 negatives);
 #                                        already staged at .../_workdir/kiss_cluster_split/in/ for job 30229366
 #   $PROJ_ROOT (a clone at CODE_COMMIT) holds the rest, all committed: the cluster tables of the run record
-#                                        docs/reports/data/kiss_cluster_split_2026-10-22/{members_split,clusters_split}.tsv,
+#                                        report_data/kiss_cluster_split_2026-10-22/{members_split,clusters_split}.tsv,
 #                                        the control set truth/controls/wall-fusion-kiss2019/ (both control files and
 #                                        family_rep_sequences.faa for the 35 representatives) and the two model lists.
 # Pfam: PFAM_HMM (default the `current` link) must resolve to a directory named *Pfam$PFAM_RELEASE (the check of
@@ -41,7 +41,7 @@ trap 'rm -rf "$TMP"' EXIT
 THREADS="${SLURM_CPUS_PER_TASK:-4}"
 SET=truth/controls/wall-fusion-kiss2019
 WF=truth/wall_fusion_truth
-REC=docs/reports/data/kiss_cluster_split_2026-10-22
+REC=report_data/kiss_cluster_split_2026-10-22
 MODELS=explorations/wall_fusion_report/wall_fusion_models.tsv
 FAMILY=resources/sorting_hat/family_table.tsv
 

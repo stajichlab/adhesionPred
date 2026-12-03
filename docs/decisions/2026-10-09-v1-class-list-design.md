@@ -39,9 +39,9 @@ Status sources are committed files where they exist.
 | Call | Kind | Gated | Category | Meaning in one sentence | Reads | Status and source |
 |---|---|---|---|---|---|---|
 | `signal_peptide_protein` | evidence | yes | surface glycoprotein | SignalP 6 predicts a signal peptide (rule R0); nothing more is claimed. | `step1_rule@R0` | `estimated` in *A. nidulans* (taxon 162425); `smoke` in taxa 4932, 5476, 746128, 5207, 5270; `unvalidated` elsewhere. Files: `_workdir/sorting_hat/*/status/step1_rule@R0.json` (installed in 4 work directories; not committed). Report: `docs/reports/2026-10-07-sorting-hat-run-and-calibration.md` |
-| `tandem_repeat_protein` | evidence | no | cell wall and adhesion | One of two period detectors finds a tandem array (period above 0, coverage 0.25 or more, 2.5 copies or more). It also fires for intracellular repeat proteins. | `repeat02`, `repeat14` | `smoke` where the call file is current: S288C 0.435 [0.067, 0.667] / 0.987; *C. albicans* 0.462 [0.000, 0.788] / 0.976. Files: `docs/reports/data/sorting_hat/call_status/{Scer_S288C,Calb_SC5314}/tandem_repeat_protein.owner_definition.config-with-surface-attachment.json`. Stale after any `categories.yaml` edit |
+| `tandem_repeat_protein` | evidence | no | cell wall and adhesion | One of two period detectors finds a tandem array (period above 0, coverage 0.25 or more, 2.5 copies or more). It also fires for intracellular repeat proteins. | `repeat02`, `repeat14` | `smoke` where the call file is current: S288C 0.435 [0.067, 0.667] / 0.987; *C. albicans* 0.462 [0.000, 0.788] / 0.976. Files: `report_data/sorting_hat/call_status/{Scer_S288C,Calb_SC5314}/tandem_repeat_protein.owner_definition.config-with-surface-attachment.json`. Stale after any `categories.yaml` edit |
 | `wall_family_domain` | evidence | no | cell wall and adhesion | A hit to an active wall-family Pfam model that passes that family's condition (CFEM: no mature TM helix; PA14: R0 signal peptide, which makes this ungated call depend on R0). | `pfam_adhesion` | `unvalidated` |
-| `hydrophobin_domain` | evidence | no | cell wall and adhesion (surface-active) | A hit to one of seven hydrophobin-class Pfam models at the gathering cutoff. | `pfam_hydrophobin` | `smoke` in 8 proteomes: `docs/reports/data/sorting_hat/call_status/hydrophobin/pfam_hydrophobin.*.json` |
+| `hydrophobin_domain` | evidence | no | cell wall and adhesion (surface-active) | A hit to one of seven hydrophobin-class Pfam models at the gathering cutoff. | `pfam_hydrophobin` | `smoke` in 8 proteomes: `report_data/sorting_hat/call_status/hydrophobin/pfam_hydrophobin.*.json` |
 | `hsba_domain` | evidence | no | cell wall and adhesion (surface-active) | A hit to HsbA (PF12296). | `pfam_hsba` | `unvalidated` (no truth) |
 | `cell_wall_adhesion_candidate` | composite | yes | cell wall and adhesion | Signal peptide and (repeat or wall-family domain). | the three calls above through `ref` | derived (rule 3) |
 | `surface_attachment_candidate` | composite | yes | cell wall and adhesion | Signal peptide and any of repeat, wall-family domain, hydrophobin, HsbA; the basis column names what held. | as above plus the two surface-active calls | derived (rule 3) |
@@ -88,7 +88,7 @@ Rows with an empty field (every `hit = 0` row) and modules whose state is not `o
 
 ### 5.4 Generated class table
 
-`docs/design/class_descriptions.yaml` (call, meaning, category, reads, status files as committed paths) and `pipelines/class_table/make_classes_md.py` produce `docs/design/CLASSES.md`. "Measured where" cites committed files only (for example `docs/reports/data/sorting_hat/call_status/...`); the test checks that every cited path exists. The orchestrator §3.4 table gets a pointer to `docs/design/CLASSES.md`; its "Known limits, printed in the report header" block (9 items) stays, because `test_outputs.py` parses it up to the next `### `. CI runs the test (`.github/workflows`; checked in M2c).
+`docs/design/class_descriptions.yaml` (call, meaning, category, reads, status files as committed paths) and `pipelines/class_table/make_classes_md.py` produce `docs/design/CLASSES.md`. "Measured where" cites committed files only (for example `report_data/sorting_hat/call_status/...`); the test checks that every cited path exists. The orchestrator §3.4 table gets a pointer to `docs/design/CLASSES.md`; its "Known limits, printed in the report header" block (9 items) stays, because `test_outputs.py` parses it up to the next `### `. CI runs the test (`.github/workflows`; checked in M2c).
 
 ### 5.5 Documentation refresh (sources: git history and status files, not the roadmap, which still says PR #76 is open)
 
@@ -124,7 +124,7 @@ New calls (M5), new families (M4), measured statuses (other milestones), the rep
 | Task | Content | Check |
 |---|---|---|
 | M2a | Evidence rows (5.1): `categories.yaml` edit, toy fixture and test, golden `sha256` line read | `pytest tests/cellsurface_sorting_hat`; a toy run has `field = families` rows |
-| M2d | **Right after M2a:** re-measure the repeat call files for S288C and *C. albicans* under the new config; copy the files to `docs/reports/data/sorting_hat/call_status/*/` with a new suffix | numbers unchanged (0.435 / 0.987; 0.462 / 0.976) |
+| M2d | **Right after M2a:** re-measure the repeat call files for S288C and *C. albicans* under the new config; copy the files to `report_data/sorting_hat/call_status/*/` with a new suffix | numbers unchanged (0.435 / 0.987; 0.462 / 0.976) |
 | M2b | Report changes (5.2 items 1 to 3) and the data fixes (5.3); golden report regenerated line by line. No edit of `categories.yaml`. | tests; golden diff read |
 | M2e | Status definitions in the report header (5.2 item 4). No edit of `categories.yaml`. | tests; golden diff read |
 | M2c | `docs/design/class_descriptions.yaml`, generator, test, `docs/design/CLASSES.md` (5.4) | the test passes in both directions; cited paths exist |

@@ -13,7 +13,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 WF = ROOT / "truth/wall_fusion_truth"
-REC = ROOT / "docs/reports/data/pr6_gap_uniref50_2026-10-22"
+REC = ROOT / "report_data/pr6_gap_uniref50_2026-10-22"
 
 
 def load(name, path=None):

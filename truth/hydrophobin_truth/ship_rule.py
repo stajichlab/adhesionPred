@@ -82,7 +82,7 @@ def cluster_seqs(seqs):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--dir", required=True)
-    ap.add_argument("--reports", default="docs/reports/data/sorting_hat/hydrophobin_ext")
+    ap.add_argument("--reports", default="report_data/sorting_hat/hydrophobin_ext")
     a = ap.parse_args()
     d, rep = Path(a.dir), Path(a.reports)
     l5 = json.load(open(rep / "l5_results.json"))

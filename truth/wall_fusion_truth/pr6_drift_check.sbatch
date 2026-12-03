@@ -7,7 +7,7 @@
 #
 # What it does (no jackhmmer is run again; the raw output holds the final iteration only):
 #   1. python pr6_drift_check.py extract-ids   the jackhmmer outside fungal hits of the three queries, read from the COMMITTED
-#                                              round 2 record (docs/reports/data/pr6_gap_uniref50_2026-10-22/)
+#                                              round 2 record (report_data/pr6_gap_uniref50_2026-10-22/)
 #   2. seqkit grep -f ids.txt UniRef50         one streaming pass over the 28.8 GB FASTA pulls the sequences of those hits
 #   3. python pr6_drift_check.py split         per query: the query, its hits, and the hits with residues SHUFFLED (seed 1)
 #   4. phmmer -E 10 --domE 10 --domtblout      query vs its hits (real) and query vs the shuffled hits (null): seconds
@@ -49,7 +49,7 @@ TMP="${SCRATCH:?SCRATCH is not set; run this as a SLURM job}/pr6_drift_check.$$"
 trap 'rm -rf "$TMP" "$OUT".tmp.$$' EXIT
 THREADS="${SLURM_CPUS_PER_TASK:-4}"
 WF=truth/wall_fusion_truth
-RECORD=docs/reports/data/pr6_gap_uniref50_2026-10-22
+RECORD=report_data/pr6_gap_uniref50_2026-10-22
 
 fail() { echo "FATAL: $*" >&2; exit 1; }
 

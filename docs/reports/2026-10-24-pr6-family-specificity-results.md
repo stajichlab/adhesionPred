@@ -1,6 +1,6 @@
 # PR 6 family-specificity results: do the candidate Pfam families hit things they should not?
 
-*2026-10-24. Author: Claude Code (claude-sonnet-5-5). Run record: `docs/reports/data/pr6_family_specificity_results_2026-10-24/` (README there lists jobs, commits, hashes). Design: `truth/wall_fusion_truth/README_pr6_family_specificity.md`.*
+*2026-10-24. Author: Claude Code (claude-sonnet-5-5). Run record: `report_data/pr6_family_specificity_results_2026-10-24/` (README there lists jobs, commits, hashes). Design: `truth/wall_fusion_truth/README_pr6_family_specificity.md`.*
 
 ## Correction (2026-10-24, after #141)
 

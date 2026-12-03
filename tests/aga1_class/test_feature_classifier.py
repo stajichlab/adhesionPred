@@ -11,7 +11,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = ROOT / "pipelines/aga1_class/feature_classifier.py"
-DATA = ROOT / "docs/reports/data/aga1_feature_classifier_2026-10-25"
+DATA = ROOT / "report_data/aga1_feature_classifier_2026-10-25"
 spec = importlib.util.spec_from_file_location("feature_classifier", SCRIPT)
 fc = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(fc)

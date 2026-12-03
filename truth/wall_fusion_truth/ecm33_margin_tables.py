@@ -12,8 +12,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-BUILD = ROOT / "docs/reports/data/pr6_ecm33_build_2026-10-23"
-EVAL = ROOT / "docs/reports/data/pr6_ecm33_independent_eval_2026-10-24"
+BUILD = ROOT / "report_data/pr6_ecm33_build_2026-10-23"
+EVAL = ROOT / "report_data/pr6_ecm33_independent_eval_2026-10-24"
 CUT = ROOT / "resources/custom_models/ecm33_all_2026-10-23/cutoff.json"
 
 

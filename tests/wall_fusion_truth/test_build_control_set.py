@@ -433,7 +433,7 @@ def test_committed_set_passes_the_l1_validator():
     assert rep.ok, [str(d) for d in rep.defects]
 
 
-SPLIT_RECORD = ROOT / "docs/reports/data/kiss_cluster_split_2026-10-22"
+SPLIT_RECORD = ROOT / "report_data/kiss_cluster_split_2026-10-22"
 
 
 def test_committed_set_is_what_the_script_makes(tmp_path):

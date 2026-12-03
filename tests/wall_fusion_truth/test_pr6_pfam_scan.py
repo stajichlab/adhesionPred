@@ -12,8 +12,8 @@ import pytest
 ROOT = Path(__file__).resolve().parents[2]
 WF = ROOT / "truth/wall_fusion_truth"
 SBATCH = WF / "pr6_pfam_scan.sbatch"
-BASE = ROOT / "docs/reports/data/kiss_baseline_2026-10-22"
-REC = ROOT / "docs/reports/data/kiss_cluster_split_2026-10-22"
+BASE = ROOT / "report_data/kiss_baseline_2026-10-22"
+REC = ROOT / "report_data/kiss_cluster_split_2026-10-22"
 GROUPS = ROOT / "docs/decisions/2026-10-22-pr6-custom-hmms-data/candidate_groups.tsv"
 
 

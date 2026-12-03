@@ -46,9 +46,9 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-SCAN_RECORD = ROOT / "docs/reports/data/pr6_pfam_scan_2026-10-22/scan_per_cluster.tsv"
-MISSED = ROOT / "docs/reports/data/kiss_baseline_2026-10-22/clusters_missed.tsv"
-MEMBERS_SPLIT = ROOT / "docs/reports/data/kiss_cluster_split_2026-10-22/members_split.tsv"
+SCAN_RECORD = ROOT / "report_data/pr6_pfam_scan_2026-10-22/scan_per_cluster.tsv"
+MISSED = ROOT / "report_data/kiss_baseline_2026-10-22/clusters_missed.tsv"
+MEMBERS_SPLIT = ROOT / "report_data/kiss_cluster_split_2026-10-22/members_split.tsv"
 NEG_DIR = ROOT / "truth/controls/hard-negatives-shared"
 FAMILY_TABLE = ROOT / "resources/sorting_hat/family_table.tsv"
 FAMILY_MEASURE = ROOT / "resources/sorting_hat/family_measure.tsv"

@@ -48,10 +48,10 @@ TMP="${SCRATCH:?SCRATCH is not set; run this as a SLURM job}/pr6_family_specific
 trap 'rm -rf "$TMP"' EXIT
 THREADS="${SLURM_CPUS_PER_TASK:-4}"
 WF=truth/wall_fusion_truth
-SCAN=docs/reports/data/pr6_pfam_scan_2026-10-22
-CAND=docs/reports/data/pr6_family_candidates_2026-10-22
-BASE=docs/reports/data/kiss_baseline_2026-10-22
-REC=docs/reports/data/kiss_cluster_split_2026-10-22
+SCAN=report_data/pr6_pfam_scan_2026-10-22
+CAND=report_data/pr6_family_candidates_2026-10-22
+BASE=report_data/kiss_baseline_2026-10-22
+REC=report_data/kiss_cluster_split_2026-10-22
 NEG=truth/controls/hard-negatives-shared
 INPUTS=pipelines/sorting_hat/refresh_3_10/inputs.tsv
 FAMILY=resources/sorting_hat/family_table.tsv

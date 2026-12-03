@@ -1,4 +1,4 @@
-"""Join the converter table with the readable columns of docs/reports/data/aga1_class_scoping/proteins.tsv (stdlib).
+"""Join the converter table with the readable columns of report_data/aga1_class_scoping/proteins.tsv (stdlib).
 
 Usage: python3 -I build_record_table.py --predictions CONVERTED.tsv --out RECORD.tsv   (refuses an existing --out)
 `role_group` is `role`, except that class_positive is split by tier (class_positive_A, class_positive_B).
@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-PROTEINS = ROOT / "docs/reports/data/aga1_class_scoping/proteins.tsv"
+PROTEINS = ROOT / "report_data/aga1_class_scoping/proteins.tsv"
 KEEP = [
     "gene", "organism", "clade_coarse", "role", "pos_tier", "curated_class",
     "uniprot_gpi_feature", "uniprot_signal_feature",

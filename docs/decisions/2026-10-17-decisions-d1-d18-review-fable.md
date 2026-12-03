@@ -13,8 +13,8 @@ branch `sorting-hat-review-spec` in `/Users/jstajich/projects/adhesionPred-spec`
 `logic.py`, `status.py`, `call_status.py`, `categories.yaml`, `modules/pfam.py`, `cli.py`
 (`required_columns`, `load_modules`), `modules/cli.py` (pfam command, `_family_digest`),
 `calibration/{cli,measure,phasec}.py`, `outputs.py:270-300`; `resources/sorting_hat/family_table.tsv`;
-`docs/reports/2026-10-09-family-tests.md` + `docs/reports/data/sorting_hat/family_tests/family_tests.tsv`
-+ `explorations/family_tests/README.md`; all 20 files under `docs/reports/data/sorting_hat/call_status/`
+`docs/reports/2026-10-09-family-tests.md` + `report_data/sorting_hat/family_tests/family_tests.tsv`
++ `explorations/family_tests/README.md`; all 20 files under `report_data/sorting_hat/call_status/`
 (parsed with a throwaway python3 -I one-liner, no files written); `truth/controls/hard-negatives-shared/controls.tsv`
 (161 rows); `docs/reports/cell-wall-fusion/06-kiss2019-hypha-genes.tsv` (counted with python3 -I);
 `.github/workflows/build_and_test.yml:46-68`; `docs/design/CLASSES.md`; `docs/design/paper/03-status-and-validation-rules.md`;
@@ -361,7 +361,7 @@ the case to the mutation list of Task 3.2.
 (`...design.md:270`) says the same. Minor, but it is the kind of drift that gets implemented from the
 plan rather than from the decision.
 
-I verified D17's factual premise: **all 20 files under `docs/reports/data/sorting_hat/call_status/`
+I verified D17's factual premise: **all 20 files under `report_data/sorting_hat/call_status/`
 carry a `measure` on every entry**, and every entry's status is `smoke`. So D17 breaks no committed
 file. `measure.py:79-81` currently allows a measure-less entry at `smoke` — D17 tightens it; that is a
 one-line change in `_check_entries` plus the loader.

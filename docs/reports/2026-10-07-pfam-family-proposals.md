@@ -1,6 +1,6 @@
 # Pfam families: proposals for sign-off (decision C4)
 
-*2026-10-07. Proposals only. Nothing is set to `active`, and `resources/sorting_hat/family_table.tsv` is not changed. The owner decides each family. Per-hit data: `docs/reports/data/sorting_hat/specificity/pfam_proposals.tsv` (159 family-protein hits in 8 proteomes, including *C. neoformans* H99 with SignalP and *C. albicans* SC5314; script `pipelines/sorting_hat_run/pfam_proposals.py`; the rules are at the top of the script). Research use only. A Pfam hit is domain evidence. It does not show adhesion.*
+*2026-10-07. Proposals only. Nothing is set to `active`, and `resources/sorting_hat/family_table.tsv` is not changed. The owner decides each family. Per-hit data: `report_data/sorting_hat/specificity/pfam_proposals.tsv` (159 family-protein hits in 8 proteomes, including *C. neoformans* H99 with SignalP and *C. albicans* SC5314; script `pipelines/sorting_hat_run/pfam_proposals.py`; the rules are at the top of the script). Research use only. A Pfam hit is domain evidence. It does not show adhesion.*
 
 ## What "active" means (owner decision 4)
 

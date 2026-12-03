@@ -18,7 +18,7 @@ Tests: `tests/wall_fusion_truth/test_baseline_recall.py` (hand-counted fixture),
 ## Run order (all commands are NOT run; each HPCC step needs a go-ahead)
 
 1. **Clone** at the merge commit that holds these scripts. The clone of the cluster job (`adhesionPred-kiss53`) is at an older commit; use a new clone or `git fetch` and check out the new commit there. `CODE_COMMIT` is that commit.
-2. **Input.** `kiss_sequences.faa` and its `.sha256` are already staged at `/bigdata/stajichlab/jstajich/projects/adhesionPred/_workdir/kiss_cluster_split/in/`. Everything else the job reads is committed in the clone: the run record `docs/reports/data/kiss_cluster_split_2026-10-22/{members_split,clusters_split}.tsv`, the control set (both files) and `family_rep_sequences.faa`, the two model lists. **No new staging is needed.**
+2. **Input.** `kiss_sequences.faa` and its `.sha256` are already staged at `/bigdata/stajichlab/jstajich/projects/adhesionPred/_workdir/kiss_cluster_split/in/`. Everything else the job reads is committed in the clone: the run record `report_data/kiss_cluster_split_2026-10-22/{members_split,clusters_split}.tsv`, the control set (both files) and `family_rep_sequences.faa`, the two model lists. **No new staging is needed.**
 3. **Job** (after the go-ahead):
    ```
    B=/bigdata/stajichlab/jstajich/projects
@@ -61,4 +61,4 @@ Tests: `tests/wall_fusion_truth/test_baseline_recall.py` (hand-counted fixture),
 
 ## Run record and result (2026-10-22)
 
-Job 30233470 ran this script at `9472e32` (COMPLETED, 13 s). The small output tables and the provenance are committed in `docs/reports/data/kiss_baseline_2026-10-22/` (README there); the two raw domain tables stay on HPCC. The result note is `docs/reports/2026-10-22-kiss-baseline-recall.md`. It changes no tier, status or `narrow_ok`.
+Job 30233470 ran this script at `9472e32` (COMPLETED, 13 s). The small output tables and the provenance are committed in `report_data/kiss_baseline_2026-10-22/` (README there); the two raw domain tables stay on HPCC. The result note is `docs/reports/2026-10-22-kiss-baseline-recall.md`. It changes no tier, status or `narrow_ok`.

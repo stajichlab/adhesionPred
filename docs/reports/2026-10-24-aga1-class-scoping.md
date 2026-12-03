@@ -1,6 +1,6 @@
 # Scoping a model of the AGA1 class: Ser/Thr-rich, repeat-bearing, GPI-anchored adhesin-like proteins
 
-*2026-10-24. Author: Claude Code (claude-sonnet-5-5). For the project owner. Local study only: no HPCC or SLURM step, no GPU, no change to any call, tier, panel, `narrow_ok` or freeze. Every number was recomputed from committed tables (tables, scripts and exact commands in `docs/reports/data/aga1_class_scoping/`, with its README). The one outside source is read-only UniProt REST, used only to fetch sequences, lineages and feature lines of accessions already named in committed tables (cache outside the repo, no sequence committed). Treat all numbers as descriptive: n is small.*
+*2026-10-24. Author: Claude Code (claude-sonnet-5-5). For the project owner. Local study only: no HPCC or SLURM step, no GPU, no change to any call, tier, panel, `narrow_ok` or freeze. Every number was recomputed from committed tables (tables, scripts and exact commands in `report_data/aga1_class_scoping/`, with its README). The one outside source is read-only UniProt REST, used only to fetch sequences, lineages and feature lines of accessions already named in committed tables (cache outside the repo, no sequence committed). Treat all numbers as descriptive: n is small.*
 
 ## Words used (one line each, at first use)
 

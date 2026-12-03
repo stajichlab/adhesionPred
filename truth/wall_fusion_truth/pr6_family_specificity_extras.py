@@ -48,7 +48,7 @@ def _load_base():
 fs = _load_base()
 ROOT = fs.ROOT
 EXTRAS_LIST = Path(__file__).resolve().with_name("pr6_family_specificity_extras_list.tsv")
-PANTHER_SUMMARY = ROOT / "docs/reports/data/panther_family_scoping/family_summary.tsv"
+PANTHER_SUMMARY = ROOT / "report_data/panther_family_scoping/family_summary.tsv"
 LIST_COLUMNS = (
     "order",
     "pfam_acc",

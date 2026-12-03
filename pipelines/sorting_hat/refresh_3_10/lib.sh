@@ -12,7 +12,7 @@ INPUTS="$R/inputs.tsv"
 CONFIG="$PROJ_ROOT/src/cellsurface_sorting_hat/categories.yaml"
 FAMILY_TABLE="$PROJ_ROOT/resources/sorting_hat/family_table.tsv"
 TRUTH_DIR="$PROJ_ROOT/truth/calibration_truth/repeat_call_truth"
-CALL_STATUS_DIR="$PROJ_ROOT/docs/reports/data/sorting_hat/call_status"
+CALL_STATUS_DIR="$PROJ_ROOT/report_data/sorting_hat/call_status"
 # The runs are tied to these values. Override only on purpose (and say so in the report).
 CODE_COMMIT="${CODE_COMMIT:-51252bbdd11ec2fe5d81e2e6ec205b7b034f0752}"
 FAMILY_SHA256="${FAMILY_SHA256:-f15c6f72dc79a79a2f4a128db311551353260efb80f8d63bd843e56cb75031af}"

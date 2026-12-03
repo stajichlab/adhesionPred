@@ -6,8 +6,8 @@ tier and NO SEQUENCE. Spec: docs/decisions/2026-10-23-pr6-hyd1-like-design.md. O
 docs/reports/2026-10-22-pr6-drift-check.md section 4b (the rule is QUERY coverage >= 0.5; hyd1_like stays a target).
 
 Inputs
-  --drift-hits      docs/reports/data/pr6_drift_check_2026-10-22/drift_hits.tsv (one line per jackhmmer outside hit: class, query_cover, clade_fine)
-  --hits-manifest   docs/reports/data/pr6_drift_check_2026-10-22/hits_manifest.tsv (taxid, evalue, score, in_phmmer of the same hits)
+  --drift-hits      report_data/pr6_drift_check_2026-10-22/drift_hits.tsv (one line per jackhmmer outside hit: class, query_cover, clade_fine)
+  --hits-manifest   report_data/pr6_drift_check_2026-10-22/hits_manifest.tsv (taxid, evalue, score, in_phmmer of the same hits)
 
 Members = the query itself + every drift hit of A0ACE4KFX7 with class `supported_homolog` AND query_cover >= 0.5 AND a named fine clade.
 A supported hit with no fine clade (the `(no clade)` bucket) is listed in excluded.tsv: it is NOT a clade, is no held-out unit and does not count

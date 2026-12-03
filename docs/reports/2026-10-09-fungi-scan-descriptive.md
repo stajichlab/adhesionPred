@@ -6,7 +6,7 @@
 
 - 56 proteomes from `/bigdata/stajichlab/shared/projects/Fungi_5k`, chosen by `explorations/fungi_scan/select_proteomes.py` (`selection.tsv`): 24 Onygenales, 16 Eurotiales, plus Serinales (4), Saccharomycetales (2), Tremellales (2), Agaricales (2) and one proteome each of Ustilaginales, Malasseziales, Sordariales, Hypocreales, Magnaporthales and Mucorales.
 - Modules: SignalP 6, TMHMM, four Pfam modules (`hmmsearch --cut_ga`), repeat02, repeat14, IUIS allergen BLAST. Core command with the default gate `step1_rule@R0`. All 15 SLURM jobs ended `COMPLETED` (pfam 1 h 24 min, TMHMM 0.9 to 1.5 h, repeats 0.6 to 0.7 h, SignalP 0.4 h, allergen 0.7 h).
-- Summary tables: `docs/reports/data/sorting_hat/fungi_scan/` (`proteome_summary.tsv`, `family_summary.tsv`, `attachment_basis.tsv`, `attachment_candidates.tsv`, 1,053 candidate proteins).
+- Summary tables: `report_data/sorting_hat/fungi_scan/` (`proteome_summary.tsv`, `family_summary.tsv`, `attachment_basis.tsv`, `attachment_candidates.tsv`, 1,053 candidate proteins).
 - All status values in these runs are those of the shipped config. Calls with status `unvalidated` or `smoke` stay that way here. No new status was measured.
 
 ## Counts per proteome (min, median, max over proteomes)
@@ -54,5 +54,5 @@ Active families with no hit in any of the 56 proteomes do not appear in this tab
 
 ```
 bash explorations/fungi_scan/run/scan_converters.sh        # needs PROJ_ROOT, RUN_LIST, the csh venv
-/usr/bin/python3.12 explorations/fungi_scan/summarize_scan.py --dir explorations/fungi_scan --out docs/reports/data/sorting_hat/fungi_scan
+/usr/bin/python3.12 explorations/fungi_scan/summarize_scan.py --dir explorations/fungi_scan --out report_data/sorting_hat/fungi_scan
 ```

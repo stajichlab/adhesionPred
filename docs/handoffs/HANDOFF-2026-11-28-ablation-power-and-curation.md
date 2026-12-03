@@ -36,7 +36,7 @@ Untracked and unrelated to this work, left alone: `m`, `to_import/kiss2019_jgi/`
 
 Job 32519688, `exfab`/gpu12, 16 cores, 1:15:15, commit `5bbd85a`, 1000 replicates and 1000
 permutations, both declared training pools. Report:
-`docs/reports/data/ablation_calibration_2026-11-27/`.
+`report_data/ablation_calibration_2026-11-27/`.
 
 A domain call needs **66% sensitivity** on positives (at 5% FPR on hard negatives) before the
 benchmark detects it at 80% power — and that is the *optimistic* training pool. No candidate

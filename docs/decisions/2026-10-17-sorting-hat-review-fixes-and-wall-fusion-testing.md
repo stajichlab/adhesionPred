@@ -95,7 +95,7 @@ Tests:
 3. 25 positives, 25 negatives, 22 and 22 clusters, narrow intervals: all-`curated` gives `estimated`; adding a PM-TM `assumed` stratum does not change the result and is reported in its own row; a missing field gives `smoke`.
 4. Leakage `partial` with `estimated` raises; with `smoke` it loads.
 5. A measure-less entry with `smoke` raises; with `unvalidated` it loads.
-6. Each of the 20 committed files under `docs/reports/data/sorting_hat/call_status/` still loads (all carry a measure; all are `smoke`).
+6. Each of the 20 committed files under `report_data/sorting_hat/call_status/` still loads (all carry a measure; all are `smoke`).
 7. Strict cluster rule (D3, S3): a measure without `n_clusters_pos` or `n_clusters_neg` cannot be `estimated`. The 20 committed files still load.
 8. The call-file loader gives the same result as before for the existing fixtures.
 
@@ -131,7 +131,7 @@ Files: `src/cellsurface_sorting_hat/family_tier.py` (new, PROPOSAL name), `statu
 
 Steps:
 1. The module imports `status_from_measure`; it does not copy thresholds. Mapping: no row, no positive or no negative gives `untested`; `descriptive_shared_sets` is capped at `smoke`; `estimated` needs `per_family_reviewed` and `status_from_measure == estimated`; a missing `n_clusters_pos` or `n_clusters_neg` does not meet the floor (fix at `status.py:128-130`); positives mostly `unknown` or `in_reference` cap at `smoke` (D19). A command (`python -m cellsurface_sorting_hat.family_tier --check|--write`) compares to or rewrites the table column.
-2. Convert `docs/reports/data/sorting_hat/family_tests/family_tests.tsv` into `family_measure.tsv` with `measure_basis=descriptive_shared_sets`, the E1 hit count in a `coverage` column (never `sensitivity`), the sources and date, the Pfam and HMMER versions. Hyr1 has no E1 hit: its row is absent or has zero positives, so it stays `untested`.
+2. Convert `report_data/sorting_hat/family_tests/family_tests.tsv` into `family_measure.tsv` with `measure_basis=descriptive_shared_sets`, the E1 hit count in a `coverage` column (never `sensitivity`), the sources and date, the Pfam and HMMER versions. Hyr1 has no E1 hit: its row is absent or has zero positives, so it stays `untested`.
 3. Write one sentence in the table header, here and in Task 3.8: the family tier describes the family model's own evidence; the call status describes the call's measurement; neither implies the other.
 4. Run `--write` and commit the table together with Task 3.4.
 
@@ -215,7 +215,7 @@ Steps: regenerate once after Tasks 3.1 to 3.8 are in. The commit contains no oth
 
 ### Task 3.10: HPCC re-runs, acceptance gate (D21, D22; FD-A11, FD-B3)
 
-Files: `pipelines/sorting_hat/` job scripts (new or existing), `docs/reports/data/sorting_hat/call_status/*` (new files; old files stay as history), `docs/design/CLASSES.md` (interim sentence), `docs/reports/2026-10-07-classifier-runs-and-scale.md` (dated note).
+Files: `pipelines/sorting_hat/` job scripts (new or existing), `report_data/sorting_hat/call_status/*` (new files; old files stay as history), `docs/design/CLASSES.md` (interim sentence), `docs/reports/2026-10-07-classifier-runs-and-scale.md` (dated note).
 Steps:
 1. Write the job scripts: `calibrate phasec` for R0 (so it carries `leakage_exception`, the reworded note and the per-stratum basis); `calibrate truth --call-status` for `tandem_repeat_protein` in S288C and in C. albicans (as in M2d and M5b2); rebuild of the four Pfam modules; a re-run of the classifier runs for the before/after counts (D12). Use `${SCRATCH:?}`, no `/tmp`, sized per job.
 2. **Show the scripts to the owner. Submit nothing to SLURM without the owner's explicit go-ahead, each time. No heavy work on the login node.**

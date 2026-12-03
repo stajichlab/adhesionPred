@@ -39,8 +39,8 @@ TMP="${SCRATCH:?SCRATCH is not set; run this as a SLURM job}/pr6_ecm33_eval_extr
 trap 'rm -rf "$TMP"' EXIT
 THREADS="${SLURM_CPUS_PER_TASK:-4}"
 WF=truth/wall_fusion_truth
-CAND=docs/reports/data/ecm33_independent_set_candidates
-BLD=docs/reports/data/pr6_ecm33_build_2026-10-23
+CAND=report_data/ecm33_independent_set_candidates
+BLD=report_data/pr6_ecm33_build_2026-10-23
 FREEZE="$PROJ_ROOT/$WF/pr6_ecm33_eval_freeze.json"
 PY=/usr/bin/python3.12
 

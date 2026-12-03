@@ -12,7 +12,7 @@ and `truth/benchmark/adhesion_v1/README.md` (what the benchmark is and what it c
 |---|---|---|---|
 | `surface_glyco` ESM-2 + LR | ROC-AUC 0.999 leave-family-out; ~12% adhesin precision on S288C | 0.995 | `docs/design/model-review/2026-09-27-review-and-framework-plan.md` §4.1, §4.3 |
 | Stage-2 ESM C 300M + LR | PR-AUC 0.939 leave-genome-out; **ROC-AUC 0.598 leave-clade-out** | 0.907 | same, §4.4–4.5 |
-| AGA1 feature classifier | AUC 0.97 cluster-grouped CV | 0.973 (composition alone) | `docs/reports/data/aga1_feature_classifier_2026-10-25/ablation.tsv` |
+| AGA1 feature classifier | AUC 0.97 cluster-grouped CV | 0.973 (composition alone) | `report_data/aga1_feature_classifier_2026-10-25/ablation.tsv` |
 
 So the models learned "long, Ser/Thr-rich, repetitive glycoprotein", not adhesion. Two consequences
 shape all current work:
