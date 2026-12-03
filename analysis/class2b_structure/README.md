@@ -1,6 +1,6 @@
 # class2b_structure — is "class 2b" one structural class?
 
-`docs/TOOL-ARCHITECTURE.md` defines **class 2b** as "small receptor-binding invasins"
+`docs/design/TOOL-ARCHITECTURE.md` defines **class 2b** as "small receptor-binding invasins"
 (CalA, Ag2/PRA, PRA3) and says they are "not achievable from sequence; needs structure".
 
 This directory tests the assumption behind that row. A class is only useful as a modelling
@@ -46,7 +46,7 @@ database are bulky and regenerable). Nothing here writes to `analysis/cocci_repe
 - **Foldseek is not installed on this HPCC.** `run.sh` prints the one-line install for the
   static binary into `_workdir/bin/`. No root needed.
 - **The AVX2 build dies with "Illegal instruction" on the older nodes** — `c01` has no AVX2.
-  This is the same trap `docs/HANDOFF-HPCC.md` records for MMseqs2. `run.sh` sends the
+  This is the same trap `docs/handoffs/HANDOFF-HPCC.md` records for MMseqs2. `run.sh` sends the
   Foldseek steps to `epyc` via `sbatch`.
 - **No structure prediction was needed.** Every candidate already has an AlphaFold DB model,
   so no GPU job was run. If the set is extended to Fungi_5k proteins with no UniProt

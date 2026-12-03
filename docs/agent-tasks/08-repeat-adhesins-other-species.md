@@ -68,7 +68,7 @@ from another species.
    binding for **that protein**: deletion, heterologous expression, antibody blocking, purified
    protein binding. Mark `evidence_level`: `E1` direct experimental, `E2` weaker or family-level.
    Same definitions as `data/curated/adhesins/README.md`.
-3. **Label the mechanism** with the class codes of `docs/TOOL-ARCHITECTURE.md` section 2 (`2a`,
+3. **Label the mechanism** with the class codes of `docs/design/TOOL-ARCHITECTURE.md` section 2 (`2a`,
    `2b-i`, `2b-ii`, `2b-iii`, `2c`, `2d`, `other`, `unknown`), `label_confidence`, and
    `evidence_basis` (`stated_in_paper`, `family_inference`, `background_knowledge`). The quote must
    support the label. For `2a`, the paper must state tandem repeats, repeat units or a repeat-rich
@@ -89,7 +89,7 @@ from another species.
 
 ## Where to start in the repository
 
-- `docs/model-review/2026-09-27-review-and-framework-plan.md` section 7.1 (positive families and
+- `docs/design/model-review/2026-09-27-review-and-framework-plan.md` section 7.1 (positive families and
   anchor references) and 7.3 (Onygenales and Eurotiales).
 - `analysis/curation/BASIDIOMYCETE_NOTES.md` (Basidiomycete adhesion notes; Cfl1 has adhesion evidence
   but the paralog Cpl1 is a secreted effector, so family membership does not imply adhesion).

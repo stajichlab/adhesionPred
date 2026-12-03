@@ -220,7 +220,7 @@ than the called ones.
 families" are not one class:
 
 - **tandem arrays that span the protein** — SOWgp, FLO11, ALS1. Repeat coverage near 1.0 is the
-  defining property of class 2a in `docs/TOOL-ARCHITECTURE.md`. These are what the detector is
+  defining property of class 2a in `docs/design/TOOL-ARCHITECTURE.md`. These are what the detector is
   built for, and the gained set has median coverage 0.49.
 - **structural repeat domains inside a large globular protein** — WD40 propellers, ankyrin
   stacks, TPR solenoids. The repeat occupies a minority of a long sequence, and the protein is

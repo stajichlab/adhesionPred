@@ -9,17 +9,17 @@ Errata applied 2026-10-17 from reports 05 to 07; items still unverified are mark
 **Two states of the repo.** `main` and several unmerged remote branches differ. I read both. Every citation says which one.
 
 - `main` (checked out): the family table, `categories.yaml`, the hydrophobin and surface-attachment work (PR #77).
-- Unmerged remote branches (read with `git show`, not checked out): `origin/lectin-reviews-and-full-run` (2026-10-17) and `origin/allergen-predictor-wip` (2026-10-16, adds the secretome discovery reports). Cited as `origin/<branch>:path`. These hold `docs/CLASSES.md`, the M2 spec of the v1 class list, the lectin class spec, the lectin report script and the secretome discovery reports. **None of these exist on `main`.** `docs/CLASSES.md` is absent from the working tree (checked with `find`) [corrected 2026-10-17, verified in the worktree on main c7eadf0: `docs/CLASSES.md` exists on main (first added by commit 23c923b) and `analysis/lectin_class_report/` is a tree on main; the statements that these files are absent and "not on main" describe the state when this report was written. The citations to `origin/lectin-reviews-and-full-run:` paths were not re-checked against main].
+- Unmerged remote branches (read with `git show`, not checked out): `origin/lectin-reviews-and-full-run` (2026-10-17) and `origin/allergen-predictor-wip` (2026-10-16, adds the secretome discovery reports). Cited as `origin/<branch>:path`. These hold `docs/design/CLASSES.md`, the M2 spec of the v1 class list, the lectin class spec, the lectin report script and the secretome discovery reports. **None of these exist on `main`.** `docs/design/CLASSES.md` is absent from the working tree (checked with `find`) [corrected 2026-10-17, verified in the worktree on main c7eadf0: `docs/design/CLASSES.md` exists on main (first added by commit 23c923b) and `analysis/lectin_class_report/` is a tree on main; the statements that these files are absent and "not on main" describe the state when this report was written. The citations to `origin/lectin-reviews-and-full-run:` paths were not re-checked against main].
 
 **Verification level of Pfam IDs.** I did not run `hmmfetch` or open InterPro [corrected 2026-10-17, see 05: all 53 Pfam IDs in reports 01 to 04 and the family table were later fetched from InterPro and resolve; names match, except that which proteins sit in GH76, GH17, GH16 and GH5 is only partly settled, see 05 Summary item 3 and 07]. "In repo" means the ID and name appear in text I read. The 2026-10-04 report says it checked each accession against a local `Pfam-A.hmm` of 30,134 models, and that it did not check that a family covers every gene named in the papers (`docs/reports/2026-10-04-cell-wall-gene-classes-vs-tools.md:20-23`). I did not repeat that check. An ID seen only as an annotation on a data row is marked as such. Anything else is marked "unverified: check InterPro/Pfam before use".
 
-**Discrepancy to resolve before any use.** The task brief names `PF03142` as Chitin_synth_1 and `PF01644` as Chitin_synth_2. The repo says the reverse: `PF01644` Chitin_synth_1, `PF03142` Chitin_synth_2, `PF08407` Chitin_synth_1N (`docs/reports/2026-10-04-cell-wall-gene-classes-vs-tools.md:56`). The orchestrator spec lists the two IDs without names (`docs/superpowers/specs/2026-10-04-orchestrator-design.md:305`). Check both against Pfam [corrected 2026-10-17, see 05 "Chitin synthase question": the repo is right (PF01644 = Chitin_synth_1, PF03142 = Chitin_synth_2); the brief swapped the two names].
+**Discrepancy to resolve before any use.** The task brief names `PF03142` as Chitin_synth_1 and `PF01644` as Chitin_synth_2. The repo says the reverse: `PF01644` Chitin_synth_1, `PF03142` Chitin_synth_2, `PF08407` Chitin_synth_1N (`docs/reports/2026-10-04-cell-wall-gene-classes-vs-tools.md:56`). The orchestrator spec lists the two IDs without names (`docs/decisions/2026-10-04-orchestrator-design.md:305`). Check both against Pfam [corrected 2026-10-17, see 05 "Chitin synthase question": the repo is right (PF01644 = Chitin_synth_1, PF03142 = Chitin_synth_2); the brief swapped the two names].
 
 ## 1. What the repo already covers
 
 ### 1.1 Sorting-hat family table and calls (these produce calls on a proteome)
 
-The family table is `data/sorting_hat/family_table.tsv` (24 rows plus header). A row is read only if `active=yes` (`src/cellsurface_sorting_hat/modules/pfam.py:135`). `active` means the family is enabled by the owner (Update 2026-10-17: it does not promise a passed specificity test; the row's `specificity_note` says whether one was run; the original claim was: passed a specificity test and an owner sign-off) (`docs/reports/2026-10-07-pfam-family-proposals.md:7`; `docs/superpowers/specs/2026-10-04-orchestrator-design.md:259-260`). Four module names exist: `pfam_adhesion`, `pfam_allergen`, `pfam_hydrophobin`, `pfam_hsba` (`modules/pfam.py:22`).
+The family table is `data/sorting_hat/family_table.tsv` (24 rows plus header). A row is read only if `active=yes` (`src/cellsurface_sorting_hat/modules/pfam.py:135`). `active` means the family is enabled by the owner (Update 2026-10-17: it does not promise a passed specificity test; the row's `specificity_note` says whether one was run; the original claim was: passed a specificity test and an owner sign-off) (`docs/reports/2026-10-07-pfam-family-proposals.md:7`; `docs/decisions/2026-10-04-orchestrator-design.md:259-260`). Four module names exist: `pfam_adhesion`, `pfam_allergen`, `pfam_hydrophobin`, `pfam_hsba` (`modules/pfam.py:22`).
 
 Status column: state on `main` / state on `origin/lectin-reviews-and-full-run` (that branch turns on 8 more rows; read from `git show origin/lectin-reviews-and-full-run:data/sorting_hat/family_table.tsv`).
 
@@ -41,11 +41,11 @@ The wall families in the table are adhesion and structural wall protein families
 
 Rules that matter for remodeling enzymes:
 
-- "GPI-anchored and secreted enzymes, and non-adhesive structural wall proteins, get no finer label in version 1. There is no `cell_wall_protein` call." (`docs/superpowers/specs/2026-10-04-orchestrator-design.md:229-230`, known limit 3.)
+- "GPI-anchored and secreted enzymes, and non-adhesive structural wall proteins, get no finer label in version 1. There is no `cell_wall_protein` call." (`docs/decisions/2026-10-04-orchestrator-design.md:229-230`, known limit 3.)
 - "Cell wall integrity signaling, septation, polarized growth, polysaccharide chemistry, non-protein adhesins, moonlighting proteins and biofilm are not categories." (same file, `:246-247`.)
 - Enzyme classes are deferred: D2 (`:449`), D5 (`:452`), and the sketch `wall_remodeling_enzyme`, `wall_degradation_enzyme`, `wall_synthesis_enzyme` (`:297-308`; rows at `:303-305`). The sketch names PF03198 and PF00704 for remodeling, and PF01644, PF03142, PF02364 plus GPI biosynthesis for synthesis. Synthesis needs a validated TM module.
 - Large families (GH18, GH5, Asp, Cu-oxidase) need a second condition such as a signal peptide before a row can be active (`:261-262`).
-- The roadmap lists "Enzyme classes (spec §3.7)" as owner-later work (`docs/ROADMAP-2026-10-08-DRAFT.md:273`, row 47; also `:79`).
+- The roadmap lists "Enzyme classes (spec §3.7)" as owner-later work (`docs/archive/ROADMAP-2026-10-08-DRAFT.md:273`, row 47; also `:79`).
 
 ### 1.2 Wall and fusion-related classes that are mapped but not implemented
 
@@ -67,17 +67,17 @@ The same report states the design finding: GPI remodeling enzymes and hydrolases
 
 ### 1.3 Other analyses that touch wall families
 
-- **CBM18 / Chitin_bind_1 PF00187** in chytrids: `analysis/chytrid_batrach/NOTES.md:22` (CAZy overview has no CBM18) with the call table at `:25-30`; census row at `docs/model-review/2026-09-27-review-and-framework-plan.md:237`.
+- **CBM18 / Chitin_bind_1 PF00187** in chytrids: `analysis/chytrid_batrach/NOTES.md:22` (CAZy overview has no CBM18) with the call table at `:25-30`; census row at `docs/design/model-review/2026-09-27-review-and-framework-plan.md:237`.
 - **GH18 chitinase CTS1 as a structural control** for the CFEM fold work: `analysis/class2b_structure/candidates.tsv:11` (also `analysis/class2b_pra3_fulllength/candidates_fulllength.tsv:11`), PF00704, class `enzyme_control`; self hit at `docs/reports/2026-09-29-class2b-structure.md:178`.
 - **Pfam annotations on protein rows** (labels on proteins, not families in any call): PF01522 (chitin deacetylase) at `data/curated/surface/surface.tsv:362,959`; PF01476 (LysM) at `surface.tsv:151,481`; PF00332 (on BGL2 rows, name not verified) at `surface.tsv:930,3051`; PF03663 (on mannan endo-1,6-alpha-mannosidase rows, name not verified) at `surface.tsv:172`; PF03198 with PF07983 on GEL rows at `data/curated/antigens/coccidioides_candidates.tsv:57`.
 - **Secretome discovery pass** (branch only): wall families in the enriched sets are Tos1 PF10287 and PF10290, Ecm33 PF12454, Bys1; for Aspergillaceae by copy number SUN PF03856, Kre9/KNH PF10342, X8 PF07983, LysM PF01476, Ecm33 PF12454 (`origin/allergen-predictor-wip:docs/reports/2026-10-10-secretome-discovery-pass.md:41` and `:62`). Accessions and names are as quoted in that report. They are clade associations and not tool classes.
-- **Lectin-like families, report only** (branch only): LysM PF01476, CBM_14 PF01607 (Avr4) and Chitin_bind_1 PF00187 are reported-only models (`origin/lectin-reviews-and-full-run:analysis/lectin_class_report/lectin_report.py:69-84`, `MODELS`). The lectin spec records them as H1b, binding the fungus's own chitin to shield it from host or plant chitinases (`origin/lectin-reviews-and-full-run:docs/superpowers/specs/2026-10-10-lectin-class-design.md`, section 3.1 table). This is the nearest existing coverage of wall chitin binding.
+- **Lectin-like families, report only** (branch only): LysM PF01476, CBM_14 PF01607 (Avr4) and Chitin_bind_1 PF00187 are reported-only models (`origin/lectin-reviews-and-full-run:analysis/lectin_class_report/lectin_report.py:69-84`, `MODELS`). The lectin spec records them as H1b, binding the fungus's own chitin to shield it from host or plant chitinases (`origin/lectin-reviews-and-full-run:docs/decisions/2026-10-10-lectin-class-design.md`, section 3.1 table). This is the nearest existing coverage of wall chitin binding.
 
 ### 1.4 Cell fusion
 
 **Nothing in the repo targets cell fusion.** I searched for Fus1, Prm1, Fig1, Fus2, Kar5, Hap2/Gcs1, "cell fusion" and "mating" across `docs`, `src`, `analysis/curation`, `data/curated/adhesins`, `data/sorting_hat` and `TODO.md`. The only hits are mating adhesins:
 
-- AGA1 and SAG1 are E1 adhesin rows (`data/curated/adhesins/adhesins.tsv:38,45`). AGA1, AGA2, SAG1 and FIG2 are among the 9 "known adhesins" of the S288C check (`docs/model-review/2026-09-27-review-and-framework-plan.md:152`).
+- AGA1 and SAG1 are E1 adhesin rows (`data/curated/adhesins/adhesins.tsv:38,45`). AGA1, AGA2, SAG1 and FIG2 are among the 9 "known adhesins" of the S288C check (`docs/design/model-review/2026-09-27-review-and-framework-plan.md:152`).
 - SAG1 hits Candida_ALS_N PF11766 (`docs/reports/2026-10-07-pfam-family-proposals.md:41`). [corrected 2026-10-17, see 07 rows 4, 5, 8: confirmed, score 244.9; PF05792 (Candida_ALS) does not hit SAG1 (none at GA, none at E 10)]
 - A CGD gene headline says a Candida protein is "repressed during the mating process" (`docs/reports/data/sorting_hat/specificity/Calb_SC5314/cgd_gene_names.json:12`). It is a gene annotation and not a class.
 
@@ -87,28 +87,28 @@ Fusion membrane proteins (Fus1, Prm1, Fig1, Hap2) appear in no table.
 
 | Finding (quoted or tightly paraphrased) | Where |
 |---|---|
-| "On S. cerevisiae S288C the shipped 8M model makes 77 calls ... precision is ≈12%: the other calls are GPI cell-wall mannoproteins (SED1, TIR4, DAN1/4, CCW12...), mucin-like sensors (MSB2, HKR1, WSC2–4) and dubious ORFs. It also calls 12/20 curated hard negatives." | `docs/model-review/2026-09-27-review-and-framework-plan.md:22-23` |
-| "The top CAZy family among the calls is AA1 multicopper oxidases/laccases (12.5k calls), which are not adhesins." | `docs/model-review/2026-09-27-review-and-framework-plan.md:20` |
-| False-positive list includes CRH1, UTR2, SUN4, SCW11, KRE1/9, NCW2, CTS1; sensors MSB2, HKR1, WSC2/3/4, MID2, SLG1, MTL1. | `docs/model-review/2026-09-27-review-and-framework-plan.md:163-164` |
-| "Every fungal GPI cell-wall protein, mucin-like sensor (Msb2, Hkr1), secreted glycosidase with an S/T-rich linker, and heavily O-glycosylated extracellular enzyme lands on the positive side." | `docs/model-review/2026-09-27-review-and-framework-plan.md:371-374` |
-| Hard negatives to curate: Gas1, Crh1, Cwp1/2, Ccw12, Ccw22, Sed1, Tir1/3/4, Dan1, Ecm33, Yps1, Ncw2, the Pir family; glucanases (Exg1), chitinases, laccases. | `docs/model-review/2026-09-27-review-and-framework-plan.md:440-443` |
+| "On S. cerevisiae S288C the shipped 8M model makes 77 calls ... precision is ≈12%: the other calls are GPI cell-wall mannoproteins (SED1, TIR4, DAN1/4, CCW12...), mucin-like sensors (MSB2, HKR1, WSC2–4) and dubious ORFs. It also calls 12/20 curated hard negatives." | `docs/design/model-review/2026-09-27-review-and-framework-plan.md:22-23` |
+| "The top CAZy family among the calls is AA1 multicopper oxidases/laccases (12.5k calls), which are not adhesins." | `docs/design/model-review/2026-09-27-review-and-framework-plan.md:20` |
+| False-positive list includes CRH1, UTR2, SUN4, SCW11, KRE1/9, NCW2, CTS1; sensors MSB2, HKR1, WSC2/3/4, MID2, SLG1, MTL1. | `docs/design/model-review/2026-09-27-review-and-framework-plan.md:163-164` |
+| "Every fungal GPI cell-wall protein, mucin-like sensor (Msb2, Hkr1), secreted glycosidase with an S/T-rich linker, and heavily O-glycosylated extracellular enzyme lands on the positive side." | `docs/design/model-review/2026-09-27-review-and-framework-plan.md:371-374` |
+| Hard negatives to curate: Gas1, Crh1, Cwp1/2, Ccw12, Ccw22, Sed1, Tir1/3/4, Dan1, Ecm33, Yps1, Ncw2, the Pir family; glucanases (Exg1), chitinases, laccases. | `docs/design/model-review/2026-09-27-review-and-framework-plan.md:440-443` |
 | Sorting hat on S288C: "R0 removes the intracellular proteins and keeps nearly every secreted wall protein ... Hard negatives: 27 of 28 called in S288C. R0 is a filter for surface candidates. It does not separate adhesins from other wall proteins." | `docs/reports/2026-10-07-classifier-runs-and-scale.md:56` |
 | "The mechanism calls do not separate them either": the repeat call fires for 5 of 27 S288C hard negatives (PIR1, HSP150, TIR1, TIR4, FIT1) and for 0 of 3 strong-evidence adhesins. | `docs/reports/2026-10-07-classifier-runs-and-scale.md:57` |
-| Gel1 (beta-1,3-glucanosyltransferase, Coccidioides) scored 0.000: "missed (an enzyme — arguably correct)". | `docs/model-review/STATUS.md:193` |
-| In the named panel, MSB2, HKR1 and SAP9 are labelled negative and most candidates call them positive; "This was not analysed." | `docs/model-review/STATUS.md:87`; `docs/paper/04-limits-and-open-questions.md:43` |
+| Gel1 (beta-1,3-glucanosyltransferase, Coccidioides) scored 0.000: "missed (an enzyme — arguably correct)". | `docs/design/model-review/STATUS.md:193` |
+| In the named panel, MSB2, HKR1 and SAP9 are labelled negative and most candidates call them positive; "This was not analysed." | `docs/design/model-review/STATUS.md:87`; `docs/design/paper/04-limits-and-open-questions.md:43` |
 | The antigen ranking top was pan-fungal wall enzymes: "Gel1 glucanosyltransferases, pepsins, subtilisins, chitinases". | `docs/reports/2026-09-27-coccidioides-antigen-findings.md:53` |
-| A CFEM hit sets `cell_wall_adhesion_candidate` (Ag2/PRA in RS); 18 of the 22 domain-route hits are CFEM; CFEM is a wall family not shown to mediate adhesion. | `origin/lectin-reviews-and-full-run:docs/superpowers/specs/2026-10-09-v1-class-list-design.md:13-14` |
+| A CFEM hit sets `cell_wall_adhesion_candidate` (Ag2/PRA in RS); 18 of the 22 domain-route hits are CFEM; CFEM is a wall family not shown to mediate adhesion. | `origin/lectin-reviews-and-full-run:docs/decisions/2026-10-09-v1-class-list-design.md:13-14` |
 
 **Curated wall housekeeping rows** (hard negatives, evidence level N1 or N2), `data/curated/adhesins/hard_negative_seeds.tsv`:
 
 - GH72 GAS1 (`:4`); GH16 CRH1 (`:5`) and UTR2 (`:29`); GH5 EXG1 (`:16`); GH18 CTS1 (`:28`); SUN4 (`:27`); KRE9 (`:30`); yapsin YPS1 (`:15`); ECM33 (`:14`).
 - Wsc and Mid2 sensors: WSC1, WSC2 (`:19,20`), MID2 (`:21`). Pir: PIR1, CIS3, HSP150 (`:22-24`). Mannoproteins CWP1, CWP2, TIR1, TIR3, TIR4, DAN1, DAN4 (`:6,7,9-13`). Laccase ABR1 (`:32`).
-- The seed list has 31 rows and "Hard negatives are almost all S. cerevisiae" (`data/curated/adhesins/README.md:36`). Issue #14 is open (`docs/superpowers/specs/2026-10-04-orchestrator-design.md:370`).
+- The seed list has 31 rows and "Hard negatives are almost all S. cerevisiae" (`data/curated/adhesins/README.md:36`). Issue #14 is open (`docs/decisions/2026-10-04-orchestrator-design.md:370`).
 - `data/curated/adhesins/adhesins.tsv` carries the same N1 rows with accessions (gel1 `:156`, EXG1 `:164`, GAS1 `:167`, KRE9 `:170`, MID2 `:171`, SLG1 `:174`, WSC2 `:177`), plus 36 rows of class `surface_other_adhesion_phenotype`: surface enzymes whose mutant affects adhesion, "likely indirect" (`data/curated/adhesins/README.md:20`), for example BGL2 `:114`, PHR1 `:125`, SUN41 `:134`, XOG1 `:136`. These are the best existing seeds for a remodeling gene set.
 - `data/curated/surface/surface.tsv` labels 1,257 proteins `non_adhesin_putative` ("proposed: annotated catalytic activity, no adhesion evidence", `data/curated/README.md:29`). They include Aspergillus chitinases, chitin deacetylases and glucanases (for example `surface.tsv:51,68,151,346,362`). The label is derived from annotation and is not reviewed.
 - Task 07 defines shared hard-negative classes `gpi_wall_enzyme`, `wall_hydrolase`, `st_linker_enzyme`, `laccase_etc`, `domain_non_member` (`docs/agent-tasks/07-hard-negatives-shared.md:24-30`). It is a plan, not a table.
 
-**Limit of this evidence.** The numbers above come from the earlier ESM classifier (`docs/model-review/`) and from R0 plus the active mechanism calls (`docs/reports/2026-10-07-classifier-runs-and-scale.md`). No measurement shows how a proposed enzyme or fusion family would behave in the sorting hat, because none is implemented [corrected 2026-10-17, see 07: 23 S288C proteins were scanned with the 24 table rows and 12 context models (hmmsearch --cut_ga) and joined to an older committed run to derive labels; the hat itself was not run, so this is a measurement on one species, not a sorting-hat result].
+**Limit of this evidence.** The numbers above come from the earlier ESM classifier (`docs/design/model-review/`) and from R0 plus the active mechanism calls (`docs/reports/2026-10-07-classifier-runs-and-scale.md`). No measurement shows how a proposed enzyme or fusion family would behave in the sorting hat, because none is implemented [corrected 2026-10-17, see 07: 23 S288C proteins were scanned with the 24 table rows and 12 context models (hmmsearch --cut_ga) and joined to an older committed run to derive labels; the hat itself was not run, so this is a measurement on one species, not a sorting-hat result].
 
 ## 3. Gaps (candidates only)
 
@@ -136,7 +136,7 @@ Fusion membrane proteins (Fus1, Prm1, Fig1, Hap2) appear in no table.
 | Scw4/Scw10, Ssg1 and other soluble wall glucanases | none | not in repo | unverified: check InterPro/Pfam before use [corrected 2026-10-17, see 07 row 23: SCW4 hits PF00332 (45.6) and PF29664 (283.2); SCW11 hits PF29664 (266.9) only; Ssg1 and Scw10 were not tested; the IDs are still not in the repo] |
 | Yapsin (Yps), Sap9/Sap10 | PF00026 | In repo, generic | needs curated examples (`2026-10-04 report:54`) |
 | Wall integrity sensors (Wsc) | PF01822 | In repo | WSC also in secreted enzymes (`2026-10-04 report:62`). Mid2, Mtl1 Pfam: unverified: check InterPro/Pfam before use |
-| Expansin-like (swollenin), cerato-platanin | none | Expansin-like named as an unverified look-alike (`docs/superpowers/specs/2026-10-08-hydrophobin-custom-hmm-design.md:147`). Cerato-platanin is out of scope by owner statement (`origin/lectin-reviews-and-full-run:docs/superpowers/specs/2026-10-09-v1-class-list-design.md:26`). | unverified: check InterPro/Pfam before use |
+| Expansin-like (swollenin), cerato-platanin | none | Expansin-like named as an unverified look-alike (`docs/decisions/2026-10-08-hydrophobin-custom-hmm-design.md:147`). Cerato-platanin is out of scope by owner statement (`origin/lectin-reviews-and-full-run:docs/decisions/2026-10-09-v1-class-list-design.md:26`). | unverified: check InterPro/Pfam before use |
 | GPI anchor biosynthesis (Gpi1, Gpi2, Gwt1, Gaa1, Gpi16, Pig-X) | PF06423, PF05024, PF04113, PF04114, PF06432 | In repo (`2026-10-04 report:60`). PF10333 appears as a Pig-X annotation (`surface.tsv:1534`) | ER membrane; no GPI module; "GPI as a class" is not in v1 (`v1-class-list-design.md:118` on the branch) |
 | Chitin and glucan binding modules LysM, CBM_14, Chitin_bind_1 | PF01476, PF01607, PF00187 | In repo (`lectin_report.py:69-84` on the branch) | reported-only in the lectin set; no remodeling context |
 | Pir/Cwp structural proteins | PF00399, PF22799 | In repo (table rows 15, 24) | inactive on main [corrected 2026-10-17, `family_table.tsv:15` PF00399 is active=no; `:24` PF22799 is active=yes on main now (commit cbfdc45)] |
@@ -161,18 +161,18 @@ No family in the repo. Every ID is unverified. I give none. [corrected 2026-10-1
 1. No enzyme module in `MODULES` (`modules/pfam.py:22`). `load_family_table` rejects any other module name (`:60-61`).
 2. No call or report line for remodeling enzymes or fusion proteins. v1 has five categories (`orchestrator spec:21-22`, D2 at `:449`).
 3. `SECOND_CONDITIONS` has only `""`, `signal_peptide`, `no_tm` (`modules/pfam.py:23`). There is no GPI condition and no GPI module.
-4. Membrane proteins (synthases, fusion proteins) fall outside the signal peptide gate (`categories.yaml:44-46`). The spec says synthases would need a TM segment and a validated TM module (`orchestrator spec:305`). The `tm` module is listed as an evidence field only (`origin/lectin-reviews-and-full-run:docs/CLASSES.md:35`).
+4. Membrane proteins (synthases, fusion proteins) fall outside the signal peptide gate (`categories.yaml:44-46`). The spec says synthases would need a TM segment and a validated TM module (`orchestrator spec:305`). The `tm` module is listed as an evidence field only (`origin/lectin-reviews-and-full-run:docs/design/CLASSES.md:35`).
 5. The shared hard-negative table (issue #14) is not built. Without it no remodeling family can pass the specificity test required for `active` (`orchestrator spec:259-262`).
 
 ## 4. Suggestion: report-only context rows for "cell wall remodeling" and "cell fusion"
 
 Description only. Nothing here is implemented.
 
-### 4.1 The precedent (found on branches, not on main) [corrected 2026-10-17, `docs/CLASSES.md` and `analysis/lectin_class_report/` are on main c7eadf0, see the note at line 12]
+### 4.1 The precedent (found on branches, not on main) [corrected 2026-10-17, `docs/design/CLASSES.md` and `analysis/lectin_class_report/` are on main c7eadf0, see the note at line 12]
 
-The owner's decision of 2026-10-10: D1 option (c), no lectin call, "All lectin-like models are reported only"; D12 option **(c-i)**, "a script outside the tool. No change to `src/`, `family_table.tsv` or `categories.yaml`" (`origin/lectin-reviews-and-full-run:docs/superpowers/specs/2026-10-10-lectin-class-design.md:5-16`). Section 3.4 of that spec explains why the in-tool option (c-ii) is worse: rows must be `active=yes` to produce output, so `active` stops meaning "passed a specificity test", and an `evidence:` edit changes `config_sha256` and makes existing call status files stale.
+The owner's decision of 2026-10-10: D1 option (c), no lectin call, "All lectin-like models are reported only"; D12 option **(c-i)**, "a script outside the tool. No change to `src/`, `family_table.tsv` or `categories.yaml`" (`origin/lectin-reviews-and-full-run:docs/decisions/2026-10-10-lectin-class-design.md:5-16`). Section 3.4 of that spec explains why the in-tool option (c-ii) is worse: rows must be `active=yes` to produce output, so `active` stops meaning "passed a specificity test", and an `evidence:` edit changes `config_sha256` and makes existing call status files stale.
 
-The M2 spec states the same staleness rule: "any edit of `categories.yaml` makes the repeat call files stale" (`origin/lectin-reviews-and-full-run:docs/superpowers/specs/2026-10-09-v1-class-list-design.md:120`; also `:59`).
+The M2 spec states the same staleness rule: "any edit of `categories.yaml` makes the repeat call files stale" (`origin/lectin-reviews-and-full-run:docs/decisions/2026-10-09-v1-class-list-design.md:120`; also `:59`).
 
 ### 4.2 Recommended pattern: copy the lectin script, one script per gene set
 
@@ -192,7 +192,7 @@ Proposed new files (names are suggestions):
 | `tests/cellwall_context_report/test_cellwall_report.py` | See 4.4. |
 | A model table (label, role, paper, whole-proteome genus share) | The role the lectin spec's section 3.1 table plays. |
 
-**No change** to `src/cellsurface_sorting_hat/`, `data/sorting_hat/family_table.tsv`, `categories.yaml`, `docs/class_descriptions.yaml` or `docs/CLASSES.md` (on the branch a test keeps `docs/CLASSES.md` and the call names in sync, `v1-class-list-design.md:59-60`). Every existing status file stays valid.
+**No change** to `src/cellsurface_sorting_hat/`, `data/sorting_hat/family_table.tsv`, `categories.yaml`, `docs/design/class_descriptions.yaml` or `docs/design/CLASSES.md` (on the branch a test keeps `docs/design/CLASSES.md` and the call names in sync, `v1-class-list-design.md:59-60`). Every existing status file stays valid.
 
 ### 4.3 What each report row should say
 
@@ -209,7 +209,7 @@ Proposed new files (names are suggestions):
 - `--cut_ga` enforced: a domain below GA is flagged (`test_domain_below_ga_is_flagged`; `modules/pfam.py:94-95` already refuses a table without `--cut_ga`).
 - Failure paths: missing model, duplicate names, empty FASTA, bad SignalP file, duplicate IDs, `.zst` input, no `--tmpdir` and no `$SCRATCH` (the existing lectin tests).
 - A `MODELS` drift test: each accession carries the name recorded in the script, checked against a small committed expectation, so an unverified ID cannot enter silently. This test is new and closes the verification gap of section 3.
-- A guard test that the script writes no status file and changes no file under `src/`, `data/sorting_hat/` or `docs/CLASSES.md`.
+- A guard test that the script writes no status file and changes no file under `src/`, `data/sorting_hat/` or `docs/design/CLASSES.md`.
 
 ### 4.5 If the owner later wants these rows inside the tool (option c-ii)
 
@@ -256,7 +256,7 @@ Applied 2026-10-17 from reports 05, 06, 07. Line numbers are those of the file b
 
 Second pass 2026-10-17 (after an independent review). Line numbers are those of the file before this second pass.
 
-16. Lines 8-12 (stale text) and 171. Added a marker: `docs/CLASSES.md` and `analysis/lectin_class_report/` are on main c7eadf0 (checked in the worktree and with git ls-tree). The original text is kept.
+16. Lines 8-12 (stale text) and 171. Added a marker: `docs/design/CLASSES.md` and `analysis/lectin_class_report/` are on main c7eadf0 (checked in the worktree and with git ls-tree). The original text is kept.
 17. Line 34. Added a marker: PF22799 PIR1-like_C is active=yes (`family_table.tsv:24`), activated in commit cbfdc45. Line 35: same for PF15789 Hyr1 (`:23`, cbfdc45); PF11765 still inactive. Line 142: PF00399 inactive, PF22799 active.
 18. Line 36. The first-pass marker attributed all four rows to commit d94a8ab. Corrected by git show: Flocculin PF00624 and Flocculin_t3 PF13928 were activated in cbfdc45, Flo11 PF10182 and GLEYA PF10528 in d94a8ab. This attribution is not in 05 to 07; it comes from the git history. The marker text was edited.
 19. Lines 16, 111, 128, 136. Added markers to claims that 05 or 07 settle (chitin synthase names: the repo is right, 05; no measurement exists: 07 is one, on 23 proteins; Scw4/Scw11 Pfam hits, 07 row 23).

@@ -1,6 +1,6 @@
 # PR 6 for hyd1_like: build and leave-cluster-out (DRAFT, nothing run on HPCC)
 
-Design, decisions needed and the staged plan: `docs/superpowers/specs/2026-10-23-pr6-hyd1-like-design.md`. Target: KS0017, A0ACE4KFX7 (H. capsulatum, adhesion slice, Eurotiomycetes). Custom models are report-only; every cell is `descriptive` (the Kiss-unit row is labelled `partial`); no call, status, tier, `narrow_ok`, `family_measure.tsv` or `family_table.tsv` row is written. The ecm33 files are not edited; the ecm33 code is imported by path.
+Design, decisions needed and the staged plan: `docs/decisions/2026-10-23-pr6-hyd1-like-design.md`. Target: KS0017, A0ACE4KFX7 (H. capsulatum, adhesion slice, Eurotiomycetes). Custom models are report-only; every cell is `descriptive` (the Kiss-unit row is labelled `partial`); no call, status, tier, `narrow_ok`, `family_measure.tsv` or `family_table.tsv` row is written. The ecm33 files are not edited; the ecm33 code is imported by path.
 
 ## Files
 

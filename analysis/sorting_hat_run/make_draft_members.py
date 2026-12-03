@@ -3,7 +3,7 @@
 
 A member is a protein that belongs to a family by function or by its name, not because Pfam
 found a domain in it. These lists are drafts. The names come from UniProt and SGD headers and from
-papers checked in docs/paper/05-literature-verification.md (CfmA-C, CalA). They were not reviewed
+papers checked in docs/design/paper/05-literature-verification.md (CfmA-C, CalA). They were not reviewed
 by an expert. Do not report sensitivity or specificity from them (see the plan, Task 13 step 3).
 
 Output per proteome: members.tsv (columns pfam_acc, protein_id) and members.rationale.tsv.

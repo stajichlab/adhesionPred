@@ -1,6 +1,6 @@
 # Kiss 2019 truth set: feasibility report (Task 5.1)
 
-Date: 2026-10-18. Branch: `kiss2019-feasibility`. Plan: `docs/superpowers/plans/2026-10-17-sorting-hat-review-fixes-and-wall-fusion-testing.md`, PR 5, Task 5.1. Spec points: D8, D9 (step 0), D20; finding FD-A8 in `docs/reviews/2026-10-17-decisions-d1-d18-review-fable.md`.
+Date: 2026-10-18. Branch: `kiss2019-feasibility`. Plan: `docs/decisions/2026-10-17-sorting-hat-review-fixes-and-wall-fusion-testing.md`, PR 5, Task 5.1. Spec points: D8, D9 (step 0), D20; finding FD-A8 in `docs/decisions/2026-10-17-decisions-d1-d18-review-fable.md`.
 
 No model was run. No row was added to a truth file. All numbers come from files in `analysis/wall_fusion_truth/results/` (made by `analysis/wall_fusion_truth/map_kiss.py`) or from the queries named below.
 

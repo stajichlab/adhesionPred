@@ -3,7 +3,7 @@
  "status": "PROPOSED evaluation freeze (DRAFT, written 2026-10-23, nothing run). The owner freezes it: copy this file to pr6_ecm33_eval_freeze.json (same folder), set \"frozen\": true, set owner_signature, change any PROPOSAL not accepted, commit. pr6_ecm33_eval_extract.sbatch, pr6_ecm33_eval_search.sbatch and pr6_ecm33_eval_report.py refuse a missing or unfrozen file; the report also refuses unless every result file records the sha256 of the signed file. Decisions 1 to 5 of 2026-10-23 are applied (list decided_by_owner_2026-10-23); every key listed under proposals is still a PROPOSAL for the owner, not a decision.",
  "target": "frozen custom Ecm33 'all' model (data/custom_models/ecm33_all_2026-10-23), report-only, on an independent held-out set",
  "scoping": "docs/reports/2026-10-23-ecm33-independent-set-scoping.md; candidates: docs/reports/data/ecm33_independent_set_candidates/candidates.tsv",
- "spec": "docs/superpowers/specs/2026-10-22-pr6-custom-hmms-design.md (4.6, 4.7); docs/reports/2026-10-22-pr6-drift-check.md section 4b",
+ "spec": "docs/decisions/2026-10-22-pr6-custom-hmms-design.md (4.6, 4.7); docs/reports/2026-10-22-pr6-drift-check.md section 4b",
  "custom_model": {
   "path": "data/custom_models/ecm33_all_2026-10-23/model.hmm",
   "sha256": "9a6e2c812540b0b1892f081611bf4044ec674bc524d68f5c6fc3d16001c50937",

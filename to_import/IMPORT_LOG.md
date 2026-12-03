@@ -46,7 +46,7 @@ serum-validated *Coccidioides* antigens, not cross-reactivity confounders from o
 
 **Why this matters beyond antigen scoring:** A0A0J6YAG6 ("GPI anchored serine/threonine-rich
 protein") is architecturally similar to the tandem-repeat surface proteins (class 2a) in the
-queued retrain-test task (`docs/HANDOFF-HPCC.md` §4) — worth checking against
+queued retrain-test task (`docs/handoffs/HANDOFF-HPCC.md` §4) — worth checking against
 `analysis/model_review/repeat_structure_transfer.py` as a possible *Coccidioides*-native
 positive example, not just an antigen candidate.
 

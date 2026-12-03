@@ -1,6 +1,6 @@
 # Lectin-like family report (no call)
 
-Date: 2026-10-10. Spec: docs/superpowers/specs/2026-10-10-lectin-class-design.md (option c-i; sections 3.1 and 6.2).
+Date: 2026-10-10. Spec: docs/decisions/2026-10-10-lectin-class-design.md (option c-i; sections 3.1 and 6.2).
 
 This report makes no call. It writes no status file. It does not claim a function for any protein. Every model here is reported only (spec decision D1, option c).
 

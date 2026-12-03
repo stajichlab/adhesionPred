@@ -1,6 +1,6 @@
 # Kiss 2019 baseline recall: Task 5.4 (DRAFT)
 
-*2026-10-22. Author: Claude Code (claude-sonnet-5-5). Plan: `docs/superpowers/plans/2026-10-17-sorting-hat-review-fixes-and-wall-fusion-testing.md`, Task 5.4. Decisions: section 10 of `docs/reports/2026-10-18-kiss-feasibility.md` and `docs/reports/2026-10-22-kiss-cluster-split.md`. **Nothing here has run on HPCC. No job is submitted.** The result of the run is not known; this file says what will be produced and how to check it.*
+*2026-10-22. Author: Claude Code (claude-sonnet-5-5). Plan: `docs/decisions/2026-10-17-sorting-hat-review-fixes-and-wall-fusion-testing.md`, Task 5.4. Decisions: section 10 of `docs/reports/2026-10-18-kiss-feasibility.md` and `docs/reports/2026-10-22-kiss-cluster-split.md`. **Nothing here has run on HPCC. No job is submitted.** The result of the run is not known; this file says what will be produced and how to check it.*
 
 ## What this adds
 

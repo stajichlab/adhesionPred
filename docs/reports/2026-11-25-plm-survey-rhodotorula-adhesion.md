@@ -19,7 +19,7 @@ newer models could find adhesion and biofilm proteins in *Rhodotorula* (Puccinio
 Saccharomycotina where nearly all adhesin truth data come from. The second question is a general classifier strategy for fungal adhesion and
 biofilm proteins.
 
-The 2026-09-27 review (`docs/model-review/2026-09-27-review-and-framework-plan.md`) found the ESM-2 classifier mostly detects composition and
+The 2026-09-27 review (`docs/design/model-review/2026-09-27-review-and-framework-plan.md`) found the ESM-2 classifier mostly detects composition and
 tandem repeats, and that a bigger model is not the fix. #15 keeps an ESM-based classifier behind a gate of 300 independent positive clusters,
 and #121 repeats that rule. So the main use of new models here is **finding remote homologs and carrying labels across clades**, not training a
 better end-to-end classifier.

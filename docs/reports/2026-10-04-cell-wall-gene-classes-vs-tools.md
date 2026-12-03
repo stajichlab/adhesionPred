@@ -1,6 +1,6 @@
 # Fungal cell wall and surface gene classes against the tools in this repository
 
-**Working note, 2026-10-04.** Input to `docs/superpowers/specs/2026-10-04-orchestrator-design.md`.
+**Working note, 2026-10-04.** Input to `docs/decisions/2026-10-04-orchestrator-design.md`.
 
 > **What this is.** A map from the gene classes that three fungal cell wall publications discuss to
 > the tools this repository has today. **What this is not.** It is not a test. No class below was
@@ -72,7 +72,7 @@ tested for these classes.
 1. **A count and a list of the step 1 population per genome.** The papers cite counts of GPI
    proteins (66 in *S. cerevisiae*, over 100 in *Candida*). Step 1 produces such a list for any
    proteome. Its false-positive and false-negative rates are known only for yeast and Eurotiomycetes
-   (`docs/model-review/STATUS.md`).
+   (`docs/design/model-review/STATUS.md`).
 2. **A split of the surface population into adhesin-like, enzyme-like and other.** This needs the
    family table in section 3 and a rule for the order of calls. It does not exist.
 3. **Family presence and copy number across the Fungi_5k proteomes.** A family scan by Pfam over

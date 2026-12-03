@@ -1,6 +1,6 @@
 """Tier A and Tier B subtraction on the OrthoFinder orthogroups (plan Step 2, first pass).
 
-Plan: docs/superpowers/plans/2026-11-28-rhodotorula-mucilage-candidate-discovery.md
+Plan: docs/decisions/2026-11-28-rhodotorula-mucilage-candidate-discovery.md
 
 Classes come from the build_orthofinder_input manifest: 'muc' = focal proteomes labelled R. mucilaginosa,
 'rhodo' = the other focal Rhodotorula (including aff. mucilaginosa), 'outgroup' = BFD proteomes.

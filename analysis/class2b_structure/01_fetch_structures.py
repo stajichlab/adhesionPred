@@ -1,7 +1,7 @@
 #!/usr/bin/env python3.12
 """Fetch AlphaFold DB models for the class 2b candidate set.
 
-Class 2b in docs/TOOL-ARCHITECTURE.md is "small receptor-binding invasins" (CalA, Ag2/PRA,
+Class 2b in docs/design/TOOL-ARCHITECTURE.md is "small receptor-binding invasins" (CalA, Ag2/PRA,
 PRA3). Every member already has an AlphaFold DB model, so no structure prediction is needed.
 This script downloads the v6 mmCIF for each accession in candidates.tsv.
 

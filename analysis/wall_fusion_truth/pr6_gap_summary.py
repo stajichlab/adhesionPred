@@ -3,7 +3,7 @@
 
 DRAFT, not run. Stdlib only. Run with `/usr/bin/python3.12 -I` on HPCC or `python3 -I` locally.
 It reads tables and writes tables. It writes no call, no status and no tier (nothing of
-`cellsurface_sorting_hat` is imported), and no sequence. Spec: docs/superpowers/specs/2026-10-22-pr6-custom-hmms-design.md,
+`cellsurface_sorting_hat` is imported), and no sequence. Spec: docs/decisions/2026-10-22-pr6-custom-hmms-design.md,
 decisions 3, 5 and 7 (steps 6.1 and 6.2): outside homologs by sequence search, how many gap clusters have any, and the
 minimum training set.
 

@@ -1,6 +1,6 @@
 """Build the frozen adhesion benchmark (`data/benchmark/adhesion_<version>/`) from the curated sources.
 
-Owner decisions of 2026-11-26 (plan `docs/superpowers/plans/2026-11-26-adhesion-round2-benchmark-cruft-and-layout-study.md`):
+Owner decisions of 2026-11-26 (plan `docs/decisions/2026-11-26-adhesion-round2-benchmark-cruft-and-layout-study.md`):
 
 * **Tiers, not one label.** A protein lands in exactly one tier:
   - ``positive`` - direct experimental adhesion evidence AND a secretory architecture to predict from;

@@ -3,7 +3,7 @@
 
 DRAFT, not run. Stdlib only. Run with `/usr/bin/python3.12 -I` on HPCC or `python3 -I` locally.
 It reads tables and writes tables. It writes no call, no status and no tier (nothing of
-`cellsurface_sorting_hat` is imported). Spec: docs/superpowers/specs/2026-10-22-pr6-custom-hmms-design.md,
+`cellsurface_sorting_hat` is imported). Spec: docs/decisions/2026-10-22-pr6-custom-hmms-design.md,
 decision 1 (the whole-Pfam scan comes first; only clusters with no Pfam hit become custom-HMM targets).
 
 Input tables are `hmmscan --domtblout` files of the members of the 44 missed clusters against all of

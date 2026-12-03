@@ -17,7 +17,7 @@ Nothing was committed to git.
 | Xu 2021 mmc1 to mmc4 (.doc) | Converted. antiword, catdoc, libreoffice, soffice and python olefile are not installed. I wrote a small pure-Python reader for the Word 97 format (OLE container, piece table) in `tools/doc2txt.py`. It gave clean text for all four files. Table layout is kept as tab-separated cells. |
 | Wösten 1994, PMID 8005099 | PubMed record only (abstract). Not full text. Recorded in `spacing_quotes.md` section 4. |
 
-The earlier file `docs/paper/05-literature-verification.md` section 6 lists Wessels 1994, Linder 2005 and Sunde 2008 as NOT READ. These three were read in this task. Result: they give no numeric spacing (see below).
+The earlier file `docs/design/paper/05-literature-verification.md` section 6 lists Wessels 1994, Linder 2005 and Sunde 2008 as NOT READ. These three were read in this task. Result: they give no numeric spacing (see below).
 
 ## 2. Findings that matter for the spacing task (H3)
 

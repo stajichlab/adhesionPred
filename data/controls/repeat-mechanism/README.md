@@ -9,7 +9,7 @@
 
 | Column | To fill |
 |---|---|
-| `mechanism_label` | One class code of `docs/TOOL-ARCHITECTURE.md` section 2: `2a` repeat/avidity, `2b-i` CFEM, `2b-ii` small Cys-knot, `2b-iii` Bys1, `2c` hydrophobin, `2d` moonlighting; or `other`, or `unknown` (adhesins only) |
+| `mechanism_label` | One class code of `docs/design/TOOL-ARCHITECTURE.md` section 2: `2a` repeat/avidity, `2b-i` CFEM, `2b-ii` small Cys-knot, `2b-iii` Bys1, `2c` hydrophobin, `2d` moonlighting; or `other`, or `unknown` (adhesins only) |
 | `label_confidence` | `high` (the paper states the mechanism), `medium` (the paper implies it), `low` (inferred from the family) |
 | `mechanism_source_pmid` | The paper that gives the evidence for the label |
 | `mechanism_quote` | The supporting sentence, short |

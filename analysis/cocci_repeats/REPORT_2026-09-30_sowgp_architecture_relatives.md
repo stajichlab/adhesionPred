@@ -105,7 +105,7 @@ cannot tell those two apart.
 The 58 secreted repeat candidates (`class2a_candidates_general.tsv`) collapse to 26 distinct
 repeat families. Each was ranked by Euclidean distance in (%Ser+Thr, %Pro, %Cys) to SOWgp
 (11.4, 16.6, 6.6) and BAD1 (8.5, 3.8, 8.0). These reference values come from
-`docs/TOOL-ARCHITECTURE.md`; SOWgp is not recomputed here. BAD1 (A4D962) was recomputed from
+`docs/design/TOOL-ARCHITECTURE.md`; SOWgp is not recomputed here. BAD1 (A4D962) was recomputed from
 sequence for the classifier report and agrees.
 
 | family (example protein) | period | len | %S+T | %Pro | %Cys | copies | dist SOWgp | dist BAD1 |

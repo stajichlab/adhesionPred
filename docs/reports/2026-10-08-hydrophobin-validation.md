@@ -1,7 +1,7 @@
 # Hydrophobin call validation: first measurement
 
-*2026-10-08. Branch `hydrophobin-validation` (local, not pushed). Spec: `docs/superpowers/specs/2026-10-08-hydrophobin-validation-design.md`.
-Plan: `docs/superpowers/plans/2026-10-08-hydrophobin-validation.md`. Data: `docs/reports/data/sorting_hat/hydrophobin/` and
+*2026-10-08. Branch `hydrophobin-validation` (local, not pushed). Spec: `docs/decisions/2026-10-08-hydrophobin-validation-design.md`.
+Plan: `docs/decisions/2026-10-08-hydrophobin-validation.md`. Data: `docs/reports/data/sorting_hat/hydrophobin/` and
 `docs/reports/data/sorting_hat/call_status/hydrophobin/`. Every number below comes from those files or from the commands named.*
 
 ## 1. Summary

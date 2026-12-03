@@ -1,5 +1,5 @@
 #!/usr/bin/python3.12
-"""Choose one proteome per named genus for the secretome discovery pass (B1 of docs/superpowers/specs/2026-10-09-secretome-discovery-pass-design.md).
+"""Choose one proteome per named genus for the secretome discovery pass (B1 of docs/decisions/2026-10-09-secretome-discovery-pass-design.md).
 
 Groups: onygenales and aspergillaceae (targets), background (all other Pezizomycotina genera). Other subphyla are not used.
 Rule per genus: drop fragmentary proteomes (under MIN_PROTEINS) and rows with an empty genus; drop proteomes whose taxon ID is not in the

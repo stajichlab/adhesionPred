@@ -1,6 +1,6 @@
 """Pick the focal Rhodotorula proteomes for the OrthoFinder run, by rules declared in the plan.
 
-Plan: docs/superpowers/plans/2026-11-28-rhodotorula-mucilage-candidate-discovery.md ("Genome set").
+Plan: docs/decisions/2026-11-28-rhodotorula-mucilage-candidate-discovery.md ("Genome set").
 
 Rules (declared before looking at which genomes pass):
   * Source is the Rodeo proteome set (funannotate predictions): genomes.csv gives the current species

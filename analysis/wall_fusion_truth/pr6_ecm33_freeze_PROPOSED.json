@@ -2,7 +2,7 @@
  "frozen": false,
  "status": "PROPOSED freeze. The owner freezes it: copy this file to pr6_ecm33_freeze.json (same folder), set \"frozen\": true, set owner_signature, commit. Nothing is built or scored before that commit; pr6_ecm33_build.py and pr6_ecm33_report.py refuse a file that is missing or not frozen.",
  "target": "ecm33 (KS0086, Q5AGC4, wall slice, leave-clade-out at the fine level)",
- "spec": "docs/superpowers/specs/2026-10-22-pr6-custom-hmms-design.md (sections 4.5, 4.6, 4.8)",
+ "spec": "docs/decisions/2026-10-22-pr6-custom-hmms-design.md (sections 4.5, 4.6, 4.8)",
  "members": "phmmer (one pass, E 1e-5) hits of Q5AGC4 against UniRef50 2025_03, fungal, with a fine clade (pr6_ecm33_members.py); the jackhmmer set is NOT used",
  "cutoff_floor": 0.0,
  "cutoff_floor_note": "the floor of analysis/hydrophobin_truth/relaxed.py (FLOOR = 0.0); proposal",

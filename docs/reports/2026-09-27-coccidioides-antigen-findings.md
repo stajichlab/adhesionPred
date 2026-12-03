@@ -250,7 +250,7 @@ whenever that is not 4/4, and that warning is left switched on. Four usable cont
 This work doubled as a test of whether a protein language model helps in a search like this.
 
 - **The language model did not find these antigens.** It scores Ag2/PRA at **0.000**. It is
-  documented (`docs/model-review/` §4.7) to be functionally a *tandem-repeat surface protein
+  documented (`docs/design/model-review/` §4.7) to be functionally a *tandem-repeat surface protein
   detector*: every adhesin it misses has zero tandem repeats, and it is blind to short,
   cysteine-rich, non-GPI proteins — which is most of this candidate space.
 - **Where it does earn its place** is on proteins lacking domain annotation: PR-AUC 0.716 vs
@@ -339,5 +339,5 @@ All under `analysis/cocci_antigens/`:
 
 **Databases** — UniProtKB, IEDB Query API, Pfam/InterPro, NCBI Datasets, SRA.
 
-**Related internal documents** — `docs/model-review/2026-09-27-review-and-framework-plan.md`
-(model evaluation behind §6), `docs/model-review/STATUS.md`, `docs/model-review/SEARCH-FRAMEWORK.md`.
+**Related internal documents** — `docs/design/model-review/2026-09-27-review-and-framework-plan.md`
+(model evaluation behind §6), `docs/design/model-review/STATUS.md`, `docs/design/model-review/SEARCH-FRAMEWORK.md`.

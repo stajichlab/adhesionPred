@@ -2,7 +2,7 @@
 
 Note, 2026-10-05: the call names `allergen_homolog_hit` and `allergen_candidate` were renamed to `iuis_allergen_similarity` and `iuis_allergen_homolog`. The text below keeps the old names.
 
-**Working note, 2026-10-04.** Input to `docs/superpowers/specs/2026-10-04-orchestrator-design.md`
+**Working note, 2026-10-04.** Input to `docs/decisions/2026-10-04-orchestrator-design.md`
 (category `allergen_candidate`, decision D6). Script and data: `analysis/allergen_scoping/`.
 
 > **Status.** Computational summary of public data. No allergen module exists. No model was

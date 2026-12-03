@@ -1,6 +1,6 @@
 # Class 2b: PRA/Ag2's fold, and who else has it
 
-**2026-09-28.** Queued as class 2b in `docs/HANDOFF-HPCC.md` §4 ("structure + homology search").
+**2026-09-28.** Queued as class 2b in `docs/handoffs/HANDOFF-HPCC.md` §4 ("structure + homology search").
 Reframed below from a Foldseek structural search over the whole protein to a domain-level
 question, because most of PRA is not a stable fold at all.
 
@@ -43,7 +43,7 @@ PF05730 across all 71 Onygenales genomes in Fungi_5k — script:
 - **9 of the 14 Coccidioides CFEM proteins have a high-confidence SignalP call (>0.999)**; the
   other 5 have no SignalP call. Per this project's standing rule 5 (absence ≠ evidence of
   absence), that is reported as "no call," not "not secreted" — Fungi_5k's SignalP coverage is
-  known to be thin (~4% overall, per `docs/HANDOFF-HPCC.md`).
+  known to be thin (~4% overall, per `docs/handoffs/HANDOFF-HPCC.md`).
 
 ## 3. Not done, flagged rather than guessed
 

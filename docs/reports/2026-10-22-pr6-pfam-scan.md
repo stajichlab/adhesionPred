@@ -1,6 +1,6 @@
 # PR 6 step 6.0: the 44 missed clusters against the whole of Pfam
 
-*2026-10-22. Author: Claude Code (claude-sonnet-5-5). Run record: `docs/reports/data/pr6_pfam_scan_2026-10-22/` (job 30235946, code `ebb29a9`, HMMER 3.4, Pfam 38.2). Spec: `docs/superpowers/specs/2026-10-22-pr6-custom-hmms-design.md`, decision 1. Baseline: `2026-10-22-kiss-baseline-recall.md`.*
+*2026-10-22. Author: Claude Code (claude-sonnet-5-5). Run record: `docs/reports/data/pr6_pfam_scan_2026-10-22/` (job 30235946, code `ebb29a9`, HMMER 3.4, Pfam 38.2). Spec: `docs/decisions/2026-10-22-pr6-custom-hmms-design.md`, decision 1. Baseline: `2026-10-22-kiss-baseline-recall.md`.*
 
 The 39-model panel missed 44 clusters of the Kiss control set (adhesion 12, wall 28, fusion 4). This step asks whether any other Pfam family hits them. Each of the 66 member sequences was searched with `hmmscan --cut_ga` against all of Pfam-A. The job and this note change no call, no status, no tier and no panel. Every number below is recomputed from the committed tables.
 

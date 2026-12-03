@@ -59,7 +59,7 @@ State this plainly in `counts.md`.
   cluster as a positive is a conflict: list it in `rejected.tsv` with both rows.
   **Owner exception (2026-10-10), allergen predictor only:** a weak negative may be paired with a positive
   in the same cluster, for the paired-negative design of the allergen predictor spec
-  (`docs/superpowers/specs/2026-10-09-allergen-predictor-spec.md`). The cluster is never split across
+  (`docs/decisions/2026-10-09-allergen-predictor-spec.md`). The cluster is never split across
   train and test. This exception does not apply to evidence-grade negatives (section "Negative controls").
 - The reference set of the module is the IUIS fungal set. A positive that is in the reference set
   has `leakage=in_reference` for any measure that compares it with itself. Leave-species-out removes

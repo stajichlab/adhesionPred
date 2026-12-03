@@ -2,7 +2,7 @@
 # PR 6 step 6.0 (DRAFT, NOT SUBMITTED; nothing of PR 6 has run on HPCC): scan the members of the 44 clusters that the 39-model
 # panel misses against ALL of Pfam-A 38.2 with `hmmscan --cut_ga`, and write the per-cluster tables of
 # analysis/wall_fusion_truth/pr6_pfam_scan_summary.py. It writes no call, no status and no tier.
-# Spec: docs/superpowers/specs/2026-10-22-pr6-custom-hmms-design.md, decision 1 and section 6 (step 6.0).
+# Spec: docs/decisions/2026-10-22-pr6-custom-hmms-design.md, decision 1 and section 6 (step 6.0).
 #
 # Why hmmscan and not hmmsearch: the query set is 66 sequences and the target set is the whole of Pfam-A (about 20,000
 # models). hmmscan is built for that shape: it reads the pressed binary database (Pfam-A.hmm.h3f, .h3i, .h3m, .h3p, which
@@ -46,7 +46,7 @@ THREADS="${SLURM_CPUS_PER_TASK:-4}"
 WF=analysis/wall_fusion_truth
 BASE=docs/reports/data/kiss_baseline_2026-10-22
 REC=docs/reports/data/kiss_cluster_split_2026-10-22
-GROUPS_DIR=docs/superpowers/specs/2026-10-22-pr6-custom-hmms-data
+GROUPS_DIR=docs/decisions/2026-10-22-pr6-custom-hmms-data
 MODELS=analysis/wall_fusion_report/wall_fusion_models.tsv
 FAMILY=data/sorting_hat/family_table.tsv
 N_MISSED_MEMBERS=66  # the members of the 44 clusters of clusters_missed.tsv (recomputed from the committed table)

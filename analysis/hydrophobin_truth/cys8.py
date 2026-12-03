@@ -1,7 +1,7 @@
 """Eight-cysteine spacing match plus the step 1 (R0) signal peptide call (the former ``cys8_pattern`` module).
 
 Removed from the sorting hat on 2026-11-26 (it found one extra hydrophobin and no call read it; see
-``docs/superpowers/plans/2026-11-26-adhesion-round2-benchmark-cruft-and-layout-study.md``). Kept here only so that
+``docs/decisions/2026-11-26-adhesion-round2-benchmark-cruft-and-layout-study.md``). Kept here only so that
 ``evaluate.py`` can reproduce the hydrophobin validation; the CLI subcommand is at tag ``legacy-2026-11-26``.
 
 The spacing comes from ``analysis/hydrophobin_truth/cys8_spacing.yaml`` (published sets, kept separate). A protein

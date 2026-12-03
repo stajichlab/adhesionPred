@@ -157,7 +157,7 @@ def test_single_feature_auc_and_repeat_call_recompute():
 
 
 def test_repeat_call_reproduces_committed_status():
-    # status numbers of docs/class_descriptions.yaml: S288C 0.435 / 0.987, C. albicans 0.462 / 0.976
+    # status numbers of docs/design/class_descriptions.yaml: S288C 0.435 / 0.987, C. albicans 0.462 / 0.976
     rows = {(r["truth"], r["z_seq_min"]): r for r in tsv(D / "repeat_rule_reproduction.tsv")}
     s = rows[("Scer_S288C", "none")]
     c = rows[("Calb_SC5314", "none")]

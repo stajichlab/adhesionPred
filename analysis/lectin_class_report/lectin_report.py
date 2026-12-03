@@ -1,7 +1,7 @@
 #!/usr/bin/env python3.12
 """Lectin-like family report (spec option c-i). It makes NO call.
 
-Spec: docs/superpowers/specs/2026-10-10-lectin-class-design.md (sections 3.1, 3.4, 6.2).
+Spec: docs/decisions/2026-10-10-lectin-class-design.md (sections 3.1, 3.4, 6.2).
 
 For each input proteome FASTA (plain, .gz or .zst) the script runs
 `hmmsearch --cut_ga` with the lectin-like models of the spec (M1 and M2) against Pfam,
@@ -495,7 +495,7 @@ def build_outputs(
     md = []
     md.append("# Lectin-like family report (no call)\n")
     md.append(
-        "Date: %s. Spec: docs/superpowers/specs/2026-10-10-lectin-class-design.md "
+        "Date: %s. Spec: docs/decisions/2026-10-10-lectin-class-design.md "
         "(option c-i; sections 3.1 and 6.2).\n" % datetime.date.today().isoformat()
     )
     md.append(NO_CALL_TEXT + "\n")

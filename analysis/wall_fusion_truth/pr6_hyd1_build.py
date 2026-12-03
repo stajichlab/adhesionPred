@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """PR 6 for hyd1_like: the per-unit training manifest, the cluster units, the task list and the cutoff (DRAFT, not run on HPCC).
 
-Stdlib only; run with `python3 -I`. It writes no call, no status, no tier and no sequence. Spec: docs/superpowers/specs/2026-10-23-pr6-hyd1-like-design.md.
+Stdlib only; run with `python3 -I`. It writes no call, no status, no tier and no sequence. Spec: docs/decisions/2026-10-23-pr6-hyd1-like-design.md.
 
 Reuse, not copy: the independence helpers, the alignment checks, the cutoff rule and the freeze guard are IMPORTED from pr6_ecm33_build.py (loaded
 by path; `python3 -I` does not put this folder on sys.path). The ecm33 files are not edited. What is new here is only (a) units that are a clade OR a

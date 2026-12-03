@@ -1,6 +1,6 @@
 # PR 6 gap search (steps 6.1 and 6.2) and the Ecm33 check: DRAFT, not run
 
-*2026-10-22. Author: Claude Code (claude-sonnet-5-5). Spec: `docs/superpowers/specs/2026-10-22-pr6-custom-hmms-design.md` (decisions 3, 5, 7). Nothing here has run on HPCC; no SLURM job was submitted.*
+*2026-10-22. Author: Claude Code (claude-sonnet-5-5). Spec: `docs/decisions/2026-10-22-pr6-custom-hmms-design.md` (decisions 3, 5, 7). Nothing here has run on HPCC; no SLURM job was submitted.*
 
 The whole-Pfam scan (step 6.0, record in `docs/reports/data/pr6_pfam_scan_2026-10-22/`) left four of the 44 missed clusters with no Pfam hit. Decision 3 of 2026-10-22: search for outside homologs of these four, build a model only where the training rule is met, and list the rest as `not_buildable` known gaps. Decision 7 sets the rule: at least 5 sequences in at least 2 clades outside the held-out unit (provisional).
 

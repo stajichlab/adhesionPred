@@ -3,7 +3,7 @@
 
 This is the table that answers the central question of the review: **which fungal
 cell-surface glycoproteins are adhesins and which are not?** The shipped classifier
-detects the whole surface class at ~12% adhesin precision (see docs/model-review/),
+detects the whole surface class at ~12% adhesin precision (see docs/design/model-review/),
 so stage 2 must be trained *within* this population, using the non-adhesive members
 as the discriminative negatives.
 

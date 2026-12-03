@@ -55,7 +55,7 @@ Ascomycota (taxon 4890):
 | PF01185 | Hydrophobin_1 | 4340 | 1061 |
 
 The training positives for the shipped model are FLO/ALS/FLO11 (see
-`docs/model-review/2026-09-27-review-and-framework-plan.md` §5.2). Those domains are
+`docs/design/model-review/2026-09-27-review-and-framework-plan.md` §5.2). Those domains are
 effectively absent from the Basidiomycota. The one basidiomycete family with a demonstrated
 adhesin in it is absent from the Ascomycota. There is no domain overlap to transfer on.
 
@@ -197,7 +197,7 @@ comparison we have to run NetGPI/PredGPI over both proteomes ourselves.
 
 ## 6. What this means for the model
 
-Mapping onto the tiers in `docs/model-review/2026-09-27-review-and-framework-plan.md` §6:
+Mapping onto the tiers in `docs/design/model-review/2026-09-27-review-and-framework-plan.md` §6:
 
 - **T3 (out-of-clade) is currently untestable for Basidiomycota**, because we have exactly one
   E1 positive (Cfl1) plus one plant-pathogen positive (Rep1). Two positives is not a clade test.

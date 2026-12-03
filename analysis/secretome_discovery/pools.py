@@ -1,5 +1,5 @@
 #!/usr/bin/python3.12
-"""Pools of the secretome discovery pass (B3 of docs/superpowers/specs/2026-10-09-secretome-discovery-pass-design.md, section 5.1).
+"""Pools of the secretome discovery pass (B3 of docs/decisions/2026-10-09-secretome-discovery-pass-design.md, section 5.1).
 
 Pool S: signal_peptide_protein[R0] called, no mature TM helix, no C-terminal HDEL or KDEL.
 Pool U: pool S and other_surface_no_mechanism[R0] called.

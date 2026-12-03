@@ -53,7 +53,7 @@ All optimizations maintain full backward compatibility with the existing API. No
 ### Agent: Claude Code (claude-opus-5-5)
 **Task:** Review code and model, test cross-validation schemes, assess need for curation / PLM fine-tuning, plan HPCC and NRP compute.
 
-- Report: `docs/model-review/2026-09-27-review-and-framework-plan.md` (findings, validation tiers T0-T6, curation targets, compute plan, sources)
+- Report: `docs/design/model-review/2026-09-27-review-and-framework-plan.md` (findings, validation tiers T0-T6, curation targets, compute plan, sources)
 - Reproducible experiments: `analysis/model_review/` (`run.sh`)
 - Key findings: CV saturated (AA composition alone ROC-AUC 0.995 leave-family-out); on S288C the shipped model has ~12% adhesin precision and behaves as a cell-surface glycoprotein detector; mean-pool includes padding (batch-dependent)
 - Tracking: GitHub issues #7-#17
@@ -61,7 +61,7 @@ All optimizations maintain full backward compatibility with the existing API. No
 ## cellsurface_sorting_hat core engine (October 2026)
 
 ### Agent: Claude Code (claude-sonnet-5-5)
-**Task:** Implement the core engine of the orchestrator from `docs/superpowers/plans/2026-10-04-cellsurface-sorting-hat-core.md`.
+**Task:** Implement the core engine of the orchestrator from `docs/decisions/2026-10-04-cellsurface-sorting-hat-core.md`.
 
 - Code: `src/cellsurface_sorting_hat/`; tests: `tests/cellsurface_sorting_hat/`.
 - The engine reads module result tables. Wrappers that make them are a second plan.
@@ -69,7 +69,7 @@ All optimizations maintain full backward compatibility with the existing API. No
 ## cellsurface_sorting_hat module wrappers and calibration (October 2026)
 
 ### Agent: Claude Code (claude-sonnet-5-5)
-**Task:** Implement Plan 2 (`docs/superpowers/plans/2026-10-05-cellsurface-sorting-hat-modules-and-calibration.md`): module wrappers, calibration commands and job scripts. Reviews were made by separate review runs.
+**Task:** Implement Plan 2 (`docs/decisions/2026-10-05-cellsurface-sorting-hat-modules-and-calibration.md`): module wrappers, calibration commands and job scripts. Reviews were made by separate review runs.
 
 - Added: `src/cellsurface_sorting_hat/modules/` (`cellsurface_sorting_hat_module`), `src/cellsurface_sorting_hat/calibration/` (`cellsurface_sorting_hat_calibrate`), `scripts/sorting_hat/` job scripts, `data/sorting_hat/` tables, tests in `tests/cellsurface_sorting_hat/`.
 - Key review findings fixed: one species per status entry; a leakage cap on `truth` entries; FASTA membership checks for every input table; closed paths that gave silent zeros (empty BLAST file, missing condition values for Pfam, short or non-finite repeat rows, duplicate lookup keys); NCBI scientific names for the Phase C species table; `truth` checks module, call and protein taxa. Later change (2026-10-06): a status counts only for the call that was measured (`call=` in the notes), `run.json` lists module identities, and `phasec` records cluster counts.
@@ -78,7 +78,7 @@ All optimizations maintain full backward compatibility with the existing API. No
 ## Sorting-hat review fixes, PR 3 engine changes (October 2026)
 
 ### Agent: Claude Code (claude-sonnet-5-5)
-**Task:** Implement PR 3 (Tasks 3.0 to 3.9) of `docs/superpowers/plans/2026-10-17-sorting-hat-review-fixes-and-wall-fusion-testing.md` (owner decisions D1 to D22 of 2026-10-17).
+**Task:** Implement PR 3 (Tasks 3.0 to 3.9) of `docs/decisions/2026-10-17-sorting-hat-review-fixes-and-wall-fusion-testing.md` (owner decisions D1 to D22 of 2026-10-17).
 
 - Tests first (strict xfail, flipped task by task), then: loader re-validation and `negative_basis` per stratum, `not_applicable` and the `other_*` rule, `family_tier` derivation and `family_measure.tsv`, family table columns with the `wall_family_narrow_domain` call, `derived_from` and `leakage_exception`, the condition-table digest, `primary_label`. Golden files are regenerated in their own commit.
 - Not done: Task 3.10 (HPCC re-runs of `calibrate phasec` and the call status files; nothing was run on HPCC or submitted to SLURM). The owner signs `narrow_ok` per family (all rows are `no`; the D12 draft is in `narrow_ok_draft`). Conflicts between the decisions and the code are listed in the PR description.
@@ -86,7 +86,7 @@ All optimizations maintain full backward compatibility with the existing API. No
 ## AGA1-class sorting-hat modules, calls and aggregator (October 2026)
 
 ### Agent: Claude Code (claude-sonnet-5-5)
-**Task:** Implement `docs/superpowers/plans/2026-10-26-aga1-sorting-hat-modules-and-aggregator.md` (PRs 158 to 161).
+**Task:** Implement `docs/decisions/2026-10-26-aga1-sorting-hat-modules-and-aggregator.md` (PRs 158 to 161).
 
 - Added: modules `gpi`, `disorder`, `aga1_model` and the thresholds table; six calls (`gpi_anchored_protein`, `long_disordered_protein`, `gpi_long_disorder_protein`, `ser_thr_gpi_wall_candidate`, `flocculin_like_candidate`, `model_surface_candidate`); acceptance on 10 proteomes with smoke status files for two calls in two taxa; `cellsurface_sorting_hat_aggregate` and a first report (`docs/reports/data/aga1_aggregate_2026-10-26/`).
 - Later (PR after 161): `analysis/sorting_hat_run/aga1_domain_modules.py` converts the finished Pfam and TMHMM scans and runs repeat02, and a second aggregate report (`docs/reports/data/aga1_aggregate_domains_2026-10-26/`) leaves only the allergen and antigen calls NA.
@@ -98,7 +98,7 @@ All optimizations maintain full backward compatibility with the existing API. No
 
 ### Agent: Claude Code (claude-opus-5-5)
 **Task:** Remove components whose measured evidence shows they add nothing (owner decision D2 of 2026-11-26, plan
-`docs/superpowers/plans/2026-11-26-adhesion-round2-benchmark-cruft-and-layout-study.md`). Everything is at tag `legacy-2026-11-26`.
+`docs/decisions/2026-11-26-adhesion-round2-benchmark-cruft-and-layout-study.md`). Everything is at tag `legacy-2026-11-26`.
 
 - Removed: the `surface_glyco` package and entry points (distribution renamed `adhesionpred`), `analysis/adhesion_properties`,
   `kingdom_survey`, `embedding_clustering`, `model_review/01–03`, the `cys8` module subcommand.

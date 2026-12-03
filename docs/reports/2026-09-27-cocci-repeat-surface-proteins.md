@@ -1,7 +1,7 @@
 # Class 2a curation in *Coccidioides*: repeat surface proteins from long-read genomes
 
 **Working report — 2026-09-27.** Stajich lab, UC Riverside.
-Companion to `docs/TOOL-ARCHITECTURE.md` (class 2a = repeat/avidity surface proteins) and
+Companion to `docs/design/TOOL-ARCHITECTURE.md` (class 2a = repeat/avidity surface proteins) and
 `docs/reports/2026-09-27-coccidioides-antigen-findings.md`.
 
 > **Status: provisional, no experimental validation.** Reproducible from

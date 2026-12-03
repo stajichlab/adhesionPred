@@ -1,5 +1,5 @@
 #!/usr/bin/python3.12
-"""Statistics of the secretome discovery pass (B4 of docs/superpowers/specs/2026-10-09-secretome-discovery-pass-design.md, section 5.2).
+"""Statistics of the secretome discovery pass (B4 of docs/decisions/2026-10-09-secretome-discovery-pass-design.md, section 5.2).
 
 Input per family: one row per genus: genus, group ("target" or "background"), pool (pool size), hits (family hits in the pool).
 Presence of a genus = hits > 0. Copies per 1,000 = 1000 * hits / pool.

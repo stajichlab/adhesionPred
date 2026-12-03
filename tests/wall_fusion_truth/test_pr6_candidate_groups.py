@@ -7,7 +7,7 @@ from pathlib import Path
 
 TABLE = (
     Path(__file__).resolve().parents[2]
-    / "docs/superpowers/specs/2026-10-22-pr6-custom-hmms-data/candidate_groups.tsv"
+    / "docs/decisions/2026-10-22-pr6-custom-hmms-data/candidate_groups.tsv"
 )
 SLICES = {"adhesion": 12, "wall": 28, "fusion": 4}
 STRATA = {"shared", "clade_only"}

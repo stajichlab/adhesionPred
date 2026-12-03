@@ -4,7 +4,7 @@ This repository holds a set of tools and analyses for finding and sorting fungal
 GPI-anchored cell-wall proteins, tandem-repeat adhesins (flocculin/ALS/EPA-like), wall-family domain proteins and a few others.
 
 There is **no single "adhesin predictor"**. "Adhesin", "antigen" and "biofilm factor" are outcomes, not sequence features, and the
-evidence in this repository showed that one model for all of them is the wrong target (`docs/TOOL-ARCHITECTURE.md`). The
+evidence in this repository showed that one model for all of them is the wrong target (`docs/design/TOOL-ARCHITECTURE.md`). The
 original ESM-2 classifier turned out to be a surface-glycoprotein detector rather than an adhesin predictor (it matched a
 model of amino-acid composition plus length) and was removed on 2026-11-26; it is recoverable at tag `legacy-2026-11-26`. What you can use today are the components below. Each states what it measures and what it
 does not.
@@ -13,12 +13,12 @@ does not.
 
 | Component | What it does | Status |
 |---|---|---|
-| [`cellsurface_sorting_hat`](#1-cellsurface_sorting_hat-sort-a-proteome-into-surface-categories) | Reads tool results for a proteome (SignalP, Pfam, repeat detectors, TMHMM, allergen BLAST) and writes per-protein calls with explicit evidence and a three-valued logic (called / not called / not assessable) | Engine, module wrappers, calibration commands and HPCC job scripts exist. Each call has a measured status per species where truth data allowed it (`docs/CLASSES.md`) |
+| [`cellsurface_sorting_hat`](#1-cellsurface_sorting_hat-sort-a-proteome-into-surface-categories) | Reads tool results for a proteome (SignalP, Pfam, repeat detectors, TMHMM, allergen BLAST) and writes per-protein calls with explicit evidence and a three-valued logic (called / not called / not assessable) | Engine, module wrappers, calibration commands and HPCC job scripts exist. Each call has a measured status per species where truth data allowed it (`docs/design/CLASSES.md`) |
 | [AGA1-class tools](#2-aga1-class-tools-flocculin-like-sertthr-rich-gpi-wall-proteins) (`analysis/aga1_class/`) | Rule-based flags and a features-only classifier for Ser/Thr-rich, repeat-bearing, GPI-anchored wall proteins; scripts to run SignalP, PredGPI and AIUPred on whole proteomes and summarise them | Research tools with measured performance on labelled sets (see `docs/reports/`); not a validated predictor |
 | Repeat detectors (`analysis/cocci_repeats/02_repeat_profile.py`, `14_repeat_detect_general.py`) | Tandem-repeat arrays per protein (period, copies, coverage); script 14 is the project's general detector | Used by the sorting hat and the AGA1 tools |
 | Pfam family table (`data/sorting_hat/family_table.tsv`) | Which Pfam families count as wall, hydrophobin, allergen or HsbA evidence, with the specificity tier and owner sign-off for each | Curated; every row says what was measured |
 
-Reports with the measurements behind these are in `docs/reports/` and the model review is in `docs/model-review/`.
+Reports with the measurements behind these are in `docs/reports/` and the model review is in `docs/design/model-review/`.
 
 ## Install
 
@@ -31,7 +31,7 @@ pip install -e ".[dev]"      # Python 3.11 or newer; installs torch, scikit-lear
 The external tools are **not** installed by the package, and some have academic licences. Install them yourself where you need them:
 SignalP 6, PredGPI, AIUPred (a GPU is much faster), HMMER 3 with Pfam-A, TMHMM, BLAST+, and NCBI `nodes.dmp` (from the taxonomy
 `taxdump`) for the sorting hat. The SLURM scripts use cluster-specific module names and partitions that you will need to change
-(`docs/TECHNICAL-NOTES.md`).
+(`docs/design/TECHNICAL-NOTES.md`).
 
 ## 1. `cellsurface_sorting_hat`: sort a proteome into surface categories
 
@@ -63,7 +63,7 @@ cellsurface_sorting_hat --fasta proteome.faa --taxon TAXON_ID --taxdump nodes.dm
 
 Outputs in `out/`: `calls.long.tsv.gz`, `calls.wide.tsv.gz`, `evidence.tsv.gz`, `proteins.tsv.gz`, `report.md`, `run.json`.
 
-How to read the calls (full list with definitions: `docs/CLASSES.md`, generated from the rules):
+How to read the calls (full list with definitions: `docs/design/CLASSES.md`, generated from the rules):
 
 * **Evidence calls** say what a tool found (`signal_peptide_protein`, `tandem_repeat_protein`, `wall_family_domain`,
   `hydrophobin_domain`, `iuis_allergen_similarity` ...). **Composites** (`cell_wall_adhesion_candidate`, `surface_attachment_candidate`)
@@ -75,7 +75,7 @@ How to read the calls (full list with definitions: `docs/CLASSES.md`, generated 
 * `narrow_ok` in the family table is signed by the owner per family. A wall family reaches the narrow call only with a specificity tier of
   `smoke` or better and that sign-off.
 
-Design notes: `docs/superpowers/specs/2026-10-04-orchestrator-design.md`; the plans that built it are in `docs/superpowers/plans/`.
+Design notes: `docs/decisions/2026-10-04-orchestrator-design.md`; the plans that built it are in `docs/decisions/`.
 
 ## 2. AGA1-class tools: flocculin-like, Ser/Thr-rich, GPI wall proteins
 
@@ -95,7 +95,7 @@ format notes for every script.
 **The classifier** (`feature_classifier.py`): logistic regression, random forest and gradient boosting on per-protein features
 (composition, disorder, repeat score, signal peptide and GPI calls, tail hydrophobicity, length). It is evaluated with whole sequence
 clusters held out, and `apply` scores a new feature table with a model fit on the labelled set. Thresholds do not carry across
-clades, so recalibrate one for each new clade (performance: `docs/TECHNICAL-NOTES.md`).
+clades, so recalibrate one for each new clade (performance: `docs/design/TECHNICAL-NOTES.md`).
 
 **Run it on a proteome** (all proteins are keyed by UniProt accession):
 
@@ -128,10 +128,10 @@ python3 -I analysis/aga1_class/proteome_summary.py --features features.tsv --sco
 staging step. The `...` marks arguments you will find in each script's `--help`.)
 
 The scripts refuse to overwrite existing outputs and stop with a clear error instead of writing silent zeros. FASTA files and per-residue tool
-output are kept out of the repository (conventions: `docs/TECHNICAL-NOTES.md`).
+output are kept out of the repository (conventions: `docs/design/TECHNICAL-NOTES.md`).
 
 The flags target flocculin-like proteins; other GPI wall families, such as the CFEM proteins, are not seen by them and are covered by
-Pfam families in the family table. Measured performance and its limits: `docs/TECHNICAL-NOTES.md` and the reports in `docs/reports/`.
+Pfam families in the family table. Measured performance and its limits: `docs/design/TECHNICAL-NOTES.md` and the reports in `docs/reports/`.
 
 ### Aggregating across proteomes
 
@@ -149,7 +149,7 @@ status, and `--help` for the other options.
 ## Removed components
 
 On 2026-11-26 the following were removed from `main` because their measured evidence showed they add nothing (plan:
-`docs/superpowers/plans/2026-11-26-adhesion-round2-benchmark-cruft-and-layout-study.md`). All are recoverable at tag
+`docs/decisions/2026-11-26-adhesion-round2-benchmark-cruft-and-layout-study.md`). All are recoverable at tag
 `legacy-2026-11-26`.
 
 - The `surface_glyco` package (ESM-2 embeddings plus logistic regression, `surface_glyco_train` / `_predict` / `_evaluate`). It
@@ -176,7 +176,7 @@ On 2026-11-26 the following were removed from `main` because their measured evid
 
 ## Development and technical notes
 
-Setup, CI, conventions, cluster notes and measured performance are in [`docs/TECHNICAL-NOTES.md`](docs/TECHNICAL-NOTES.md).
+Setup, CI, conventions, cluster notes and measured performance are in [`docs/design/TECHNICAL-NOTES.md`](docs/design/TECHNICAL-NOTES.md).
 `CHANGELOG.md` lists breaking changes and `AGENTS.md` records AI-assisted contributions.
 
 ## Author

@@ -3,7 +3,7 @@
 *Written 2026-10-06. Each file is a task that an agent can do alone, later. Each task builds
 positive and negative control datasets for one line of evidence of the sorting tool
 (`cellsurface_sorting_hat`). The controls let us measure a module and give it a status
-(`estimated`, `smoke`, `unvalidated`). Background: `docs/paper/03-status-and-validation-rules.md`.*
+(`estimated`, `smoke`, `unvalidated`). Background: `docs/design/paper/03-status-and-validation-rules.md`.*
 
 ## How to hand over a task
 

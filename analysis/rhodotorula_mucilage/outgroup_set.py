@@ -1,6 +1,6 @@
 """Pick the Tier B outgroup proteomes from the BFD table, by rules declared in the plan.
 
-Plan: docs/superpowers/plans/2026-11-28-rhodotorula-mucilage-candidate-discovery.md ("Genome set").
+Plan: docs/decisions/2026-11-28-rhodotorula-mucilage-candidate-discovery.md ("Genome set").
 
 Rules (declared before looking at which genomes pass):
   * Pucciniomycotina only; the focal genus (Rhodotorula) is NOT an outgroup, it is handled separately.

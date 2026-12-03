@@ -1,6 +1,6 @@
-"""Task 4.3 (L3): the generated ``docs/CLASSES.md`` names the families that the calls read.
+"""Task 4.3 (L3): the generated ``docs/design/CLASSES.md`` names the families that the calls read.
 
-``CLASSES.md`` is generated from ``docs/class_descriptions.yaml`` and the family table. These tests
+``CLASSES.md`` is generated from ``docs/design/class_descriptions.yaml`` and the family table. These tests
 read the committed text and the table. They do not import from ``analysis/`` (D22) and need no
 network. Task 2.1 of the plan (a test of stale phrases) is not in this tree; only Task 4.3 is here.
 """

@@ -11,7 +11,7 @@ used the 20 lectin models for its own set; this one follows the models of the Ki
 
 Header of the FASTA: `<PFxxxxx>|<seed sequence name>` (the form that seed_split.py reads).
 InterPro serves the CURRENT Pfam release. The summary records the version of each alignment; compare
-it with the Pfam 38.2 file used for the scan (docs/superpowers/plans: Pfam 38.2, HMMER 3.4) and report
+it with the Pfam 38.2 file used for the scan (docs/decisions/plans: Pfam 38.2, HMMER 3.4) and report
 a difference.
 
 Usage: python3 -I analysis/wall_fusion_truth/fetch_seeds_models.py --out-dir DIR [--list-only]

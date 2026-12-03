@@ -2,7 +2,7 @@
 """PR 6 step 6.1 (build) for ecm33: the per-unit training manifest, the independence check and the cutoff rule.
 
 DRAFT, not run on HPCC. Stdlib only; run with `python3 -I` (`/usr/bin/python3.12 -I` on HPCC). It reads tables and writes tables and
-JSON. It writes no call, no status, no tier, and no sequence. Spec: docs/superpowers/specs/2026-10-22-pr6-custom-hmms-design.md
+JSON. It writes no call, no status, no tier, and no sequence. Spec: docs/decisions/2026-10-22-pr6-custom-hmms-design.md
 (sections 4.3 to 4.5 and 4.8; decisions 7 and 8).
 
 Subcommands
