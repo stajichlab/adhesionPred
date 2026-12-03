@@ -51,7 +51,7 @@ def test_the_table_holds_no_sequence():
 
 
 SPEC = TABLE.parents[1] / "2026-10-22-pr6-custom-hmms-design.md"
-INPUTS = Path(__file__).resolve().parents[2] / "scripts/sorting_hat/refresh_3_10/inputs.tsv"
+INPUTS = Path(__file__).resolve().parents[2] / "pipelines/sorting_hat/refresh_3_10/inputs.tsv"
 KEPT_PROTEOMES = ("Afum_Af293_UniProt", "Calb_SC5314", "Cimm_RS", "Scer_S288C")
 
 

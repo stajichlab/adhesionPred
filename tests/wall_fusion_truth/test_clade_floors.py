@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 spec = importlib.util.spec_from_file_location(
-    "clade_floors", ROOT / "analysis/wall_fusion_truth/clade_floors.py"
+    "clade_floors", ROOT / "truth/wall_fusion_truth/clade_floors.py"
 )
 cf = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(cf)

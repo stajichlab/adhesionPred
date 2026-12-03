@@ -115,7 +115,7 @@ cannot evaluate in.** That taxonomic gap is independent of statistical power and
 |---|---|---|
 | 1 | **Learning curve.** Replace the 1/√N assumption: re-run the calibration on nested subsamples of the positive clusters (12/18/24/33, several draws each), fit the real exponent. This is the single most load-bearing assumption in the curation table. | one SLURM job, ~1 h |
 | 2 | **`--attenuation 0` rerun.** `plant_heterogeneous` keeps the signal's sign outside the strong fold and the metric is rank-based, so that row is a second optimistic bound, not the realistic case. The genuinely non-transferring case is `--attenuation 0`. Flag already exists; no code change. | one pool, ~47 min |
-| 3 | Deferred review items, before any PR 3: length-stratified reporting, label-associated missingness, reuse of `analysis/step1_compare/phasec/bootstrap.py`, pre-registration artefact, `indirect=yes` stratified report. | — |
+| 3 | Deferred review items, before any PR 3: length-stratified reporting, label-associated missingness, reuse of `truth/step1_compare/phasec/bootstrap.py`, pre-registration artefact, `indirect=yes` stratified report. | — |
 
 ---
 
@@ -124,8 +124,8 @@ cannot evaluate in.** That taxonomic gap is independent of statistical power and
 ```bash
 # worktree is already detached at 5bbd85a
 W=/bigdata/stajichlab/jstajich/projects/adhesionPred/_workdir/ablation_power
-sbatch --export=ALL,PROJ_ROOT=$W/code,CODE_COMMIT=<sha>,BENCH=$W/code/data/benchmark/adhesion_v1,OUT=$W/<NEW> \
-  -o $W/logs/%x.%j.log -e $W/logs/%x.%j.log analysis/ablation_power/power.sbatch
+sbatch --export=ALL,PROJ_ROOT=$W/code,CODE_COMMIT=<sha>,BENCH=$W/code/truth/benchmark/adhesion_v1,OUT=$W/<NEW> \
+  -o $W/logs/%x.%j.log -e $W/logs/%x.%j.log explorations/ablation_power/power.sbatch
 ```
 
 `$OUT` must not exist; the script refuses to overwrite. It also refuses a dirty or unpinned commit
@@ -157,7 +157,7 @@ and a benchmark that fails its `SHA256SUMS`.
 - Older loose ends still open: `input_tests` collects zero tests; `aga1_class` needs pandas; the
   analysis CI jobs are still `continue-on-error`, so a green tick there does not prove much.
 - Contamination is systemic and undeclared per component:
-  `data/controls/repeat-mechanism/curation_table.tsv` overlaps 105 of the 125 scored proteins and
+  `truth/controls/repeat-mechanism/curation_table.tsv` overlaps 105 of the 125 scored proteins and
   underpins the `repeats` component. AGA1 is worse — 66 of 166 (40%) of the benchmark was in its
   training set, and the leakage-free remainder (27 pos / 22 neg, Eurotiomycetes at 4/1) is too thin
   to test. Any PR 3 needs per-component provenance declarations before it means anything.

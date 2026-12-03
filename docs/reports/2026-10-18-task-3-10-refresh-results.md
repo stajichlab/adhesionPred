@@ -1,6 +1,6 @@
 # Task 3.10: results of the refresh of the sorting hat runs
 
-*2026-10-18. Author: Claude Code (claude-sonnet-5-5). Plan: `docs/decisions/2026-10-17-sorting-hat-review-fixes-and-wall-fusion-testing.md`, Task 3.10. Scripts: `scripts/sorting_hat/refresh_3_10/`. Run records: `docs/reports/data/sorting_hat/runs_2026-10-17_pr3/`. Research use only.*
+*2026-10-18. Author: Claude Code (claude-sonnet-5-5). Plan: `docs/decisions/2026-10-17-sorting-hat-review-fixes-and-wall-fusion-testing.md`, Task 3.10. Scripts: `pipelines/sorting_hat/refresh_3_10/`. Run records: `docs/reports/data/sorting_hat/runs_2026-10-17_pr3/`. Research use only.*
 
 ## 1. What was run and why
 
@@ -41,7 +41,7 @@ Note: the plan does not contain a table of the S1 numbers. I compared the file w
 
 The `antigen` module was absent in 13 of 14 work directories (only `Cimm_RS` had it). With decision D5, an absent input makes the `other_*` calls and `primary_label` `not_assessable`. For S288C this affected 6,688 of 6,722 proteins. The fix for this refresh was to run the antigen module for the eight other proteomes. It writes `not_applicable` outside *Coccidioides*, so the call `cocci_specificity_rank_top15` is not an obstacle any more. The structural fix (the engine should not depend on a module that does not apply) is issue #93 and is not done here.
 
-Update 2026-10-18: fixed in PR #96 (issue #93). An absent species-limited module table now gives `not_applicable` outside its taxa. The two `pr3` call status files are stale since then; the steps to run again are in `scripts/sorting_hat/refresh_3_10/README.md`, section "Re-run after issue #93".
+Update 2026-10-18: fixed in PR #96 (issue #93). An absent species-limited module table now gives `not_applicable` outside its taxa. The two `pr3` call status files are stale since then; the steps to run again are in `pipelines/sorting_hat/refresh_3_10/README.md`, section "Re-run after issue #93".
 
 ## 5. The repeat call
 

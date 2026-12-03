@@ -15,10 +15,10 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-WF = ROOT / "analysis/wall_fusion_truth"
+WF = ROOT / "truth/wall_fusion_truth"
 CAND = ROOT / "docs/reports/data/ecm33_independent_set_candidates/candidates.tsv"
 BLD = ROOT / "docs/reports/data/pr6_ecm33_build_2026-10-23"
-MODEL = ROOT / "data/custom_models/ecm33_all_2026-10-23"
+MODEL = ROOT / "resources/custom_models/ecm33_all_2026-10-23"
 
 
 def load(name):

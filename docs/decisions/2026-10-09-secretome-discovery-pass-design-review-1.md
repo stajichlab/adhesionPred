@@ -14,9 +14,9 @@ The blocker is cheap to fix (re-run the converters and the core command on the 5
 
 **B-1. The 56 scan outputs were made with a different active family set. The spec reuses them "as they are".**
 
-- Evidence: the scan module tables are dated 2026-10-09 00:48 (`_workdir/fungi_scan/Coccidioides_immitis_RS/modules/`). `pfam_adhesion.json` lists `"families": ["PF05730", "PF07691"]`. At commit `3ff1d5e` (the scan report), `data/sorting_hat/family_table.tsv` had 10 active families. Today it has 18 active (commits `cbfdc45` and `d94a8ab` came after the scan). The 8 more active families are all `pfam_adhesion` models: Candida_ALS_N, Candida_ALS, Flo11, GLEYA, Flocculin, Flocculin_t3, Hyr1, PIR1-like_C.
+- Evidence: the scan module tables are dated 2026-10-09 00:48 (`_workdir/fungi_scan/Coccidioides_immitis_RS/modules/`). `pfam_adhesion.json` lists `"families": ["PF05730", "PF07691"]`. At commit `3ff1d5e` (the scan report), `resources/sorting_hat/family_table.tsv` had 10 active families. Today it has 18 active (commits `cbfdc45` and `d94a8ab` came after the scan). The 8 more active families are all `pfam_adhesion` models: Candida_ALS_N, Candida_ALS, Flo11, GLEYA, Flocculin, Flocculin_t3, Hyr1, PIR1-like_C.
 - Why it blocks: the reused proteomes are mostly target genera (24 Onygenales, 12 *Aspergillus*, 4 Penicillium/Talaromyces). The background proteomes would be new runs with 18 active families. So the "unexplained" pool has a different definition in target and background. This difference lines up with the target/background split, which is the comparison under test. Spec section 6.2 says the active set must be recorded. Recording it does not remove the difference.
-- Fix: delete the sentence "Their outputs stay as they are" (section 3). Re-run `analysis/fungi_scan/run/scan_converters.sh` and the core command on the 56 proteomes with the current family table. The raw domain tables already hold hits for all 24 models (for example, PF30910 and PF04681 are in `raw/pfam/domtbl.txt` of *C. immitis* RS), so no new hmmsearch job is needed. Add a check to B2: every proteome's `run.json` and `pfam_*.json` list the same active set.
+- Fix: delete the sentence "Their outputs stay as they are" (section 3). Re-run `explorations/fungi_scan/run/scan_converters.sh` and the core command on the 56 proteomes with the current family table. The raw domain tables already hold hits for all 24 models (for example, PF30910 and PF04681 are in `raw/pfam/domtbl.txt` of *C. immitis* RS), so no new hmmsearch job is needed. Add a check to B2: every proteome's `run.json` and `pfam_*.json` list the same active set.
 
 ### MAJOR
 
@@ -92,7 +92,7 @@ The blocker is cheap to fix (re-run the converters and the core command on the 5
 
 **m-7. The antigen module is absent in the scan runs.** `run.json` of *C. immitis* RS lists `"absent_modules": ["antigen_lookup"]`. The antigen call works only for *C. immitis* RS. Section 5.4 promises "any hit to the antigen ... modules". Fix: say that this column applies to *C. immitis* RS only.
 
-**m-8. The HPCC rules for new steps are not stated.** The existing job scripts use `${SCRATCH:?...}` and do not use `BASH_SOURCE[0]` (checked: `scripts/sorting_hat/*.sbatch`, `analysis/fungi_scan/run/*`). The spec does not require the same for the new full Pfam-A, PredGPI and composition jobs. Running full Pfam-A per proteome on about 500 sequences is inefficient. Fix: state `$SCRATCH` and absolute paths for new jobs. Pool the unexplained sequences of all proteomes into one FASTA and split it into 1 to 1.5 h chunks. Write per-proteome tables as `.tsv.gz`. Pin the resolved Pfam path (`2026-01-27-Pfam38.2/Pfam-A.hmm`), not `current`.
+**m-8. The HPCC rules for new steps are not stated.** The existing job scripts use `${SCRATCH:?...}` and do not use `BASH_SOURCE[0]` (checked: `pipelines/sorting_hat/*.sbatch`, `explorations/fungi_scan/run/*`). The spec does not require the same for the new full Pfam-A, PredGPI and composition jobs. Running full Pfam-A per proteome on about 500 sequences is inefficient. Fix: state `$SCRATCH` and absolute paths for new jobs. Pool the unexplained sequences of all proteomes into one FASTA and split it into 1 to 1.5 h chunks. Write per-proteome tables as `.tsv.gz`. Pin the resolved Pfam path (`2026-01-27-Pfam38.2/Pfam-A.hmm`), not `current`.
 
 **m-9. The 5.2 "fixed level" is chosen in the plan.** Fix the levels before the data are seen, and write them in the spec or the plan before B3. The Mann-Whitney test with 7 Aspergillaceae genera has enough resolution, but the effect size must be given with the genus counts.
 
@@ -103,7 +103,7 @@ The blocker is cheap to fix (re-run the converters and the core command on the 5
 - *Aspergillus*: 228 proteomes in one genus.
 - Eurotiales genera outside Aspergillaceae: 7 named (*Talaromyces*, *Paecilomyces*, *Elaphomyces*, *Pseudotulostoma*, *Rasamsonia*, *Thermoascus*, *Thermomyces*).
 - 97%: the ratio of summed `other_surface_no_mechanism[R0]` to summed `signal_peptide_protein[R0]` over the 56 proteomes is 0.967. The median ratio is 0.970.
-- 18 of 24 families are active in `data/sorting_hat/family_table.tsv` today.
+- 18 of 24 families are active in `resources/sorting_hat/family_table.tsv` today.
 - `other_surface_no_mechanism` in `docs/design/CLASSES.md` is "Signal peptide and no mechanism evidence". It already requires the signal peptide, so the AND in section 4.2 is redundant but harmless.
 - Scan timings: TMHMM 0:53 to 1:30 for 8 proteomes per job; SignalP 0:23 to 0:26 for 28 per job (`sacct`, all `COMPLETED`).
 - Pfam-A 38.2 is the file the family scan used (`raw/pfam/provenance.json` resolves to `2026-01-27-Pfam38.2/Pfam-A.hmm`; `hmmsearch --cut_ga`, HMMER 3.4).

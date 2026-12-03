@@ -19,7 +19,7 @@ The suite went from 683 to 782 tests passed (7 skipped: shellcheck is not instal
 
 ## 2. The truth set
 
-Per species, one row per protein, in `analysis/calibration_truth/repeat_call_truth/` (`truth_v2.<proteome>.tsv`, annotated versions, and the scripts that build them).
+Per species, one row per protein, in `truth/calibration_truth/repeat_call_truth/` (`truth_v2.<proteome>.tsv`, annotated versions, and the scripts that build them).
 
 - **Positive:** a paper statement of a repeat region (adjudicated curation table), or two or more UniProt `Repeat` features.
 - **Negative:** no UniProt `Repeat` feature and no Region, Compositional bias or Domain feature that mentions a repeat. **This is an assumed negative: an absent annotation is not proof.** UniProt lacks features for some repeat proteins (SOWgp, BAD1).
@@ -57,7 +57,7 @@ Of the 31 S288C positives, 18 have no periodicity in either detector (period 0).
 
 So the misses are about half arrays and half repeat domains. The detectors are tandem-array detectors, so the domain-type misses are by design. **The array-type misses are not**: AGA1, HPF1, EAP1 and PGA18 have 18 to 25 short repeats and get no period. Section 4's next paragraph shows where each missed positive stops.
 
-Where `repeat14` stops, by running its stages on each of the 31 missed positives (`detector14_stopping_points.tsv`, from `analysis/cocci_repeats/14_repeat_detect_general.py`; I corrected an earlier reading of the code after running it on ALS5):
+Where `repeat14` stops, by running its stages on each of the 31 missed positives (`detector14_stopping_points.tsv`, from `pipelines/cocci_repeats/14_repeat_detect_general.py`; I corrected an earlier reading of the code after running it on ALS5):
 - **22 stop at the sequence-level gate**: the best period has `z_seq` below `Z_MIN` = 4.0. This includes FLO11 (3.3), EAP1 (3.4), AGA1 (3.7), SED1 (3.7), ALS7 (2.7) and PGA55 (2.8; 88 UniProt repeats).
 - **5 stop at the pre-filter**: z is 4.2 to 5.4 but the composition-corrected score is below `MIN_SCORE` = 0.15: ALS5 (0.104), ALS6 (0.083), HPF1 (0.138), EGT2 (0.119), MSB2 (0.100).
 - **4 pass both and fail at the region test or the call's coverage cutoff**: PGA18, DAN4, HKR1, HWP1.

@@ -1,4 +1,4 @@
-"""The signed thresholds table of the AGA1 model call (``data/sorting_hat/aga1_model_thresholds.tsv``) and the choice of a row by lineage.
+"""The signed thresholds table of the AGA1 model call (``resources/sorting_hat/aga1_model_thresholds.tsv``) and the choice of a row by lineage.
 
 One row per (clade, model). A protein's taxon picks, for each model, the row of the DEEPEST clade that is the taxon itself or one of its ancestors
 (``taxonomy.Lineage.ancestors``). Taxon 1 is allowed in THIS table (the "all other taxa" fallback; the status schema's minimum taxon of 2 does not apply

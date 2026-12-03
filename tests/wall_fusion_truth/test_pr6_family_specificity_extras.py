@@ -10,14 +10,14 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-WF = ROOT / "analysis/wall_fusion_truth"
+WF = ROOT / "truth/wall_fusion_truth"
 SBATCH = WF / "pr6_family_specificity_extras.sbatch"
 LIST = WF / "pr6_family_specificity_extras_list.tsv"
 COMMITTED = ROOT / "docs/reports/data/pr6_family_extras_candidates_2026-10-24"
 FIRST_CAND = ROOT / "docs/reports/data/pr6_family_candidates_2026-10-22"
 SCAN = ROOT / "docs/reports/data/pr6_pfam_scan_2026-10-22/scan_per_cluster.tsv"
-MEASURE = ROOT / "data/sorting_hat/family_measure.tsv"
-TABLE = ROOT / "data/sorting_hat/family_table.tsv"
+MEASURE = ROOT / "resources/sorting_hat/family_measure.tsv"
+TABLE = ROOT / "resources/sorting_hat/family_table.tsv"
 ACCS = ["PF27678", "PF09346", "PF02544"]
 
 
@@ -352,7 +352,7 @@ def test_sbatch_follows_the_job_conventions():
     )
     assert "family_measure" not in executable
     assert "family_table.tsv" not in executable.replace(
-        "FAMILY=data/sorting_hat/family_table.tsv", ""
+        "FAMILY=resources/sorting_hat/family_table.tsv", ""
     )
     assert (
         re.search(r"^N_FAM_EXP=3\b", code, re.M)
@@ -369,7 +369,7 @@ def test_the_pinned_counts_match_the_committed_tables():
     }
     assert n["N_FAM_EXP"] == len(tsv(COMMITTED / "candidate_families.tsv")) == 3
     assert (
-        n["N_NEG_EXP"] == len(tsv(ROOT / "data/controls/hard-negatives-shared/controls.tsv")) == 161
+        n["N_NEG_EXP"] == len(tsv(ROOT / "truth/controls/hard-negatives-shared/controls.tsv")) == 161
     )
     split = tsv(fs.MEMBERS_SPLIT)
     assert n["N_POS_EXP"] == len([r for r in split if r["class"] == "positive"]) == 132

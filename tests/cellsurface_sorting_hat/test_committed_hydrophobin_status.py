@@ -17,7 +17,7 @@ from cellsurface_sorting_hat.status import ModuleIdentity, load_status_source, r
 
 ROOT = Path(__file__).resolve().parents[2]
 FILES = sorted((ROOT / "docs/reports/data/sorting_hat/call_status/hydrophobin").glob("pfam_*.json"))
-FAMILY_TABLE = ROOT / "data/sorting_hat/family_table.tsv"
+FAMILY_TABLE = ROOT / "resources/sorting_hat/family_table.tsv"
 OPTIONS = "# Option settings:     hmmsearch --cut_ga --cpu 2 --noali fam.hmm in.fasta\n"
 
 

@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 REC = ROOT / "docs/reports/data/pr6_ecm33_independent_eval_2026-10-24"
 REPORT = ROOT / "docs/reports/2026-10-24-pr6-ecm33-independent-eval.md"
-FREEZE = ROOT / "analysis/wall_fusion_truth/pr6_ecm33_eval_freeze.json"
+FREEZE = ROOT / "truth/wall_fusion_truth/pr6_ecm33_eval_freeze.json"
 FREEZE_SHA = "22e6727879f9847b166b3ccdc75ceb702a87589b504983c5208589ee1dffc270"
 
 

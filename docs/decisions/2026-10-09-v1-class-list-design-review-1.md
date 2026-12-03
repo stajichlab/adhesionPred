@@ -16,7 +16,7 @@
 ### Section 3: the call table and its status column
 
 **1. MAJOR. The table describes an unmerged local branch. No status has a source.**
-- Evidence: the branch is 51 commits ahead of `origin/main`, with no upstream. On `origin/main`, `categories.yaml` has 10 calls. It has no `hydrophobin_domain`, `hsba_domain` or `surface_attachment_candidate` (`git show origin/main:src/cellsurface_sorting_hat/categories.yaml`). On `main` only PA14 is active (`git show origin/main:data/sorting_hat/family_table.tsv`).
+- Evidence: the branch is 51 commits ahead of `origin/main`, with no upstream. On `origin/main`, `categories.yaml` has 10 calls. It has no `hydrophobin_domain`, `hsba_domain` or `surface_attachment_candidate` (`git show origin/main:src/cellsurface_sorting_hat/categories.yaml`). On `main` only PA14 is active (`git show origin/main:resources/sorting_hat/family_table.tsv`).
 - No cell of the "Status today" column cites a file.
 - Fix: add a line that names the branch and commit the table describes. Add a source column. The sources are:
   - R0: `_workdir/sorting_hat/*/status/step1_rule@R0.json`. *A. nidulans* (taxon 162425) is `estimated`. Taxa 4932, 5476, 746128, 5207 and 5270 are `smoke`.
@@ -62,7 +62,7 @@
 | C4 | yes | `docs/handoffs/HANDOFF-2026-10-08.md` line 42 |
 | C5 | yes against the data | `family_table.tsv` has 24 rows and 10 active: PF05730, PF07691, PF01185, PF06766, PF28987, PF22354, PF29785, PF29802, PF29465 (7 hydrophobin) and PF12296. Cerato-platanin is absent. Its only source is the roadmap line 168 ("PR #75 body"). I found no owner document |
 | C6, C7 | yes | `docs/design/paper/02-training-and-testing-ledger.md` line 143 (H9). H9 says the narrow call is "unchanged". It does not say "not renamed" in words |
-| C8 | yes | ledger line 142 (H8); `analysis/hydrophobin_truth/ship_decision.json` |
+| C8 | yes | ledger line 142 (H8); `truth/hydrophobin_truth/ship_decision.json` |
 | C9 | yes | `docs/handoffs/HANDOFF-2026-10-08-hydrophobin.md` line 27; M5 spec line 3 |
 
 - Conflict with C6: the PF12296 row in `family_table.tsv` has class "2c hydrophobin (HsbA)" and the note "owner 2026-10-08: include as hydrophobins". Known limit 4 says HsbA "may not be a hydrophobin". C6 calls HsbA a separate surface-active call.

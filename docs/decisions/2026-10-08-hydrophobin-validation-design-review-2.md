@@ -15,10 +15,10 @@ so.*
   (`truth`, `_check_call_run`), `categories.yaml`, `docs/reports/2026-10-08-repeat-call-calibration.md`.
 - Git: `signoff-cfem-hydrophobin` (PR #75) is an ancestor of `hydrophobin-validation`. `per-call-status` is
   not. PR #75 is not in `per-call-status`. `gh pr list`: #75 and #76 are open.
-- `data/sorting_hat/family_table.tsv` on this branch.
-- `analysis/hydrophobin_truth/` (tracked since 78b0739): re-counted species and strains of the 174 named
+- `resources/sorting_hat/family_table.tsv` on this branch.
+- `truth/hydrophobin_truth/` (tracked since 78b0739): re-counted species and strains of the 174 named
   entries with Python.
-- Re-ran `analysis/sorting_hat_run/hydrophobin_discovery/analyse.py` (read-only) on the discovery tables.
+- Re-ran `pipelines/sorting_hat_run/hydrophobin_discovery/analyse.py` (read-only) on the discovery tables.
 - R0 run records (`_workdir/sorting_hat/*/modules/step1_rule@R0.json`): all eight are `ok`.
 - Wilson lower bounds computed with z = 1.96.
 - PubMed ID converter for PMIDs 21424760, 17217508, 18186925.
@@ -215,7 +215,7 @@ Fix: use the 3.1 wording in H1. Say that H3, H3b and H2 can start before #75 and
 
 ### 10. MINOR: H0 is partly done; README has stray lines
 
-Evidence: `analysis/hydrophobin_truth/` is tracked since 78b0739, so "Commit `analysis/hydrophobin_truth/`"
+Evidence: `truth/hydrophobin_truth/` is tracked since 78b0739, so "Commit `truth/hydrophobin_truth/`"
 in H0 is done. `README.md` lines 5 to 7 are pasted HTTP response headers (`access-control-expose-headers`,
 `x-uniprot-release`, `x-uniprot-release-date`).
 

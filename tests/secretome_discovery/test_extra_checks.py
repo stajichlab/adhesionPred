@@ -1,7 +1,7 @@
 import importlib.util
 from pathlib import Path
 
-SCRIPT = Path(__file__).resolve().parents[2] / "analysis/secretome_discovery/extra_checks.py"
+SCRIPT = Path(__file__).resolve().parents[2] / "explorations/secretome_discovery/extra_checks.py"
 spec = importlib.util.spec_from_file_location("extra_checks", SCRIPT)
 m = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(m)

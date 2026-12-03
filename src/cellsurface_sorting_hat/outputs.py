@@ -235,7 +235,7 @@ def _warnings(info):
         out.append(
             "No family of pfam_adhesion has narrow_ok=yes, so wall_family_narrow_domain is "
             "not_called for every protein. cell_wall_adhesion_candidate can then be called by a "
-            "tandem repeat only. Sign narrow_ok in data/sorting_hat/family_table.tsv."
+            "tandem repeat only. Sign narrow_ok in resources/sorting_hat/family_table.tsv."
         )
     return out
 

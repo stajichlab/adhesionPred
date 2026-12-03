@@ -1,7 +1,7 @@
 import importlib.util
 from pathlib import Path
 
-SCRIPT = Path(__file__).resolve().parents[2] / "analysis/hydrophobin_truth/map_to_proteomes.py"
+SCRIPT = Path(__file__).resolve().parents[2] / "truth/hydrophobin_truth/map_to_proteomes.py"
 spec = importlib.util.spec_from_file_location("map_to_proteomes", SCRIPT)
 m = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(m)

@@ -52,7 +52,7 @@ and DeepFRI (superseded for this use; GO terms too coarse).
 ### A. Domain-anchored cross-clade search (first to try)
 
 1. Cut known adhesins into the folded binding domain and the stalk or repeat region (repeat module plus AFDB/ESMFold pLDDT, keeping segments
-   with pLDDT 70 or more as the domain; `analysis/class2b_structure/02_confidence_profile.py` already extracts such cores).
+   with pLDDT 70 or more as the domain; `explorations/class2b_structure/02_confidence_profile.py` already extracts such cores).
 2. Search only the binding domains against *Rhodotorula* and other basidiomycete proteomes with ProstT5 + Foldseek, Reseek and TEA. A hit
    counts when at least 2 of the 3 agree.
 3. Require surface context from the existing modules (signal peptide plus GPI or wall anchor, or disorder plus a Ser/Thr stalk).

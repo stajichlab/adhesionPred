@@ -22,8 +22,8 @@ def load(path, name):
     return mod
 
 
-acc = load("analysis/sorting_hat_run/aga1_acceptance.py", "aga1_acceptance")
-truth = load("analysis/sorting_hat_run/aga1_status_truth.py", "aga1_status_truth")
+acc = load("pipelines/sorting_hat_run/aga1_acceptance.py", "aga1_acceptance")
+truth = load("pipelines/sorting_hat_run/aga1_status_truth.py", "aga1_status_truth")
 REC = ROOT / "docs/reports/data/aga1_sorting_hat_acceptance_2026-10-26"
 STATUS = ROOT / "docs/reports/data/sorting_hat/call_status/aga1_850"
 MEMBERS = {"A1": "SpA", "A2": "SpA", "B1": "SpB"}
@@ -251,7 +251,7 @@ def test_status_files_were_measured_with_the_packaged_config():
         call = load_call_source(STATUS / species / "calls" / "gpi_long_disorder_protein.json", cfg)
         assert call.config_sha256 == cfg.sha256, (
             "categories.yaml changed after the AGA1 call status files were measured: they are stale. Re-run "
-            "analysis/sorting_hat_run/aga1_acceptance.py and the calibrate truth commands in the record README, then commit the new files."
+            "pipelines/sorting_hat_run/aga1_acceptance.py and the calibrate truth commands in the record README, then commit the new files."
         )
 
 

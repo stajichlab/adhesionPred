@@ -1,6 +1,6 @@
 # AGA1 class: can a features-only classifier beat the hand rules? (2026-10-25)
 
-Code `analysis/aga1_class/feature_classifier.py`; tests `tests/aga1_class/test_feature_classifier.py`; all tables, the PCA plot and
+Code `pipelines/aga1_class/feature_classifier.py`; tests `tests/aga1_class/test_feature_classifier.py`; all tables, the PCA plot and
 hashes in `docs/reports/data/aga1_feature_classifier_2026-10-25/` (README there). Everything runs locally; nothing was sent to
 HPCC. Proteins are keyed by UniProt accession; no sequence or repeat-unit text is committed.
 

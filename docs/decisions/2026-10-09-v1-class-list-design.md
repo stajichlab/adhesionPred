@@ -23,13 +23,13 @@ means, and how the calls combine. It also lists the small code and documentation
 | C2 | Step 1 gate is rule R0 (SignalP 6 signal peptide). ML step 1 is deferred. | `docs/handoffs/HANDOFF-2026-10-07.md` |
 | C3 | No `cell_wall_protein` call in v1. GPI-anchored wall proteins are not a class in v1. | orchestrator spec D11, known limit 3 |
 | C4 | `tandem_repeat_protein` means a repeating motif or array as in FLO11. A repeating domain counts only if it is a known adhesion-associated domain. | `docs/handoffs/HANDOFF-2026-10-08.md` |
-| C5 | Active Pfam families (10 of 24 rows in `data/sorting_hat/family_table.tsv`): PA14, CFEM, the seven hydrophobin-class models, HsbA. All others inactive until signed off. Cerato-platanin is out of scope (it is absent from the table; the owner's statement is in the conversation of 2026-10-08 and the PR #77 body; no other document). | table; `docs/design/paper/02` rows H1 to H8 |
+| C5 | Active Pfam families (10 of 24 rows in `resources/sorting_hat/family_table.tsv`): PA14, CFEM, the seven hydrophobin-class models, HsbA. All others inactive until signed off. Cerato-platanin is out of scope (it is absent from the table; the owner's statement is in the conversation of 2026-10-08 and the PR #77 body; no other document). | table; `docs/design/paper/02` rows H1 to H8 |
 | C6 | Hydrophobins and HsbA are surface-active proteins: separate evidence calls, in the broader call, not adhesins. HsbA is kept together with hydrophobin "for now" (it may not be a hydrophobin). | `docs/design/paper/02` row H9 |
 | C7 | The broader call `surface_attachment_candidate` sits beside the narrow `cell_wall_adhesion_candidate`. The narrow call is not renamed. | row H9 |
-| C8 | The hydrophobin call is the strict Pfam call only. The relaxed level is not brought in. | row H8; `analysis/hydrophobin_truth/ship_decision.json` |
+| C8 | The hydrophobin call is the strict Pfam call only. The relaxed level is not brought in. | row H8; `truth/hydrophobin_truth/ship_decision.json` |
 | C9 | SOWgp-like proteins get both an ortholog call and a repeat-architecture call (M5). | `docs/handoffs/HANDOFF-2026-10-08-hydrophobin.md`; M5 spec |
 
-**Update 2026-10-17.** Decision C5 gives the active set as decided on 2026-10-09 ("10 of 24"). The adhesion-class families (ALS, Flo11, GLEYA, Flocculin, Hyr1, PIR1-like_C rows) became active on 2026-10-09 after this decision. Count the active rows in `data/sorting_hat/family_table.tsv` instead of using that number. Every active `pfam_adhesion` row sets `wall_family_domain`. `active` is an owner decision; the `specificity_note` of each row says whether a specificity test was run.
+**Update 2026-10-17.** Decision C5 gives the active set as decided on 2026-10-09 ("10 of 24"). The adhesion-class families (ALS, Flo11, GLEYA, Flocculin, Hyr1, PIR1-like_C rows) became active on 2026-10-09 after this decision. Count the active rows in `resources/sorting_hat/family_table.tsv` instead of using that number. Every active `pfam_adhesion` row sets `wall_family_domain`. `active` is an owner decision; the `specificity_note` of each row says whether a specificity test was run.
 
 ## 3. The v1 class list
 
@@ -88,7 +88,7 @@ Rows with an empty field (every `hit = 0` row) and modules whose state is not `o
 
 ### 5.4 Generated class table
 
-`docs/design/class_descriptions.yaml` (call, meaning, category, reads, status files as committed paths) and `analysis/class_table/make_classes_md.py` produce `docs/design/CLASSES.md`. "Measured where" cites committed files only (for example `docs/reports/data/sorting_hat/call_status/...`); the test checks that every cited path exists. The orchestrator §3.4 table gets a pointer to `docs/design/CLASSES.md`; its "Known limits, printed in the report header" block (9 items) stays, because `test_outputs.py` parses it up to the next `### `. CI runs the test (`.github/workflows`; checked in M2c).
+`docs/design/class_descriptions.yaml` (call, meaning, category, reads, status files as committed paths) and `pipelines/class_table/make_classes_md.py` produce `docs/design/CLASSES.md`. "Measured where" cites committed files only (for example `docs/reports/data/sorting_hat/call_status/...`); the test checks that every cited path exists. The orchestrator §3.4 table gets a pointer to `docs/design/CLASSES.md`; its "Known limits, printed in the report header" block (9 items) stays, because `test_outputs.py` parses it up to the next `### `. CI runs the test (`.github/workflows`; checked in M2c).
 
 ### 5.5 Documentation refresh (sources: git history and status files, not the roadmap, which still says PR #76 is open)
 

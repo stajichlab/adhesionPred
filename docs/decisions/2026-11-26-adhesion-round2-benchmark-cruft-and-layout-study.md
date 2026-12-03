@@ -27,7 +27,7 @@ What has held up: the signal-peptide gate (R0; sens 0.85, spec 0.97, held out to
 
 ### 2a. Run the cross-clade structure search as built
 
-`analysis/crossclade_domain_search/` README steps 5–8 (AFDB models, Reseek + Foldseek, 2-of-3 rule, gene-model check). Unchanged; it
+`explorations/crossclade_domain_search/` README steps 5–8 (AFDB models, Reseek + Foldseek, 2-of-3 rule, gene-model check). Unchanged; it
 also seeds the domain library in 2b.
 
 ### 2b. Benchmark, domain library and ablation harness
@@ -39,11 +39,11 @@ also seeds the domain library in 2b.
    with an evidence code: `ko_assay` (deletion changes adhesion in an assay), `het_expr` (heterologous expression confers adhesion),
    `binding` (purified protein or domain binds a ligand or host cell), plus PMIDs. Moonlighting cytoplasmic proteins (GAPDH, HSP60,
    enolase) are kept but labelled `mechanism=moonlighting` and left out of the layout study (they have no secretory layout).
-   Starting files: `data/curated/adhesins/adhesins.tsv` (E1), `data/controls/repeat-adhesins-other-species/`,
-   `data/controls/wall-fusion-kiss2019/`, `data/controls/hard-negatives-shared/`.
+   Starting files: `truth/curated/adhesins/adhesins.tsv` (E1), `truth/controls/repeat-adhesins-other-species/`,
+   `truth/controls/wall-fusion-kiss2019/`, `truth/controls/hard-negatives-shared/`.
 2. *Hard negatives*: Pir, Cwp, Gas, Crh, Ecm33/Sps2, Dfg5/Dcw1, GPI glucanases, Yps aspartyl proteases, Ccw/Tip/Srp families and their
    orthologs with direct evidence of a non-adhesion role. A protein with mixed evidence is excluded, not guessed.
-3. *Owner sign-off*, then the set is **frozen and versioned** (`data/benchmark/adhesion_v1/`, `SHA256SUMS`, `VERSION`); later results
+3. *Owner sign-off*, then the set is **frozen and versioned** (`truth/benchmark/adhesion_v1/`, `SHA256SUMS`, `VERSION`); later results
    cannot change it. A v2 is a new folder.
 
 **Contrasts.** Every component is reported against both: (C1) adhesins vs hard negatives, which decides keep or remove; (C2) adhesins
@@ -90,9 +90,9 @@ Tag the current `main` commit `legacy-2026-11-26` (owner pushes the tag), then o
 
 - `src/surface_glyco/` (ESM-2 classifier; no shipped model; equals the composition baseline) and its entry points and tests;
 - analyses built on it: `analysis/adhesion_properties`, `analysis/kingdom_survey`, `analysis/embedding_clustering`,
-  `analysis/model_review/01–03`;
+  `explorations/model_review/01–03`;
 - the `cys8` module subcommand (finds 1 extra hydrophobin; no call reads it); its code and spacing move to
-  `analysis/hydrophobin_truth/` so the hydrophobin validation still reproduces;
+  `truth/hydrophobin_truth/` so the hydrophobin validation still reproduces;
 - ~~PR 6 ecm33 custom HMMs~~: kept as report data after all. No code in `src/` reads them, and three test files and the PR 6
   evaluation record pin them by checksum, so removing them would break the record of why they don't help.
 
@@ -106,8 +106,8 @@ calibration and status tooling, the allergen and antigen modules (not adhesion c
 
 Two catches the removal PR must handle: the distribution in `pyproject.toml` is itself named `surface_glyco` (with the three
 `surface_glyco_*` scripts and `package-data`), so the project needs renaming (proposal: `adhesionpred`, keeping
-`cellsurface_sorting_hat` as the package); and the Phase B jobs of `analysis/step1_compare/` (the folder that produced R0, kept)
-import the ESM-2 embedding helper `surface_glyco.embeddings`, so that helper moves to `analysis/step1_compare/jobs/esm_embed.py`
+`cellsurface_sorting_hat` as the package); and the Phase B jobs of `truth/step1_compare/` (the folder that produced R0, kept)
+import the ESM-2 embedding helper `surface_glyco.embeddings`, so that helper moves to `truth/step1_compare/jobs/esm_embed.py`
 rather than disappearing (owner choice 2026-11-26).
 
 The removal PR lists every dependent file it touches; the sorting-hat acceptance harness must still give 0 differences for kept calls.

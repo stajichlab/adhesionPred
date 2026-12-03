@@ -56,10 +56,10 @@ Lessons carried into this spec:
 ### 3.1 Positives (evidence-grade)
 
 - WHO/IUIS fungal allergen set: 104 unique UniProt accessions in
-  `analysis/allergen_scoping/iuis_fungal_isoallergens.tsv` (column `AccUniProt`), from 121 isoallergen rows.
+  `explorations/allergen_scoping/iuis_fungal_isoallergens.tsv` (column `AccUniProt`), from 121 isoallergen rows.
   The earlier figure of 111 "usable" entries counts isoallergen rows, not accessions. The build step
   re-derives the count.
-- UniProt KW-0020 (Allergen), Fungi, reviewed: 111 entries in `analysis/allergen_scoping/uniprot_kw0020_fungi.tsv`.
+- UniProt KW-0020 (Allergen), Fungi, reviewed: 111 entries in `explorations/allergen_scoping/uniprot_kw0020_fungi.tsv`.
   15 names contain "homolog". Those are flagged `evidence_level=similarity_only`.
 - The two fungal sets share 63 accessions. **Union by accession, one row per protein** (152 proteins
   maximum), with source flags (`iuis`, `kw0020`) and the evidence level. A protein is counted once in any split.
@@ -219,7 +219,7 @@ Notes:
   `ModuleSpec("allergen_homology", ...)`) and the Pfam module lists its families in `pfam.py`. The change is a
   new module and CLI wiring, planned as a code task, not a config edit.
 - No change to `iuis_allergen_similarity`, `iuis_allergen_homolog` or any category.
-- Control-set outputs under `data/controls/allergen_model/`, following COMMON-RULES:
+- Control-set outputs under `truth/controls/allergen_model/`, following COMMON-RULES:
   - `sequences.faa`: all sequences used.
   - `controls.tsv`: evidence-grade rows only, with the 14 required columns and a source and quote on every row
     (rule 1). Positives and evaluation negatives with an independent reason.

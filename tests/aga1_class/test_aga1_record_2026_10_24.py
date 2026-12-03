@@ -19,7 +19,7 @@ TABLE = REC / "aga1_signalp_predgpi.tsv"
 
 
 def _load(name):
-    spec = importlib.util.spec_from_file_location(name, ROOT / "analysis/aga1_class" / f"{name}.py")
+    spec = importlib.util.spec_from_file_location(name, ROOT / "pipelines/aga1_class" / f"{name}.py")
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
@@ -35,7 +35,7 @@ def rows():
 
 
 def test_table_matches_manifest_and_proteins(rows):
-    manifest = (ROOT / "analysis/aga1_class/manifest_accessions.txt").read_text().split()
+    manifest = (ROOT / "pipelines/aga1_class/manifest_accessions.txt").read_text().split()
     assert [r["accession"] for r in rows] == manifest and len(rows) == 850
     with (ROOT / "docs/reports/data/aga1_class_scoping/proteins.tsv").open(newline="") as fh:
         prot = {r["accession"]: r for r in csv.DictReader(fh, delimiter="\t")}

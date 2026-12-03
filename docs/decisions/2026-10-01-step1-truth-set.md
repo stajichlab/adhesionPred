@@ -4,7 +4,7 @@
 
 **Goal:** Build the GO truth set for the step 1 surface model: the D1 extractor that reproduces the spec 3.3 counts exactly, sequence attachment, the D8 GPI/TM triage, and the D10 keyword-tier table with test proteins removed.
 
-**Architecture:** A new analysis folder `analysis/step1_compare/` holds small standard-library modules (ontology parser, GAF reader, label rules, truth-table builder, manifest checks, sequence mapping, D8 parser, D10 filter) and five numbered scripts (`00_` to `04_`). Each script reads pinned inputs from a work directory taken from the environment and writes compressed tables there, never to the repository. The truth table stores every evidence code, three label columns (one per evidence policy), the source file hash and date, the clade and the role, so evidence subsets and owner choices are filters on stored columns, not a re-extraction. Direct-evidence truth is an intersection: `label == X and homology_only == "no"`.
+**Architecture:** A new analysis folder `truth/step1_compare/` holds small standard-library modules (ontology parser, GAF reader, label rules, truth-table builder, manifest checks, sequence mapping, D8 parser, D10 filter) and five numbered scripts (`00_` to `04_`). Each script reads pinned inputs from a work directory taken from the environment and writes compressed tables there, never to the repository. The truth table stores every evidence code, three label columns (one per evidence policy), the source file hash and date, the clade and the role, so evidence subsets and owner choices are filters on stored columns, not a re-extraction. Direct-evidence truth is an intersection: `label == X and homology_only == "no"`.
 
 **Tech Stack:** Python 3.12 standard library (gzip, csv, hashlib, json, argparse, urllib, dataclasses); pytest; ruff 0.3.5 via pre-commit; GitHub Actions (CPU).
 
@@ -63,7 +63,7 @@ Commands were run with `/usr/bin/python3.12` unless stated.
 - In `sgd.gaf.gz`, GAS1 has fungal-type cell wall (IDA), mitochondrion (HDA) and nuclear periphery (IDA, part of nucleus). The D1 rule therefore labels GAS1 ambiguous, not P-ext; its internal evidence is not high-throughput only.
 - Direct-evidence truth (`label == X and homology_only == "no"`) on `truth_set.tsv.gz` built by the Task 6 code, P-ext / N-int / N-sec: S288C 88 / 2,360 / 1,457; *C. albicans* 211 / 179 / 263; *S. pombe* (pombase) 42 / 2,799 / 886; H99 9 / 17 / 15; JEC21 0 / 3 / 1; Af293 23 / 18 / 26; *A. nidulans* 113 / 97 / 66; *U. maydis* 10 / 6 / 21. Ambiguous genes whose label turns P-ext when labels are recomputed without homology codes: S288C 8, *C. albicans* 83, *S. pombe* 2, *A. nidulans* 35.
 - Ambiguous genes with only high-throughput internal evidence (`ambiguous_htp_only`): S288C 18 (for example TIP1, CWP2, CCW14, HSP150, ECM33, CTS1), *S. pombe* 4, all other sources 0.
-- Extracellular-region genes with an experimental code: S288C 125, *C. albicans* 305. With an internal term at any evidence level: 39 and 102. With an experimental internal code: 32 and 13. Command (run in `analysis/step1_compare/` after Task 6):
+- Extracellular-region genes with an experimental code: S288C 125, *C. albicans* 305. With an internal term at any evidence level: 39 and 102. With an experimental internal code: 32 and 13. Command (run in `truth/step1_compare/` after Task 6):
 
   ```python
   import gaf, go_obo, labels
@@ -87,29 +87,29 @@ Commands were run with `/usr/bin/python3.12` unless stated.
 
 | File | Responsibility | Task |
 |---|---|---|
-| `analysis/step1_compare/paths.py` | repository root from `PROJ_ROOT`, work directory from `STEP1_WORKDIR` or `config/site.yaml` | 1 |
+| `truth/step1_compare/paths.py` | repository root from `PROJ_ROOT`, work directory from `STEP1_WORKDIR` or `config/site.yaml` | 1 |
 | `tests/step1_compare/conftest.py` | puts the analysis folder on `sys.path`; `load_script`; fixtures | 1 |
 | `.github/workflows/build_and_test.yml` | adds `step1_compare` to the analysis-tests matrix | 1 |
-| `analysis/step1_compare/go_obo.py` | parse `go-basic.obo`: `is_a` + `part_of` ancestors, obsolete terms, alt_ids | 2 |
+| `truth/step1_compare/go_obo.py` | parse `go-basic.obo`: `is_a` + `part_of` ancestors, obsolete terms, alt_ids | 2 |
 | `tests/step1_compare/fixtures/mini.obo` | 21-term ontology fixture | 2 |
-| `analysis/step1_compare/gaf.py` | GAF reader and the spec 3.1 row filters; evidence-code sets | 3 |
+| `truth/step1_compare/gaf.py` | GAF reader and the spec 3.1 row filters; evidence-code sets | 3 |
 | `tests/step1_compare/gaf_fixture.py` | the golden 50-row GAF and expected labels | 3 |
-| `analysis/step1_compare/labels.py` | label rules (P-ext, ambiguous, N-int, N-sec, unlabelled), subset, PM candidate | 4 |
-| `analysis/step1_compare/truth_table.py` | truth-table rows (Task 4); counts and TSV I/O (Task 6) | 4, 6 |
-| `analysis/step1_compare/manifest.py` | manifest I/O, SHA-256, payload checks, HTTP and UniProt paging | 5 |
-| `analysis/step1_compare/manifest.tsv` | pinned inputs: file, URL, SHA-256, size, dates, mode | 5 |
-| `analysis/step1_compare/species.tsv` | one row per GO source: species, taxon, clade, role, files, ID mapping | 5 |
-| `analysis/step1_compare/00_fetch_inputs.py` | download and verify the pinned inputs | 5 |
-| `analysis/step1_compare/01_extract_go_truth.py` | D1: `truth_set.tsv.gz`, `counts.tsv`, `extract_log.json` | 6 |
-| `analysis/step1_compare/seqhash.py` | sequence cleaning and SHA-256 | 7 |
-| `analysis/step1_compare/sequences.py` | FASTA reader and the four ID mappings | 7 |
-| `analysis/step1_compare/02_attach_sequences.py` | D1 step 2: `truth_sequences.tsv.gz`, `unmatched_ids.tsv`, `sequence_counts.tsv` | 7 |
-| `analysis/step1_compare/d8_triage.py` | UniProt JSON parser and the P-gpi / PM-TM rule | 8 |
-| `analysis/step1_compare/curated_gpi.tsv` | literature GPI evidence (header only at start) | 8 |
-| `analysis/step1_compare/03_triage_pm.py` | D8: triage tables, counts, `truth_set_triaged.tsv.gz` | 8 |
-| `analysis/step1_compare/keyword_tier.py` | D10 removal rules | 9 |
-| `analysis/step1_compare/04_build_keyword_tier.py` | D10: `keyword_tier.tsv.gz`, `keyword_tier_removed.tsv` | 9 |
-| `analysis/step1_compare/README.md` | how to re-run; truth subsets and the open question as filters | 10 |
+| `truth/step1_compare/labels.py` | label rules (P-ext, ambiguous, N-int, N-sec, unlabelled), subset, PM candidate | 4 |
+| `truth/step1_compare/truth_table.py` | truth-table rows (Task 4); counts and TSV I/O (Task 6) | 4, 6 |
+| `truth/step1_compare/manifest.py` | manifest I/O, SHA-256, payload checks, HTTP and UniProt paging | 5 |
+| `truth/step1_compare/manifest.tsv` | pinned inputs: file, URL, SHA-256, size, dates, mode | 5 |
+| `truth/step1_compare/species.tsv` | one row per GO source: species, taxon, clade, role, files, ID mapping | 5 |
+| `truth/step1_compare/00_fetch_inputs.py` | download and verify the pinned inputs | 5 |
+| `truth/step1_compare/01_extract_go_truth.py` | D1: `truth_set.tsv.gz`, `counts.tsv`, `extract_log.json` | 6 |
+| `truth/step1_compare/seqhash.py` | sequence cleaning and SHA-256 | 7 |
+| `truth/step1_compare/sequences.py` | FASTA reader and the four ID mappings | 7 |
+| `truth/step1_compare/02_attach_sequences.py` | D1 step 2: `truth_sequences.tsv.gz`, `unmatched_ids.tsv`, `sequence_counts.tsv` | 7 |
+| `truth/step1_compare/d8_triage.py` | UniProt JSON parser and the P-gpi / PM-TM rule | 8 |
+| `truth/step1_compare/curated_gpi.tsv` | literature GPI evidence (header only at start) | 8 |
+| `truth/step1_compare/03_triage_pm.py` | D8: triage tables, counts, `truth_set_triaged.tsv.gz` | 8 |
+| `truth/step1_compare/keyword_tier.py` | D10 removal rules | 9 |
+| `truth/step1_compare/04_build_keyword_tier.py` | D10: `keyword_tier.tsv.gz`, `keyword_tier_removed.tsv` | 9 |
+| `truth/step1_compare/README.md` | how to re-run; truth subsets and the open question as filters | 10 |
 
 ### Output tables (all in `$STEP1_WORKDIR`)
 
@@ -145,7 +145,7 @@ The spec D1 list also names a `cluster` column. Clusters need MMseqs2 on sequenc
 ### Task 1: Package skeleton, path helper and CI entry
 
 **Files:**
-- Create: `analysis/step1_compare/paths.py`
+- Create: `truth/step1_compare/paths.py`
 - Create: `tests/step1_compare/conftest.py`
 - Create: `tests/step1_compare/test_paths.py`
 - Modify: `.github/workflows/build_and_test.yml:57`
@@ -159,7 +159,7 @@ The spec D1 list also names a `cluster` column. Clusters need MMseqs2 on sequenc
 `tests/step1_compare/conftest.py`:
 
 ```python
-"""Make analysis/step1_compare importable as plain modules for tests."""
+"""Make truth/step1_compare importable as plain modules for tests."""
 
 import importlib.util
 import sys
@@ -167,7 +167,7 @@ from pathlib import Path
 
 import pytest
 
-STEP1_DIR = Path(__file__).resolve().parents[2] / "analysis" / "step1_compare"
+STEP1_DIR = Path(__file__).resolve().parents[2] / "truth" / "step1_compare"
 TESTS_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(STEP1_DIR))
 sys.path.insert(0, str(TESTS_DIR))
@@ -243,7 +243,7 @@ def test_no_shell_script_uses_bash_source():
 Run: `$PY -m pytest tests/step1_compare/test_paths.py -q`
 Expected: FAIL with `ModuleNotFoundError: No module named 'paths'`.
 
-- [ ] **Step 3: Write `analysis/step1_compare/paths.py`**
+- [ ] **Step 3: Write `truth/step1_compare/paths.py`**
 
 ```python
 """Locate the repository root and the step 1 work directory. Standard library only.
@@ -306,14 +306,14 @@ to
         suite: [adhesion_properties, embedding_clustering, kingdom_survey, step1_compare]
 ```
 
-Each suite runs in its own job and its own pytest process, so the plain module names in `analysis/step1_compare/` do not collide with other analysis folders. The analysis-tests job has `continue-on-error: true`, so this suite is informational in CI. Do not change that setting in this plan; a required job is an owner decision.
+Each suite runs in its own job and its own pytest process, so the plain module names in `truth/step1_compare/` do not collide with other analysis folders. The analysis-tests job has `continue-on-error: true`, so this suite is informational in CI. Do not change that setting in this plan; a required job is an owner decision.
 
 - [ ] **Step 6: Lint and commit**
 
 ```bash
 pre-commit run --all-files   # re-run and re-stage if it rewrites files
 ruff check .
-git add analysis/step1_compare/paths.py tests/step1_compare/conftest.py \
+git add truth/step1_compare/paths.py tests/step1_compare/conftest.py \
         tests/step1_compare/test_paths.py .github/workflows/build_and_test.yml
 git commit -m "step1_compare: package skeleton, work-directory helper, CI suite
 
@@ -325,7 +325,7 @@ Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
 ### Task 2: GO ontology parser
 
 **Files:**
-- Create: `analysis/step1_compare/go_obo.py`
+- Create: `truth/step1_compare/go_obo.py`
 - Create: `tests/step1_compare/fixtures/mini.obo`
 - Create: `tests/step1_compare/test_go_obo.py`
 
@@ -512,7 +512,7 @@ def test_obsolete_alt_id_and_version(mini_ontology):
 Run: `$PY -m pytest tests/step1_compare/test_go_obo.py -q`
 Expected: 3 errors at fixture setup with `ModuleNotFoundError: No module named 'go_obo'`.
 
-- [ ] **Step 3: Write `analysis/step1_compare/go_obo.py`**
+- [ ] **Step 3: Write `truth/step1_compare/go_obo.py`**
 
 The parser copies `d1_count.py`: only `[Term]` stanzas; parents from `is_a:` and `relationship: part_of`; other relationships ignored; `alt_id` recorded but not used for ancestors. The ancestor walk is iterative, so deep ontologies do not reach the recursion limit.
 
@@ -598,7 +598,7 @@ Expected: PASS (5 passed).
 ```bash
 pre-commit run --all-files
 ruff check .
-git add analysis/step1_compare/go_obo.py tests/step1_compare/fixtures/mini.obo \
+git add truth/step1_compare/go_obo.py tests/step1_compare/fixtures/mini.obo \
         tests/step1_compare/test_go_obo.py
 git commit -m "step1_compare: GO obo parser (is_a + part_of ancestors, obsolete terms)
 
@@ -610,7 +610,7 @@ Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
 ### Task 3: GAF reader with the spec 3.1 filters
 
 **Files:**
-- Create: `analysis/step1_compare/gaf.py`
+- Create: `truth/step1_compare/gaf.py`
 - Create: `tests/step1_compare/gaf_fixture.py`
 - Create: `tests/step1_compare/test_gaf.py`
 
@@ -839,7 +839,7 @@ def test_evidence_code_sets_match_spec():
 Run: `$PY -m pytest tests/step1_compare/test_gaf.py -q`
 Expected: FAIL with `ModuleNotFoundError: No module named 'gaf'`.
 
-- [ ] **Step 3: Write `analysis/step1_compare/gaf.py`**
+- [ ] **Step 3: Write `truth/step1_compare/gaf.py`**
 
 The filter order copies `d1_count.py` line by line: database and object type, then taxon, then the all-aspect triple, then aspect `C` and `NOT`, then obsolete terms. The taxon check compares the NCBI number, so `taxon:237561` and `NCBITaxon:237561` both match. (`d1_count.py` uses a substring test; on the real files both give the same rows, which the Task 6 regression test confirms.)
 
@@ -976,7 +976,7 @@ Expected: PASS (5 passed).
 ```bash
 pre-commit run --all-files
 ruff check .
-git add analysis/step1_compare/gaf.py tests/step1_compare/gaf_fixture.py \
+git add truth/step1_compare/gaf.py tests/step1_compare/gaf_fixture.py \
         tests/step1_compare/test_gaf.py
 git commit -m "step1_compare: GAF reader with the D1 row filters and golden fixture
 
@@ -988,8 +988,8 @@ Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
 ### Task 4: Label rules and truth-table rows
 
 **Files:**
-- Create: `analysis/step1_compare/labels.py`
-- Create: `analysis/step1_compare/truth_table.py` (rows only; Task 6 adds counts and I/O)
+- Create: `truth/step1_compare/labels.py`
+- Create: `truth/step1_compare/truth_table.py` (rows only; Task 6 adds counts and I/O)
 - Create: `tests/step1_compare/test_labels.py`
 
 **Interfaces:**
@@ -1137,7 +1137,7 @@ def test_internal_evidence_htp_only_column(tmp_path, mini_ontology):
 Run: `$PY -m pytest tests/step1_compare/test_labels.py -q`
 Expected: FAIL with `ModuleNotFoundError: No module named 'labels'`.
 
-- [ ] **Step 3: Write `analysis/step1_compare/labels.py`**
+- [ ] **Step 3: Write `truth/step1_compare/labels.py`**
 
 ```python
 """Step 1 label rules (spec section 2.2) on GO ancestor sets. Standard library only.
@@ -1205,7 +1205,7 @@ def is_pm_candidate(label: str, label_terms: frozenset[str] | set[str]) -> bool:
     return label == P_EXT and PLASMA_MEMBRANE in label_terms
 ```
 
-- [ ] **Step 4: Write `analysis/step1_compare/truth_table.py` (rows only)**
+- [ ] **Step 4: Write `truth/step1_compare/truth_table.py` (rows only)**
 
 ```python
 """Build the D1 truth table from filtered GAF rows. Standard library only."""
@@ -1353,7 +1353,7 @@ Expected: PASS (19 passed).
 ```bash
 pre-commit run --all-files
 ruff check .
-git add analysis/step1_compare/labels.py analysis/step1_compare/truth_table.py \
+git add truth/step1_compare/labels.py truth/step1_compare/truth_table.py \
         tests/step1_compare/test_labels.py
 git commit -m "step1_compare: label rules and truth-table rows (three evidence policies)
 
@@ -1365,10 +1365,10 @@ Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
 ### Task 5: Species table, pinned manifest and download script
 
 **Files:**
-- Create: `analysis/step1_compare/manifest.py`
-- Create: `analysis/step1_compare/manifest.tsv`
-- Create: `analysis/step1_compare/species.tsv`
-- Create: `analysis/step1_compare/00_fetch_inputs.py`
+- Create: `truth/step1_compare/manifest.py`
+- Create: `truth/step1_compare/manifest.tsv`
+- Create: `truth/step1_compare/species.tsv`
+- Create: `truth/step1_compare/00_fetch_inputs.py`
 - Create: `tests/step1_compare/test_fetch.py`
 
 **Interfaces:**
@@ -1587,7 +1587,7 @@ def test_committed_manifest_covers_species_table():
 Run: `$PY -m pytest tests/step1_compare/test_fetch.py -q`
 Expected: FAIL with `ModuleNotFoundError: No module named 'manifest'`.
 
-- [ ] **Step 3: Write `analysis/step1_compare/manifest.py`**
+- [ ] **Step 3: Write `truth/step1_compare/manifest.py`**
 
 ```python
 """Pinned-input manifest: read it, hash files, validate downloads. Standard library only.
@@ -1709,7 +1709,7 @@ def uniprot_pages(url: str, opener=urllib.request.urlopen):
         url = match.group(1) if match else ""
 ```
 
-- [ ] **Step 4: Write `analysis/step1_compare/00_fetch_inputs.py`**
+- [ ] **Step 4: Write `truth/step1_compare/00_fetch_inputs.py`**
 
 ```python
 #!/usr/bin/env python3
@@ -1857,7 +1857,7 @@ if __name__ == "__main__":
     sys.exit(main())
 ```
 
-- [ ] **Step 5: Write `analysis/step1_compare/species.tsv` (tab-separated)**
+- [ ] **Step 5: Write `truth/step1_compare/species.tsv` (tab-separated)**
 
 `role` values: `train` (Q6), `test_species` (Q6), `test_clade` (Q7; *A. nidulans* and H99 recorded on 2026-10-01; H99 truth is pending curation, which is separate work), `alternate_file` (another file or strain kept for comparison: SCHPO-mod, JEC21, CRYD1), `undecided` (*U. maydis*: the Basidiomycota option is open).
 
@@ -1875,7 +1875,7 @@ Cneo_CRYD1	Cryptococcus deneoformans JEC21	214684		Basidiomycota	alternate_file	
 Umay_MYCMD	Ustilago maydis 521	5270		Basidiomycota	undecided	Basidiomycota truth option is open	MYCMD-uniprot.gaf.gz	UP000000561.fasta.gz	uniprot
 ```
 
-- [ ] **Step 6: Write `analysis/step1_compare/manifest.tsv` (tab-separated)**
+- [ ] **Step 6: Write `truth/step1_compare/manifest.tsv` (tab-separated)**
 
 ```text
 file	kind	url	sha256	size	last_modified	date_generated	mode	verified
@@ -1909,7 +1909,7 @@ Expected: PASS (9 passed).
 
 ```bash
 export PROJ_ROOT=$PWD STEP1_WORKDIR=/bigdata/stajichlab/jstajich/projects/adhesionPred/_workdir/step1_compare
-cd analysis/step1_compare && /usr/bin/python3.12 00_fetch_inputs.py; echo "exit=$?"; cd -
+cd truth/step1_compare && /usr/bin/python3.12 00_fetch_inputs.py; echo "exit=$?"; cd -
 ```
 
 Expected: `exit=0`. The 11 GO files pass the strict check (on 2026-10-01 a fresh download gave the pinned hashes). For a `record` file whose upstream copy changed after 2026-10-01, the script prints `changed <file>: <old> -> <new>` and logs it. Read `$STEP1_WORKDIR/downloads/fetch_log.tsv`. If a strict file fails, do not pass `--update-manifest` without the owner's agreement: a new GAF changes the spec 3.3 numbers.
@@ -1919,8 +1919,8 @@ Expected: `exit=0`. The 11 GO files pass the strict check (on 2026-10-01 a fresh
 ```bash
 pre-commit run --all-files
 ruff check .
-git add analysis/step1_compare/manifest.py analysis/step1_compare/manifest.tsv \
-        analysis/step1_compare/species.tsv analysis/step1_compare/00_fetch_inputs.py \
+git add truth/step1_compare/manifest.py truth/step1_compare/manifest.tsv \
+        truth/step1_compare/species.tsv truth/step1_compare/00_fetch_inputs.py \
         tests/step1_compare/test_fetch.py
 git commit -m "step1_compare: species table, pinned input manifest, verified downloader
 
@@ -1932,8 +1932,8 @@ Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
 ### Task 6: D1 extractor command and the spec 3.3 regression test
 
 **Files:**
-- Modify: `analysis/step1_compare/truth_table.py` (replace with the complete version below)
-- Create: `analysis/step1_compare/01_extract_go_truth.py`
+- Modify: `truth/step1_compare/truth_table.py` (replace with the complete version below)
+- Create: `truth/step1_compare/01_extract_go_truth.py`
 - Create: `tests/step1_compare/test_extract.py`
 
 **Interfaces:**
@@ -2250,7 +2250,7 @@ def test_direct_evidence_counts_on_real_files(real_counts):
 Run: `$PY -m pytest tests/step1_compare/test_extract.py -q`
 Expected: FAIL (collection error) with `FileNotFoundError` for `01_extract_go_truth.py`.
 
-- [ ] **Step 3: Replace `analysis/step1_compare/truth_table.py` with the complete version**
+- [ ] **Step 3: Replace `truth/step1_compare/truth_table.py` with the complete version**
 
 ```python
 """Build the D1 truth table and its counts from filtered GAF rows. Standard library only."""
@@ -2497,7 +2497,7 @@ def read_tsv(path: str | Path) -> list[dict[str, str]]:
         return list(csv.DictReader(handle, delimiter="\t"))
 ```
 
-- [ ] **Step 4: Write `analysis/step1_compare/01_extract_go_truth.py`**
+- [ ] **Step 4: Write `truth/step1_compare/01_extract_go_truth.py`**
 
 ```python
 #!/usr/bin/env python3
@@ -2605,7 +2605,7 @@ Expected: PASS (44 passed, 2 skipped: the real-data tests). If the Task 5 downlo
 STEP1_GO_DIR=/tmp/glyco_spec /usr/bin/python3.12 -m pytest \
   tests/step1_compare/test_extract.py -q -k real_files
 export PROJ_ROOT=$PWD STEP1_WORKDIR=/bigdata/stajichlab/jstajich/projects/adhesionPred/_workdir/step1_compare
-cd analysis/step1_compare && /usr/bin/python3.12 01_extract_go_truth.py; cd -
+cd truth/step1_compare && /usr/bin/python3.12 01_extract_go_truth.py; cd -
 ```
 
 Expected: both real-data tests PASS (about 20 s). The script prints one tab-separated line per source; the first two lines are `source_id=Scer_SGD p_ext=125 n_int=2645 n_sec=1548 ambiguous=48` and `source_id=Calb_CGD p_ext=259 n_int=1772 n_sec=961 ambiguous=100` (tabs shown as spaces). If `/tmp/glyco_spec` is gone, use the Task 5 download directory as `STEP1_GO_DIR`.
@@ -2615,7 +2615,7 @@ Expected: both real-data tests PASS (about 20 s). The script prints one tab-sepa
 ```bash
 pre-commit run --all-files
 ruff check .
-git add analysis/step1_compare/truth_table.py analysis/step1_compare/01_extract_go_truth.py \
+git add truth/step1_compare/truth_table.py truth/step1_compare/01_extract_go_truth.py \
         tests/step1_compare/test_extract.py
 git commit -m "step1_compare: D1 extractor (truth_set.tsv.gz, counts.tsv) reproducing spec 3.3
 
@@ -2627,9 +2627,9 @@ Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
 ### Task 7: Sequence attachment (D1 step 2)
 
 **Files:**
-- Create: `analysis/step1_compare/seqhash.py`
-- Create: `analysis/step1_compare/sequences.py`
-- Create: `analysis/step1_compare/02_attach_sequences.py`
+- Create: `truth/step1_compare/seqhash.py`
+- Create: `truth/step1_compare/sequences.py`
+- Create: `truth/step1_compare/02_attach_sequences.py`
 - Create: `tests/step1_compare/test_sequences.py`
 
 **Interfaces:**
@@ -2783,7 +2783,7 @@ def test_attach_stops_when_a_positive_or_ambiguous_gene_is_unmatched(tmp_path):
 Run: `$PY -m pytest tests/step1_compare/test_sequences.py -q`
 Expected: FAIL with `ModuleNotFoundError: No module named 'seqhash'`.
 
-- [ ] **Step 3: Write `analysis/step1_compare/seqhash.py`**
+- [ ] **Step 3: Write `truth/step1_compare/seqhash.py`**
 
 ```python
 """Sequence cleaning and hashing shared by D1 step 2 and D10. Standard library only.
@@ -2803,7 +2803,7 @@ def seq_sha256(sequence: str) -> str:
     return hashlib.sha256(clean(sequence).encode("ascii")).hexdigest()
 ```
 
-- [ ] **Step 4: Write `analysis/step1_compare/sequences.py`**
+- [ ] **Step 4: Write `truth/step1_compare/sequences.py`**
 
 ```python
 """Map truth-table gene IDs to protein FASTA records (spec 3.3 table). Standard library only.
@@ -2915,7 +2915,7 @@ def attach(rows: list[dict[str, str]], index: dict[str, tuple[str, str]], mappin
     return matched, unmatched
 ```
 
-- [ ] **Step 5: Write `analysis/step1_compare/02_attach_sequences.py`**
+- [ ] **Step 5: Write `truth/step1_compare/02_attach_sequences.py`**
 
 ```python
 #!/usr/bin/env python3
@@ -3058,7 +3058,7 @@ Expected: PASS (9 passed, 1 skipped). The skip is `test_clean_matches_package_cl
 
 ```bash
 export PROJ_ROOT=$PWD STEP1_WORKDIR=/bigdata/stajichlab/jstajich/projects/adhesionPred/_workdir/step1_compare
-cd analysis/step1_compare && /usr/bin/python3.12 02_attach_sequences.py; cd -
+cd truth/step1_compare && /usr/bin/python3.12 02_attach_sequences.py; cd -
 column -t "$STEP1_WORKDIR/sequence_counts.tsv"
 ```
 
@@ -3069,8 +3069,8 @@ Expected with the 2026-10-01 FASTA files (prototype run): Scer_SGD 6,052 matched
 ```bash
 pre-commit run --all-files
 ruff check .
-git add analysis/step1_compare/seqhash.py analysis/step1_compare/sequences.py \
-        analysis/step1_compare/02_attach_sequences.py tests/step1_compare/test_sequences.py
+git add truth/step1_compare/seqhash.py truth/step1_compare/sequences.py \
+        truth/step1_compare/02_attach_sequences.py tests/step1_compare/test_sequences.py
 git commit -m "step1_compare: attach protein sequences, report unmatched IDs" \
   -m "$(column -t "$STEP1_WORKDIR/sequence_counts.tsv" | cut -c1-100)" \
   -m "Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
@@ -3081,9 +3081,9 @@ git commit -m "step1_compare: attach protein sequences, report unmatched IDs" \
 ### Task 8: D8 triage of P-ext genes with a plasma-membrane term
 
 **Files:**
-- Create: `analysis/step1_compare/d8_triage.py`
-- Create: `analysis/step1_compare/curated_gpi.tsv`
-- Create: `analysis/step1_compare/03_triage_pm.py`
+- Create: `truth/step1_compare/d8_triage.py`
+- Create: `truth/step1_compare/curated_gpi.tsv`
+- Create: `truth/step1_compare/03_triage_pm.py`
 - Create: `tests/step1_compare/test_d8.py`
 
 **Interfaces:**
@@ -3280,7 +3280,7 @@ def test_entry_without_expected_fields_raises():
 Run: `$PY -m pytest tests/step1_compare/test_d8.py -q`
 Expected: FAIL with `ModuleNotFoundError: No module named 'd8_triage'`.
 
-- [ ] **Step 3: Write `analysis/step1_compare/d8_triage.py`**
+- [ ] **Step 3: Write `truth/step1_compare/d8_triage.py`**
 
 ```python
 """D8: split P-ext genes with a non-IEA plasma-membrane term into P-gpi, PM-TM, pm-unresolved.
@@ -3397,15 +3397,15 @@ def classify_pm(entries: list[UniprotEvidence], literature: bool) -> tuple[str, 
     return PM_UNRESOLVED, "no curated GPI evidence and no TM feature"
 ```
 
-- [ ] **Step 4: Write `analysis/step1_compare/curated_gpi.tsv` (header only, tab-separated)**
+- [ ] **Step 4: Write `truth/step1_compare/curated_gpi.tsv` (header only, tab-separated)**
 
 ```text
 source_id	gene_id	symbol	pmid	note
 ```
 
-The owner adds literature rows (one per gene, with a PMID). The file starts empty because no curated list exists in `data/curated/` for GPI anchoring of truth-set genes.
+The owner adds literature rows (one per gene, with a PMID). The file starts empty because no curated list exists in `truth/curated/` for GPI anchoring of truth-set genes.
 
-- [ ] **Step 5: Write `analysis/step1_compare/03_triage_pm.py`**
+- [ ] **Step 5: Write `truth/step1_compare/03_triage_pm.py`**
 
 ```python
 #!/usr/bin/env python3
@@ -3606,7 +3606,7 @@ Expected: PASS (7 passed).
 
 ```bash
 export PROJ_ROOT=$PWD STEP1_WORKDIR=/bigdata/stajichlab/jstajich/projects/adhesionPred/_workdir/step1_compare
-cd analysis/step1_compare && /usr/bin/python3.12 03_triage_pm.py; cd -
+cd truth/step1_compare && /usr/bin/python3.12 03_triage_pm.py; cd -
 column -t -s $'\t' "$STEP1_WORKDIR/d8_counts.tsv"
 cat "$STEP1_WORKDIR/d8_gpi_outside_pext.tsv"
 ```
@@ -3618,8 +3618,8 @@ Expected: one line per source with PM candidates; `pm_candidates` equals `counts
 ```bash
 pre-commit run --all-files
 ruff check .
-git add analysis/step1_compare/d8_triage.py analysis/step1_compare/curated_gpi.tsv \
-        analysis/step1_compare/03_triage_pm.py tests/step1_compare/test_d8.py
+git add truth/step1_compare/d8_triage.py truth/step1_compare/curated_gpi.tsv \
+        truth/step1_compare/03_triage_pm.py tests/step1_compare/test_d8.py
 git commit -m "step1_compare: D8 GPI/TM triage of P-ext genes with a plasma-membrane term" \
   -m "$(column -t "$STEP1_WORKDIR/d8_counts.tsv")" \
   -m "Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
@@ -3630,12 +3630,12 @@ git commit -m "step1_compare: D8 GPI/TM triage of P-ext genes with a plasma-memb
 ### Task 9: D10 keyword tier with test proteins removed
 
 **Files:**
-- Create: `analysis/step1_compare/keyword_tier.py`
-- Create: `analysis/step1_compare/04_build_keyword_tier.py`
+- Create: `truth/step1_compare/keyword_tier.py`
+- Create: `truth/step1_compare/04_build_keyword_tier.py`
 - Create: `tests/step1_compare/test_keyword_tier.py`
 
 **Interfaces:**
-- Consumes: `seqhash.seq_sha256`, `seqhash.clean`, `sequences.read_fasta`, `sequences.fasta_key` (Task 7); `truth_sequences.tsv.gz` (Task 7); `species.tsv` `role`, `id_mapping` (Task 5); `manifest.uniprot_pages`, `manifest.check_payload` (Task 5); `truth_table.read_tsv`, `write_tsv` (Task 6); `data/curated/surface/surface.tsv`; `data/curated/adhesins/eurotiomycetes_seeds.tsv`.
+- Consumes: `seqhash.seq_sha256`, `seqhash.clean`, `sequences.read_fasta`, `sequences.fasta_key` (Task 7); `truth_sequences.tsv.gz` (Task 7); `species.tsv` `role`, `id_mapping` (Task 5); `manifest.uniprot_pages`, `manifest.check_payload` (Task 5); `truth_table.read_tsv`, `write_tsv` (Task 6); `truth/curated/surface/surface.tsv`; `truth/curated/adhesins/eurotiomycetes_seeds.tsv`.
 - Produces: `keyword_tier.SPOMBE_TAXA`, `TC_SOURCE`, `KEYWORD_COLUMNS`, `REMOVED_COLUMNS`; `read_seed_accessions(path) -> dict[str, str]`; `accession_fasta_urls(accessions, batch=100) -> list[str]`; `build_keyword_tier(surface_rows, seq_by_acc, seed_accessions, heldout_accessions, heldout_hashes) -> (kept, removed)`. `04_build_keyword_tier.heldout_sets(species_rows, seq_rows) -> (accessions, hashes)`; `main(argv=None) -> int`. Files: `keyword_tier.tsv.gz` (`accession, gene, genome, taxon_id, length, seq_sha256, tier`), `keyword_tier_removed.tsv` (`accession, gene, genome, taxon_id, reason, matched`), `keyword_sequences.fasta.gz`, `keyword_sequences.json` (`sha256`, `uniprot_release`, `accessions`, `fetched_on`). `04_build_keyword_tier.fetch_sequences(accessions, dest) -> dict`; `check_cached(seq_path) -> dict` (raises `manifest.DownloadError` if the sidecar is missing, has no release, or its SHA-256 differs).
 
 `surface.tsv` has no sequence column. The script fetches the sequences of all `surface.tsv` accessions and all seed accessions from UniProt (100 accessions per paginated query) into `keyword_sequences.fasta.gz` in the work directory.
@@ -3761,7 +3761,7 @@ def test_check_cached_accepts_matching_sidecar_and_rejects_changed_file(tmp_path
 Run: `$PY -m pytest tests/step1_compare/test_keyword_tier.py -q`
 Expected: FAIL with `ModuleNotFoundError: No module named 'keyword_tier'`.
 
-- [ ] **Step 3: Write `analysis/step1_compare/keyword_tier.py`**
+- [ ] **Step 3: Write `truth/step1_compare/keyword_tier.py`**
 
 ```python
 """D10: the T-c keyword tier for V-kw with test proteins removed. Standard library only.
@@ -3845,13 +3845,13 @@ def build_keyword_tier(
     return kept, removed
 ```
 
-- [ ] **Step 4: Write `analysis/step1_compare/04_build_keyword_tier.py`**
+- [ ] **Step 4: Write `truth/step1_compare/04_build_keyword_tier.py`**
 
 ```python
 #!/usr/bin/env python3
 """D10: build keyword_tier.tsv.gz (T-c rows for V-kw) and keyword_tier_removed.tsv.
 
-Reads data/curated/surface/surface.tsv, data/curated/adhesins/eurotiomycetes_seeds.tsv,
+Reads truth/curated/surface/surface.tsv, truth/curated/adhesins/eurotiomycetes_seeds.tsv,
 species.tsv and $STEP1_WORKDIR/truth_sequences.tsv.gz. Sequences for surface.tsv and the seed
 accessions come from $STEP1_WORKDIR/keyword_sequences.fasta.gz; --fetch downloads that file
 from UniProtKB REST if it is missing and records its SHA-256 and UniProt release in
@@ -3927,9 +3927,9 @@ def heldout_sets(species_rows, seq_rows):
 def main(argv=None) -> int:
     root = paths.repo_root()
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--surface", default=str(root / "data/curated/surface/surface.tsv"))
+    parser.add_argument("--surface", default=str(root / "truth/curated/surface/surface.tsv"))
     parser.add_argument(
-        "--seeds", default=str(root / "data/curated/adhesins/eurotiomycetes_seeds.tsv")
+        "--seeds", default=str(root / "truth/curated/adhesins/eurotiomycetes_seeds.tsv")
     )
     parser.add_argument("--species", default=str(paths.STEP1_DIR / "species.tsv"))
     parser.add_argument("--work-dir", default=None, help="default: $STEP1_WORKDIR")
@@ -3988,7 +3988,7 @@ Expected: PASS (3 passed).
 
 ```bash
 export PROJ_ROOT=$PWD STEP1_WORKDIR=/bigdata/stajichlab/jstajich/projects/adhesionPred/_workdir/step1_compare
-cd analysis/step1_compare && /usr/bin/python3.12 04_build_keyword_tier.py --fetch \
+cd truth/step1_compare && /usr/bin/python3.12 04_build_keyword_tier.py --fetch \
   | tee "$STEP1_WORKDIR/keyword_tier_summary.txt"; cd -
 ```
 
@@ -3999,7 +3999,7 @@ Expected (prototype run, 2026-10-01, UniProt 2026_03, about 1 minute): `kept=309
 ```bash
 pre-commit run --all-files
 ruff check .
-git add analysis/step1_compare/keyword_tier.py analysis/step1_compare/04_build_keyword_tier.py \
+git add truth/step1_compare/keyword_tier.py truth/step1_compare/04_build_keyword_tier.py \
         tests/step1_compare/test_keyword_tier.py
 git commit -m "step1_compare: D10 keyword tier with test proteins removed by accession and hash" \
   -m "$(cat "$STEP1_WORKDIR/keyword_tier_summary.txt")" \
@@ -4011,13 +4011,13 @@ git commit -m "step1_compare: D10 keyword tier with test proteins removed by acc
 ### Task 10: Verification and re-run documentation
 
 **Files:**
-- Create: `analysis/step1_compare/README.md`
+- Create: `truth/step1_compare/README.md`
 
 **Interfaces:**
 - Consumes: every script and test from Tasks 1 to 9.
-- Produces: `analysis/step1_compare/README.md`.
+- Produces: `truth/step1_compare/README.md`.
 
-- [ ] **Step 1: Write `analysis/step1_compare/README.md`**
+- [ ] **Step 1: Write `truth/step1_compare/README.md`**
 
 ````markdown
 # step1_compare: the step 1 GO truth set (Phase A)
@@ -4035,7 +4035,7 @@ Outputs go to `$STEP1_WORKDIR` (default: `<workdir in config/site.yaml>/step1_co
 export PROJ_ROOT=/bigdata/stajichlab/jstajich/projects/adhesionPred
 export STEP1_WORKDIR=/bigdata/stajichlab/jstajich/projects/adhesionPred/_workdir/step1_compare
 PY=/usr/bin/python3.12
-cd "$PROJ_ROOT/analysis/step1_compare"
+cd "$PROJ_ROOT/truth/step1_compare"
 $PY 00_fetch_inputs.py            # downloads, checks SHA-256 against manifest.tsv
 $PY 01_extract_go_truth.py        # truth_set.tsv.gz, counts.tsv, extract_log.json
 $PY 02_attach_sequences.py        # truth_sequences.tsv.gz, unmatched_ids.tsv, sequence_counts.tsv
@@ -4101,13 +4101,13 @@ Expected: the package tests pass unchanged (this plan does not touch `src/`); pr
 
 - [ ] **Step 5: Confirm no data entered the repository**
 
-Run: `git status --short && git ls-files analysis/step1_compare tests/step1_compare`
+Run: `git status --short && git ls-files truth/step1_compare tests/step1_compare`
 Expected: only the files in the File structure table; no `.gaf`, `.gz`, `.fasta` or `.json` file.
 
 - [ ] **Step 6: Commit**
 
 ```bash
-git add analysis/step1_compare/README.md
+git add truth/step1_compare/README.md
 git commit -m "step1_compare: README with re-run steps and truth subsets as filters
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"

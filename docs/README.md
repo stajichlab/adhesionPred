@@ -12,6 +12,9 @@ Layout (flattened 2026-12-03; see the layout proposal in the PR that introduced 
 | `curation-leads/` | Literature leads for curation |
 | `archive/` | Superseded: the draft roadmap, the old TODO, and the pre-2026 `stage/` homolog-harvesting scripts |
 
-Generated file: `design/CLASSES.md` comes from `analysis/class_table/make_classes_md.py` (reads `design/class_descriptions.yaml`).
+Generated file: `design/CLASSES.md` comes from `pipelines/class_table/make_classes_md.py` (reads `design/class_descriptions.yaml`).
 
-Not yet changed: three files still name old paths in comments because their checksums are pinned (`src/cellsurface_sorting_hat/categories.yaml`, `config/site.yaml`, `analysis/hydrophobin_truth/cys8_spacing.yaml`); fix them with the next golden-file regeneration.
+## Top-level folders (2026-12-03)
+`src/` the tool; `resources/` what it reads; `truth/` truth sets and builders; `pipelines/` module-input code and HPCC jobs; `explorations/` investigations; `tests/` (kept flat, one folder per component); `docs/` this folder. `analysis/` now holds only the Rhodotorula work, which is being spun off.
+
+Not yet changed: files whose checksums are pinned keep old path strings (the freeze JSON files, `categories.yaml`, `config/site.yaml`, `cys8_spacing.yaml`, `hydrophobin_relaxed.provenance.json`, `eurotiomycetes_seeds.tsv`, six READMEs under `truth/`); fix them with the next golden-file regeneration.

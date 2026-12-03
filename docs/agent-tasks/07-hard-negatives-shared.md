@@ -13,7 +13,7 @@ need them: the repeat call, the family domain call, and step 1.
 - Random negatives make the problem easy. The first classifier reached ROC-AUC 0.995 without a
   language model, and over-called on look-alikes (precision about 12% on *S. cerevisiae* S288C).
 - A false-positive rate on random negatives under-estimates the rate on look-alikes.
-- Today the seed list has 31 rows (`data/curated/adhesins/hard_negative_seeds.tsv`). In
+- Today the seed list has 31 rows (`truth/curated/adhesins/hard_negative_seeds.tsv`). In
   `adhesins.tsv`, 42 `hard_negative` rows form 33 clusters; 28 of 42 are *S. cerevisiae* and 11 are
   *A. fumigatus*. Issue #14 (curated hard negatives) is open.
 
@@ -31,9 +31,9 @@ need them: the repeat call, the family domain call, and step 1.
 
 ## Task
 
-1. List what exists in `data/curated/adhesins/hard_negative_seeds.tsv`,
-   `data/curated/adhesins/adhesins.tsv` (`cls=hard_negative`), and
-   `analysis/step1_compare` (N-sec and PM-TM strata; MSB2, HKR1, SAP9 are labelled negative there).
+1. List what exists in `truth/curated/adhesins/hard_negative_seeds.tsv`,
+   `truth/curated/adhesins/adhesins.tsv` (`cls=hard_negative`), and
+   `truth/step1_compare` (N-sec and PM-TM strata; MSB2, HKR1, SAP9 are labelled negative there).
 2. For each stratum, find candidates in **non-yeast** species: *Aspergillus*, other Pezizomycotina,
    Onygenales, Basidiomycota. Each needs a source that shows the non-adhesive function (PMID and
    quote). "No adhesion evidence" alone is a weak reason: mark it `evidence_level=N2`. A

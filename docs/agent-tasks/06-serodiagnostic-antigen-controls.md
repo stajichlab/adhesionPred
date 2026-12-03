@@ -23,10 +23,10 @@ Check whether a leave-species-out test is possible (decision C3).
 
 ## Known today
 
-- `data/curated/antigens/antigens.tsv`: 86 rows from IEDB (classes `antigen_tcell`, `antigen_bcell`,
+- `truth/curated/antigens/antigens.tsv`: 86 rows from IEDB (classes `antigen_tcell`, `antigen_bcell`,
   `antigen_both`, `antigen_elution_only`; 5 rows with `taxon_role=focus`, 81 `comparison`). 6 rows are
   *Coccidioides* (4 T-cell, 2 both).
-- `analysis/cocci_antigens/` (scripts 00 to 06 and the ranking), `docs/reports/2026-09-27-coccidioides-antigen-findings.md`.
+- `pipelines/cocci_antigens/` (scripts 00 to 06 and the ranking), `docs/reports/2026-09-27-coccidioides-antigen-findings.md`.
 - The ranking applies to *C. immitis* RS only (`--applicable-taxa 246410`).
 
 ## Two label axes (do not mix them)

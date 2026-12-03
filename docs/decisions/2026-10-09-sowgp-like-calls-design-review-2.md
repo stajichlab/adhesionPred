@@ -26,7 +26,7 @@ Evidence.
 - M5b2 adds two calls, two thresholds and mechanism-list entries to `categories.yaml`. The config hash changes. The `tandem_repeat_protein` call status files (`docs/reports/data/sorting_hat/call_status/{Scer_S288C,Calb_SC5314}/tandem_repeat_protein.owner_definition.config-with-surface-attachment.json`, the current ones per the M2 spec line 41) become stale.
 - The M2 spec line 131 says "M5 ... require[s] the repeat re-measurement again". The M5 spec line 48 says a threshold change "changes `config_sha256` only", and M5b2's check is "config hash change noted". Neither says that the existing statuses stop applying or that they must be measured again.
 
-Fix. In M5b2 (or a new task after it) re-run `calibrate truth --call-status` for `tandem_repeat_protein` in S288C and *C. albicans* with the new config, using `analysis/calibration_truth/repeat_call_truth/truth_v3.{Scer_S288C,Calb_SC5314}.tsv`. Rewrite line 48: "any `categories.yaml` change changes `config_sha256`, which makes every call status file stale".
+Fix. In M5b2 (or a new task after it) re-run `calibrate truth --call-status` for `tandem_repeat_protein` in S288C and *C. albicans* with the new config, using `truth/calibration_truth/repeat_call_truth/truth_v3.{Scer_S288C,Calb_SC5314}.tsv`. Rewrite line 48: "any `categories.yaml` change changes `config_sha256`, which makes every call status file stale".
 
 ### M3. MAJOR: the `sowgp_unit` module as written makes every non-hit protein `not_assessable`; the `sowgp_ortholog` expression is not given
 
@@ -41,7 +41,7 @@ Fix. Write "one row per protein in the FASTA; `hit` 1 and `n_units` the row coun
 
 ### m1. MINOR: the BAD1 control row repeats "not verified", but review 1 verified that it was not run
 
-Evidence. `analysis/cocci_repeats/unit_bad1_like.tsv` does not exist. `analysis/cocci_repeats/logs/` has no log for script 38 or 39 (checked again). Spec section 2 row "BAD1 control" still says "whether it was run is not verified".
+Evidence. `pipelines/cocci_repeats/unit_bad1_like.tsv` does not exist. `pipelines/cocci_repeats/logs/` has no log for script 38 or 39 (checked again). Spec section 2 row "BAD1 control" still says "whether it was run is not verified".
 
 Fix. Write "not run: `unit_bad1_like.tsv` absent, no log".
 
@@ -71,7 +71,7 @@ Fix. Section 4 row 4: "`tuned_on_truth` (SOWgp tuned the repeat modules, panel.t
 
 ### m6. MINOR: name the truth files for the specificity-only `pro_cys_array_protein` entries
 
-Evidence. Section 4 row 5 says "repeat-truth proteins that are not Pro/Cys-rich arrays". The files are `analysis/calibration_truth/repeat_call_truth/truth_v3.Scer_S288C.tsv` and `truth_v3.Calb_SC5314.tsv` (commit 5b27195). The spec does not name them or say how a label 1 there becomes label 0 here.
+Evidence. Section 4 row 5 says "repeat-truth proteins that are not Pro/Cys-rich arrays". The files are `truth/calibration_truth/repeat_call_truth/truth_v3.Scer_S288C.tsv` and `truth_v3.Calb_SC5314.tsv` (commit 5b27195). The spec does not name them or say how a label 1 there becomes label 0 here.
 
 Fix. Name the files and the relabel rule.
 

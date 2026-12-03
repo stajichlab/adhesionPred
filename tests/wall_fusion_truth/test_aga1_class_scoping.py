@@ -11,8 +11,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 D = ROOT / "docs/reports/data/aga1_class_scoping"
-RCT = ROOT / "analysis/calibration_truth/repeat_call_truth"
-CTRL = ROOT / "data/controls"
+RCT = ROOT / "truth/calibration_truth/repeat_call_truth"
+CTRL = ROOT / "truth/controls"
 
 TABLES = [
     "proteins.tsv", "features.tsv", "clusters.tsv", "source_counts.tsv", "sequence_availability.tsv",

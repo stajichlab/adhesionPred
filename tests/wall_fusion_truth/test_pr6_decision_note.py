@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 NOTE = ROOT / "docs/reports/2026-10-24-pr6-decision-note.md"
-MODEL_DIR = ROOT / "data/custom_models/ecm33_all_2026-10-23"
+MODEL_DIR = ROOT / "resources/custom_models/ecm33_all_2026-10-23"
 MODEL_SHA = "9a6e2c812540b0b1892f081611bf4044ec674bc524d68f5c6fc3d16001c50937"
 
 SECTIONS = [

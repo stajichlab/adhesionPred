@@ -4,7 +4,7 @@
 
 **Goal:** Make the AGA1-class predictors (PredGPI, AIUPred, the broad and narrow rule flags, the feature classifier) modules and calls of `cellsurface_sorting_hat`, with statuses, and add `cellsurface_sorting_hat_aggregate`, which turns the outputs of many runs plus a grouping of taxa into tables, a Markdown report and static figures.
 
-**Architecture:** Three wrappers in `src/cellsurface_sorting_hat/modules/` (`gpi.py`, `disorder.py`, `aga1_model.py`) registered in `modules/cli.py`; a signed thresholds table `data/sorting_hat/aga1_model_thresholds.tsv`; six calls in `categories.yaml`; status files under `docs/reports/data/sorting_hat/call_status/`; a new `src/cellsurface_sorting_hat/aggregate/` package with its own CLI. The engine does not run tools and gets no clade logic. No scikit-learn or matplotlib import in the engine or the wrappers; matplotlib is imported only by the aggregator figure code.
+**Architecture:** Three wrappers in `src/cellsurface_sorting_hat/modules/` (`gpi.py`, `disorder.py`, `aga1_model.py`) registered in `modules/cli.py`; a signed thresholds table `resources/sorting_hat/aga1_model_thresholds.tsv`; six calls in `categories.yaml`; status files under `docs/reports/data/sorting_hat/call_status/`; a new `src/cellsurface_sorting_hat/aggregate/` package with its own CLI. The engine does not run tools and gets no clade logic. No scikit-learn or matplotlib import in the engine or the wrappers; matplotlib is imported only by the aggregator figure code.
 
 **Tech Stack:** Python 3.11+, PyYAML, standard library for the wrappers; pandas or csv for the aggregator; matplotlib for figures (already a dependency); pytest; ruff 0.3.5 (CI pin).
 
@@ -17,7 +17,7 @@
 - Protein ids are the first token of the FASTA header. Each wrapper stops on an id that does not match its input.
 - Streaming: the AIUPred per-residue file (13.76 million rows for 27,811 proteins) is read as a stream. Residues are never copied into the work directory or the repository.
 - AIUPred scores up to 0.05 outside [0, 1] are accepted and used as written; further out stops the wrapper.
-- Thresholds: `disorder_run_min` = 200 in `thresholds:` of `categories.yaml`. Model thresholds come only from `data/sorting_hat/aga1_model_thresholds.tsv`; the engine reads no model threshold.
+- Thresholds: `disorder_run_min` = 200 in `thresholds:` of `categories.yaml`. Model thresholds come only from `resources/sorting_hat/aga1_model_thresholds.tsv`; the engine reads no model threshold.
 - Module identity (`ModuleSpec`): `aga1_model` carries `artefact_digest` = hash of the threshold rows used + sha256 of the score table, so a changed threshold or score table makes status files stale.
 - Call rules of the engine (verified): a call with `ref` is derived, cannot have a status file; an ungated call cannot `ref` a per_variant call; no literal step 1 module in a call; `calibrate truth --module` takes a one-module call, `--call-status` a call that reads two or more modules; leakage values are `none, partial, tuned_on_truth, in_reference, unknown`.
 - The narrow flag reads `repeat14` only (as measured). The broad and narrow flags and the model call are gated, per_variant, derived.
@@ -49,7 +49,7 @@ Files: `src/cellsurface_sorting_hat/modules/gpi.py`, `modules/cli.py` (new subco
 
 - [ ] Tests first (synthetic gff3, bare accessions): `Chain` row gives `call=not_called`; `GPI-anchor` row gives `called` with `omega_site`, `confidence_class` (score 1.0 high, 0.70 probable, 0.55 weak) and `fpr_upper_bound` (0.0015, 0.005, 0.01); a protein of 40 residues or fewer (FASTA length) gives `state=not_assessable`; a protein missing from the file gives `state=error` and run state `partial`; invalid FASTA protein gives `invalid_row`.
 - [ ] Stop conditions with named tests: unknown row type; `GPI-anchor` with start != end; `Chain` that does not span the protein; wrong column count; unknown confidence score; duplicate id; id in the file but not in the FASTA; empty file.
-- [ ] Implement `parse_gpi(path, lengths)` and `gpi_rows(proteins, parsed)` after `modules/signalp.py`; reuse the validation of `analysis/aga1_class/convert_predictions.py` (same rules, no import from `analysis/`).
+- [ ] Implement `parse_gpi(path, lengths)` and `gpi_rows(proteins, parsed)` after `modules/signalp.py`; reuse the validation of `pipelines/aga1_class/convert_predictions.py` (same rules, no import from `analysis/`).
 - [ ] Register `gpi` in `build_parser`/`run` with `--fasta --workdir --gff3 --predgpi-version`; the run record has the PredGPI script sha256 given by the caller.
 - [ ] Run the new tests, then the whole `tests/cellsurface_sorting_hat`; ruff; commit "gpi module wrapper".
 
@@ -64,7 +64,7 @@ Files: `modules/disorder.py`, `modules/cli.py` (`disorder`), `tests/cellsurface_
 
 ## Task 4: Thresholds table and `aga1_model` wrapper
 
-Files: `data/sorting_hat/aga1_model_thresholds.tsv`, `src/cellsurface_sorting_hat/modules/aga1_thresholds.py` (loader and validator), `modules/aga1_model.py`, `modules/cli.py` (`aga1_model`), tests under `tests/cellsurface_sorting_hat/modules/`.
+Files: `resources/sorting_hat/aga1_model_thresholds.tsv`, `src/cellsurface_sorting_hat/modules/aga1_thresholds.py` (loader and validator), `modules/aga1_model.py`, `modules/cli.py` (`aga1_model`), tests under `tests/cellsurface_sorting_hat/modules/`.
 
 - [ ] Table (columns in the spec 2.3): rows Saccharomycotina (taxon 147537; 4891 is the class Saccharomycetes and does not contain C. albicans, C. auris or C. parapsilosis) logreg 0.56834, rf 0.25448, gboost 0.11414, `calibrated=yes` with the exact meaning of the spec, signed by the owner, date 2026-10-26, evidence `docs/reports/data/aga1_proteome_test_2026-10-25/thresholds.tsv`; fallback rows for taxon 1 with the same values and `calibrated=no`.
 - [ ] Validator tests: header exact; one row per (clade, model); the three models present for every clade; thresholds numeric in (0, 1); `calibrated` is yes or no; a signed row needs `signed_by` and `signed_date`; duplicate (clade, model) stops; the Saccharomycotina values equal the committed record `thresholds.tsv` (a test reads both).
@@ -80,7 +80,7 @@ Files: `src/cellsurface_sorting_hat/categories.yaml`, `docs/design/class_descrip
 - [ ] Tests first: a synthetic work directory (`engine_helpers.py`) with every combination of `called / not_called / not_assessable` for `gpi`, `disorder`, `step1_rule@R0` and `repeat14`; expected values of the six calls by hand (Kleene logic); `gpi_long_disorder_protein` reads two modules and has no `ref`; the three composites are per_variant, gated and derived; `flocculin_like_candidate` uses `repeat14` and not `tandem_repeat_protein`; `thresholds.disorder_run_min` is read.
 - [ ] Add to `categories.yaml`: `thresholds.disorder_run_min: 200`; the six calls of the spec 2.2 in the category "cell wall and adhesion"; the `evidence:` entries `aga1_model.threshold_clade`, `aga1_model.calibrated`, `gpi.confidence_class`, `disorder.longest_run`.
 - [x] Primary label: NOT changed (the mechanism lists accept only earlier ungated calls, and adding the new calls would make the existing `other_*` calls `not_assessable` in runs without the new tables); a test pins that the existing labels and calls are unchanged.
-- [ ] `docs/design/class_descriptions.yaml`: description and "known limits" sentence per call (spec 2.2); regenerate `docs/design/CLASSES.md` with `analysis/class_table/make_classes_md.py`; the CLASSES tests pass.
+- [ ] `docs/design/class_descriptions.yaml`: description and "known limits" sentence per call (spec 2.2); regenerate `docs/design/CLASSES.md` with `pipelines/class_table/make_classes_md.py`; the CLASSES tests pass.
 - [ ] Commit "AGA1 calls in categories.yaml" (code, yaml and docs, without golden files).
 
 ## Task 6: Golden files
@@ -90,10 +90,10 @@ Files: `src/cellsurface_sorting_hat/categories.yaml`, `docs/design/class_descrip
 
 ## Task 7: Local engine run on the 10 proteomes (acceptance) and statuses
 
-Files: `analysis/sorting_hat_run/run_aga1_modules_local.sh` (documented, no SLURM), `docs/reports/data/sorting_hat/call_status/<species>/...json`, `docs/reports/data/aga1_sorting_hat_acceptance_2026-10-26/` (record + README with hashes), tests.
+Files: `pipelines/sorting_hat_run/run_aga1_modules_local.sh` (documented, no SLURM), `docs/reports/data/sorting_hat/call_status/<species>/...json`, `docs/reports/data/aga1_sorting_hat_acceptance_2026-10-26/` (record + README with hashes), tests.
 
 - [ ] Script: for each proteome, build module tables with the new wrappers from the committed or locally held tool outputs (SignalP via the existing `signalp` wrapper, repeat14, PredGPI, AIUPred, the classifier score tables of PR 149, 151) and run the engine; modules without a table (Pfam, TM, allergen) stay absent and give `not_assessable`. If the full Pfam and TMHMM arrays have finished, add the `pfam` and `tm` modules for the family-table calls (optional, noted in the record).
-- [ ] Acceptance test (committed small expected counts): the engine's call counts per proteome equal the flag counts of `analysis/aga1_class/` (broad rule 11, 25, 25, 10, 14, 7, 8, 2, 2, 28; narrow 5, 6, 4, 2, 5, 3, 2, 0, 1, 9 for the 10 proteomes of the records; the exact list is read from the committed `summary_by_species.tsv` files), and `model_surface_candidate` equals "2 of 3 models and a signal peptide" of `proteome_summary.py`. Any difference is a bug in a wrapper or a call.
+- [ ] Acceptance test (committed small expected counts): the engine's call counts per proteome equal the flag counts of `pipelines/aga1_class/` (broad rule 11, 25, 25, 10, 14, 7, 8, 2, 2, 28; narrow 5, 6, 4, 2, 5, 3, 2, 0, 1, 9 for the 10 proteomes of the records; the exact list is read from the committed `summary_by_species.tsv` files), and `model_surface_candidate` equals "2 of 3 models and a signal peptide" of `proteome_summary.py`. Any difference is a bug in a wrapper or a call.
 - [ ] Count UniProt GPI feature coverage in the 850 table (`uniprot_gpi_feature`); decide `gpi_anchored_protein` measured or `unvalidated` and state the numbers in the record.
 - [ ] Truth tables for *S. cerevisiae* and *C. albicans* from `docs/reports/data/aga1_class_scoping/proteins.tsv` (id, label 1 for tier A, 0 for hard negatives and background, cluster); run the engine on the truth proteins; `calibrate truth --call-status` for `gpi_long_disorder_protein` with `--taxa 4932` and `--taxa 5476`, `--leakage tuned_on_truth`, `--negative-basis assumed`, notes as in the spec; commit the status files; a test loads them and checks status `smoke` and that they are valid for the committed config hash.
 - [ ] Re-run Task 6's golden check and the CLASSES test (the cited status files appear in `CLASSES.md`; regenerate it).

@@ -1,12 +1,12 @@
 # PR 6 ecm33 independent-set evaluation: the custom Ecm33 model against PANTHER
 
-*2026-10-24. Author: Claude Code (claude-sonnet-5-5). Run record: `docs/reports/data/pr6_ecm33_independent_eval_2026-10-24/` (README there lists jobs, pins and files). Freeze: `analysis/wall_fusion_truth/pr6_ecm33_eval_freeze.json` (signed 2026-10-23, sha256 `22e6727879f9847b166b3ccdc75ceb702a87589b504983c5208589ee1dffc270`, merged #130). Design: `analysis/wall_fusion_truth/README_pr6_ecm33_eval.md`. Earlier build record: `2026-10-23-pr6-ecm33-build.md`.*
+*2026-10-24. Author: Claude Code (claude-sonnet-5-5). Run record: `docs/reports/data/pr6_ecm33_independent_eval_2026-10-24/` (README there lists jobs, pins and files). Freeze: `truth/wall_fusion_truth/pr6_ecm33_eval_freeze.json` (signed 2026-10-23, sha256 `22e6727879f9847b166b3ccdc75ceb702a87589b504983c5208589ee1dffc270`, merged #130). Design: `truth/wall_fusion_truth/README_pr6_ecm33_eval.md`. Earlier build record: `2026-10-23-pr6-ecm33-build.md`.*
 
 Status: the verdict is `not testable (u < 3): u = 1`; every other cell is `headline` or `descriptive`, none is `estimated`. The custom model stays report-only. No call, tier, panel, `narrow_ok` or status changes with this record.
 
 ## 1. What was run
 
-The test set is the UniRef50 clusters of the PANTHER Ecm33 families (187 clusters, 725 proteins), searched with the frozen custom Ecm33 `all` model (`data/custom_models/ecm33_all_2026-10-23/`, cutoff 29.6 bits) and five comparators. PANTHER is itself a profile HMM, so recall here is agreement between two profile models, not truth and not adhesion.
+The test set is the UniRef50 clusters of the PANTHER Ecm33 families (187 clusters, 725 proteins), searched with the frozen custom Ecm33 `all` model (`resources/custom_models/ecm33_all_2026-10-23/`, cutoff 29.6 bits) and five comparators. PANTHER is itself a profile HMM, so recall here is agreement between two profile models, not truth and not adhesion.
 
 Jobs (code `a8d0876`): extract 30336905 (COMPLETED, 15 s), search 30343079 (COMPLETED exit 0, 1 h 40 min), report run locally. Settings: cutoff 29.6 (frozen), relaxed Pfam 15.0, `min_u` 3, hit rule E <= 1e-5 for the iterative and phmmer comparators, `-Z 70198728`, MMseqs2 `b804fbe3` at 30 percent identity / 50 percent coverage.
 

@@ -1,18 +1,18 @@
 # Do S. cerevisiae agglutinins, wall enzymes and fusion proteins hit the sorting-hat Pfam families?
 
-*2026-10-17. Measurement only. No call, threshold, `src/` or `family_table.tsv` change. Outputs: `analysis/cell_wall_check/`. Branch `cell-wall-fusion-review`.*
+*2026-10-17. Measurement only. No call, threshold, `src/` or `family_table.tsv` change. Outputs: `explorations/cell_wall_check/`. Branch `cell-wall-fusion-review`.*
 
 ## 1. What was run
 
 | Item | Value |
 |---|---|
-| Test set | 23 S. cerevisiae S288C proteins fetched from `rest.uniprot.org` (reviewed entries, `gene_exact` + taxon 559292), 2026-10-17. `test_set.tsv`, `test_set.faa`, `uniprot_raw/`. Gene name, systematic ID and length come from the UniProt entry. Every UniProt length equals the SGD ORF length in `analysis/model_review/s288c_scores.tsv`. The sequences were not compared residue by residue to SGD. |
+| Test set | 23 S. cerevisiae S288C proteins fetched from `rest.uniprot.org` (reviewed entries, `gene_exact` + taxon 559292), 2026-10-17. `test_set.tsv`, `test_set.faa`, `uniprot_raw/`. Gene name, systematic ID and length come from the UniProt entry. Every UniProt length equals the SGD ORF length in `explorations/model_review/s288c_scores.tsv`. The sequences were not compared residue by residue to SGD. |
 | Tool | HMMER 3.4 (Aug 2023), `module load hmmer/3.4` on `ssh hpcc` login node. 6 s run. No slurm job. |
-| Pfam | Release 38.2, `/srv/projects/db/pfam/2026-01-27-Pfam38.2/Pfam-A.hmm` (the path `analysis/lectin_validation/scan_models.py` uses). Versions in `scan.versions.tsv`. |
-| Models | All 24 rows of `data/sorting_hat/family_table.tsv`, incl. PF11766, PF05792, plus 12 "context" models that are not in the table (GH72 PF03198, GH16 PF00722, GH17 PF00332, GH76 PF03663, GH5 PF00150, GH18 PF00704, SUN PF03856, Ecm33 PF12454, Kre9_KNH PF10342, X8 PF07983, WSC PF01822, Asp PF00026). `hmmsearch --cut_ga`, as in `lectin_validation`. Script `scan_test_set.py`. |
+| Pfam | Release 38.2, `/srv/projects/db/pfam/2026-01-27-Pfam38.2/Pfam-A.hmm` (the path `explorations/lectin_validation/scan_models.py` uses). Versions in `scan.versions.tsv`. |
+| Models | All 24 rows of `resources/sorting_hat/family_table.tsv`, incl. PF11766, PF05792, plus 12 "context" models that are not in the table (GH72 PF03198, GH16 PF00722, GH17 PF00332, GH76 PF03663, GH5 PF00150, GH18 PF00704, SUN PF03856, Ecm33 PF12454, Kre9_KNH PF10342, X8 PF07983, WSC PF01822, Asp PF00026). `hmmsearch --cut_ga`, as in `lectin_validation`. Script `scan_test_set.py`. |
 | Extra scans | (a) same 36 models, no `--cut_ga`, E <= 10: no sub-GA hit exists, so no near misses (`scan_below_ga.tsv`; the two weak GA passes are listed below). (b) `hmmscan --cut_ga` against all of Pfam-A, to name what the proteins hit outside the 36 (`full_pfam_ga_hits.tsv`). |
-| Sorting hat | **Not run.** The CLI needs SignalP, TMHMM, repeat, BLAST and Pfam module tables (`analysis/sorting_hat_run/run_converters.sh`, GPU job for SignalP). That is not cheap. Instead I joined the committed S288C run (`docs/reports/data/sorting_hat/classifier_check/curated_label_check.rows.tsv`, made when only PA14 was active) and derived labels from `categories.yaml` rules and my Pfam hits. Derived labels are marked "derived". |
-| Shipped classifier | **Not re-run.** Scores are the committed table `analysis/model_review/s288c_scores.tsv`, column `p_shipped_t6_8M` (shipped 8M model, call = p > 0.5 as in `02_cv_and_proteome_eval.py:154`). |
+| Sorting hat | **Not run.** The CLI needs SignalP, TMHMM, repeat, BLAST and Pfam module tables (`pipelines/sorting_hat_run/run_converters.sh`, GPU job for SignalP). That is not cheap. Instead I joined the committed S288C run (`docs/reports/data/sorting_hat/classifier_check/curated_label_check.rows.tsv`, made when only PA14 was active) and derived labels from `categories.yaml` rules and my Pfam hits. Derived labels are marked "derived". |
+| Shipped classifier | **Not re-run.** Scores are the committed table `explorations/model_review/s288c_scores.tsv`, column `p_shipped_t6_8M` (shipped 8M model, call = p > 0.5 as in `02_cv_and_proteome_eval.py:154`). |
 | S288C proteome | SGD `orf_trans_all.fasta.gz`, 6,722 ORFs, sha256 `17e8b47e1ae23178c6000fbc4ab548f102d1b250ef9dff5d811feb3f03dd2c5b` (record: `docs/reports/data/sorting_hat/provenance/Scer_S288C.json`). Path on HPCC only (`_workdir/step1_compare/downloads/`). I did not scan the whole proteome; the committed specificity files agree with my hits (SAG1 244.9, FLO11 240.1, FLO1 PA14 114.0 and GLEYA 67.0). |
 
 ## 2. Result table
@@ -61,7 +61,7 @@ Als models: PF11766 hits SAG1 only. **PF05792 (Candida_ALS) hits none of the 23 
 | PRM1 YNL279W | P53835 | none | PRM1 PF27758 475.5 | 5 (17-37, 106-126, 297-317, 425-445, 630-650) | 0.011 |
 | FIG1 YBR040W | P38224 | none | Fig1 PF12351 192.3 | 4 | 0.007 |
 
-Full table: `analysis/cell_wall_check/summary.tsv`.
+Full table: `explorations/cell_wall_check/summary.tsv`.
 
 ## 3. Claim-by-claim check
 
@@ -119,5 +119,5 @@ Source tags: 02 = `02-cell-fusion.md`, 04 = `04-repo-coverage-and-gaps.md`.
 
 ## 6. Files
 
-`analysis/cell_wall_check/`: `scan_test_set.py`, `scan_below_ga.sh`, `fetch_features.py`, `make_summary.py`; `test_set.tsv`, `test_set.faa`, `scan.hits.tsv` (per domain), `scan.tbl`, `scan.versions.tsv`, `scan_below_ga.tsv`, `full_pfam_ga_hits.tsv`, `uniprot_features.tsv`, `summary.tsv`, `uniprot_raw/`.
+`explorations/cell_wall_check/`: `scan_test_set.py`, `scan_below_ga.sh`, `fetch_features.py`, `make_summary.py`; `test_set.tsv`, `test_set.faa`, `scan.hits.tsv` (per domain), `scan.tbl`, `scan.versions.tsv`, `scan_below_ga.tsv`, `full_pfam_ga_hits.tsv`, `uniprot_features.tsv`, `summary.tsv`, `uniprot_raw/`.
 Rebuild: scp `scan_test_set.py`, `test_set.faa` and the family table to HPCC, `module load hmmer/3.4`, run `scan_test_set.py family_table.tsv test_set.faa scan` with python3.12.

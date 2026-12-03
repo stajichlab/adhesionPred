@@ -13,7 +13,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-WF = ROOT / "analysis/wall_fusion_truth"
+WF = ROOT / "truth/wall_fusion_truth"
 DRIFT = ROOT / "docs/reports/data/pr6_drift_check_2026-10-22"
 PROPOSED = WF / "pr6_hyd1_freeze_PROPOSED.json"
 
@@ -100,7 +100,7 @@ def test_real_drift_record_gives_the_documented_members():
 
 
 def test_query_clade_constant_matches_the_kiss_control_set():
-    with open(ROOT / "data/controls/wall-fusion-kiss2019/controls.tsv", encoding="utf-8-sig") as f:
+    with open(ROOT / "truth/controls/wall-fusion-kiss2019/controls.tsv", encoding="utf-8-sig") as f:
         row = {r["accession"]: r for r in csv.DictReader(f, delimiter="\t")}[mem.QUERY]
     assert row["clade_fine"] == mem.QUERY_CLADE and row["gene"] == "hyd1_like"
     assert row["stratum"] == "adhesion" and row["label"] == "positive"
@@ -295,7 +295,7 @@ def test_the_proposed_freeze_is_a_proposal_and_matches_the_decisions():
     assert fz["frozen"] is False and fz["owner_signature"] is None
     assert fz["extra_calls_per_10000"] == 5 and fz["cutoff_floor"] == 0.0
     rows = list(
-        csv.DictReader(open(ROOT / "scripts/sorting_hat/refresh_3_10/inputs.tsv"), delimiter="\t")
+        csv.DictReader(open(ROOT / "pipelines/sorting_hat/refresh_3_10/inputs.tsv"), delimiter="\t")
     )
     sizes = {r["prot"]: int(r["n_proteins"]) for r in rows if r["prot"] in fz["kept_proteomes"]}
     assert sizes == fz["kept_proteome_sizes"] and sum(sizes.values()) == 32491
@@ -603,7 +603,7 @@ def test_precheck_lists_family_members_and_panel_hits_separately(tmp_path):
 
 def test_shared_negatives_have_no_hydrophobin_named_entry_but_mp1_has_hsba():
     """What reading controls.tsv can say (the job decides the rest): no name or protein_name contains hydrophobin/rodlet; B6QUR1 carries Pfam HsbA."""
-    with open(ROOT / "data/controls/hard-negatives-shared/controls.tsv", encoding="utf-8-sig") as f:
+    with open(ROOT / "truth/controls/hard-negatives-shared/controls.tsv", encoding="utf-8-sig") as f:
         rows = list(csv.DictReader(f, delimiter="\t"))
     assert len(rows) == 161
     named = [
@@ -656,7 +656,7 @@ def test_scripts_import_no_call_status_or_tier_code_and_write_no_committed_table
             r"^\s*(from|import)\s+(cellsurface_sorting_hat|adhesion_predict)", src, re.M
         )
         assert not re.search(
-            r"data/sorting_hat|\bfamily_table\.tsv|family_measure",
+            r"resources/sorting_hat|\bfamily_table\.tsv|family_measure",
             re.sub(r'""".*?"""', "", src, flags=re.S),
         )
 
@@ -710,7 +710,7 @@ def test_panel_ignored_is_listed_by_id():
     neg = {
         r["accession"]: r
         for r in csv.DictReader(
-            open(ROOT / "data/controls/hard-negatives-shared/controls.tsv"), delimiter="\t"
+            open(ROOT / "truth/controls/hard-negatives-shared/controls.tsv"), delimiter="\t"
         )
     }
     assert "B6QUR1" in neg and not [i for i in ids if i in neg and i != "B6QUR1"]

@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 REC = ROOT / "docs/reports/data/pr6_family_specificity_results_2026-10-24"
 REPORT = ROOT / "docs/reports/2026-10-24-pr6-family-specificity-results.md"
 MEMBERS = ROOT / "docs/reports/data/kiss_cluster_split_2026-10-22/members_split.tsv"
-SCRIPT = ROOT / "analysis/wall_fusion_truth/pr6_family_specificity_results_summary.py"
+SCRIPT = ROOT / "truth/wall_fusion_truth/pr6_family_specificity_results_summary.py"
 
 
 def _sha(path):
@@ -291,7 +291,11 @@ def test_other_kiss_positive_hits_and_the_corrected_families_above_five():
 
 
 def test_family_table_and_family_measure_unchanged_from_origin_main():
-    for rel in ("data/sorting_hat/family_table.tsv", "data/sorting_hat/family_measure.tsv"):
+    for rel in ("resources/sorting_hat/family_table.tsv", "resources/sorting_hat/family_measure.tsv"):
+        # the files moved from data/sorting_hat: before the move reaches origin/main there is nothing to compare
+        on_main = subprocess.run(["git", "-C", str(ROOT), "cat-file", "-e", f"origin/main:{rel}"], capture_output=True)
+        if on_main.returncode != 0:
+            continue
         head = subprocess.run(
             ["git", "-C", str(ROOT), "diff", "--quiet", "origin/main", "--", rel],
             capture_output=True,

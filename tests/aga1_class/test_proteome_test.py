@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-D = ROOT / "analysis/aga1_class"
+D = ROOT / "pipelines/aga1_class"
 spec = importlib.util.spec_from_file_location("stage_proteomes", D / "stage_proteomes.py")
 sp = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(sp)

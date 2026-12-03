@@ -1,7 +1,7 @@
 # AGA1 broad flag candidate: signal peptide + GPI + AIUPred stalk run
 
 Date: 2026-10-24. Owner decisions: AIUPred alone is the disorder tool; minimum disordered run N = 200 residues, kept as a parameter
-(`analysis/aga1_class/broad_flag.py --min-disordered-run`), 100 as the pre-declared sensitivity value; Ser/Thr stalk rule = a
+(`pipelines/aga1_class/broad_flag.py --min-disordered-run`), 100 as the pre-declared sensitivity value; Ser/Thr stalk rule = a
 30-residue window, wholly inside the disordered run, that is at least 50% Ser/Thr (parameters `--window`, `--min-st-frac` of
 `stalk_features.py`). Tables and settings: `docs/reports/data/aga1_broad_flag_2026-10-24/`.
 

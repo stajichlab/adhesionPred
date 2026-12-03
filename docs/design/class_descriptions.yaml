@@ -29,14 +29,14 @@ calls:
     kind: evidence
     gated: false
     category: cell wall and adhesion
-    meaning: "A hit to an active wall-family Pfam model that passes that family's condition (the active `pfam_adhesion` rows of `data/sorting_hat/family_table.tsv` are read: {active_families}; `active` means enabled by the owner, not tested; conditions: CFEM no mature TM helix, PA14 R0 signal peptide, which makes this ungated call depend on R0; the other active rows have none). Feeds `surface_attachment_candidate` and the `other_*` calls."
+    meaning: "A hit to an active wall-family Pfam model that passes that family's condition (the active `pfam_adhesion` rows of `resources/sorting_hat/family_table.tsv` are read: {active_families}; `active` means enabled by the owner, not tested; conditions: CFEM no mature TM helix, PA14 R0 signal peptide, which makes this ungated call depend on R0; the other active rows have none). Feeds `surface_attachment_candidate` and the `other_*` calls."
     reads: [pfam_adhesion]
     status: unvalidated
   - call: wall_family_narrow_domain
     kind: evidence
     gated: false
     category: cell wall and adhesion
-    meaning: "A hit to a wall-family Pfam model whose row has a specificity tier of smoke or better and narrow_ok=yes (owner sign-off with evidence in `data/sorting_hat/family_table.tsv`). Families read now: {narrow_families}. It implies `wall_family_domain`. Feeds `cell_wall_adhesion_candidate`."
+    meaning: "A hit to a wall-family Pfam model whose row has a specificity tier of smoke or better and narrow_ok=yes (owner sign-off with evidence in `resources/sorting_hat/family_table.tsv`). Families read now: {narrow_families}. It implies `wall_family_domain`. Feeds `cell_wall_adhesion_candidate`."
     reads: [pfam_adhesion]
     status: unvalidated
   - call: hydrophobin_domain
@@ -123,7 +123,7 @@ calls:
     kind: composite
     gated: true
     category: cell wall and adhesion
-    meaning: "At least 2 of 3 feature models (logistic regression, random forest, gradient boosting; trained on the labelled AGA1 proteins) score the protein at or above their threshold, and the protein has a signal peptide. The thresholds belong to a clade (data/sorting_hat/aga1_model_thresholds.tsv); outside Saccharomycotina the row is marked not calibrated, and the gradient boosting model over-called in non-yeast proteomes. The models were trained on the labelled proteins, so no measurement on them is independent."
+    meaning: "At least 2 of 3 feature models (logistic regression, random forest, gradient boosting; trained on the labelled AGA1 proteins) score the protein at or above their threshold, and the protein has a signal peptide. The thresholds belong to a clade (resources/sorting_hat/aga1_model_thresholds.tsv); outside Saccharomycotina the row is marked not calibrated, and the gradient boosting model over-called in non-yeast proteomes. The models were trained on the labelled proteins, so no measurement on them is independent."
     reads: [step1_rule@R0, aga1_model]
     status: unvalidated (the classifier was trained on the labelled proteins)
   - call: cocci_specificity_rank_top15

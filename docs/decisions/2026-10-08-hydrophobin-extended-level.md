@@ -9,8 +9,8 @@ Author: Claude Code (claude-sonnet-5-5). This revision has not been reviewed aga
 1. Python is `/usr/bin/python3.12`. Test command A (no tools on PATH): `PYTHONPATH=$PWD/src /usr/bin/python3.12 -m pytest tests/cellsurface_sorting_hat tests/hydrophobin_truth tests/calibration_truth -q -p no:cacheprovider`.
    Baseline before this plan: 838 passed, 7 skipped. Test command B (tools on PATH): `module load hmmer/3.4 mafft/7.505 mmseqs2/17-b804f ncbi-blast/2.14.0+` then the same line. Tests that call HMMER, mafft or MMseqs2 are split into a pure-function
    test (fixture tables, runs under A) and a tool test marked `skipif(shutil.which(...) is None)` (runs under B). Each task states the expected counts under A and B when it is committed.
-2. SLURM for anything over a few minutes. `short` and `short_gpu` cap at 2 hours. Use `$SCRATCH` (`${SCRATCH:?}`), absolute paths, never `BASH_SOURCE[0]`. Group work into jobs of about 1 to 1.5 hours. Drivers go in `analysis/hydrophobin_truth/run/`.
-   `tests/hydrophobin_truth/test_run_scripts.py` (new, task L0b) applies the same checks as the `scripts/sorting_hat` lint tests to that directory (`SCRATCH:?`, no `BASH_SOURCE`, `set -euo pipefail`, no `/tmp`, `/usr/bin/python3.12`).
+2. SLURM for anything over a few minutes. `short` and `short_gpu` cap at 2 hours. Use `$SCRATCH` (`${SCRATCH:?}`), absolute paths, never `BASH_SOURCE[0]`. Group work into jobs of about 1 to 1.5 hours. Drivers go in `truth/hydrophobin_truth/run/`.
+   `tests/hydrophobin_truth/test_run_scripts.py` (new, task L0b) applies the same checks as the `pipelines/sorting_hat` lint tests to that directory (`SCRATCH:?`, no `BASH_SOURCE`, `set -euo pipefail`, no `/tmp`, `/usr/bin/python3.12`).
 3. Large text outputs are compressed (`.gz`). Scripts that read large text accept `.gz`.
 4. Tests first (red, then green). Commits: ruff and ruff-format run as hooks; after a failed commit, fix, re-add, re-commit, check `git log`. Commit messages end with `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>`.
 5. No push, PR or merge without the owner. Work stays on `hydrophobin-validation`.
@@ -26,11 +26,11 @@ L0b, L1, L1b, L2, L3, L4a, L4 (freeze) | owner stop 1 | L5 | owner stop 2 (HMM d
 
 ## L0b. Lint test for run drivers
 
-File `tests/hydrophobin_truth/test_run_scripts.py`. Test first: a fixture script without `SCRATCH:?` fails the check; the real drivers in `analysis/hydrophobin_truth/run/` pass. Acceptance: passes under A.
+File `tests/hydrophobin_truth/test_run_scripts.py`. Test first: a fixture script without `SCRATCH:?` fails the check; the real drivers in `truth/hydrophobin_truth/run/` pass. Acceptance: passes under A.
 
 ## L1. LP clusters and v2 reserve
 
-Files: `analysis/hydrophobin_truth/literature/lp_clusters.py`, `lp_table.tsv`, `v2_reserve.tsv`, `tests/hydrophobin_truth/test_lp_clusters.py`.
+Files: `truth/hydrophobin_truth/literature/lp_clusters.py`, `lp_table.tsv`, `v2_reserve.tsv`, `tests/hydrophobin_truth/test_lp_clusters.py`.
 1. Test first (pure function): `reserve(lp_clusters, t12_clusters, unverified)` returns LP clusters with no T1/T2 member and no unverified protein; fixtures for each case.
 2. Cluster `jensen_sequences.faa` (50) with the 131 T2 sequences by MMseqs2 17 (30%, 0.5, neutral IDs). **This joint clustering is used only for the reserve.** Folds use `clusters_positives.tsv` (L2).
 3. For the 8 proteins whose stated pattern is not found (An07g03340, An08g09880, AN6401.2, ACLA_001890, ACLA_048810, ACLA_072820, ACLA_018290, ACLA_007980): print the actual gaps, the cysteine count and length beside the stated pattern. Mark `matches_after_check` or `unresolved`. Nothing is changed from memory.
@@ -40,7 +40,7 @@ Acceptance: pure tests pass under A; counts stored; if reserved clusters < 3, th
 
 ## L1b. T2 label review
 
-Files: `analysis/hydrophobin_truth/review_t2_text.py`, `t2_text_review.tsv`, `tests/hydrophobin_truth/test_review_t2_text.py`.
+Files: `truth/hydrophobin_truth/review_t2_text.py`, `t2_text_review.tsv`, `tests/hydrophobin_truth/test_review_t2_text.py`.
 1. Test first: a function classifying a FUNCTION or SUBCELLULAR LOCATION text as `hydrophobin_related` (hydrophobin, rodlet, surface hydrophobicity, spore wall, aerial hyphae, amphipathic, self-assembl) or `other`, on fixture strings.
 2. Run over `uniprot_entries.json.gz`; one row per T2 entry. Print the `other` entries for the owner.
 3. **Relabel policy:** flagged entries stay T2 for v1 unless the owner decides before L2. The choice is recorded in `freeze.json`.
@@ -48,7 +48,7 @@ Acceptance: tests pass; list stored; count of `other` printed.
 
 ## L2. Folds and the proteome split
 
-Files: `analysis/hydrophobin_truth/make_folds.py`, `folds.tsv`, `proteome_split.tsv`, `tests/hydrophobin_truth/test_make_folds.py`.
+Files: `truth/hydrophobin_truth/make_folds.py`, `folds.tsv`, `proteome_split.tsv`, `tests/hydrophobin_truth/test_make_folds.py`.
 1. Test first: `loco_folds(clusters)` gives one fold per T2 cluster; `split_species_groups(groups, seed, min_truth_groups)` is reproducible, gives 5 and 5, and puts at least two groups with truth positives in each part; the three *A. fumigatus* strains are one group.
 2. Folds come from `clusters_positives.tsv` restricted to T2 (28 clusters; sha256 recorded). The 6 Pfam-missed clusters are flagged. T3 members of clusters are not training proteins.
 3. Proteome split: the 12 proteomes of `run_list.tsv` form 10 species groups. Seed 20261008. Write `proteome_split.tsv` (proteome, group, part).
@@ -57,7 +57,7 @@ Acceptance: tests pass under A; 28 folds, 6 flagged; the split file has 12 rows 
 
 ## L3. Hard-negative sets
 
-Files: `analysis/hydrophobin_truth/make_hard_negatives.py`, `hard_negatives.tsv.gz`, `hard_negative_queries.md`, `hard_negative_thresholds.json`, `tests/hydrophobin_truth/test_make_hard_negatives.py`.
+Files: `truth/hydrophobin_truth/make_hard_negatives.py`, `hard_negatives.tsv.gz`, `hard_negative_queries.md`, `hard_negative_thresholds.json`, `tests/hydrophobin_truth/test_make_hard_negatives.py`.
 Groups: CFEM (PF05730), cerato-platanin (PF07249), HsbA (PF12296), PIR (PF00399) and Ccw12-like, small secreted cysteine-rich proteins.
 1. Write the exact UniProt queries and Pfam accessions to `hard_negative_queries.md` before fetching. Small secreted cysteine-rich group: reviewed fungal entries, keyword Toxin or Secreted, length 40 to 250, at least 6 cysteines, no hydrophobin name, no hydrophobin-class Pfam hit.
 2. Test first: a protein with a hydrophobin-class hit is removed from every group and listed in `removed_hydrophobin_like.tsv`; group assignment from a hit table.
@@ -67,12 +67,12 @@ Acceptance: tests pass; counts printed; thresholds file committed before L4.
 
 ## L4a. R0 SignalP on the reference sequences
 
-One job on `short_gpu` (`-p short_gpu` at submit), reusing `scripts/sorting_hat/signalp_gpu.sbatch` inline (`bash -l`) on one FASTA: T1, T2, T3, LP, hard negatives. The proteomes already have R0 (`step1_rule@R0`). Convert with `cellsurface_sorting_hat_module signalp`. Record the SignalP version and mode.
+One job on `short_gpu` (`-p short_gpu` at submit), reusing `pipelines/sorting_hat/signalp_gpu.sbatch` inline (`bash -l`) on one FASTA: T1, T2, T3, LP, hard negatives. The proteomes already have R0 (`step1_rule@R0`). Convert with `cellsurface_sorting_hat_module signalp`. Record the SignalP version and mode.
 Acceptance: R0 table for every sequence; identity recorded; counts of `called` per tier printed (this is a count of R0 calls, not a method result).
 
 ## L4. Relaxed procedure, per-fold HMM build, freeze
 
-Files: `analysis/hydrophobin_truth/relaxed.py`, `lco.py`, `make_relaxed_hmm.py`, `ship_inputs.py`, tests `test_relaxed.py`, `test_make_relaxed_hmm.py`, `test_lco.py`, and (at the freeze) `freeze.json`.
+Files: `truth/hydrophobin_truth/relaxed.py`, `lco.py`, `make_relaxed_hmm.py`, `ship_inputs.py`, tests `test_relaxed.py`, `test_make_relaxed_hmm.py`, `test_lco.py`, and (at the freeze) `freeze.json`.
 1. **Scores, tuning data only.** `hmmsearch` of the seven hydrophobin-class Pfam models (derived template, step 4) over the **tuning proteomes** and the **tuning hard-negative parts**, both option sets (default filters, `--nobias`), reporting everything at or above 0 bits (`-T 0 --domT -1000`), storing `--tblout` and `--domtblout`. One job. Cutoffs are applied offline.
 2. Pure tests first (`test_relaxed.py`): `apply_cutoff(scores, cutoff)` decides a hit by the full-sequence score; `lowest_cutoff(tuning_scores, per_proteome_limit, hard_neg_rates, floor)` returns the lowest score at or above the floor meeting both conditions, ties to the higher cutoff, and returns the **floor when no negative scores above it**;
    no positive score is an input; the option rule picks the option with more recovered training Pfam-missed clusters on a fixture.
@@ -89,7 +89,7 @@ Acceptance: tests pass under A and B (counts stated in the commit); `freeze.json
 
 ## L5. Evaluation (after the freeze)
 
-Files: `analysis/hydrophobin_truth/evaluate.py`, `tests/hydrophobin_truth/test_evaluate.py`, tables in `docs/reports/data/sorting_hat/hydrophobin_ext/`.
+Files: `truth/hydrophobin_truth/evaluate.py`, `tests/hydrophobin_truth/test_evaluate.py`, tables in `docs/reports/data/sorting_hat/hydrophobin_ext/`.
 0. First: re-derive the spec section 1 numbers (relaxed Pfam at 8.5 and 15 bits, with and without `--nobias`, extra calls per proteome, which of the 9 and 6 clusters). If a number differs, **report it and keep going**; it cannot change the freeze.
 1. Test first: recovery per cluster by the spec definition; `u`; the HMM decision rule (u of 0 or 1 gives "not testable"; u of 2 or more gives ceil(u/2)); fixtures for each branch.
 2. Leave-one-cluster-out: Pfam GA (with and without the R0 and cysteine conditions), relaxed Pfam, `cys8_pattern`, HMM. Recall by cluster and by accession with Wilson intervals, labelled `partial`.
@@ -104,7 +104,7 @@ Acceptance: tests pass; tables stored; every number comes from a stored script r
 
 Files: `src/cellsurface_sorting_hat/modules/hydrophobin_relaxed.py` (new), `modules/cli.py`, tests under `tests/cellsurface_sorting_hat/modules/`.
 1. Tests first: the wrapper reads the domain table (`parse_domtblout`, `--cut_ga`, `# Query file:`, model names **and lengths** (`qlen`)), the R0 table (`_condition_table`), the full-sequence cysteine count; `hit` = a hit and at least 8 cysteines and R0 `called`; empty `hit` if R0 is missing; `na_invalid` for invalid sequences; `params` hold cutoff, search options, score type, minimum cysteines, R0 condition; the `.hmm` is in `ModuleSpec.artefacts` so a changed file changes the module identity; a domain row with a score below 0 is read.
-2. Implement. Copy the frozen `.hmm` to `data/sorting_hat/hydrophobin_relaxed.hmm` with its provenance file. **The job script is not added to `submit_modules.sh` here** (so a failed level adds no cost to every run).
+2. Implement. Copy the frozen `.hmm` to `resources/sorting_hat/hydrophobin_relaxed.hmm` with its provenance file. **The job script is not added to `submit_modules.sh` here** (so a failed level adds no cost to every run).
 Acceptance: tests pass under A and B.
 
 ## L7a. Proteome runs and cost (module tables only)
@@ -124,12 +124,12 @@ Acceptance: a sheet row for every extra call; file ready for the owner.
 
 ## L8b. Ship-rule script
 
-`analysis/hydrophobin_truth/ship_rule.py`, `tests/hydrophobin_truth/test_ship_rule.py`. Test first on fixtures for each branch: recall rule (6.2), cost in every test proteome (6.3), per-group hard-negative rule with HsbA excluded (6.4), precision rule with at least 5 resolved unlabelled clusters and Wilson lower bound at least 0.5 (6.5), the combined ship rule. It reads L5, L7a, `owner_decisions.tsv` and the extra-call clusters and writes `ship_decision.json`.
+`truth/hydrophobin_truth/ship_rule.py`, `tests/hydrophobin_truth/test_ship_rule.py`. Test first on fixtures for each branch: recall rule (6.2), cost in every test proteome (6.3), per-group hard-negative rule with HsbA excluded (6.4), precision rule with at least 5 resolved unlabelled clusters and Wilson lower bound at least 0.5 (6.5), the combined ship rule. It reads L5, L7a, `owner_decisions.tsv` and the extra-call clusters and writes `ship_decision.json`.
 Acceptance: tests pass; `ship_decision.json` states each condition and the result.
 
 ## L6c. Call and config (only if `ship_decision.json` says ship)
 
-Files: `src/cellsurface_sorting_hat/categories.yaml`, `outputs.py`, `docs/decisions/2026-10-04-orchestrator-design.md` (limit 4 text, kept equal to the report text), `scripts/sorting_hat/submit_modules.sh` and the new job script, tests and golden files.
+Files: `src/cellsurface_sorting_hat/categories.yaml`, `outputs.py`, `docs/decisions/2026-10-04-orchestrator-design.md` (limit 4 text, kept equal to the report text), `pipelines/sorting_hat/submit_modules.sh` and the new job script, tests and golden files.
 1. Tests first. Named tests that the change breaks and must be updated: in `test_engine.py` `test_packaged_config_loads_and_has_the_spec_calls`, `test_other_not_surface_leaves_out_unknown_calls_and_names_them`, `test_bad_config_is_refused` (replace `d["calls"][N]` by a name lookup), `test_more_bad_config_is_refused` (same); add `hydrophobin_relaxed` to `base_modules`. In `test_cli.py` `test_golden_calls`, `test_wide_table_and_run_json`, `test_report_has_the_known_limits_and_counts`, `test_absent_required_modules_are_listed`, `test_run_output_is_pinned` (add the table to `build()`; read every golden diff line). In `test_outputs.py` the known-limits test. In `test_data_and_scripts.py` `test_submit_modules_starts_every_job_and_each_has_a_script` (job list, `.sbatch` set) and `test_submit_modules_passes_absolute_paths_to_sbatch_and_supports_dry_run` (row and line counts).
 2. `hydrophobin_extended` = `or: [{flag: pfam_hydrophobin.hit}, {flag: hydrophobin_relaxed.hit}]`, placed before the `other_*` calls, **added** to their mechanism lists. Add the job script to `submit_modules.sh` now. If the HMM passed, add `hydrophobin_ext` the same way (L6a and L6c steps for it).
 3. If the ship decision says no: `categories.yaml` is not edited, the module stays in the tool as a reported module, and the report says why.
@@ -145,4 +145,4 @@ Only if the call was added: core runs on the 12 proteomes into `out_ext`, then `
 
 ## L9. Docs
 
-`docs/design/paper/02` ledger rows, `docs/design/paper/04` limits (every status `smoke`; the HMM may be "not testable"; T5 is judgement), `docs/design/paper/05` prior art, `docs/handoffs/HANDOFF-2026-10-08-hydrophobin-extended.md`, memory entry. Acceptance: a script (`analysis/hydrophobin_truth/check_doc_numbers.py`, tested) finds each number of the report in a stored table.
+`docs/design/paper/02` ledger rows, `docs/design/paper/04` limits (every status `smoke`; the HMM may be "not testable"; T5 is judgement), `docs/design/paper/05` prior art, `docs/handoffs/HANDOFF-2026-10-08-hydrophobin-extended.md`, memory entry. Acceptance: a script (`truth/hydrophobin_truth/check_doc_numbers.py`, tested) finds each number of the report in a stored table.

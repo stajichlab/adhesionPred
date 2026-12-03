@@ -1,5 +1,5 @@
-"""Site rules for the one-off run drivers in analysis/fungi_scan/run/ (the lint tests of
-scripts/sorting_hat do not look here)."""
+"""Site rules for the one-off run drivers in explorations/fungi_scan/run/ (the lint tests of
+pipelines/sorting_hat do not look here)."""
 
 import re
 import subprocess
@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-RUN = Path(__file__).resolve().parents[2] / "analysis/fungi_scan/run"
+RUN = Path(__file__).resolve().parents[2] / "explorations/fungi_scan/run"
 SCRIPTS = sorted(p for p in RUN.iterdir() if p.suffix in (".sh", ".sbatch"))
 
 

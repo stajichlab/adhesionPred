@@ -233,7 +233,7 @@ OrthoFinder run on genomes that are already in the Pangenome project's table.
 
 ## Parallel task: the learning curve
 Independent of the above, from the 2026-11-28 handoff, open measurement 1: replace the 1/√N assumption in the
-curation table. Add a nested-subsample option to `analysis/ablation_power/run_power.py` (12/18/24/33 positive
+curation table. Add a nested-subsample option to `explorations/ablation_power/run_power.py` (12/18/24/33 positive
 clusters, several draws each), with a fixture test first, then fit the exponent. One SLURM job (about 1 h, `exfab`)
 at a pinned commit, after the owner's go-ahead. It bears on how much curation is worth, not on this plan's
 steps; do not let it block Step 0.

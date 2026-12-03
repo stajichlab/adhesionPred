@@ -11,7 +11,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 spec = importlib.util.spec_from_file_location(
-    "seed_split", ROOT / "analysis/wall_fusion_truth/seed_split.py"
+    "seed_split", ROOT / "truth/wall_fusion_truth/seed_split.py"
 )
 ss = importlib.util.module_from_spec(spec)
 sys.modules["seed_split"] = ss

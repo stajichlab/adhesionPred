@@ -11,7 +11,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 spec = importlib.util.spec_from_file_location(
-    "build_control_set", ROOT / "analysis/wall_fusion_truth/build_control_set.py"
+    "build_control_set", ROOT / "truth/wall_fusion_truth/build_control_set.py"
 )
 bcs = importlib.util.module_from_spec(spec)
 sys.modules["build_control_set"] = bcs
@@ -422,8 +422,8 @@ def test_a_family_representative_without_a_sequence_is_an_error(inputs):
 # ----------------------------------------------------------------------- the committed set
 
 
-COMMITTED = ROOT / "data/controls/wall-fusion-kiss2019"
-MAPPING = ROOT / "analysis/wall_fusion_truth/results/row_mapping.tsv"
+COMMITTED = ROOT / "truth/controls/wall-fusion-kiss2019"
+MAPPING = ROOT / "truth/wall_fusion_truth/results/row_mapping.tsv"
 
 
 def test_committed_set_passes_the_l1_validator():

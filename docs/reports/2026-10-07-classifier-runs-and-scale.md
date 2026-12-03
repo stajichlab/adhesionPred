@@ -37,7 +37,7 @@ Read these rows as follows.
 
 ## 3. Check against curated labels (exploratory)
 
-`data/curated/adhesins/adhesins.tsv` classes joined to the calls (`analysis/sorting_hat_run/curated_label_check.py`). Proteins that tuned a module, and their homologs, are flagged by a name pattern of mine (ALS, FLO, SOWgp, PRA, RodA, CalA, CTS1, EPA, HWP1, IFF, HYR); this removes whole families. Some E3 rows are labels inherited from a shared Pfam domain. Two of the S288C "adhesins" (TDA8 and BSC1) say "no adhesion evidence" or "PA14 fragment ORF" in their own evidence field.
+`truth/curated/adhesins/adhesins.tsv` classes joined to the calls (`pipelines/sorting_hat_run/curated_label_check.py`). Proteins that tuned a module, and their homologs, are flagged by a name pattern of mine (ALS, FLO, SOWgp, PRA, RodA, CalA, CTS1, EPA, HWP1, IFF, HYR); this removes whole families. Some E3 rows are labels inherited from a shared Pfam domain. Two of the S288C "adhesins" (TDA8 and BSC1) say "no adhesion evidence" or "PA14 fragment ORF" in their own evidence field.
 
 Strongest set (not tuned or homolog; adhesin E1 or E2, hard negative N1 or N2):
 
@@ -62,7 +62,7 @@ What this shows, and what it does not:
 
 ## 4. A genome with no truth set: *Blastomyces dermatitidis* ER-3
 
-The distribution in section 2 is typical: 366 signal peptides (4.5%), 8 candidates, 19 repeat calls, no PA14, 69 and 14 allergen similarity and homolog calls. The BAD1 ortholog (`F00FD2C2_006066-T1`; 88.6% identity over 1,196 aa to UniProt A4D962, `data/.../bad1_vs_bder.tsv`) is called by both repeat detectors (period 24, about 27 copies, coverage 0.55), has a signal peptide, and is a `cell_wall_adhesion_candidate`. BAD1 was also a control in earlier detector work (`analysis/cocci_repeats/38_unit_bad1_control.py`), so this is a sanity check and not an independent test.
+The distribution in section 2 is typical: 366 signal peptides (4.5%), 8 candidates, 19 repeat calls, no PA14, 69 and 14 allergen similarity and homolog calls. The BAD1 ortholog (`F00FD2C2_006066-T1`; 88.6% identity over 1,196 aa to UniProt A4D962, `data/.../bad1_vs_bder.tsv`) is called by both repeat detectors (period 24, about 27 copies, coverage 0.55), has a signal peptide, and is a `cell_wall_adhesion_candidate`. BAD1 was also a control in earlier detector work (`pipelines/cocci_repeats/38_unit_bad1_control.py`), so this is a sanity check and not an independent test.
 
 ## 5. Overall scale
 

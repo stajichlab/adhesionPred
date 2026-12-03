@@ -12,7 +12,7 @@ import pandas as pd
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-D = ROOT / "analysis/aga1_class"
+D = ROOT / "pipelines/aga1_class"
 spec = importlib.util.spec_from_file_location(
     "build_hand_check_sheet", D / "build_hand_check_sheet.py"
 )

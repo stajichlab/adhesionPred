@@ -12,7 +12,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-WF = ROOT / "analysis/wall_fusion_truth"
+WF = ROOT / "truth/wall_fusion_truth"
 REC = ROOT / "docs/reports/data/pr6_gap_uniref50_2026-10-22"
 
 
@@ -27,7 +27,7 @@ def load(name, path=None):
 mem = load("pr6_ecm33_members")
 bld = load("pr6_ecm33_build")
 rep = load("pr6_ecm33_report")
-relaxed = load("hydrophobin_relaxed", ROOT / "analysis/hydrophobin_truth/relaxed.py")
+relaxed = load("hydrophobin_relaxed", ROOT / "truth/hydrophobin_truth/relaxed.py")
 
 FREEZE_PROPOSED = WF / "pr6_ecm33_freeze_PROPOSED.json"
 
@@ -304,7 +304,7 @@ def test_the_proposed_freeze_matches_the_inputs_and_keeps_the_decided_items():
         and fz["cutoff_floor"] == 0.0
     )
     rows = list(
-        csv.DictReader(open(ROOT / "scripts/sorting_hat/refresh_3_10/inputs.tsv"), delimiter="\t")
+        csv.DictReader(open(ROOT / "pipelines/sorting_hat/refresh_3_10/inputs.tsv"), delimiter="\t")
     )
     sizes = {r["prot"]: int(r["n_proteins"]) for r in rows if r["prot"] in fz["kept_proteomes"]}
     assert sizes == fz["kept_proteome_sizes"] and sum(sizes.values()) == 32491
@@ -385,7 +385,7 @@ def test_array_size_is_two_tasks_per_unit_plus_the_all_model():
 def test_p38248_is_a_shared_negative_and_a_true_ecm33():
     rows = list(
         csv.DictReader(
-            open(ROOT / "data/controls/hard-negatives-shared/controls.tsv"), delimiter="\t"
+            open(ROOT / "truth/controls/hard-negatives-shared/controls.tsv"), delimiter="\t"
         )
     )
     p = next(r for r in rows if r["accession"] == "P38248")
@@ -731,7 +731,7 @@ def test_report_not_buildable_headline_is_listed_not_scored(tmp_path):
 def test_scripts_import_no_call_status_or_tier_code_and_do_not_write_the_committed_tables():
     for name in ("pr6_ecm33_members.py", "pr6_ecm33_build.py", "pr6_ecm33_report.py"):
         text = (WF / name).read_text()
-        assert "cellsurface_sorting_hat" not in text.replace("data/sorting_hat", "")
+        assert "cellsurface_sorting_hat" not in text.replace("resources/sorting_hat", "")
         assert (
             "family_measure.tsv" not in re.sub(r'"""[\s\S]*?"""', "", text)
             or "does not touch" in text
@@ -776,7 +776,7 @@ def test_build_job_orders_cutoff_before_the_held_out_searches():
     assert 'UDIR="$OUT/$UNIT/$MODE"' in s and "printf 'all\\tnone\\n'" in s
     assert s.count("$BUILD manifest") == 2 and "--mode" in s
     assert "/tmp" not in code_lines(s).replace("$TMP", "")
-    assert "family_measure" not in s and "family_table" not in s.replace("data/sorting_hat", "")
+    assert "family_measure" not in s and "family_table" not in s.replace("resources/sorting_hat", "")
 
 
 def test_sbatch_files_are_valid_bash():

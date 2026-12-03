@@ -1,6 +1,6 @@
 """cys8_pattern: the eight-cysteine spacing match plus the R0 signal peptide condition.
 
-Sequences are synthetic, built from the frozen spacing in analysis/hydrophobin_truth/cys8_spacing.yaml.
+Sequences are synthetic, built from the frozen spacing in truth/hydrophobin_truth/cys8_spacing.yaml.
 No truth protein and no protein seen in the discovery search is used here.
 """
 
@@ -15,11 +15,11 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from cellsurface_sorting_hat.fasta import Protein  # noqa: E402
 
-_spec = importlib.util.spec_from_file_location("cys8", ROOT / "analysis/hydrophobin_truth/cys8.py")
+_spec = importlib.util.spec_from_file_location("cys8", ROOT / "truth/hydrophobin_truth/cys8.py")
 cys8 = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(cys8)
 
-SPACING = ROOT / "analysis/hydrophobin_truth/cys8_spacing.yaml"
+SPACING = ROOT / "truth/hydrophobin_truth/cys8_spacing.yaml"
 
 
 def make_seq(gaps, lead="MKLLVAAG", tail="GSTNPAD"):

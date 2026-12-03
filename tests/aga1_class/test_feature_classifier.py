@@ -1,4 +1,4 @@
-"""Tests of analysis/aga1_class/feature_classifier.py (synthetic data only) and of the committed README hashes."""
+"""Tests of pipelines/aga1_class/feature_classifier.py (synthetic data only) and of the committed README hashes."""
 
 import hashlib
 import importlib.util
@@ -10,7 +10,7 @@ import pandas as pd
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-SCRIPT = ROOT / "analysis/aga1_class/feature_classifier.py"
+SCRIPT = ROOT / "pipelines/aga1_class/feature_classifier.py"
 DATA = ROOT / "docs/reports/data/aga1_feature_classifier_2026-10-25"
 spec = importlib.util.spec_from_file_location("feature_classifier", SCRIPT)
 fc = importlib.util.module_from_spec(spec)
@@ -288,7 +288,7 @@ def test_committed_features_are_numbers_only_and_complete():
     assert list(df.columns) == fc.META + fc.FEATURES
     assert len(df) == 850 and df.accession.is_unique
     assert all(pd.api.types.is_numeric_dtype(df[c]) for c in fc.FEATURES)
-    manifest = (ROOT / "analysis/aga1_class/manifest_accessions.txt").read_text().split()
+    manifest = (ROOT / "pipelines/aga1_class/manifest_accessions.txt").read_text().split()
     assert sorted(df.accession) == sorted(manifest)
     assert (df.role.eq("class_positive") & df.pos_tier.eq("A")).sum() == 35
     assert df.loc[df.gpi_missing == 1, "gpi_yes"].isna().all()

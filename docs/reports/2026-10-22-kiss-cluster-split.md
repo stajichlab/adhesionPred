@@ -61,4 +61,4 @@ No recall or specificity. The clusters and seed classes only decide how Task 5.4
 
 ## 5. Control set
 
-`data/controls/wall-fusion-kiss2019/clusters.tsv` now holds these MMseqs2 cluster ids (it held the Kiss proxy before). `controls.tsv` and `controls_local_sequence.tsv` carry `cluster_id`, `seed_class_slice`, `seed_class_all39` and `leakage` (`none` or `in_reference`). The 112 + 20 rows fall in 76 clusters (67 in `controls.tsv`). The L1 validator passes.
+`truth/controls/wall-fusion-kiss2019/clusters.tsv` now holds these MMseqs2 cluster ids (it held the Kiss proxy before). `controls.tsv` and `controls_local_sequence.tsv` carry `cluster_id`, `seed_class_slice`, `seed_class_all39` and `leakage` (`none` or `in_reference`). The 112 + 20 rows fall in 76 clusters (67 in `controls.tsv`). The L1 validator passes.

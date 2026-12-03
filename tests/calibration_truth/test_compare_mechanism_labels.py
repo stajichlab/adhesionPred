@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 SCRIPT = (
-    Path(__file__).resolve().parents[2] / "analysis/calibration_truth/compare_mechanism_labels.py"
+    Path(__file__).resolve().parents[2] / "truth/calibration_truth/compare_mechanism_labels.py"
 )
 spec = importlib.util.spec_from_file_location("compare_mechanism_labels", SCRIPT)
 cml = importlib.util.module_from_spec(spec)

@@ -48,7 +48,7 @@ negatives). You do not change module code. You do not set thresholds.
 
 ## Output files
 
-Write to `data/controls/<task-name>/` (create it). Use TSV, UTF-8, one header row, no BOM. Large
+Write to `truth/controls/<task-name>/` (create it). Use TSV, UTF-8, one header row, no BOM. Large
 tables: `.tsv.gz`. Files:
 
 | File | Content |

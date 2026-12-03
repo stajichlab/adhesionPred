@@ -84,5 +84,5 @@ on no, 74 are PredGPI-only and 11 are UniProt-only.
 ## Housekeeping
 
 The plan note was said to claim that `sha256sum -c` works on the `.sha256` file. No sentence like that was found in the plan note
-or in `analysis/aga1_class/README.md` (searched for `sha256sum`); the `.sha256` file holds the hash only. The README now says so
+or in `pipelines/aga1_class/README.md` (searched for `sha256sum`); the `.sha256` file holds the hash only. The README now says so
 and gives the hand comparison (the sbatch pin checks already compare the hash this way).

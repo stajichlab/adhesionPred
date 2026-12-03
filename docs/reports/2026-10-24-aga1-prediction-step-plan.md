@@ -1,6 +1,6 @@
 # AGA1-class prediction step: what will be run and why (plan, DRAFT, NOT SUBMITTED)
 
-*2026-10-24. Author: Claude Code (claude-sonnet-5-5). For the project owner. Drafts only: nothing was run on HPCC or SLURM, no sequence is committed, no call, tier, panel or `narrow_ok` was changed. Files: `analysis/aga1_class/` (README there has the commands).*
+*2026-10-24. Author: Claude Code (claude-sonnet-5-5). For the project owner. Drafts only: nothing was run on HPCC or SLURM, no sequence is committed, no call, tier, panel or `narrow_ok` was changed. Files: `pipelines/aga1_class/` (README there has the commands).*
 
 ## Why this step
 
@@ -14,7 +14,7 @@ The owner chose nested labels for the AGA1-class study: a broad flag ("Ser/Thr-r
 | `predgpi.sbatch` | PredGPI (`predgpi/202001`) | Is there a C-terminal GPI-anchor signal, and where is the omega (attachment) site? | `short`, 2 CPUs, 8 GB, 2 h limit |
 | `disorder.sbatch` | AIUPred (`aiupred/2.x`), optionally IUPred3 (`iupred/3`) | Per-residue disorder score; Ser/Thr-rich wall proteins are expected to be long disordered stretches | 4 CPUs, 8 GB, 1.5 h limit; AIUPred on a GPU partition the owner names on the command line (IUPred3 on CPU) |
 
-Input: one FASTA of the 850 proteins, built locally by `stage_inputs.py` from the out-of-repo sequence cache (header = bare accession), with a sha256 and a lengths table; the owner copies it to HPCC. Every job runs a pin check (the clone must match the reviewed commit for `analysis/aga1_class`), refuses an existing output directory, checks the FASTA against its sha256 and the committed accession manifest, and writes a provenance file with the tool versions.
+Input: one FASTA of the 850 proteins, built locally by `stage_inputs.py` from the out-of-repo sequence cache (header = bare accession), with a sha256 and a lengths table; the owner copies it to HPCC. Every job runs a pin check (the clone must match the reviewed commit for `pipelines/aga1_class`), refuses an existing output directory, checks the FASTA against its sha256 and the committed accession manifest, and writes a provenance file with the tool versions.
 
 ## What each output means
 

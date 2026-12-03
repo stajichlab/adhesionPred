@@ -63,7 +63,7 @@ Steps: for each item (WF-F1, WF-F2, WF-F4, WF-F5, WF-F10): re-read the cited lin
 Files: `tests/cellsurface_sorting_hat/test_data_and_scripts.py`, `.github/workflows/build_and_test.yml`.
 Steps:
 1. Reproduce on macOS: `pytest tests/cellsurface_sorting_hat/test_data_and_scripts.py -q`. Probable names: `test_tmhmm_job_works_with_relative_paths` (`:393`) and `test_submit_modules_passes_absolute_paths_to_sbatch_and_supports_dry_run` (`:408`); confirm them.
-2. Fix in the tests, not the HPCC scripts: skip when `realpath -m` is not supported (probe `realpath -m /nonexistent/x`), or use `grealpath`. Do not change `scripts/sorting_hat/*.sh`.
+2. Fix in the tests, not the HPCC scripts: skip when `realpath -m` is not supported (probe `realpath -m /nonexistent/x`), or use `grealpath`. Do not change `pipelines/sorting_hat/*.sh`.
 3. CI: add the five directories CI never runs (`cys_candidates`, `lectin_class_report`, `lectin_validation`, `secretome_discovery`, `wall_fusion_report`) to the `analysis-tests` matrix (`build_and_test.yml:57`), one pytest process each (comment at `:55-56`). They stay informational (`continue-on-error`, `:51`); the owner promotes a suite by hand (D15).
 Tests: the two macOS tests pass or skip with a reason; the CI run lists five new suites. A suite that fails for a reason that is not the change gets a skip reason in the PR; do not hide it.
 
@@ -127,7 +127,7 @@ Mutations: NA treated as unknown; NA dropped from operands; unknown skipped as t
 
 ### Task 3.3: tier derivation in `src/` and the measurement file (D3, D11, D19)
 
-Files: `src/cellsurface_sorting_hat/family_tier.py` (new, PROPOSAL name), `status.py` (`:128-130`), `data/sorting_hat/family_measure.tsv` (new), `analysis/family_tests/README.md`, `tests/cellsurface_sorting_hat/test_family_tier.py` (new).
+Files: `src/cellsurface_sorting_hat/family_tier.py` (new, PROPOSAL name), `status.py` (`:128-130`), `resources/sorting_hat/family_measure.tsv` (new), `explorations/family_tests/README.md`, `tests/cellsurface_sorting_hat/test_family_tier.py` (new).
 
 Steps:
 1. The module imports `status_from_measure`; it does not copy thresholds. Mapping: no row, no positive or no negative gives `untested`; `descriptive_shared_sets` is capped at `smoke`; `estimated` needs `per_family_reviewed` and `status_from_measure == estimated`; a missing `n_clusters_pos` or `n_clusters_neg` does not meet the floor (fix at `status.py:128-130`); positives mostly `unknown` or `in_reference` cap at `smoke` (D19). A command (`python -m cellsurface_sorting_hat.family_tier --check|--write`) compares to or rewrites the table column.
@@ -147,7 +147,7 @@ Mutations: ignores clusters; ignores `measure_basis`; copies thresholds; `--writ
 
 ### Task 3.4: family table columns, narrow flag and narrow call (D2, D4, D12)
 
-Files: `data/sorting_hat/family_table.tsv`, `modules/pfam.py` (`:9-24`, `:35-80`, `:125-171`), `modules/cli.py` (`:225-232`, `:252-300`), `categories.yaml` (`:53-75`), `outputs.py` (`:29-34`, `:292-318`), `docs/design/class_descriptions.yaml`, `docs/design/CLASSES.md` (regenerated), `analysis/class_table/make_classes_md.py` if needed, tests `modules/test_pfam.py` (or the file that tests `pfam_rows`), `test_cli.py`, `test_engine.py`.
+Files: `resources/sorting_hat/family_table.tsv`, `modules/pfam.py` (`:9-24`, `:35-80`, `:125-171`), `modules/cli.py` (`:225-232`, `:252-300`), `categories.yaml` (`:53-75`), `outputs.py` (`:29-34`, `:292-318`), `docs/design/class_descriptions.yaml`, `docs/design/CLASSES.md` (regenerated), `pipelines/class_table/make_classes_md.py` if needed, tests `modules/test_pfam.py` (or the file that tests `pfam_rows`), `test_cli.py`, `test_engine.py`.
 
 Steps:
 1. Table: add `specificity_tier`, `narrow_ok`, `narrow_ok_by`, `narrow_ok_date`, and an evidence-summary field for the sign-off (members, hits, leakage, near-neighbour negative hits; FD-A15). Tiers come from Task 3.3. `narrow_ok` draft values (D12): `yes` for PA14, Flocculin, Flocculin_t3, Candida_ALS_N, Candida_ALS, Flo11, GLEYA; `no` for CFEM, PIR1-like_C, Hyr1. **The owner signs each row in the PR** (who and date); until signed the column is `no`. Rows D12 does not name: per S3.
@@ -215,7 +215,7 @@ Steps: regenerate once after Tasks 3.1 to 3.8 are in. The commit contains no oth
 
 ### Task 3.10: HPCC re-runs, acceptance gate (D21, D22; FD-A11, FD-B3)
 
-Files: `scripts/sorting_hat/` job scripts (new or existing), `docs/reports/data/sorting_hat/call_status/*` (new files; old files stay as history), `docs/design/CLASSES.md` (interim sentence), `docs/reports/2026-10-07-classifier-runs-and-scale.md` (dated note).
+Files: `pipelines/sorting_hat/` job scripts (new or existing), `docs/reports/data/sorting_hat/call_status/*` (new files; old files stay as history), `docs/design/CLASSES.md` (interim sentence), `docs/reports/2026-10-07-classifier-runs-and-scale.md` (dated note).
 Steps:
 1. Write the job scripts: `calibrate phasec` for R0 (so it carries `leakage_exception`, the reworded note and the per-stratum basis); `calibrate truth --call-status` for `tandem_repeat_protein` in S288C and in C. albicans (as in M2d and M5b2); rebuild of the four Pfam modules; a re-run of the classifier runs for the before/after counts (D12). Use `${SCRATCH:?}`, no `/tmp`, sized per job.
 2. **Show the scripts to the owner. Submit nothing to SLURM without the owner's explicit go-ahead, each time. No heavy work on the login node.**
@@ -223,7 +223,7 @@ Steps:
 4. In the same commit as the first refreshed file, add one interim sentence to `CLASSES.md`: call statuses are `unvalidated` where the call file is stale until the refresh is merged. Remove it when all 20 files are current.
    *Update 2026-10-17 (owner, Q5).* Only `owner_definition` is refreshed per species. The other ten `tandem_repeat_protein.*` files (`broad_truth`, `curated_only`, three `owner_definition.config-*`, per species) stay as dated history. The sentence names the current set (the two refreshed repeat files and the eight hydrophobin files) instead of waiting for all 20 files, and says the other ten are history. The 20 files are not all re-measured.
 5. Add a dated note to the classifier-runs report: counts were measured on a given commit and family table; the PR shows the new counts (FD-A9). This is a re-run, not an edit framed as a D4 consequence.
-   *Update 2026-10-17 (owner, Q6).* The committed 2026-10-07 counts (commit `9a3202c`, config `f97cb085`) are the historical "before". The note says that 10-07 to now spans several changes: CFEM and fifteen other families activated on 10-08 and 10-09, the hydrophobin calls, and the D4/D12 narrow sign-off. The isolating comparison is computed from `out_final` with no extra job, by `scripts/sorting_hat/refresh_3_10/compare_old_new_rule.py`: the old rule (`cell_wall_adhesion_candidate` reading all active families through the broad `wall_family_domain` flag) against the new rule (the narrow call) on the same run.
+   *Update 2026-10-17 (owner, Q6).* The committed 2026-10-07 counts (commit `9a3202c`, config `f97cb085`) are the historical "before". The note says that 10-07 to now spans several changes: CFEM and fifteen other families activated on 10-08 and 10-09, the hydrophobin calls, and the D4/D12 narrow sign-off. The isolating comparison is computed from `out_final` with no extra job, by `pipelines/sorting_hat/refresh_3_10/compare_old_new_rule.py`: the old rule (`cell_wall_adhesion_candidate` reading all active families through the broad `wall_family_domain` flag) against the new rule (the narrow call) on the same run.
 Tests: every committed new status file loads (Task 3.1 test 6); `stale_reason` (`call_status.py:179,194`) is empty for each new file with the final config.
 Done when: the owner has reviewed the new files and the golden commit; then the PR is marked ready.
 *Update 2026-10-17 (Q5).* "Current files" means the two refreshed `owner_definition` repeat files and the eight hydrophobin files; the other ten are labelled history, not refreshed. `stale_reason` is checked for the current set only.
@@ -232,9 +232,9 @@ Done when: the owner has reviewed the new files and the golden commit; then the 
 
 ### Task 4.1: L1 shared control-set validator (D15)
 
-Files: `src/cellsurface_sorting_hat/controls.py` (new, PROPOSAL name), `tests/cellsurface_sorting_hat/test_controls_validator.py` (new, in the blocking directory), `tests/cellsurface_sorting_hat/fixtures/controls/` (tiny good and bad sets), a command entry (`python -m cellsurface_sorting_hat.controls data/controls/<dir>`).
+Files: `src/cellsurface_sorting_hat/controls.py` (new, PROPOSAL name), `tests/cellsurface_sorting_hat/test_controls_validator.py` (new, in the blocking directory), `tests/cellsurface_sorting_hat/fixtures/controls/` (tiny good and bad sets), a command entry (`python -m cellsurface_sorting_hat.controls truth/controls/<dir>`).
 Steps: tests first; the validator checks COMMON-RULES columns (`docs/agent-tasks/COMMON-RULES.md`), `label` in `positive|negative`, `leakage` in the five values, `tuned` in `yes|no`, one row per accession, every accession in `sequences.faa` and `clusters.tsv`, no cluster mixing a positive and a negative unless the row says so (`mixed_cluster_with_positive` in the shared set), counts in `counts.md` equal counts from `controls.tsv`.
-Tests: the good fixture passes; each defect (missing column, bad leakage value, missing sequence, row missing from clusters, count mismatch, duplicate accession) fails with a message naming the row. Run the validator on `data/controls/hard-negatives-shared/` and `data/controls/repeat-mechanism/`; report any real defect to the owner, do not fix it silently.
+Tests: the good fixture passes; each defect (missing column, bad leakage value, missing sequence, row missing from clusters, count mismatch, duplicate accession) fails with a message naming the row. Run the validator on `truth/controls/hard-negatives-shared/` and `truth/controls/repeat-mechanism/`; report any real defect to the owner, do not fix it silently.
 Mutations: ignores `clusters.tsv`; ignores `counts.md`.
 
 ### Task 4.2: L3 golden extensions
@@ -255,7 +255,7 @@ Stop point before: the owner has read the feasibility report (Task 5.1) and acce
 
 ### Task 5.1: feasibility stage (D8, D9 step 0; FD-A8)
 
-Files: `analysis/wall_fusion_truth/map_kiss.py` (new), `docs/reports/2026-10-XX-kiss-feasibility.md` (new). No model is run.
+Files: `truth/wall_fusion_truth/map_kiss.py` (new), `docs/reports/2026-10-XX-kiss-feasibility.md` (new). No model is run.
 Steps:
 1. Read `docs/reports/cell-wall-fusion/06-kiss2019-hypha-genes.tsv` (181 rows; `protein_id_jgi`, `cluster_number`, `node_of_emergence`). Map each JGI ID to a sequence in the repo proteomes or to UniProt.
 2. Report: rows with and without an ID (37 have none), rows mapped and lost, rows per organism code, clusters per clade (clade from the organism code, not from `node_of_emergence`, which is the cluster's ancestral node).
@@ -266,30 +266,30 @@ Tests: a unit test on a 3-row fixture checks the mapping and the loss count. Sto
 
 ### Task 5.2: build the control set (D8)
 
-Files: `data/controls/wall-fusion-kiss2019/` (COMMON-RULES files), validated by Task 4.1. Do not pad. Rows lost in 5.1 go in `rejected.tsv` and `unverified_notes.md`.
+Files: `truth/controls/wall-fusion-kiss2019/` (COMMON-RULES files), validated by Task 4.1. Do not pad. Rows lost in 5.1 go in `rejected.tsv` and `unverified_notes.md`.
 
 ### Task 5.3: cluster and split
 
-Files: `analysis/wall_fusion_truth/cluster_split.sh` (HPCC, MMseqs2 30% identity, 50% coverage, as in `docs/decisions/2026-10-10-allergen-predictor-plan.md` T0.4), `analysis/wall_fusion_truth/seed_split.py` (new).
-Steps: cluster positives and hard negatives; compute identity to the nearest Pfam seed of the models in `analysis/wall_fusion_report/wall_fusion_models.tsv` and of the active family rows (`analysis/lectin_validation/measure.py:328-329,402-409`); label each cluster `seed-like` or `seed-independent`. D21 rules apply: owner approves each submission; `${SCRATCH:?}`; no `/tmp`.
+Files: `truth/wall_fusion_truth/cluster_split.sh` (HPCC, MMseqs2 30% identity, 50% coverage, as in `docs/decisions/2026-10-10-allergen-predictor-plan.md` T0.4), `truth/wall_fusion_truth/seed_split.py` (new).
+Steps: cluster positives and hard negatives; compute identity to the nearest Pfam seed of the models in `explorations/wall_fusion_report/wall_fusion_models.tsv` and of the active family rows (`explorations/lectin_validation/measure.py:328-329,402-409`); label each cluster `seed-like` or `seed-independent`. D21 rules apply: owner approves each submission; `${SCRATCH:?}`; no `/tmp`.
 Test: a fixture with identities 35% and 20% lands in the two groups; a cluster with any member at 30% or more is `seed-like`.
 
 ### Task 5.4: baseline recall per slice (D8, D9 step 1, D20)
 
-Files: `analysis/wall_fusion_truth/baseline_recall.py`, `analysis/wall_fusion_truth/submit_baseline.sbatch`, `docs/reports/2026-10-XX-wall-fusion-baseline.md`.
+Files: `truth/wall_fusion_truth/baseline_recall.py`, `truth/wall_fusion_truth/submit_baseline.sbatch`, `docs/reports/2026-10-XX-wall-fusion-baseline.md`.
 Steps: run `hmmsearch --cut_ga`. Report per slice: adhesion rows, recall of the active adhesion Pfam families (family coverage, not the call's sensitivity); wall rows, recall of the 21 wall models; fusion rows, descriptive only. Report recall per cluster and per clade where the floor allows, else leave-cluster-out; report `seed-like` and `seed-independent` apart; label every number with its n; no pooled number. Wall rows are scored as a descriptive false-hit panel for the narrow call and are never negatives and never truth for the adhesion call. No tier is changed by this report. A model with no GA line is reported, not skipped.
 Tests: recall on a fixture equals the hand count; the script writes no call and no status; the wall rows never enter a negative count.
 Output: the table of clusters Pfam misses. That table, not a guess, names the PR 6 candidates.
 
 ### Task 5.5: feed L2 and L5 (PROPOSAL)
 
-Steps: write the family rows that now have family-own positives (D19) into `data/sorting_hat/family_measure.tsv` with the right `measure_basis`; run the tier check. Pin the numbers with a tolerance and the Pfam and HMMER versions (L5, PROPOSAL). Any `narrow_ok` change is an owner decision (D4).
+Steps: write the family rows that now have family-own positives (D19) into `resources/sorting_hat/family_measure.tsv` with the right `measure_basis`; run the tier check. Pin the numbers with a tolerance and the Pfam and HMMER versions (L5, PROPOSAL). Any `narrow_ok` change is an owner decision (D4).
 
 ## PR 6: custom HMMs with leave-clade-out
 
 Own spec before work starts, written from the Task 5.4 table. Outline:
 - 6.1 For each cluster Pfam misses, align orthologs (MAFFT or the method of `2026-10-08-hydrophobin-custom-hmm-design.md`), `hmmbuild`, set GA from the training clades only.
-- 6.2 Leave-clade-out (`analysis/hydrophobin_truth/lco.py` is the precedent), or leave-cluster-out where the clade floor is not met; report per held-out unit.
+- 6.2 Leave-clade-out (`truth/hydrophobin_truth/lco.py` is the precedent), or leave-cluster-out where the clade floor is not met; report per held-out unit.
 - 6.3 A custom model gets at most `smoke` until 6.2 is committed (the derivation refuses a higher tier for a row without that measurement). No ESM model (issue #15; gate of 300 clusters).
 - Tests: the derivation refuses `estimated` for a custom model without the hold-out field; the held-out unit never appears in the build alignment (a test on the build manifest).
 

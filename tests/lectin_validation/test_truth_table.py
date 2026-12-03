@@ -1,4 +1,4 @@
-"""Checks of the lectin validation truth table (analysis/lectin_validation/controls)."""
+"""Checks of the lectin validation truth table (explorations/lectin_validation/controls)."""
 
 import csv
 import os
@@ -8,8 +8,8 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-CTRL = ROOT / "analysis" / "lectin_validation" / "controls"
-sys.path.insert(0, str(ROOT / "analysis" / "lectin_validation"))
+CTRL = ROOT / "explorations" / "lectin_validation" / "controls"
+sys.path.insert(0, str(ROOT / "explorations" / "lectin_validation"))
 
 import lectin_metrics as lm  # noqa: E402
 

@@ -12,8 +12,8 @@ import pytest
 from cellsurface_sorting_hat.modules.pfam import load_family_table
 
 ROOT = Path(__file__).resolve().parents[2]
-SCRIPTS = sorted(p for p in (ROOT / "scripts" / "sorting_hat").glob("*") if p.is_file())
-SH = ROOT / "scripts" / "sorting_hat"
+SCRIPTS = sorted(p for p in (ROOT / "pipelines" / "sorting_hat").glob("*") if p.is_file())
+SH = ROOT / "pipelines" / "sorting_hat"
 
 
 # Families the owner has signed off. A family is made active only after its specificity review and the
@@ -46,7 +46,7 @@ SIGNED_OFF = {
 
 
 def test_shipped_family_table_loads_and_only_signed_off_families_are_active():
-    path = ROOT / "data" / "sorting_hat" / "family_table.tsv"
+    path = ROOT / "resources" / "sorting_hat" / "family_table.tsv"
     families = load_family_table(path)
     assert len(families) == 24
     assert {f.pfam_acc for f in families if f.active} == SIGNED_OFF
@@ -66,7 +66,7 @@ def test_shipped_family_table_loads_and_only_signed_off_families_are_active():
 
 
 def test_phasec_species_table_has_one_row_per_species():
-    with open(ROOT / "data" / "sorting_hat" / "phasec_set_species.tsv") as fh:
+    with open(ROOT / "resources" / "sorting_hat" / "phasec_set_species.tsv") as fh:
         rows = list(csv.DictReader((x for x in fh if not x.startswith("#")), delimiter="\t"))
     assert len({r["scientific_name"] for r in rows}) == len(rows) == 6
 
@@ -74,7 +74,7 @@ def test_phasec_species_table_has_one_row_per_species():
 def test_phasec_species_table_says_that_ncbi_scientific_names_are_required(tmp_path):
     from cellsurface_sorting_hat.calibration.cli import _set_taxa
 
-    path = ROOT / "data" / "sorting_hat" / "phasec_set_species.tsv"
+    path = ROOT / "resources" / "sorting_hat" / "phasec_set_species.tsv"
     assert path.read_text().startswith("# ") and "NCBI scientific name" in path.read_text()
     # names.dmp in which "Ustilago maydis" is only a synonym, as in the real file
     names = tmp_path / "names.dmp"
@@ -112,7 +112,7 @@ def test_scripts_are_valid_bash_and_follow_the_site_rules(script):
 
 def test_there_is_a_script_for_every_job_that_submit_modules_starts():
     names = {p.stem for p in SCRIPTS if p.suffix == ".sbatch"}
-    text = (ROOT / "scripts" / "sorting_hat" / "submit_modules.sh").read_text()
+    text = (ROOT / "pipelines" / "sorting_hat" / "submit_modules.sh").read_text()
     for job in text.split("for job in ", 1)[1].split(";", 1)[0].split():
         assert job in names
 
@@ -127,15 +127,15 @@ def test_shellcheck(script):
 
 
 def test_the_pfam_job_checks_model_names_against_the_family_table():
-    text = (ROOT / "scripts" / "sorting_hat" / "pfam_hmmsearch.sbatch").read_text()
+    text = (ROOT / "pipelines" / "sorting_hat" / "pfam_hmmsearch.sbatch").read_text()
     assert "differ from the family table" in text and "hmmfetch -f" in text and "--cut_ga" in text
 
 
 def test_the_pfam_job_fetches_by_model_name_and_the_table_names_are_unique():
     """hmmfetch -f on the pressed Pfam database needs the NAME; an accession without a version is refused."""
-    text = (ROOT / "scripts" / "sorting_hat" / "pfam_hmmsearch.sbatch").read_text()
+    text = (ROOT / "pipelines" / "sorting_hat" / "pfam_hmmsearch.sbatch").read_text()
     assert "cut -f2 | sort -u" in text and "cut -f1 | sort -u" not in text
-    families = load_family_table(ROOT / "data" / "sorting_hat" / "family_table.tsv")
+    families = load_family_table(ROOT / "resources" / "sorting_hat" / "family_table.tsv")
     names = [f.name for f in families]
     assert len(names) == len(set(names))
     assert "Pfam${PFAM_RELEASE}/" in text  # the release must be a whole directory name
@@ -236,7 +236,7 @@ def test_repeat_job_documents_module_commands_that_pass_the_detector_script():
     ):
         lines = [ln for ln in text.splitlines() if f"cellsurface_sorting_hat_module {name}" in ln]
         assert lines and all(
-            f"--script $PROJ_ROOT/analysis/cocci_repeats/{script}" in ln for ln in lines
+            f"--script $PROJ_ROOT/pipelines/cocci_repeats/{script}" in ln for ln in lines
         )
 
 

@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "analysis" / "lectin_validation"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "explorations" / "lectin_validation"))
 
 import lectin_metrics as lm  # noqa: E402
 

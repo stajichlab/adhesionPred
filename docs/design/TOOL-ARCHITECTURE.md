@@ -27,7 +27,7 @@ multi-step pipeline. No trained model ships with it.
 | Step | Question | What implements it today | Correct name |
 |---|---|---|---|
 | **1** | Is this a secreted, cell-surface glycoprotein? | The `surface_glyco_predict` CLI (formerly `adhesion_predict`; ESM-2 embeddings + logistic regression). No model ships. Evidence for the removed 0.1.0 models: ~12% adhesin precision on S288C; behaves as a cell-surface glycoprotein detector (`docs/design/model-review/2026-09-27-review-and-framework-plan.md`). | **surface glycoprotein predictor** |
-| **2** | Which adhesion *mechanism*, if any? | Not one tool. 2a repeat detector (scripts in `analysis/cocci_repeats/`); 2b/2c HMM scans; 2d out of scope. A stage-2 classifier exists only as a script (`stage2_proof_of_concept.py`). | per-class names in the table below |
+| **2** | Which adhesion *mechanism*, if any? | Not one tool. 2a repeat detector (scripts in `pipelines/cocci_repeats/`); 2b/2c HMM scans; 2d out of scope. A stage-2 classifier exists only as a script (`stage2_proof_of_concept.py`). | per-class names in the table below |
 | **3** | Is it useful for a specific purpose (antigen, biofilm)? | *Coccidioides* antigen tool only | purpose-specific predictor |
 
 Consequences for wording:
@@ -46,7 +46,7 @@ Consequences for wording:
 |---|---|---|
 | `adhesion_predict`, `adhesion_train` | `surface_glyco_predict`, `surface_glyco_train`, `surface_glyco_evaluate` | done; no aliases (decision 4) |
 | column `probability_adhesion`, label `Adhesion` | `surface_glycoprotein_score`, `surface_glycoprotein` | done; output schema change, unreleased |
-| (scripts 02, 14 in `analysis/cocci_repeats/`) | `repeat_adhesin_detect` | not done; class 2a; clade scope stated in the name or help |
+| (scripts 02, 14 in `pipelines/cocci_repeats/`) | `repeat_adhesin_detect` | not done; class 2a; clade scope stated in the name or help |
 | PF05730, PF04681, PF01185/PF06766 scans | HMM scans, no ML | not done; classes 2b-i, 2b-iii, 2c |
 
 The rename of the step 1 CLI, the output schema and the model card is done in one change on the
@@ -61,7 +61,7 @@ branch `surface-glyco-rename`. It is not released. See `CHANGELOG.md`.
 | tools | SignalP 6.0, NetGPI/PredGPI — **not** a language model |
 | scope | all fungi; these features are universal |
 | status | **works**; currently keyword-derived, should be run directly |
-| known gap | annotation coverage. Only 371 of ~9,910 *C. immitis* RS proteins carry a SignalP call in the keyword-derived database annotation (~4%). A direct SignalP 6 run (`analysis/cocci_repeats/signalp_summary.tsv`) calls 460 of 9,910 (4.6%) and calls SOWgp (gene CIMG_04613) as a signal peptide with probability 0.9998 (`analysis/cocci_repeats/signalp/CimmitisRS_FungiDB/prediction_results.txt`, git-ignored). No truth data show that 4.6% is an under-call. |
+| known gap | annotation coverage. Only 371 of ~9,910 *C. immitis* RS proteins carry a SignalP call in the keyword-derived database annotation (~4%). A direct SignalP 6 run (`pipelines/cocci_repeats/signalp_summary.tsv`) calls 460 of 9,910 (4.6%) and calls SOWgp (gene CIMG_04613) as a signal peptide with probability 0.9998 (`pipelines/cocci_repeats/signalp/CimmitisRS_FungiDB/prediction_results.txt`, git-ignored). No truth data show that 4.6% is an under-call. |
 
 This is the one genuinely general tool, and it does not need ML.
 
@@ -79,7 +79,7 @@ This is the one genuinely general tool, and it does not need ML.
 
 ### Why class 2b was split (2026-09-30)
 
-Source: `docs/reports/2026-09-29-class2b-structure.md`, `analysis/class2b_structure/`.
+Source: `docs/reports/2026-09-29-class2b-structure.md`, `explorations/class2b_structure/`.
 AlphaFold DB models, confident cores only (pLDDT ≥ 70), compared by TM-align and read together
 with LDDT.
 
@@ -156,7 +156,7 @@ two points on a size axis.
 
 ### What the repeat detector actually measures (2026-09-30)
 
-Source: `analysis/cocci_repeats/REPORT_2026-09-29_repeat_detector_divergence.md`, scripts 14-18.
+Source: `pipelines/cocci_repeats/REPORT_2026-09-29_repeat_detector_divergence.md`, scripts 14-18.
 
 The class-2a detector was measured against a synthetic divergence series for the first time.
 `02_repeat_profile.py` scores a period by **exact** residue matches, and that has a floor:
@@ -193,7 +193,7 @@ bound. There is no real benchmark between 40–60% unit identity.
 
 | tool | question | positives | key discriminator | validation | status |
 |---|---|---|---|---|---|
-| **Antigen (per clade)** | would a host antibody response see this, and is it species-specific? | known antigens of that clade | **orthology vs confounder fungi** + phase-specific expression | known antigens as controls, with a hard acceptance test | **built for *Coccidioides*** (`analysis/cocci_antigens/`) |
+| **Antigen (per clade)** | would a host antibody response see this, and is it species-specific? | known antigens of that clade | **orthology vs confounder fungi** + phase-specific expression | known antigens as controls, with a hard acceptance test | **built for *Coccidioides*** (`pipelines/cocci_antigens/`) |
 | **Biofilm** | is this a biofilm factor? | curated biofilm genes | unknown — half of curated biofilm genes are regulators, not surface proteins | **genotype–phenotype association** | not built; needs phenotype (Rhodotorula SBF data exists, n=11) |
 | **Adhesin (2a only)** | repeat/avidity adhesin? | 96 curated adhesins | repeat content + composition | homology-grouped and leave-genome-out CV | **works within Saccharomycotina**; scope must be stated |
 
@@ -259,4 +259,4 @@ mistake as one classifier covering all adhesins.
 - `docs/design/model-review/2026-09-27-review-and-framework-plan.md` §4.7, §8 — the repeat-detector evidence and the mechanism-split argument
 - `docs/design/model-review/STATUS.md` — per-clade status and what is validatable
 - `docs/design/model-review/SEARCH-FRAMEWORK.md` — the Rhodotorula/Coccidioides search design and its independent review
-- `analysis/curation/BASIDIOMYCETE_NOTES.md` — why Basidiomycota need their own tool
+- `truth/curation/BASIDIOMYCETE_NOTES.md` — why Basidiomycota need their own tool

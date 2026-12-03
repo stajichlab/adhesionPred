@@ -42,7 +42,7 @@ of the approach. It adds a measured call with a status inside the tool.
 | E2 | Train any custom model on T1 and T2 proteins only. T3 is held out as a separate check. |
 | E3 | Small numbers are accepted. All results are `smoke`. Leave-cluster-out testing shows whether a model is consistent without memorising. |
 | E4 | Order: freeze v1 and measure it; scan Fungi_5k with v1 as a **separate project**; predicted members are never truth without independent evidence; a v2 model is tested on proteins that v1 never saw. |
-| E5 | Shipped models are versioned data files in `data/sorting_hat/` with a provenance file. |
+| E5 | Shipped models are versioned data files in `resources/sorting_hat/` with a provenance file. |
 | E6 | Hard negatives: CFEM, cerato-platanin, HsbA, small secreted cysteine-rich proteins (killer toxins, effector candidates), cell wall proteins with cysteines (PIR, Ccw12-like). More are added from the model's false positives, in v2 only. |
 | E7 | The owner's adjudication is a separate tier (T5, "owner-reviewed"), recorded with a reason per protein, reported beside the experimental tiers and never merged. |
 | E8 | The owner supplied Linder 2005, Sunde 2008, Wessels 1994 and the supplements of Jensen 2010 and Xu 2021 (`to_import/hydrophobins/`). Merge order of PRs #76, #75 and this branch stays with the owner. |
@@ -67,12 +67,12 @@ it is likely to overfit or to relearn the cysteine pattern. This is an expectati
 | T5 | Owner-reviewed (E7) | no (v1) | separate column |
 
 Counts now: T2 131 (in 28 clusters; 30 clusters is the count over all 174 named entries), T3 43, no T1. T2 labels have not been reviewed for hydrophobin
-specificity (`analysis/hydrophobin_truth/README.md`). Task L1b spot-checks every T2 FUNCTION or location text for hydrophobin-related content
+specificity (`truth/hydrophobin_truth/README.md`). Task L1b spot-checks every T2 FUNCTION or location text for hydrophobin-related content
 and lists entries whose experimental statement is about something else.
 
 ### 3.2 Literature (task L0 done)
 
-The supplied files give **no protein-level evidence** and no accessions for 90 listed proteins (`analysis/hydrophobin_truth/literature/NOTES.md`):
+The supplied files give **no protein-level evidence** and no accessions for 90 listed proteins (`truth/hydrophobin_truth/literature/NOTES.md`):
 - Jensen 2010 (PMID 21182770): 50 proteins from nine *Aspergillus* genomes. They are genome predictions made by a pattern, size and signal-sequence screen.
   All 50 gene IDs were resolved to sequences (FungiDB-31 local files, the local A1163 proteome, UniProt for Af293). The stated cysteine pattern is found
   exactly in 41 of 49 resolved sequences. For 8 it is not (current annotation or a transcription error). These 8 are not used until checked.
@@ -92,14 +92,14 @@ Rules:
 
 ### 3.3 Clusters and folds
 
-MMseqs2 at 30% identity and 0.5 coverage. The folds and the Pfam-missed clusters come from `analysis/hydrophobin_truth/clusters_positives.tsv` (28 T2 clusters, the 9 Pfam-missed proteins in 6; sha256 recorded in the freeze). The joint clustering of LP and T2 proteins is used only to choose the v2 reserve (a different clustering gives 5 Pfam-missed clusters, not 6, because HYD1_GIBZE joins another cluster).
+MMseqs2 at 30% identity and 0.5 coverage. The folds and the Pfam-missed clusters come from `truth/hydrophobin_truth/clusters_positives.tsv` (28 T2 clusters, the 9 Pfam-missed proteins in 6; sha256 recorded in the freeze). The joint clustering of LP and T2 proteins is used only to choose the v2 reserve (a different clustering gives 5 Pfam-missed clusters, not 6, because HYD1_GIBZE joins another cluster).
 
 ## 4. Models
 
 ### 4.1 Level 1 (strict) and level 2 (extended)
 
 - `hydrophobin_domain`: unchanged (Pfam 38.2, `--cut_ga`, module `pfam_hydrophobin`).
-- **Relaxed Pfam (E10, v1 extended level).** A derived file `data/sorting_hat/hydrophobin_relaxed.hmm`: the same seven hydrophobin-class Pfam models,
+- **Relaxed Pfam (E10, v1 extended level).** A derived file `resources/sorting_hat/hydrophobin_relaxed.hmm`: the same seven hydrophobin-class Pfam models,
   fetched with `hmmfetch`, with the `GA` lines rewritten to one frozen full-sequence bit score. `hmmsearch --cut_ga` then applies it, the existing
   parser check (`# --cut_ga` in the header) holds, and the cutoff travels with the file. The sequence GA is the frozen full-sequence cutoff. The domain GA is set to **-1000.00**, so the domain test never binds and a hit is decided by the full-sequence score (the plan reviewer found that a domain GA of 0.0 drops proteins whose domains all score below 0, for example
   with `--nobias`; `GA 6.00 -100.00;` is accepted by HMMER). Task L4 tests this with `hmmsearch --cut_ga`, the parser, and a fixture protein whose domains all score below 0. The search options (default filters, or `--nobias`) are chosen with the cutoff by the nested procedure (section 6.1), frozen in the job script, and named in `params`.
@@ -129,7 +129,7 @@ Build per fold, by script, never by eye: align the training proteins with `mafft
 not installed), run `hmmbuild`, then `hmmsearch` of the held-out proteins. The alignment is checked on the cysteine columns by a script (the eight conserved
 columns must be present in at least a stated fraction of sequences).
 
-If the HMM passes section 6, it ships as `data/sorting_hat/hydrophobin_ext.hmm` (GA lines carry the frozen cutoff), with a provenance file (training list with
+If the HMM passes section 6, it ships as `resources/sorting_hat/hydrophobin_ext.hmm` (GA lines carry the frozen cutoff), with a provenance file (training list with
 cluster IDs and tiers, aligner and HMMER versions, commands, file hash), and a module `hydrophobin_ext` built like `hydrophobin_relaxed`. The call then becomes
 `or: [pfam_hydrophobin.hit, hydrophobin_relaxed.hit, hydrophobin_ext.hit]`. If it fails, the model and its numbers are reported and nothing else changes.
 
@@ -189,7 +189,7 @@ Counted **in clusters**. The Pfam-missed set is the 9 Swiss-Prot entries, in 6 c
 ### 6.3 Cost (proteomes)
 
 Measured on the **test proteomes** (out of sample for the cutoff). The tuning proteomes are reported too and are in-sample. Calls made by the extended level that `pfam_hydrophobin` and `pfam_hsba` do not make, and that have no T1/T2 label, counted per proteome and per 10,000 proteins, in each of the 12
-proteomes of `analysis/hydrophobin_truth/run_list.tsv` (8 with truth, 4 without; proteome sizes 6,212 to 13,560). The limit is **5 per 10,000 proteins** in each test proteome. `pfam_hsba` hits are the expected overlap (E11). Proteins that are near HsbA but below its gathering cutoff count as cost.
+proteomes of `truth/hydrophobin_truth/run_list.tsv` (8 with truth, 4 without; proteome sizes 6,212 to 13,560). The limit is **5 per 10,000 proteins** in each test proteome. `pfam_hsba` hits are the expected overlap (E11). Proteins that are near HsbA but below its gathering cutoff count as cost.
 Labelled extra calls are reported in a separate column. Unlabelled true hydrophobins count as cost. Probably hydrophobins (for example in *P. ostreatus*, which has 40 published hydrophobin
 genes) inflate the count. The cost is measured once on the frozen cutoff. The false-positive review loop is not run in v1.
 
@@ -228,7 +228,7 @@ The shipped cutoff and the shipped HMM (if any) are chosen on all clusters, so a
 
 For every extra call with no T1/T2 label (relaxed-only, HMM-only, and the 22 unlabelled Pfam calls) the owner receives an evidence sheet: length, cysteine count and spacing, signal peptide,
 TMHMM, Pfam, relaxed and HMM scores, BLAST top hits (the 174 known hydrophobins, Swiss-Prot), any paper. The owner chooses `hydrophobin`, `not hydrophobin` or `unsure` and gives a reason.
-Decisions are stored in `analysis/hydrophobin_truth/owner_decisions.tsv` (id, tier T5, decision, reason, date). T5 appears in separate columns.
+Decisions are stored in `truth/hydrophobin_truth/owner_decisions.tsv` (id, tier T5, decision, reason, date). T5 appears in separate columns.
 
 ## 8. Expansion (separate project, E4)
 
@@ -252,7 +252,7 @@ belong to v2, with new proteomes for the cost test. Phylogeny and gene-gain-and-
 
 | Task | Content | Output |
 |---|---|---|
-| L0 | Literature extraction and Jensen ID resolution (done) | `analysis/hydrophobin_truth/literature/` |
+| L0 | Literature extraction and Jensen ID resolution (done) | `truth/hydrophobin_truth/literature/` |
 | L1 | Verify the 8 Jensen proteins whose stated pattern is not found; check for any T1 candidates; reserve the LP v2 set | tables |
 | L1b | Review every T2 FUNCTION or location text for hydrophobin-specific content | list of flagged entries |
 | L2 | Define the 28 clusters, the leave-one-cluster-out folds and the fixed negative sample (seeded); record all of it before any scoring | `folds.tsv`, `negatives_fixed.tsv` |

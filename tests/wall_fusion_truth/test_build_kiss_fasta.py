@@ -11,7 +11,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 spec = importlib.util.spec_from_file_location(
-    "build_kiss_fasta", ROOT / "analysis/wall_fusion_truth/build_kiss_fasta.py"
+    "build_kiss_fasta", ROOT / "truth/wall_fusion_truth/build_kiss_fasta.py"
 )
 bkf = importlib.util.module_from_spec(spec)
 sys.modules["build_kiss_fasta"] = bkf
@@ -122,7 +122,7 @@ def test_a_changed_jgi_file_is_refused_by_the_file_table(tmp_path):
 
 def test_refuses_an_output_directory_inside_the_repository(tmp_path):
     cdir, _, jdir, table = make(tmp_path)
-    inside = ROOT / "analysis" / "wall_fusion_truth" / "should_not_exist"
+    inside = ROOT / "truth" / "wall_fusion_truth" / "should_not_exist"
     with pytest.raises(SystemExit, match="inside the repository"):
         bkf.main(
             [
@@ -209,7 +209,7 @@ def test_the_shared_set_is_the_default_negative_input(tmp_path, monkeypatch):
 
 def test_the_real_default_is_the_shared_set_of_161_rows_and_nothing_else():
     src = Path(bkf.__file__).read_text()
-    assert 'SHARED_NEGATIVES = ROOT / "data/controls/hard-negatives-shared"' in src
+    assert 'SHARED_NEGATIVES = ROOT / "truth/controls/hard-negatives-shared"' in src
     assert "hard_negative_seeds.tsv" in src  # named only to say it is excluded
     assert "excluded by that decision" in src
 

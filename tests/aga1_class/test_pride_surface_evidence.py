@@ -11,7 +11,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 spec = importlib.util.spec_from_file_location(
-    "pride", ROOT / "analysis/aga1_class/pride_surface_evidence.py"
+    "pride", ROOT / "pipelines/aga1_class/pride_surface_evidence.py"
 )
 pr = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(pr)

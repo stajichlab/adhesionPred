@@ -10,7 +10,7 @@ from cellsurface_sorting_hat.engine import load_config
 
 ROOT = Path(__file__).resolve().parents[2]
 spec = importlib.util.spec_from_file_location(
-    "make_classes_md", ROOT / "analysis/class_table/make_classes_md.py"
+    "make_classes_md", ROOT / "pipelines/class_table/make_classes_md.py"
 )
 gen = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(gen)

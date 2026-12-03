@@ -159,7 +159,7 @@ Fix. Say "78 Onygenales proteomes (two genomes present twice)". Say that "74 aft
 
 ### 12. MINOR: wrong path for the panel
 
-Evidence. `data/sorting_hat/panel.tsv` does not exist. The file is `docs/reports/data/sorting_hat/panel.tsv`. Its SOWgp rows (`XP_001245172.2`, `tandem_repeat_protein` and
+Evidence. `resources/sorting_hat/panel.tsv` does not exist. The file is `docs/reports/data/sorting_hat/panel.tsv`. Its SOWgp rows (`XP_001245172.2`, `tandem_repeat_protein` and
 `cocci_specificity_rank_top15`, tuning `tuned`) match the spec's statement.
 
 Fix. Correct the path.

@@ -9,7 +9,7 @@ committed. Every number below was computed by the reviewer with the commands in 
 - HMMER 3.4 (`module load hmmer/3.4`), MMseqs2 17-b804f, Python 3.12. Scratch outputs are in the session scratchpad, not in the repository.
 - (a) GA rewrite: `hmmfetch` of Hydrophobin and Eas from `/bigdata/operations/pkgadmin/srv/projects/db/pfam/current/Pfam-A.hmm`
   (`current` is a symlink to `2026-01-27-Pfam38.2`). `GA` lines rewritten with `sed` to `8.50 8.50;` and to `8.50 0.00;`.
-  `hmmsearch --cut_ga --domtblout --tblout` on `analysis/hydrophobin_truth/nopfam9.faa`. The table was read with
+  `hmmsearch --cut_ga --domtblout --tblout` on `truth/hydrophobin_truth/nopfam9.faa`. The table was read with
   `cellsurface_sorting_hat.modules.pfam.parse_domtblout`.
 - (b) Clusters: the 131 T2 sequences of `truth_all.tsv`, `mmseqs easy-cluster --min-seq-id 0.3 -c 0.5`. The seven
   hydrophobin-class models from `_workdir/sorting_hat/calibration/hydrophobin_discovery/models.hmm`, searched with `--cut_ga`, with
@@ -22,7 +22,7 @@ committed. Every number below was computed by the reviewer with the commands in 
   Pfam `--cut_ga` and `-T 0` on the 50 sequences. Exact-sequence match against T2/T3. A joint MMseqs2 clustering of the 7 LP
   Pfam misses with the 131 T2 sequences.
 - (e) Code read: `engine.py` (`_validate`, `_eval_other`, `call_eligible`, `modules_of_call`), `categories.yaml`,
-  `modules/pfam.py`, `modules/base.py`, `modules/cli.py`, `cli.py` (`absent_modules`), `scripts/sorting_hat/pfam_hmmsearch.sbatch`,
+  `modules/pfam.py`, `modules/base.py`, `modules/cli.py`, `cli.py` (`absent_modules`), `pipelines/sorting_hat/pfam_hmmsearch.sbatch`,
   status file locations.
 
 ## 1. Status of the review 1 findings
@@ -109,7 +109,7 @@ Evidence.
 - In the 12 proteomes, `--cut_ga --nobias` adds one GA hit to `pfam_hydrophobin`: FEBB419A_005025-T1 in *F. fulva*, which
   `proteome_map.tsv` maps to Q00367 (HCF1_FULFL). No other proteome changes.
 - With `--nobias`, relaxed Pfam can reach all 6 clusters (HCF4 at <= 14.7 bits on the domain score, HYD2_GIBZE at <= 7.1). At 14.5 bits it reaches 5 of 6.
-- `scripts/sorting_hat/pfam_hmmsearch.sbatch` uses default filters. The spec does not name the filter options for relaxed Pfam or for the HMM.
+- `pipelines/sorting_hat/pfam_hmmsearch.sbatch` uses default filters. The spec does not name the filter options for relaxed Pfam or for the HMM.
   6.1 freezes aligner, cutoff procedure, thresholds and negatives, not search options.
 
 Fix. Name the `hmmsearch` options of each method in 4.1 and 4.2 and include them in the freeze, `params` and provenance. Report the

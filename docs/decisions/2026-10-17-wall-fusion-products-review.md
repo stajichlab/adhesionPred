@@ -14,13 +14,13 @@ Date 2026-10-17. Read-only review. Line refs: `main:` = /Users/jstajich/projects
 
 Verified by reading or running:
 - Read 05, 06, 07 in full; main 04 in full; the full `git diff main..wall-fusion-errata`; the conclusion sections of 01, 02, 03.
-- Spot-checked `analysis/cell_wall_check/summary.tsv`, `full_pfam_ga_hits.tsv`, `fullpfam.domtbl`, `scan.versions.tsv`,
-  `docs/reports/cell-wall-fusion/06-kiss2019-hypha-genes.tsv` (awk counts), and `data/sorting_hat/family_table.tsv` (active column).
+- Spot-checked `explorations/cell_wall_check/summary.tsv`, `full_pfam_ga_hits.tsv`, `fullpfam.domtbl`, `scan.versions.tsv`,
+  `docs/reports/cell-wall-fusion/06-kiss2019-hypha-genes.tsv` (awk counts), and `resources/sorting_hat/family_table.tsv` (active column).
 - `git log` for `family_table.tsv` (commits cbfdc45 and d94a8ab).
 - Read `wall_fusion_report.py`, `wall_fusion_models.tsv`, README, sbatch, `results/*`, the tests; compared to main
-  `analysis/lectin_class_report/lectin_report.py`.
+  `explorations/lectin_class_report/lectin_report.py`.
 - Ran `uv run --no-project --with pytest pytest tests/wall_fusion_report -q` in ws: **15 passed**. No `.venv` or `uv.lock` appeared.
-  `__pycache__` dirs under `ws:tests/wall_fusion_report/` and `ws:analysis/wall_fusion_report/` exist (probably from my run, git-ignored);
+  `__pycache__` dirs under `ws:tests/wall_fusion_report/` and `ws:explorations/wall_fusion_report/` exist (probably from my run, git-ignored);
   `.pytest_cache` and `.ruff_cache` have mtime 10:28, a few minutes before my run (probably the author's). `git status` is clean.
 - Checked all 54 errata line numbers in the four logs against the diff hunks.
 
@@ -39,7 +39,7 @@ Inferred (not verified): the biology argument on Gel4 (finding 4), and how HMMER
   Candida_ALS_N, Candida_ALS, Flo11 and GLEYA. **Flocculin PF00624 and Flocculin_t3 PF13928 were turned on in cbfdc45.** The commit
   attribution is not in 07 (07 row 6 names d94a8ab for the Als rows only), so the errata added an unsourced fact, and it is partly wrong.
 - Also stale on main and not marked: `err:04:10-12` ("None of these exist on main", "`docs/design/CLASSES.md` is absent"). `docs/design/CLASSES.md` and
-  `analysis/lectin_class_report/` are on main now (merged with #84, before #85). The same applies to `err:04:171` ("found on branches, not on main").
+  `explorations/lectin_class_report/` are on main now (merged with #84, before #85). The same applies to `err:04:171` ("found on branches, not on main").
   05-07 do not state this, so it is outside the errata's stated scope, but the header "Errata applied" suggests the file is current.
 
 ### F2. DEFECT: claims contradicted by 07's measurements are left unmarked in 01, 02, 03
@@ -154,7 +154,7 @@ BGL2 (0.017) or EXG1 (0.011). It calls CRH1, UTR2, SUN4, SCW11, KRE9 and CTS1. I
 
 ### F10. MINOR: PRM1 475.9 vs 475.5 is explained: a column difference, not a different run
 - 07's "Other Pfam hits" column comes from `full_pfam_ga_hits.tsv`, whose score column is **`best_domain_score`**
-  (`analysis/cell_wall_check/make_summary.py:46`). The underlying hmmscan line (`fullpfam.domtbl:50`) gives sequence score **475.9**
+  (`explorations/cell_wall_check/make_summary.py:46`). The underlying hmmscan line (`fullpfam.domtbl:50`) gives sequence score **475.9**
   and domain score **475.5**.
 - The script reports seq_score 475.9 and domain_score 475.5 (`ws:results/wall_fusion_hits.tsv:17`). Same HMMER 3.4, same Pfam 38.2, same
   values. Only the E-values differ (hmmscan 2.8e-142 vs hmmsearch 2.1e-145), as expected from the different search space.
@@ -202,6 +202,6 @@ BGL2 (0.017) or EXG1 (0.011). It calls CRH1, UTR2, SUN4, SCW11, KRE9 and CTS1. I
   CRH1 170.8, UTR2 159.5, CTS1 81.6, EXG1 43.7, SUN4 330.1, KRE9 46.7, FIG1 192.3).
 - Errata markers are dated, point to a section, keep the old text visible (except F5), and each file ends with a "still unverified" list.
 - Script: option c-i is respected. Nothing under `src/`, `family_table.tsv` or `categories.yaml` is touched (diff stat: only
-  `analysis/wall_fusion_report/` and `tests/wall_fusion_report/`). Atomic writes, a temp dir under `--tmpdir` or `$SCRATCH`, the sbatch
+  `explorations/wall_fusion_report/` and `tests/wall_fusion_report/`). Atomic writes, a temp dir under `--tmpdir` or `$SCRATCH`, the sbatch
   takes every path from the environment, and the no-call notice is in both tables and the md. 15 tests pass. They need no network,
   HMMER or Pfam.

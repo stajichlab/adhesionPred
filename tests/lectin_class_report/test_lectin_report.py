@@ -1,4 +1,4 @@
-"""Tests for analysis/lectin_class_report/lectin_report.py.
+"""Tests for explorations/lectin_class_report/lectin_report.py.
 
 The tests use a stub hmmsearch and a tiny fake Pfam file. They do not need HMMER or Pfam.
 The stub reads hits from the FASTA headers: a header word ACC=SCORE (for example
@@ -16,7 +16,7 @@ from pathlib import Path
 
 import pytest
 
-SCRIPT = Path(__file__).resolve().parents[2] / "analysis/lectin_class_report/lectin_report.py"
+SCRIPT = Path(__file__).resolve().parents[2] / "explorations/lectin_class_report/lectin_report.py"
 spec = importlib.util.spec_from_file_location("lectin_report", SCRIPT)
 lr = importlib.util.module_from_spec(spec)
 sys.modules["lectin_report"] = lr

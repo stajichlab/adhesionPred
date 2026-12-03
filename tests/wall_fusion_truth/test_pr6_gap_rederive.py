@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-WF = ROOT / "analysis/wall_fusion_truth"
+WF = ROOT / "truth/wall_fusion_truth"
 RECORD = ROOT / "docs/reports/data/pr6_gap_uniref50_2026-10-22"
 REDERIVED = ROOT / "docs/reports/data/pr6_gap_uniref50_2026-10-22_rederived"
 

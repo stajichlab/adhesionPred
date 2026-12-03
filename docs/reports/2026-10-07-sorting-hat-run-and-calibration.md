@@ -28,13 +28,13 @@ Allergen source: WHO/IUIS Allergen Nomenclature Sub-Committee (allergen.org), ex
 | Scer_S288C | SGD `orf_trans_all.fasta.gz`, with dubious ORFs | 2026-10-06 | 6,722 | 6,638 | 8 | `17e8b47e1ae2` |
 | Scer_S288C_nodubious | the same file, 683 `Dubious ORF` entries removed | 2026-10-06 | 6,039 | 5,975 | 8 | `55398250be75` |
 
-Full records: `data/sorting_hat/provenance/*.json`. The eight invalid S288C sequences are excluded from all modules (`na_invalid`). *C. neoformans* H99 (UniProt UP000010091) was searched with Pfam and TMHMM only, for the family review.
+Full records: `resources/sorting_hat/provenance/*.json`. The eight invalid S288C sequences are excluded from all modules (`na_invalid`). *C. neoformans* H99 (UniProt UP000010091) was searched with Pfam and TMHMM only, for the family review.
 
 Taxa checked against the NCBI taxdump of 2026-10-06: Af293 330879, A1163 451804 and W72310 746128 are all *A. fumigatus* (746128). W72310 has no strain node. The UniProt proteome records give the same IDs for Af293 and A1163.
 
 ## 2. Jobs
 
-Table of every job: `data/sorting_hat/calibration/sacct_all.txt`. Summary by job type (elapsed seconds over all proteomes of 6,039 to 10,556 proteins):
+Table of every job: `resources/sorting_hat/calibration/sacct_all.txt`. Summary by job type (elapsed seconds over all proteomes of 6,039 to 10,556 proteins):
 
 | job | n | elapsed (s) | partition |
 |---|---|---|---|
@@ -104,7 +104,7 @@ The Fungi_5k numbers equal the numbers measured on 2026-10-05 (105 and 41).
 
 Pfam 38.2 (sha256 `4b0da6399b97`), HMMER 3.4, `--cut_ga`, 15 models. No family is active. The module writes `unavailable` for `pfam_adhesion` and `pfam_allergen`, and `wall_family_domain` is `not_assessable` for every protein in every run.
 
-Facts per family and proteome (`data/sorting_hat/specificity/<proteome>/review_table.tsv`). "Cys ≥ 8" counts hits that have at least 8 Cys in the envelope of the best domain. "Draft members" counts hits that are in the draft member list.
+Facts per family and proteome (`resources/sorting_hat/specificity/<proteome>/review_table.tsv`). "Cys ≥ 8" counts hits that have at least 8 Cys in the envelope of the best domain. "Draft members" counts hits that are in the draft member list.
 
 | family | proteome | hits | with signal peptide (R0) | with TMHMM helix | Cys ≥ 8 | draft members |
 |---|---|---|---|---|---|---|
@@ -141,20 +141,20 @@ What the facts show (not a reviewer's classification):
 - **PIR (S288C).** 10 proteins hit. Five are draft members (PIR1, PIR3, PIR5, HSP150, CIS3). The other five (TIR1, TIR2, CWP1, CWP2, ANS1) are not in the draft list. SGD describes TIR1 and CWP1 as cell wall mannoproteins and CWP2 as a covalently linked cell wall protein. ANS1 is an uncharacterized ORF. All ten hits have a signal peptide.
 - A1163 and W72310 have no draft members, because their protein IDs differ. Their tables list hits only.
 
-The draft member lists are in `data/sorting_hat/specificity/*/members.tsv` with the source of each row in `members.rationale.tsv`. They come from UniProt and SGD names and from the papers in `docs/design/paper/05-literature-verification.md`. They were not reviewed by an expert. The sensitivity and specificity lines in the `*.specificity.tsv` files treat all non-members as negatives. **Do not report them as specificity.** The column `review_class` is empty. A reviewer must classify each non-member hit as false domain hit, uncharacterised true member or receptor-like. Decision C4 (sign-off) is open. No change was made to `data/sorting_hat/family_table.tsv`.
+The draft member lists are in `resources/sorting_hat/specificity/*/members.tsv` with the source of each row in `members.rationale.tsv`. They come from UniProt and SGD names and from the papers in `docs/design/paper/05-literature-verification.md`. They were not reviewed by an expert. The sensitivity and specificity lines in the `*.specificity.tsv` files treat all non-members as negatives. **Do not report them as specificity.** The column `review_class` is empty. A reviewer must classify each non-member hit as false domain hit, uncharacterised true member or receptor-like. Decision C4 (sign-off) is open. No change was made to `resources/sorting_hat/family_table.tsv`.
 
 ## 6. Antigen lookup, Cys-rich proteins and expression in *C. immitis* RS
 
 - The RefSeq proteins were mapped to the antigen ranking through `protein_map.tsv`. 9,139 proteins are `ok` and 771 are `not_in_reference`. The `idmap_method` is gene-to-best-transcript. 126 RefSeq isoforms inherit values of another transcript. An exact-sequence match is not implemented.
 - `cocci_specificity_rank_top15` is called for 1,376 proteins (15% of 9,139). 143 of them have a signal peptide. This is the same 143 as in the call `serodiagnostic_marker_candidate`. The plan expected 143.
-- All 14 Tier 1 and all 45 Tier 2 candidates (`analysis/cocci_antigens/`) are called by the top 15% cut. This is not an independent test. The cut was set after the four anchors were seen, and the tiers come from the same ranking. Ag2/PRA, PRA2 and PRA3 are one family. 15% of the proteome is called.
+- All 14 Tier 1 and all 45 Tier 2 candidates (`pipelines/cocci_antigens/`) are called by the top 15% cut. This is not an independent test. The cut was set after the four anchors were seen, and the tiers come from the same ranking. Ag2/PRA, PRA2 and PRA3 are one family. 15% of the proteome is called.
 - Cys-rich finder on the RefSeq FASTA (Pfam search of its own, six models): 9,910 proteins, 460 with a signal peptide, 21 `cys_rich_sp_unassigned`, 5 `cys_rich_sp_known_family`, 31 `cys_rich_no_sp`. The same counts as the earlier run on the FungiDB file.
 - R0 calls a signal peptide for 460 of 9,910 RS proteins.
 - Sequence homology does not transfer epitopes. The ranking is a genus-specificity ranking made from sequence comparison. It is not epitope prediction and was not tested against serology.
 
 ## 7. Stability across *A. fumigatus* annotations
 
-Reference: Af293 UniProt. Pairs by best reciprocal BLAST hit (BLAST 2.14.0+, e-value 1e-5). Script: `analysis/sorting_hat_run/rbh_stability.py`. Summaries: `data/sorting_hat/rbh/*.summary.txt`.
+Reference: Af293 UniProt. Pairs by best reciprocal BLAST hit (BLAST 2.14.0+, e-value 1e-5). Script: `pipelines/sorting_hat_run/rbh_stability.py`. Summaries: `resources/sorting_hat/rbh/*.summary.txt`.
 
 | comparison | reciprocal pairs | identical sequences | non-identical pairs |
 |---|---|---|---|
@@ -183,7 +183,7 @@ Limits:
 
 ## 8. Panel check (report only)
 
-Panel: `data/sorting_hat/panel.tsv`, 11 rows. Results in `data/sorting_hat/calibration/panel_*.txt`. Nothing is gated on it.
+Panel: `resources/sorting_hat/panel.tsv`, 11 rows. Results in `resources/sorting_hat/calibration/panel_*.txt`. Nothing is gated on it.
 
 | run | agree | disagree | excluded (leakage) | known miss | not in run |
 |---|---|---|---|---|---|
@@ -195,7 +195,7 @@ Most rows are excluded because the panel proteins were used to tune the modules 
 - SOWgp (`XP_001245172.2`): `tandem_repeat_protein` and `cocci_specificity_rank_top15` are both called, as expected.
 - Ag2/PRA (`XP_001240075.1`, exact match to UniProt A0A0E1RVD3): `wall_family_domain` is `not_assessable`. No Pfam family covers it, and no family is active.
 - RodA and CalA in Af293: `wall_family_domain` is `not_assessable`, for the same reason.
-- **FLO11 (`YIR019C`) in S288C: `tandem_repeat_protein` is `not_called`, but the panel expects `called`.** This is a miss of the detectors, checked on 2026-10-07. The call needs coverage at least 0.25 and at least 2.5 copies. `repeat02` finds a weak period-15 signal in residues 753 to 815 only (4.10 copies, coverage 0.045; the protein has 1,368 aa and 50% Ser/Thr). `repeat14` finds no period (z_seq 3.31, no region). The other S288C flocculins: FLO1, FLO5 and FLO9 are called by both detectors (coverage 0.29 to 0.53); FLO10 is called by `repeat14` only (period 63, coverage 0.269). The statement in `analysis/cocci_repeats/REPORT_2026-09-30_pfam_confirmation.md` that FLO11 is a tandem array with coverage near 1.0 is not supported by this measurement. It describes class 2a, not a FLO11 result. FLO11 is also a draft member of the Flo11 Pfam family, so the Flo11 domain would call it once that family is active. The repeat call is therefore a limited evidence source for Ser/Thr-rich, diverged repeats.
+- **FLO11 (`YIR019C`) in S288C: `tandem_repeat_protein` is `not_called`, but the panel expects `called`.** This is a miss of the detectors, checked on 2026-10-07. The call needs coverage at least 0.25 and at least 2.5 copies. `repeat02` finds a weak period-15 signal in residues 753 to 815 only (4.10 copies, coverage 0.045; the protein has 1,368 aa and 50% Ser/Thr). `repeat14` finds no period (z_seq 3.31, no region). The other S288C flocculins: FLO1, FLO5 and FLO9 are called by both detectors (coverage 0.29 to 0.53); FLO10 is called by `repeat14` only (period 63, coverage 0.269). The statement in `pipelines/cocci_repeats/REPORT_2026-09-30_pfam_confirmation.md` that FLO11 is a tandem array with coverage near 1.0 is not supported by this measurement. It describes class 2a, not a FLO11 result. FLO11 is also a draft member of the Flo11 Pfam family, so the Flo11 domain would call it once that family is active. The repeat call is therefore a limited evidence source for Ser/Thr-rich, diverged repeats.
 - Gel1: R0 calls a signal peptide in Af293 and in RS (agree).
 - Asp f 1 (mitogillin) and Asp f 2: `iuis_allergen_homolog` is called in Af293. The expected result is guaranteed, because both are in the reference set.
 - The RS Hsp60-like protein (by annotation only): R0 does not call a signal peptide. This matches the expected known miss for moonlighting proteins.

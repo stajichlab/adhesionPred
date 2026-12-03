@@ -7,7 +7,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 spec = importlib.util.spec_from_file_location(
-    "baseline_recall", ROOT / "analysis/wall_fusion_truth/baseline_recall.py"
+    "baseline_recall", ROOT / "truth/wall_fusion_truth/baseline_recall.py"
 )
 br = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(br)
@@ -267,7 +267,7 @@ def test_writes_only_its_tables_and_no_call_or_status(fx):
         p.name.startswith(("call", "status")) or "status" in p.name for p in out.iterdir()
     )
     assert not any(ln.startswith("import cellsurface_sorting_hat") for ln in
-                   (ROOT / "analysis/wall_fusion_truth/baseline_recall.py").read_text().splitlines())  # fmt: skip
+                   (ROOT / "truth/wall_fusion_truth/baseline_recall.py").read_text().splitlines())  # fmt: skip
 
 
 def test_deterministic_and_refuses_a_non_empty_out(fx):

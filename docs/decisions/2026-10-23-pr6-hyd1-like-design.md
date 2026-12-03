@@ -1,6 +1,6 @@
 # PR 6: hyd1_like build and leave-cluster-out design (DRAFT for the owner)
 
-*2026-10-23. Author: Claude Code (claude-sonnet-5-5). Nothing here was run on HPCC or submitted to SLURM. Binding decisions: `2026-10-22-pr6-custom-hmms-design.md` sections 4 to 7b; `docs/reports/2026-10-22-pr6-drift-check.md` section 4b (the rule is query coverage >= 0.5; hyd1_like stays a target); `docs/reports/2026-10-22-pr6-gap-search-uniref50.md`. Precedent: the ecm33 run (`docs/reports/2026-10-23-pr6-ecm33-build.md`, `analysis/wall_fusion_truth/README_pr6_ecm33.md`) and the hydrophobin run (`analysis/hydrophobin_truth/`). Everything marked PROPOSAL is for the owner; this document decides nothing.*
+*2026-10-23. Author: Claude Code (claude-sonnet-5-5). Nothing here was run on HPCC or submitted to SLURM. Binding decisions: `2026-10-22-pr6-custom-hmms-design.md` sections 4 to 7b; `docs/reports/2026-10-22-pr6-drift-check.md` section 4b (the rule is query coverage >= 0.5; hyd1_like stays a target); `docs/reports/2026-10-22-pr6-gap-search-uniref50.md`. Precedent: the ecm33 run (`docs/reports/2026-10-23-pr6-ecm33-build.md`, `truth/wall_fusion_truth/README_pr6_ecm33.md`) and the hydrophobin run (`truth/hydrophobin_truth/`). Everything marked PROPOSAL is for the owner; this document decides nothing.*
 
 ## 1. What the ecm33 run taught, and what this design does about it
 
@@ -63,7 +63,7 @@ Computed on the held-out members of each unit with the same `-Z` for the seed se
 | Comparator | What | Independent of training? |
 |---|---|---|
 | `pfam_ga` | the eight hydrophobin-class Pfam models in the panel (Hydrophobin PF01185, Hydrophobin_2 PF06766, Eas PF22354, DewD PF28987, Hyd1F PF29802, Hydrophobin_D PF29785, Hydrophobin_like PF29465, HsbA PF12296), `hmmsearch --cut_ga` | yes |
-| `relaxed_panel` | `data/sorting_hat/hydrophobin_relaxed.hmm` (the seven hydrophobin-class models at the frozen 2.6-bit cutoff, `--nobias --cut_ga`, committed, chosen before this work) | yes |
+| `relaxed_panel` | `resources/sorting_hat/hydrophobin_relaxed.hmm` (the seven hydrophobin-class models at the frozen 2.6-bit cutoff, `--nobias --cut_ga`, committed, chosen before this work) | yes |
 | `phmmer_seed` | one-pass phmmer of the single Kiss protein over the held-out members | yes; not run in the Kiss unit (seed = held-out member) |
 | `jackhmmer_seed` (ceiling) | `jackhmmer -N 3` from the single Kiss protein | **no**: the members were found by that iteration (27 of 32 only by it), so it recovers them by construction. Reported, never in u |
 
@@ -75,13 +75,13 @@ Within the member set the truth is search-defined (circular). The repo has indep
 
 | Candidate set | Where | n | Comment |
 |---|---|---|---|
-| Swiss-Prot hydrophobins without a hydrophobin Pfam cross-reference | `analysis/hydrophobin_truth/nopfam9.faa`, `truth_all.tsv` (tier T2) | 9 | curated (UniProt evidence codes), Pfam-missed: the same blind spot as KS0017. Small. |
-| Hydrophobin truth proteins T2/T3 | `analysis/hydrophobin_truth/positives_t2t3.faa`, `truth_all.tsv` | 174 named (131 T2, 43 T3) | curated, but almost all PF01185-type, so Pfam already covers them; informative for the model only if they are related to the Kiss protein |
-| The 8 other Kiss hydrophobin positives | `data/controls/wall-fusion-kiss2019/controls.tsv` (A0A0D1BZL3, Q7S3P5, P79073, I1RDW3, A0ACE4JU10, P41746, E9QT94, Q04571) | 8 | Kiss-curated, other clusters; Pfam-covered |
+| Swiss-Prot hydrophobins without a hydrophobin Pfam cross-reference | `truth/hydrophobin_truth/nopfam9.faa`, `truth_all.tsv` (tier T2) | 9 | curated (UniProt evidence codes), Pfam-missed: the same blind spot as KS0017. Small. |
+| Hydrophobin truth proteins T2/T3 | `truth/hydrophobin_truth/positives_t2t3.faa`, `truth_all.tsv` | 174 named (131 T2, 43 T3) | curated, but almost all PF01185-type, so Pfam already covers them; informative for the model only if they are related to the Kiss protein |
+| The 8 other Kiss hydrophobin positives | `truth/controls/wall-fusion-kiss2019/controls.tsv` (A0A0D1BZL3, Q7S3P5, P79073, I1RDW3, A0ACE4JU10, P41746, E9QT94, Q04571) | 8 | Kiss-curated, other clusters; Pfam-covered |
 
 The honest question is not "does the model hit hydrophobins" but "does a model of the Kiss protein's outside homologs recover curated hydrophobins that no Pfam hydrophobin model sees". Whether any curated hydrophobin is related to the Kiss protein is unknown; the pre-check job writes a relatedness table (phmmer of A0ACE4KFX7 over these sets, E <= 1e-3, descriptive) so the owner can decide with numbers. **Decided 2026-10-23 (section 9, item 4):** the set is the related truth proteins minus training members (n = 6). The original proposal was: (i) the nopfam9 set plus whichever truth proteins the relatedness table shows within E 1e-3 become an `external` descriptive line, (ii) every training member in a 30 percent cluster with an external protein is excluded from that evaluation's model (the same independence rule), (iii) the set is named and frozen before scoring. Implemented as the unit `external`; the freeze holds the ids.
 
-## 7. Freeze contents (PROPOSALS; file `analysis/wall_fusion_truth/pr6_hyd1_freeze_PROPOSED.json`, `frozen: false`)
+## 7. Freeze contents (PROPOSALS; file `truth/wall_fusion_truth/pr6_hyd1_freeze_PROPOSED.json`, `frozen: false`)
 
 Decided by the owner already (not reopened): 5 extra calls per 10,000 (16.2455 over the 32,491 proteins of the four kept proteomes), the kept proteomes, adhesion leave-cluster-out reported `partial`, custom models report-only. Everything else is a proposal: `cutoff_floor` 0.0 (hydrophobin floor); `hard_negative_rate` 0.05 (hydrophobin value); `min_unit_members` 5; `training_rule.reading` `total`; independence `cluster30` headline and `none` second column; `min_u` 3; `negatives_ignored` empty until the pre-check job runs (candidate by reading controls.tsv only: B6QUR1, MP1, Pfam HsbA; the job decides); `proteome_other_hydrophobin` `ignore`; alignment check `min_columns` 40 (not the ecm33 100: the query is 98 residues and 31 of 32 hits are 61 to 197 residues, 100 occupied columns is out of reach) with occupancy 0.5 and median coverage 0.6; no cysteine-column check proposed (KS0017 has not been checked for the 8 cysteines); `evalue_db_size` 70198728; the comparator list of section 5; `heldout_truth.external_set` null.
 

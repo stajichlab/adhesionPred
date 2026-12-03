@@ -1,6 +1,6 @@
 # Test of the 14 inactive Pfam families (and the 10 active ones for reference)
 
-*2026-10-09. Claude Code (claude-sonnet-5-5). Method, inputs and limits: `analysis/family_tests/README.md`. Table: `docs/reports/data/sorting_hat/family_tests/family_tests.tsv`. This is a descriptive test. It gives counts, not estimated sensitivity or specificity. E2 positives are family-defined and are not counted as evidence of sensitivity.*
+*2026-10-09. Claude Code (claude-sonnet-5-5). Method, inputs and limits: `explorations/family_tests/README.md`. Table: `docs/reports/data/sorting_hat/family_tests/family_tests.tsv`. This is a descriptive test. It gives counts, not estimated sensitivity or specificity. E2 positives are family-defined and are not counted as evidence of sensitivity.*
 
 ## What the numbers are
 
@@ -40,7 +40,7 @@ The five families the owner turned on on 2026-10-09:
 4. **Flocculin (PF00624) and Flocculin_t3 (PF13928):** 3 and 8 E1 hits. No negative hit. Scan hits are concentrated: PF00624 in 2 proteomes (26 proteins), PF13928 in 6 (54).
 5. **Candida_ALS_N, Candida_ALS, Flo11, GLEYA:** E1 hits 10, 9, 6, 12 of 54, no N1 hit (GLEYA hits 1 N2). They are inactive. Candida_ALS_N and Candida_ALS together hit 13 and 15 proteins with a repeat call in 5 to 6 proteomes.
 6. **Bys1 (PF04681):** 1 E1 hit (CalA) and 138 scan proteins in 43 proteomes, 128 with a signal peptide. It is common. It also covers CalA's paralogs (README of the curated table). Its adhesion role in the other proteins is not shown.
-7. **Allergen families (AltA1, Allergen_Asp_f_4):** no adhesion truth applies. AltA1 hits 9 proteins in 4 proteomes; Allergen_Asp_f_4 hits 68 in 30. Their test would need the IUIS allergen list (`analysis/allergen_scoping/`); I did not run it.
+7. **Allergen families (AltA1, Allergen_Asp_f_4):** no adhesion truth applies. AltA1 hits 9 proteins in 4 proteomes; Allergen_Asp_f_4 hits 68 in 30. Their test would need the IUIS allergen list (`explorations/allergen_scoping/`); I did not run it.
 8. **CFEM (PF05730) and PA14 (PF07691), active since 2026-10-07/08, for comparison:** CFEM hits 12 N1 negatives in 9 clusters (of 76) and 5 N2, with 1 of 54 E1 positives. PA14 hits 4 N2 negatives and 9 of 54 E1 positives. CFEM feeds `cell_wall_adhesion_candidate` (owner decision M2 O1 (a), 2026-10-09). On these data CFEM fires on many characterised non-adhesive proteins. The owner decided to keep it with the family shown. These counts are new evidence for that decision.
 
 ## Suggested actions (owner decides)

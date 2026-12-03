@@ -1,4 +1,4 @@
-"""Tests for analysis/curation/build_benchmark.py (the frozen adhesion benchmark builder).
+"""Tests for truth/curation/build_benchmark.py (the frozen adhesion benchmark builder).
 
 Fixtures are synthetic: no real accession, PMID or curated row is used, so a change to the curated
 tables cannot make these tests pass or fail for the wrong reason.
@@ -12,7 +12,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-SCRIPT = ROOT / "analysis/curation/build_benchmark.py"
+SCRIPT = ROOT / "truth/curation/build_benchmark.py"
 _spec = importlib.util.spec_from_file_location("build_benchmark", SCRIPT)
 bb = importlib.util.module_from_spec(_spec)
 sys.modules["build_benchmark"] = bb
@@ -447,9 +447,9 @@ def test_apply_clades_leaves_already_excluded_rows_alone():
 
 
 def test_the_committed_clade_map_is_valid_and_covers_the_curated_table():
-    clade_map = bb.read_clade_map(bb.ROOT / "data/benchmark/clade_map.tsv")
+    clade_map = bb.read_clade_map(bb.ROOT / "truth/benchmark/clade_map.tsv")
     assert len(clade_map) >= 20
-    rows = bb.from_curated(bb.ROOT / "data/curated/adhesins/adhesins.tsv")
+    rows = bb.from_curated(bb.ROOT / "truth/curated/adhesins/adhesins.tsv")
     scored = [r for r in rows if r["tier"] != "excluded"]
     real = {r["taxon_id"] for r in scored if r["taxon_id"] not in ("", "0")}
     unmapped = sorted(real - set(clade_map))
@@ -528,6 +528,6 @@ def test_excluded_and_moonlighting_rows_do_not_count_towards_a_fold():
 
 
 def test_the_committed_clade_groups_cover_every_mapped_class():
-    groups = bb.read_clade_groups(bb.ROOT / "data/benchmark/clade_groups.tsv")
-    classes = set(bb.read_clade_map(bb.ROOT / "data/benchmark/clade_map.tsv").values())
+    groups = bb.read_clade_groups(bb.ROOT / "truth/benchmark/clade_groups.tsv")
+    classes = set(bb.read_clade_map(bb.ROOT / "truth/benchmark/clade_map.tsv").values())
     assert classes <= set(groups), sorted(classes - set(groups))

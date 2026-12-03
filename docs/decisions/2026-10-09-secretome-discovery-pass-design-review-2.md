@@ -1,6 +1,6 @@
 # Review 2 of the secretome discovery pass spec (rev 2)
 
-*2026-10-09. Independent second-round review of `docs/decisions/2026-10-09-secretome-discovery-pass-design.md`, revision 2. First review: `...-design-review-1.md`. Reviewer: Claude Code (claude-opus-5-5). The spec was not edited. Numbers below come from the files and commands named in each finding. Genus counts were recomputed with the three-part rule of `analysis/fungi_scan/select_proteomes.py` (FASTA in `input/`, at least 4,000 proteins, taxid in `_workdir/sorting_hat/taxdump/nodes.dmp`). Tree checks used Biopython `Phylo` on `Phylogeny/fungi_tree/final_tree.nw`, rerooted on a Basidiomycota tip. Fisher p-values were computed with exact hypergeometric sums (`math.comb`).*
+*2026-10-09. Independent second-round review of `docs/decisions/2026-10-09-secretome-discovery-pass-design.md`, revision 2. First review: `...-design-review-1.md`. Reviewer: Claude Code (claude-opus-5-5). The spec was not edited. Numbers below come from the files and commands named in each finding. Genus counts were recomputed with the three-part rule of `explorations/fungi_scan/select_proteomes.py` (FASTA in `input/`, at least 4,000 proteins, taxid in `_workdir/sorting_hat/taxdump/nodes.dmp`). Tree checks used Biopython `Phylo` on `Phylogeny/fungi_tree/final_tree.nw`, rerooted on a Basidiomycota tip. Fisher p-values were computed with exact hypergeometric sums (`math.comb`).*
 
 ## Verdict
 

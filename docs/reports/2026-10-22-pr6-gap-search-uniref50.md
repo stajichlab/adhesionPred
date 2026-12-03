@@ -1,6 +1,6 @@
 # PR 6 gap search, round 2 (UniRef50, job 30262455)
 
-*2026-10-22. Author: Claude Code (claude-sonnet-5-5). Run record: `docs/reports/data/pr6_gap_uniref50_2026-10-22/`. Round 1 (Swiss-Prot): `2026-10-22-pr6-gap-search-swissprot.md`. Spec: `docs/decisions/2026-10-22-pr6-custom-hmms-design.md` (decisions 3, 5, 7, S3). Scripts: `analysis/wall_fusion_truth/pr6_gap_search.sbatch`, `pr6_gap_summary.py`.*
+*2026-10-22. Author: Claude Code (claude-sonnet-5-5). Run record: `docs/reports/data/pr6_gap_uniref50_2026-10-22/`. Round 1 (Swiss-Prot): `2026-10-22-pr6-gap-search-swissprot.md`. Spec: `docs/decisions/2026-10-22-pr6-custom-hmms-design.md` (decisions 3, 5, 7, S3). Scripts: `truth/wall_fusion_truth/pr6_gap_search.sbatch`, `pr6_gap_summary.py`.*
 
 ## 1. What was run
 

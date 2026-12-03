@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-MODEL = ROOT / "data/custom_models/ecm33_all_2026-10-23"
+MODEL = ROOT / "resources/custom_models/ecm33_all_2026-10-23"
 CARD = MODEL / "MODEL_CARD.md"
 COUNT = ROOT / "docs/reports/2026-10-24-ecm33-curated-ortholog-count.md"
 MARGIN = ROOT / "docs/reports/2026-10-24-ecm33-margin-report.md"
@@ -72,14 +72,14 @@ def test_card_hash_lines_equal_sha256sums_and_model_is_unchanged():
         digest, name = line.split()
         assert _sha(MODEL / name) == digest
     assert _sha(MODEL / "model.hmm") == MODEL_SHA
-    freeze = ROOT / "analysis/wall_fusion_truth/pr6_ecm33_freeze.json"
+    freeze = ROOT / "truth/wall_fusion_truth/pr6_ecm33_freeze.json"
     cut = json.loads((MODEL / "cutoff.json").read_text())
     assert cut["cutoff"] == 29.6
     assert _sha(freeze) == cut["freeze_sha256"] and cut["freeze_sha256"] in card
 
 
 def test_card_command_matches_the_report_script():
-    src = (ROOT / "analysis/wall_fusion_report/wall_fusion_report.py").read_text()
+    src = (ROOT / "explorations/wall_fusion_report/wall_fusion_report.py").read_text()
     assert '["-T", "%g" % cutoff_bits]' in src and '"--noali"' in src and '"--tblout"' in src
     assert "hmmsearch -T 29.6 --noali --cpu N --tblout hits.tbl" in CARD.read_text()
 
@@ -140,7 +140,7 @@ def test_ortholog_table_and_count():
 
 
 def test_margin_tables_recompute_from_committed_tables(tmp_path):
-    sys.path.insert(0, str(ROOT / "analysis/wall_fusion_truth"))
+    sys.path.insert(0, str(ROOT / "truth/wall_fusion_truth"))
     try:
         import ecm33_margin_tables as m
     finally:

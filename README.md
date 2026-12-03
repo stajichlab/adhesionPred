@@ -14,9 +14,9 @@ does not.
 | Component | What it does | Status |
 |---|---|---|
 | [`cellsurface_sorting_hat`](#1-cellsurface_sorting_hat-sort-a-proteome-into-surface-categories) | Reads tool results for a proteome (SignalP, Pfam, repeat detectors, TMHMM, allergen BLAST) and writes per-protein calls with explicit evidence and a three-valued logic (called / not called / not assessable) | Engine, module wrappers, calibration commands and HPCC job scripts exist. Each call has a measured status per species where truth data allowed it (`docs/design/CLASSES.md`) |
-| [AGA1-class tools](#2-aga1-class-tools-flocculin-like-sertthr-rich-gpi-wall-proteins) (`analysis/aga1_class/`) | Rule-based flags and a features-only classifier for Ser/Thr-rich, repeat-bearing, GPI-anchored wall proteins; scripts to run SignalP, PredGPI and AIUPred on whole proteomes and summarise them | Research tools with measured performance on labelled sets (see `docs/reports/`); not a validated predictor |
-| Repeat detectors (`analysis/cocci_repeats/02_repeat_profile.py`, `14_repeat_detect_general.py`) | Tandem-repeat arrays per protein (period, copies, coverage); script 14 is the project's general detector | Used by the sorting hat and the AGA1 tools |
-| Pfam family table (`data/sorting_hat/family_table.tsv`) | Which Pfam families count as wall, hydrophobin, allergen or HsbA evidence, with the specificity tier and owner sign-off for each | Curated; every row says what was measured |
+| [AGA1-class tools](#2-aga1-class-tools-flocculin-like-sertthr-rich-gpi-wall-proteins) (`pipelines/aga1_class/`) | Rule-based flags and a features-only classifier for Ser/Thr-rich, repeat-bearing, GPI-anchored wall proteins; scripts to run SignalP, PredGPI and AIUPred on whole proteomes and summarise them | Research tools with measured performance on labelled sets (see `docs/reports/`); not a validated predictor |
+| Repeat detectors (`pipelines/cocci_repeats/02_repeat_profile.py`, `14_repeat_detect_general.py`) | Tandem-repeat arrays per protein (period, copies, coverage); script 14 is the project's general detector | Used by the sorting hat and the AGA1 tools |
+| Pfam family table (`resources/sorting_hat/family_table.tsv`) | Which Pfam families count as wall, hydrophobin, allergen or HsbA evidence, with the specificity tier and owner sign-off for each | Curated; every row says what was measured |
 
 Reports with the measurements behind these are in `docs/reports/` and the model review is in `docs/design/model-review/`.
 
@@ -46,15 +46,15 @@ Three commands:
 Typical run for one proteome:
 
 ```bash
-# 1. run the tools (on a cluster, scripts/sorting_hat/submit_modules.sh submits SignalP, Pfam, repeats, allergen BLAST, TMHMM)
-PROJ_ROOT=$PWD FASTA=proteome.faa WORKDIR=work FAMILY_TABLE=data/sorting_hat/family_table.tsv \
-  PFAM_RELEASE=38.2 ALLERGEN_FASTA=iuis_allergens.faa bash scripts/sorting_hat/submit_modules.sh
+# 1. run the tools (on a cluster, pipelines/sorting_hat/submit_modules.sh submits SignalP, Pfam, repeats, allergen BLAST, TMHMM)
+PROJ_ROOT=$PWD FASTA=proteome.faa WORKDIR=work FAMILY_TABLE=resources/sorting_hat/family_table.tsv \
+  PFAM_RELEASE=38.2 ALLERGEN_FASTA=iuis_allergens.faa bash pipelines/sorting_hat/submit_modules.sh
 
 # 2. convert each tool output to a module table (one command per tool; the arguments differ, see --help)
 cellsurface_sorting_hat_module signalp --fasta proteome.faa --workdir work --results signalp_out \
   --signalp-version 6.0h-gpu
 cellsurface_sorting_hat_module repeat14 --fasta proteome.faa --workdir work --table repeat14.tsv \
-  --script analysis/cocci_repeats/14_repeat_detect_general.py
+  --script pipelines/cocci_repeats/14_repeat_detect_general.py
 # ... pfam, tm, allergen, as needed
 
 # 3. sort (TAXON_ID is the NCBI taxon of the proteome)
@@ -71,7 +71,7 @@ How to read the calls (full list with definitions: `docs/design/CLASSES.md`, gen
 * A call can be **called**, **not called** or **not assessable** (an input is missing or does not apply). Nothing is silently counted as 0.
 * Each call carries a **status for one species and taxon**: `unvalidated` (no measurement), `smoke` (too little truth for a number) or
   `estimated` (enough truth). A status only counts where its status file is installed and current. The status of a Pfam family
-  (`data/sorting_hat/family_table.tsv`) is separate from the status of a call.
+  (`resources/sorting_hat/family_table.tsv`) is separate from the status of a call.
 * `narrow_ok` in the family table is signed by the owner per family. A wall family reaches the narrow call only with a specificity tier of
   `smoke` or better and that sign-off.
 
@@ -80,7 +80,7 @@ Design notes: `docs/decisions/2026-10-04-orchestrator-design.md`; the plans that
 ## 2. AGA1-class tools: flocculin-like, Ser/Thr-rich, GPI wall proteins
 
 Target class: cell-wall proteins that are Ser/Thr-rich, carry repeats and are held by a GPI anchor (AGA1, FLO1/5/9/11, ALS, HWP1,
-EPA ...). The class and its labels are in `docs/reports/2026-10-24-aga1-class-scoping.md`; `analysis/aga1_class/README.md` has the
+EPA ...). The class and its labels are in `docs/reports/2026-10-24-aga1-class-scoping.md`; `pipelines/aga1_class/README.md` has the
 format notes for every script.
 
 **The two flags** (rules, no training; `broad_flag.py`, and `rule_flags` in `feature_classifier.py`):
@@ -101,26 +101,26 @@ clades, so recalibrate one for each new clade (performance: `docs/design/TECHNIC
 
 ```bash
 # 1. stage chunks of at most 1,000 proteins (writes outside the repo; refuses an existing --out)
-python3 -I analysis/aga1_class/stage_proteomes.py --out /path/NEW_DIR Scer=Scer.faa Calb=Calb.faa
+python3 -I pipelines/aga1_class/stage_proteomes.py --out /path/NEW_DIR Scer=Scer.faa Calb=Calb.faa
 
 # 2. run the tools, one SLURM array task per chunk (TOOL = signalp | predgpi | aiupred; the header of the script has the
 #    sbatch options, including those for AIUPred on a GPU)
 sbatch --array=1-<N>%4 --export=ALL,PROJ_ROOT=...,CODE_COMMIT=...,IN=...,OUT=...,TOOL=signalp \
-  analysis/aga1_class/proteome_array.sbatch
-python analysis/cocci_repeats/14_repeat_detect_general.py NEW_DIR/chunks/*.faa --out rep14.tsv   # local, minutes
+  pipelines/aga1_class/proteome_array.sbatch
+python pipelines/cocci_repeats/14_repeat_detect_general.py NEW_DIR/chunks/*.faa --out rep14.tsv   # local, minutes
 
 # 3. merge the chunks and convert to one table per protein
-python3 -I analysis/aga1_class/merge_proteome_chunks.py --chunks NEW_DIR/chunks.tsv --results RESULTS --out MERGED
-python3 -I analysis/aga1_class/convert_predictions.py --manifest NEW_DIR/manifest.txt \
+python3 -I pipelines/aga1_class/merge_proteome_chunks.py --chunks NEW_DIR/chunks.tsv --results RESULTS --out MERGED
+python3 -I pipelines/aga1_class/convert_predictions.py --manifest NEW_DIR/manifest.txt \
   --signalp MERGED/signalp/prediction_results.txt --predgpi MERGED/predgpi/predgpi_raw.gff3 \
   --lengths lengths.tsv --disorder MERGED/aiupred/disorder_raw.txt --disorder-tool aiupred --out predictions.tsv
 
 # 4. features, frozen classifier scores, per-species summary and candidate list
-python analysis/aga1_class/feature_classifier.py features --proteins proteins.tsv --predictions predictions.tsv \
+python pipelines/aga1_class/feature_classifier.py features --proteins proteins.tsv --predictions predictions.tsv \
   --stalk stalk.tsv --rep14 rep14.tsv --raw MERGED/aiupred/disorder_raw.txt --out features.tsv
-python analysis/aga1_class/feature_classifier.py apply --train-features \
+python pipelines/aga1_class/feature_classifier.py apply --train-features \
   docs/reports/data/aga1_feature_classifier_2026-10-25/features.tsv --new-features features.tsv --model rf --out scores_rf.tsv
-python3 -I analysis/aga1_class/proteome_summary.py --features features.tsv --scores rf=scores_rf.tsv ... \
+python3 -I pipelines/aga1_class/proteome_summary.py --features features.tsv --scores rf=scores_rf.tsv ... \
   --oof docs/reports/data/aga1_feature_classifier_2026-10-25/oof_scores.tsv ... --out-dir SUMMARY
 ```
 
@@ -154,23 +154,23 @@ On 2026-11-26 the following were removed from `main` because their measured evid
 
 - The `surface_glyco` package (ESM-2 embeddings plus logistic regression, `surface_glyco_train` / `_predict` / `_evaluate`). It
   scored "secreted cell-surface glycoprotein" and a composition-plus-length model matched it. The ESM-2 embedding helper that the
-  step 1 Phase B jobs use moved to `analysis/step1_compare/jobs/esm_embed.py`. The installable distribution is now named `adhesionpred`.
+  step 1 Phase B jobs use moved to `truth/step1_compare/jobs/esm_embed.py`. The installable distribution is now named `adhesionpred`.
 - Analyses built on it: `analysis/adhesion_properties`, `analysis/kingdom_survey`, `analysis/embedding_clustering`,
-  `analysis/model_review/01–03` (their results stay in `docs/`).
+  `explorations/model_review/01–03` (their results stay in `docs/`).
 - The `cys8_pattern` sorting-hat module (no call read it; it found one extra hydrophobin). The code and spacing sets moved to
-  `analysis/hydrophobin_truth/` so the hydrophobin validation still reproduces.
+  `truth/hydrophobin_truth/` so the hydrophobin validation still reproduces.
 
 ## Repository layout
 
 | Path | Content |
 |---|---|
 | `src/cellsurface_sorting_hat/` | The Python package |
-| `analysis/aga1_class/` | AGA1-class scripts (staging, tool arrays, converters, flags, classifier, summaries) |
-| `analysis/cocci_repeats/` | Repeat detectors and the *Coccidioides* work they came from |
+| `pipelines/aga1_class/` | AGA1-class scripts (staging, tool arrays, converters, flags, classifier, summaries) |
+| `pipelines/cocci_repeats/` | Repeat detectors and the *Coccidioides* work they came from |
 | `analysis/` (other folders) | Truth sets, calibration, scans and scoping studies, each with a README or report |
-| `data/sorting_hat/` | Family table, hydrophobin model, AGA1 thresholds, Phase C species |
-| `data/controls/`, `data/curated/`, `data/positive`, `data/negative` | Control and truth sets, curated adhesin tables, the old classifier's training sequences (kept for the model review) |
-| `scripts/sorting_hat/` | SLURM job scripts for the module tools |
+| `resources/sorting_hat/` | Family table, hydrophobin model, AGA1 thresholds, Phase C species |
+| `truth/controls/`, `truth/curated/`, `data/positive`, `data/negative` | Control and truth sets, curated adhesin tables, the old classifier's training sequences (kept for the model review) |
+| `pipelines/sorting_hat/` | SLURM job scripts for the module tools |
 | `docs/` | `TOOL-ARCHITECTURE.md`, `CLASSES.md`, `reports/` (dated results with data folders and hashes), `model-review/`, `superpowers/` (specs and plans) |
 | `tests/` | One folder per component |
 

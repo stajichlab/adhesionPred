@@ -1,4 +1,4 @@
-"""Fixture tests for analysis/crossclade_domain_search (offline: no network, no HPCC)."""
+"""Fixture tests for explorations/crossclade_domain_search (offline: no network, no HPCC)."""
 
 import csv
 import importlib.util
@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-DIR = ROOT / "analysis/crossclade_domain_search"
+DIR = ROOT / "explorations/crossclade_domain_search"
 
 
 def _load(name):

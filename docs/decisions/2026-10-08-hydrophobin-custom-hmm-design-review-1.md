@@ -6,7 +6,7 @@ re-derived by the reviewer with the commands named in section 0. Nothing here is
 
 ## 0. Method
 
-- Truth and clusters: `analysis/hydrophobin_truth/truth_all.tsv`, `sp_hydrophobin_query.tsv`, `clusters_positives.tsv`,
+- Truth and clusters: `truth/hydrophobin_truth/truth_all.tsv`, `sp_hydrophobin_query.tsv`, `clusters_positives.tsv`,
   `nopfam9.domtbl`, `h6/summary.tsv`, `proteome_map.tsv`, `run_list.tsv`. Read with `/usr/bin/python3.12`.
 - T2-only clustering (the spec's L2 rule): `mmseqs easy-cluster --min-seq-id 0.3 -c 0.5` (mmseqs2/17-b804f) on the 131 T2 sequences.
 - Pfam checks: the seven hydrophobin-class models taken with `hmmfetch` from
@@ -143,7 +143,7 @@ separate column. Say in the risks that true unlabelled hydrophobins count as cos
 ### M6. MAJOR. `hydrophobin_ext` cannot reuse the Pfam path as written, and the score is not defined
 
 Evidence.
-- Wrappers do not run tools. A job script runs `hmmsearch` (`scripts/sorting_hat/pfam_hmmsearch.sbatch`). The `pfam`
+- Wrappers do not run tools. A job script runs `hmmsearch` (`pipelines/sorting_hat/pfam_hmmsearch.sbatch`). The `pfam`
   subcommand of `cellsurface_sorting_hat_module` reads its `--domtbl`. E5 says the module "runs `hmmsearch`".
 - `pfam.parse_domtblout` refuses a table without `--cut_ga` in its header. A run with `-T <bits>` would be refused.
 - `parse_domtblout` reads the domain score (field 14). "Best HMM score" in 4.2 does not say sequence or domain.
@@ -152,7 +152,7 @@ Evidence.
   `params_hash` and `artefact_hash` in `params["conditions"]`. `hydrophobin_ext` can do the same.
 
 Fix.
-- Add a job script that runs `hmmsearch` with `data/sorting_hat/hydrophobin_ext.hmm`. Add a wrapper subcommand that reads the
+- Add a job script that runs `hmmsearch` with `resources/sorting_hat/hydrophobin_ext.hmm`. Add a wrapper subcommand that reads the
   table.
 - Write the frozen cutoff into the HMM file as `GA` lines. `--cut_ga` then works, the existing parser check holds, and the
   cutoff travels with the file. Otherwise add a parser that accepts `-T`/`--domT` and checks the header value against
@@ -182,7 +182,7 @@ hard negatives. Ask the owner whether an HMM hit on an HsbA protein is a false p
 ### M8. MAJOR. No task runs SignalP on the truth and hard-negative sequences
 
 Evidence. Section 6.2 measures recall "with the signal-peptide and cysteine conditions". R0 exists only for the 12
-proteomes (`analysis/hydrophobin_truth/h5_signalp.*.log` lists proteomes). The LCO test runs on Swiss-Prot and literature
+proteomes (`truth/hydrophobin_truth/h5_signalp.*.log` lists proteomes). The LCO test runs on Swiss-Prot and literature
 sequences. UniProt has no signal-peptide annotation for 2 T2 entries (RODD_ASPFU, RODE_ASPFU). That is not R0.
 
 Fix. Add a task before L5: run the R0 SignalP job (same build and mode) on the T1, T2, T3 and hard-negative sequences, and
@@ -250,7 +250,7 @@ is the full sequence or the aligned region.
 
 ### m5. MINOR. The two branches of `hydrophobin_extended` use different conditions
 
-The seven Pfam rows in `data/sorting_hat/family_table.tsv` have no `second_condition`. The HMM branch needs R0 `called` and at
+The seven Pfam rows in `resources/sorting_hat/family_table.tsv` have no `second_condition`. The HMM branch needs R0 `called` and at
 least 8 Cys. The call is valid, but the baselines in 6.8 compare unlike rules. Report Pfam with and without the same
 conditions.
 
@@ -262,7 +262,7 @@ H1b after the last edit. Say whether `hydrophobin_extended` replaces `hydrophobi
 
 ### m7. MINOR. T2 labels are not reviewed
 
-`analysis/hydrophobin_truth/README.md` says the T2 rule does not check that the experimental statement is
+`truth/hydrophobin_truth/README.md` says the T2 rule does not check that the experimental statement is
 hydrophobin-specific, and asks for a review before a label is final. The spec trains on T2 with no review task.
 
 ### m8. MINOR. "Independent evidence" in section 8 includes orthology

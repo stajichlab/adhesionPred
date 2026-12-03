@@ -54,7 +54,7 @@ All optimizations maintain full backward compatibility with the existing API. No
 **Task:** Review code and model, test cross-validation schemes, assess need for curation / PLM fine-tuning, plan HPCC and NRP compute.
 
 - Report: `docs/design/model-review/2026-09-27-review-and-framework-plan.md` (findings, validation tiers T0-T6, curation targets, compute plan, sources)
-- Reproducible experiments: `analysis/model_review/` (`run.sh`)
+- Reproducible experiments: `explorations/model_review/` (`run.sh`)
 - Key findings: CV saturated (AA composition alone ROC-AUC 0.995 leave-family-out); on S288C the shipped model has ~12% adhesin precision and behaves as a cell-surface glycoprotein detector; mean-pool includes padding (batch-dependent)
 - Tracking: GitHub issues #7-#17
 
@@ -71,7 +71,7 @@ All optimizations maintain full backward compatibility with the existing API. No
 ### Agent: Claude Code (claude-sonnet-5-5)
 **Task:** Implement Plan 2 (`docs/decisions/2026-10-05-cellsurface-sorting-hat-modules-and-calibration.md`): module wrappers, calibration commands and job scripts. Reviews were made by separate review runs.
 
-- Added: `src/cellsurface_sorting_hat/modules/` (`cellsurface_sorting_hat_module`), `src/cellsurface_sorting_hat/calibration/` (`cellsurface_sorting_hat_calibrate`), `scripts/sorting_hat/` job scripts, `data/sorting_hat/` tables, tests in `tests/cellsurface_sorting_hat/`.
+- Added: `src/cellsurface_sorting_hat/modules/` (`cellsurface_sorting_hat_module`), `src/cellsurface_sorting_hat/calibration/` (`cellsurface_sorting_hat_calibrate`), `pipelines/sorting_hat/` job scripts, `resources/sorting_hat/` tables, tests in `tests/cellsurface_sorting_hat/`.
 - Key review findings fixed: one species per status entry; a leakage cap on `truth` entries; FASTA membership checks for every input table; closed paths that gave silent zeros (empty BLAST file, missing condition values for Pfam, short or non-finite repeat rows, duplicate lookup keys); NCBI scientific names for the Phase C species table; `truth` checks module, call and protein taxa. Later change (2026-10-06): a status counts only for the call that was measured (`call=` in the notes), `run.json` lists module identities, and `phasec` records cluster counts.
 - Not done: the HPCC runs and calibrations (Tasks 11 to 15 of the plan). No status file has been written in a real work directory. The Phase C R0 numbers exist and `calibrate phasec` can convert them.
 
@@ -89,10 +89,10 @@ All optimizations maintain full backward compatibility with the existing API. No
 **Task:** Implement `docs/decisions/2026-10-26-aga1-sorting-hat-modules-and-aggregator.md` (PRs 158 to 161).
 
 - Added: modules `gpi`, `disorder`, `aga1_model` and the thresholds table; six calls (`gpi_anchored_protein`, `long_disordered_protein`, `gpi_long_disorder_protein`, `ser_thr_gpi_wall_candidate`, `flocculin_like_candidate`, `model_surface_candidate`); acceptance on 10 proteomes with smoke status files for two calls in two taxa; `cellsurface_sorting_hat_aggregate` and a first report (`docs/reports/data/aga1_aggregate_2026-10-26/`).
-- Later (PR after 161): `analysis/sorting_hat_run/aga1_domain_modules.py` converts the finished Pfam and TMHMM scans and runs repeat02, and a second aggregate report (`docs/reports/data/aga1_aggregate_domains_2026-10-26/`) leaves only the allergen and antigen calls NA.
+- Later (PR after 161): `pipelines/sorting_hat_run/aga1_domain_modules.py` converts the finished Pfam and TMHMM scans and runs repeat02, and a second aggregate report (`docs/reports/data/aga1_aggregate_domains_2026-10-26/`) leaves only the allergen and antigen calls NA.
 - C. immitis antigen map: UniProt locus names instead of the FASTA gene symbol (`docs/reports/data/aga1_cimm_antigen_map_2026-10-26/`): unassessable 1,033 to 765.
 - Internal-TM rule (PR after 164): the `tm` module (version 2) writes `n_tm_internal`; new call `gpi_no_internal_tm_protein`; `gpi_long_disorder_protein` and the flags use it; record `docs/reports/data/aga1_internal_tm_2026-10-26/`.
-- Not done: the hand-check verdicts (owner), per-clade threshold recalibration, orthogroup/diversity statistics, allergen BLAST and antigen lookup on the ten proteomes (done afterwards: `analysis/sorting_hat_run/aga1_allergen_antigen_modules.py` and `docs/reports/data/aga1_aggregate_allergen_antigen_2026-10-26/`).
+- Not done: the hand-check verdicts (owner), per-clade threshold recalibration, orthogroup/diversity statistics, allergen BLAST and antigen lookup on the ten proteomes (done afterwards: `pipelines/sorting_hat_run/aga1_allergen_antigen_modules.py` and `docs/reports/data/aga1_aggregate_allergen_antigen_2026-10-26/`).
 
 ## Legacy removal (November 2026)
 
@@ -102,9 +102,9 @@ All optimizations maintain full backward compatibility with the existing API. No
 
 - Removed: the `surface_glyco` package and entry points (distribution renamed `adhesionpred`), `analysis/adhesion_properties`,
   `kingdom_survey`, `embedding_clustering`, `model_review/01–03`, the `cys8` module subcommand.
-- Moved: ESM-2 embedding helper to `analysis/step1_compare/jobs/esm_embed.py` (Phase B stays reproducible); `cys8.py` and its spacing
-  sets to `analysis/hydrophobin_truth/`.
-- Kept, contrary to the plan's first list: the PR 6 ecm33 custom HMM (`data/custom_models/ecm33_all_2026-10-23`). No code in `src/`
+- Moved: ESM-2 embedding helper to `truth/step1_compare/jobs/esm_embed.py` (Phase B stays reproducible); `cys8.py` and its spacing
+  sets to `truth/hydrophobin_truth/`.
+- Kept, contrary to the plan's first list: the PR 6 ecm33 custom HMM (`resources/custom_models/ecm33_all_2026-10-23`). No code in `src/`
   reads it, and three test files and the PR 6 evaluation record pin it by checksum. It stays as report data.
 
 ---

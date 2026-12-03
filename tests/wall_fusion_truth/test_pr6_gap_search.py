@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-WF = ROOT / "analysis/wall_fusion_truth"
+WF = ROOT / "truth/wall_fusion_truth"
 SBATCH = WF / "pr6_gap_search.sbatch"
 SCAN = ROOT / "docs/reports/data/pr6_pfam_scan_2026-10-22"
 
