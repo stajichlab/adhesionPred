@@ -15,7 +15,7 @@ The fold list below is computed on **clusters**, not proteins: MMseqs2 17-b804f,
 ## Why this exists
 
 Every model the project has trained reduces to amino-acid composition plus length
-(`docs/model-review/`, `report_data/aga1_feature_classifier_2026-10-25/ablation.tsv`). This set
+(`docs/model-review/`, `docs/reports/data/aga1_feature_classifier_2026-10-25/ablation.tsv`). This set
 exists so that a component has to beat that baseline against proteins it cannot separate on
 composition, with whole clades held out.
 
