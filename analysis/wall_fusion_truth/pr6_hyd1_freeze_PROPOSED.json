@@ -2,7 +2,7 @@
  "frozen": false,
  "status": "PROPOSED freeze. The values listed under decided_by_owner_2026-10-23 and decided_by_owner_2026-10-22 are owner decisions; every value listed under proposals is still a PROPOSAL. The owner freezes it: copy to pr6_hyd1_freeze.json (same folder), set \"frozen\": true, set owner_signature, commit. Nothing is built or scored before that commit; pr6_hyd1_build.py and pr6_hyd1_report.py refuse a file that is missing or not frozen. This file stays frozen: false.",
  "target": "hyd1_like (KS0017, A0ACE4KFX7, H. capsulatum, adhesion slice; leave-cluster-out, reported partial)",
- "spec": "docs/decisions/2026-10-23-pr6-hyd1-like-design.md",
+ "spec": "docs/superpowers/specs/2026-10-23-pr6-hyd1-like-design.md",
  "members": "DECIDED 2026-10-23 (Q3): the query A0ACE4KFX7 + the 29 drift-supported hits (class supported_homolog, query coverage >= 0.5) with a named fine clade = 30 members in 4 named clades. The 16 inside-clade Eurotiomycetes hits and the 3 supported hits without a clade stay OUT for now (pr6_hyd1_members.py)",
  "cutoff_floor": 0.0,
  "extra_calls_per_10000": 5,

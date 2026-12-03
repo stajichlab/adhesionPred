@@ -5,8 +5,8 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-RULES = (ROOT / "docs" / "paper" / "03-status-and-validation-rules.md").read_text(encoding="utf-8")
-CLASSES = (ROOT / "docs" / "CLASSES.md").read_text(encoding="utf-8")
+RULES = (ROOT / "docs" / "design" / "paper" / "03-status-and-validation-rules.md").read_text(encoding="utf-8")
+CLASSES = (ROOT / "docs" / "design" / "CLASSES.md").read_text(encoding="utf-8")
 
 
 @pytest.mark.parametrize(

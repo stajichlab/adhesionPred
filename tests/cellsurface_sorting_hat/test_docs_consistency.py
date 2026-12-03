@@ -13,7 +13,7 @@ from cellsurface_sorting_hat.engine import load_config
 from cellsurface_sorting_hat.family_tier import check, derive_tiers
 
 ROOT = Path(__file__).resolve().parents[2]
-CLASSES = (ROOT / "docs" / "CLASSES.md").read_text(encoding="utf-8")
+CLASSES = (ROOT / "docs" / "design" / "CLASSES.md").read_text(encoding="utf-8")
 TABLE = ROOT / "data" / "sorting_hat" / "family_table.tsv"
 NARROW, BROAD = "wall_family_narrow_domain", "wall_family_domain"
 
