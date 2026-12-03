@@ -25,7 +25,9 @@ def opener(p):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--unit-genomes", required=True, help="pipelines/cocci_repeats/unit_genomes.tsv")
+    ap.add_argument(
+        "--unit-genomes", required=True, help="pipelines/cocci_repeats/unit_genomes.tsv"
+    )
     ap.add_argument(
         "--cocci-proteomes", required=True, help="cys_candidates proteomes.tsv (3 columns)"
     )

@@ -19,7 +19,9 @@ TABLE = REC / "aga1_signalp_predgpi.tsv"
 
 
 def _load(name):
-    spec = importlib.util.spec_from_file_location(name, ROOT / "pipelines/aga1_class" / f"{name}.py")
+    spec = importlib.util.spec_from_file_location(
+        name, ROOT / "pipelines/aga1_class" / f"{name}.py"
+    )
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod

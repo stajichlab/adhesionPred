@@ -118,7 +118,9 @@ def build_parser():
         metavar="MODEL=FILE",
         help="logreg=F rf=F gboost=F (feature_classifier.py apply)",
     )
-    p.add_argument("--thresholds", required=True, help="resources/sorting_hat/aga1_model_thresholds.tsv")
+    p.add_argument(
+        "--thresholds", required=True, help="resources/sorting_hat/aga1_model_thresholds.tsv"
+    )
     p.add_argument(
         "--taxdump", required=True, help="nodes.dmp of the NCBI taxonomy (lineage of each taxon)"
     )

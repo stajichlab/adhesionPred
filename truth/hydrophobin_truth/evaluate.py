@@ -115,9 +115,7 @@ def main():
     pre = d / "scores_pre_freeze"
     cut_rel = fz["relaxed_pfam"]["full_sequence_cutoff_bits"]
     fold_cut = fz["custom_hmm"]["per_fold_cutoffs"]
-    spec = importlib.util.spec_from_file_location(
-        "cys8", ROOT / "truth/hydrophobin_truth/cys8.py"
-    )
+    spec = importlib.util.spec_from_file_location("cys8", ROOT / "truth/hydrophobin_truth/cys8.py")
     cys8 = importlib.util.module_from_spec(spec)
     sys.path.insert(0, str(ROOT / "src"))
     spec.loader.exec_module(cys8)
