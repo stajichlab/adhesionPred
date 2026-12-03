@@ -1,6 +1,6 @@
 # Independent held-out set for the custom Ecm33 model: scoping
 
-*2026-10-23. Author: Claude Code (claude-sonnet-5-5). Scoping only: no HPCC job was run, no model was scored, and nothing here says how well any model performs. Data: `docs/reports/data/ecm33_independent_set_candidates/` (README there lists the exact API calls). Context: `docs/reports/2026-10-23-pr6-ecm33-build.md`, question 3 (a held-out set that is not the product of a search from Q5AGC4).*
+*2026-10-23. Author: Claude Code (claude-sonnet-5-5). Scoping only: no HPCC job was run, no model was scored, and nothing here says how well any model performs. Data: `report_data/ecm33_independent_set_candidates/` (README there lists the exact API calls). Context: `docs/reports/2026-10-23-pr6-ecm33-build.md`, question 3 (a held-out set that is not the product of a search from Q5AGC4).*
 
 ## 1. Answer in short
 

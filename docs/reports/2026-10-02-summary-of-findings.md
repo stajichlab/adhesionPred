@@ -7,7 +7,7 @@ number comes from a report that I did not re-check, the text says so.
 ## 1. Step 1: surface glycoprotein prediction (rule versus ML)
 
 Full report: `_workdir/step1_compare/phasec/report.md` (not committed, regenerate with
-`analysis/step1_compare/phasec/12_report.py`). Summary: `docs/design/model-review/STATUS.md`.
+`truth/step1_compare/phasec/12_report.py`). Summary: `docs/design/model-review/STATUS.md`.
 
 - The shipped CLI is a surface-glycoprotein detector (package `surface_glyco`). It is not an
   adhesin predictor. No trained model ships.
@@ -68,7 +68,7 @@ Full reports: `docs/reports/2026-10-02-pra3-fulllength-structure.md` and
 
 ## 3. SOWgp presence and absence
 
-Reports: `analysis/cocci_repeats/REPORT_2026-10-01_sowgp_depth_vs_repeats.md`,
+Reports: `pipelines/cocci_repeats/REPORT_2026-10-01_sowgp_depth_vs_repeats.md`,
 `REPORT_2026-10-01_sowgp_longread_annotation.md`, `CIMG_04613_coverage_summary.md`. The points
 below come from the commit message of PR #43. I did not re-check the numbers.
 

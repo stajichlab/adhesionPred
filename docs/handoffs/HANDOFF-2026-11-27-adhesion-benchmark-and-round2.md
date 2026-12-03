@@ -2,7 +2,7 @@
 
 Written so a fresh session can pick this up without re-deriving anything. Read this, then
 `docs/decisions/2026-11-26-adhesion-round2-benchmark-cruft-and-layout-study.md` (the plan)
-and `data/benchmark/adhesion_v1/README.md` (what the benchmark is and what it cannot do).
+and `truth/benchmark/adhesion_v1/README.md` (what the benchmark is and what it cannot do).
 
 ## The one finding that drives everything else
 
@@ -12,7 +12,7 @@ and `data/benchmark/adhesion_v1/README.md` (what the benchmark is and what it ca
 |---|---|---|---|
 | `surface_glyco` ESM-2 + LR | ROC-AUC 0.999 leave-family-out; ~12% adhesin precision on S288C | 0.995 | `docs/design/model-review/2026-09-27-review-and-framework-plan.md` §4.1, §4.3 |
 | Stage-2 ESM C 300M + LR | PR-AUC 0.939 leave-genome-out; **ROC-AUC 0.598 leave-clade-out** | 0.907 | same, §4.4–4.5 |
-| AGA1 feature classifier | AUC 0.97 cluster-grouped CV | 0.973 (composition alone) | `docs/reports/data/aga1_feature_classifier_2026-10-25/ablation.tsv` |
+| AGA1 feature classifier | AUC 0.97 cluster-grouped CV | 0.973 (composition alone) | `report_data/aga1_feature_classifier_2026-10-25/ablation.tsv` |
 
 So the models learned "long, Ser/Thr-rich, repetitive glycoprotein", not adhesion. Two consequences
 shape all current work:
@@ -96,31 +96,31 @@ W=$P/_workdir/crossclade_domain_search; C=$W/code; B=$P/_workdir/benchmark_v1
 # A3. THE ONLY STEP LEFT. in2/ exists. SHOW THIS LINE TO THE OWNER AND GET GO-AHEAD BEFORE SUBMITTING.
 sbatch --export=ALL,PROJ_ROOT=$C,CODE_COMMIT=$(git -C $C rev-parse HEAD),IN2=$W/in2,\
 RESEEK=$W/tools/reseek-v3.01,OUT=$W/round2 \
-  -o $W/logs/%x.%j.log -e $W/logs/%x.%j.log $C/analysis/crossclade_domain_search/round2_search.sbatch
+  -o $W/logs/%x.%j.log -e $W/logs/%x.%j.log $C/explorations/crossclade_domain_search/round2_search.sbatch
 
 # A4. after the job
-/usr/bin/python3.12 -I $C/analysis/crossclade_domain_search/round2_summarize.py \
+/usr/bin/python3.12 -I $C/explorations/crossclade_domain_search/round2_summarize.py \
   --round1-inputs $W/in --round1-summary $W/round1_summary --inputs2 $W/in2 \
   --results2 $W/round2 --out $W/round2_summary
-/usr/bin/python3.12 -I $C/analysis/crossclade_domain_search/gene_model_check.py \
+/usr/bin/python3.12 -I $C/explorations/crossclade_domain_search/gene_model_check.py \
   --acc M7WU28 --acc M7WQR1 --acc M7X8Q7 --out $W/gene_model_check.tsv
 
 # B. DONE on 2026-11-27 — kept only for re-running the benchmark from scratch.
 module load MMseqs2/17-b804f    # same version as the Kiss clustering, so counts are comparable
-/usr/bin/python3.12 -I $B/code/analysis/curation/cluster_benchmark.py cluster \
-  --benchmark $B/code/data/benchmark/adhesion_v1 --tmpdir $B/mmseqs_tmp
+/usr/bin/python3.12 -I $B/code/truth/curation/cluster_benchmark.py cluster \
+  --benchmark $B/code/truth/benchmark/adhesion_v1 --tmpdir $B/mmseqs_tmp
 ```
 
 The HPCC default `python3` is **3.9** and the repo needs ≥3.11 — always `/usr/bin/python3.12`.
 `$SCRATCH` is only set inside a job, which is why B2 uses a `_workdir` tmpdir for a seconds-long run.
 
 **Known wart:** `cluster_benchmark.py` writes `sequences.faa` and friends *inside the worktree*
-(`code/data/benchmark/adhesion_v1/`), making it dirty. The owner noticed. Either add an `--out`
+(`code/truth/benchmark/adhesion_v1/`), making it dirty. The owner noticed. Either add an `--out`
 option or copy the outputs back into the repo and `git checkout` the worktree.
 
 ## adhesion_v1, the benchmark
 
-`data/benchmark/adhesion_v1/`. Built by `analysis/curation/build_benchmark.py`, folds recomputed by
+`truth/benchmark/adhesion_v1/`. Built by `truth/curation/build_benchmark.py`, folds recomputed by
 `cluster_benchmark.py`. **Awaiting the owner's sign-off before it counts as frozen**; the content is
 final and the folds are already on clusters.
 

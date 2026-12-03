@@ -9,8 +9,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-SH = ROOT / "scripts" / "sorting_hat"
-TABLE = ROOT / "data" / "sorting_hat" / "family_table.tsv"
+SH = ROOT / "pipelines" / "sorting_hat"
+TABLE = ROOT / "resources" / "sorting_hat" / "family_table.tsv"
 spec = importlib.util.spec_from_file_location(
     "refresh_checks", SH / "refresh_3_10" / "refresh_checks.py"
 )
@@ -124,7 +124,7 @@ def test_pfam_job_writes_the_model_list_and_the_table_hash_and_old_readers_still
 
     assert rec["family_table_sha256"] == hashlib.sha256(TABLE.read_bytes()).hexdigest()
     assert {(m["acc"], m["name"]) for m in rec["models"]} == {(a, n) for n, a in names.items()}
-    # the keys read by analysis/sorting_hat_run/run_converters.sh and by job 0
+    # the keys read by pipelines/sorting_hat_run/run_converters.sh and by job 0
     assert (
         rec["hmmer"].split()[2] == "3.4" and rec["release"] == "38.2" and len(rec["sha256"]) == 64
     )

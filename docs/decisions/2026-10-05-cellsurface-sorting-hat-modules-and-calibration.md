@@ -4,7 +4,7 @@
 
 **Goal:** Produce the module tables that the core engine reads (SignalP rule R0, Pfam families, two repeat detectors, allergen homology, antigen ranking lookup, Cys-rich tiers, spherule expression, TM helices), and record for each module where it was calibrated and what sensitivity and specificity were measured there.
 
-**Architecture:** One small wrapper per tool turns the tool's output into a module table plus a run record (the contract of Plan 1). Heavy tools run as SLURM jobs from scripts in `scripts/sorting_hat/`; parsing and decisions run in Python and are tested on small fixtures. A calibration package computes sensitivity and specificity with intervals that respect homology clusters, writes them into the `measure` object of the status sources (one entry per species), and refuses to call a module `estimated` unless both rates were measured on enough independent proteins. A first task patches Plan 1 files: it renames the output calls so that their names say what the tools measure, and adds the report wording.
+**Architecture:** One small wrapper per tool turns the tool's output into a module table plus a run record (the contract of Plan 1). Heavy tools run as SLURM jobs from scripts in `pipelines/sorting_hat/`; parsing and decisions run in Python and are tested on small fixtures. A calibration package computes sensitivity and specificity with intervals that respect homology clusters, writes them into the `measure` object of the status sources (one entry per species), and refuses to call a module `estimated` unless both rates were measured on enough independent proteins. A first task patches Plan 1 files: it renames the output calls so that their names say what the tools measure, and adds the report wording.
 
 **Tech Stack:** Python 3.11+ (`/usr/bin/python3.12`), numpy, PyYAML, pytest, ruff. Tools on HPCC: SignalP 6 GPU, hmmer 3.4, ncbi-blast 2.14.0+, TMHMM 2.0c. No new Python dependency.
 
@@ -62,7 +62,7 @@ Apply the same renames to the spec file (`sed` with the table above) in the pull
 | `tm` (TMHMM) | n/a here. | n/a | n/a | evidence only | TMHMM can read a signal peptide as a helix; `n_tm_mature` ignores helices that start at or before residue 35. |
 
 Owner decisions C1 to C4 (answered 2026-10-05). They set what the calibration tasks use; the tasks that need new data are not code tasks and are not done yet.
-- **C1** Truth for `tandem_repeat_protein`: curated 2a repeat adhesins (`data/curated/adhesins`) as positives against curated hard negatives and secreted non-repeat proteins, clustered by homology; SOWgp is marked `tuned` and excluded from the metrics. Family members for `wall_family_domain`: full-length domain plus the conserved Cys pattern (8 Cys for CFEM and hydrophobins) or a curated function; hits without the pattern are errors; uncharacterised pattern-positive hits are their own class.
+- **C1** Truth for `tandem_repeat_protein`: curated 2a repeat adhesins (`truth/curated/adhesins`) as positives against curated hard negatives and secreted non-repeat proteins, clustered by homology; SOWgp is marked `tuned` and excluded from the metrics. Family members for `wall_family_domain`: full-length domain plus the conserved Cys pattern (8 Cys for CFEM and hydrophobins) or a curated function; hits without the pattern are errors; uncharacterised pattern-positive hits are their own class.
 - **C2** Allergen negatives: IEDB IgE assay records with a negative outcome for fungi, clustered with the positives. First step: count them. If there are too few, the module stays without a specificity.
 - **C3** Independent truth for `serodiagnostic_marker_candidate`: a leave-species-out test (rebuild the ranking with one species' IEDB antigens held out: *A. fumigatus*, *H. capsulatum* or *C. albicans*). Feasibility is not checked (antigen counts per species; a comparable confounder set). Serology is future work.
 - **C4** Sign-off of a Pfam family: the owner, per family, after reading the review table; the change is committed alone with the non-member hit table.
@@ -100,7 +100,7 @@ git branch --show-current                            # expected: sorting-hat-mod
 ls src/cellsurface_sorting_hat/engine.py             # expected: the file exists (Plan 1)
 mkdir -p src/cellsurface_sorting_hat/modules src/cellsurface_sorting_hat/calibration
 mkdir -p tests/cellsurface_sorting_hat/modules tests/cellsurface_sorting_hat/calibration
-mkdir -p data/sorting_hat scripts/sorting_hat
+mkdir -p resources/sorting_hat pipelines/sorting_hat
 ```
 
 If Plan 1 is not merged, branch from the Plan 1 branch tip instead and say so in the pull request.
@@ -1024,7 +1024,7 @@ Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
 ### Task 2: Pfam family table, domain table parser and the specificity report
 
 **Files:**
-- Create: `src/cellsurface_sorting_hat/modules/pfam.py`, `data/sorting_hat/family_table.tsv`
+- Create: `src/cellsurface_sorting_hat/modules/pfam.py`, `resources/sorting_hat/family_table.tsv`
 - Test: `tests/cellsurface_sorting_hat/modules/test_pfam.py`
 
 **Interfaces:**
@@ -1411,7 +1411,7 @@ def specificity_report(hit_ids, member_ids, universe_ids):
 
 The family table is TAB separated (the first line is the header). All fifteen families start inactive. A family is made active only after its specificity review and a sign-off (Task 13). The model names (column 2) are checked against the Pfam database by the job script (Task 10) and were checked against Pfam 38.2 on 2026-10-05.
 
-Create `data/sorting_hat/family_table.tsv` with exactly this content:
+Create `resources/sorting_hat/family_table.tsv` with exactly this content:
 
 ```text
 pfam_acc	name	class	module	source_pmid	pfam_release	specificity_note	second_condition	active	active_by	active_date
@@ -1419,7 +1419,7 @@ PF05730	CFEM	2b-i CFEM-domain surface protein	pfam_adhesion	docs/reports/2026-09
 PF04681	Bys1	2b-iii Bys1 invasin (CalA)	pfam_adhesion	docs/reports/2026-09-29-class2b-structure.md	38.2	Bys1 is not a thaumatin Pfam; calB and calC paralogs are the control; specificity test not run		no		
 PF01185	Hydrophobin	2c hydrophobin	pfam_adhesion	PMID 28513415 names RodA and RodB	38.2	specificity test not run		no		
 PF06766	Hydrophobin_2	2c hydrophobin	pfam_adhesion	PMID 28513415 names RodA and RodB	38.2	specificity test not run		no		
-PF28987	DewD	2c hydrophobin (DewD)	pfam_adhesion	analysis/cys_candidates/01_known_family_hmm.sh	38.2	specificity test not run		no		
+PF28987	DewD	2c hydrophobin (DewD)	pfam_adhesion	pipelines/cys_candidates/01_known_family_hmm.sh	38.2	specificity test not run		no		
 PF22354	Eas	2c hydrophobin (Eas)	pfam_adhesion	Pfam 38.2 name Eas, Hydrophobin	38.2	not in the earlier HMM script; specificity test not run		no		
 PF11766	Candida_ALS_N	2a Als adhesin N-terminal domain	pfam_adhesion	PMID 28513415 names the Als family	38.2	Candida-specific; specificity test not run		no		
 PF05792	Candida_ALS	2a Als adhesin repeat region	pfam_adhesion	PMID 28513415 names the Als family	38.2	Candida-specific; specificity test not run		no		
@@ -1442,7 +1442,7 @@ Expected: `15 passed`
 ```bash
 pre-commit run --files $(git diff --name-only --cached; git ls-files -o --exclude-standard src tests) 2>/dev/null || (ruff check src tests/cellsurface_sorting_hat && ruff format --check src tests/cellsurface_sorting_hat)
 git branch --show-current   # must print sorting-hat-modules
-git add src/cellsurface_sorting_hat/modules/pfam.py data/sorting_hat/family_table.tsv tests/cellsurface_sorting_hat/modules/test_pfam.py
+git add src/cellsurface_sorting_hat/modules/pfam.py resources/sorting_hat/family_table.tsv tests/cellsurface_sorting_hat/modules/test_pfam.py
 git commit -m "feat(sorting-hat): Pfam family table and domain table parser
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
@@ -1522,7 +1522,7 @@ def test_run_detector_builds_the_command(tmp_path, monkeypatch):
         tmp_path, "repeat14", "in.faa", "out.tsv", python="py", extra=["--mode", "exact"]
     )
     assert calls == [(cmd, True)]
-    assert cmd[0] == "py" and cmd[1].endswith("analysis/cocci_repeats/14_repeat_detect_general.py")
+    assert cmd[0] == "py" and cmd[1].endswith("pipelines/cocci_repeats/14_repeat_detect_general.py")
     assert cmd[2:] == ["in.faa", "--out", "out.tsv", "--mode", "exact"]
 
 
@@ -1627,8 +1627,8 @@ COLUMNS = ["call", "period", "copies", "coverage"]
 
 
 def run_detector(repo_root, module, fasta, out_tsv, python=sys.executable, extra=()):
-    """Run an existing detector script from ``analysis/cocci_repeats`` on one FASTA."""
-    script = Path(repo_root) / "analysis" / "cocci_repeats" / SCRIPTS[module]
+    """Run an existing detector script from ``pipelines/cocci_repeats`` on one FASTA."""
+    script = Path(repo_root) / "pipelines" / "cocci_repeats" / SCRIPTS[module]
     cmd = [python, str(script), str(fasta), "--out", str(out_tsv), *extra]
     subprocess.run(cmd, check=True)
     return cmd
@@ -2414,7 +2414,7 @@ def antigen_rows(proteins, taxa, protein_map, by_gene, applicable_taxa):
 
 
 def cys_rows(proteins, taxa, cys_table, applicable_taxa):
-    """``cys_table``: ``{protein_id: row}`` from ``candidates.tsv.gz`` of ``analysis/cys_candidates``."""
+    """``cys_table``: ``{protein_id: row}`` from ``candidates.tsv.gz`` of ``pipelines/cys_candidates``."""
     rows = []
     for p in proteins:
         if p.state != "ok":
@@ -2886,7 +2886,7 @@ Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
 ### Task 7: Phase C converter and the strain stability comparison
 
 **Files:**
-- Create: `src/cellsurface_sorting_hat/calibration/phasec.py`, `src/cellsurface_sorting_hat/calibration/stability.py`, `data/sorting_hat/phasec_set_species.tsv`
+- Create: `src/cellsurface_sorting_hat/calibration/phasec.py`, `src/cellsurface_sorting_hat/calibration/stability.py`, `resources/sorting_hat/phasec_set_species.tsv`
 - Test: `tests/cellsurface_sorting_hat/calibration/test_phasec.py`, `tests/cellsurface_sorting_hat/calibration/test_stability.py`
 
 **Interfaces:**
@@ -3301,7 +3301,7 @@ def compare_runs(out_a, out_b):
     }
 ```
 
-Create `data/sorting_hat/phasec_set_species.tsv` with exactly this content:
+Create `resources/sorting_hat/phasec_set_species.tsv` with exactly this content:
 
 ```text
 set_key	scientific_name
@@ -3323,7 +3323,7 @@ Expected: `10 passed`
 ```bash
 pre-commit run --files $(git diff --name-only --cached; git ls-files -o --exclude-standard src tests) 2>/dev/null || (ruff check src tests/cellsurface_sorting_hat && ruff format --check src tests/cellsurface_sorting_hat)
 git branch --show-current   # must print sorting-hat-modules
-git add src/cellsurface_sorting_hat/calibration/phasec.py src/cellsurface_sorting_hat/calibration/stability.py data/sorting_hat/phasec_set_species.tsv tests/cellsurface_sorting_hat/calibration/test_phasec.py tests/cellsurface_sorting_hat/calibration/test_stability.py
+git add src/cellsurface_sorting_hat/calibration/phasec.py src/cellsurface_sorting_hat/calibration/stability.py resources/sorting_hat/phasec_set_species.tsv tests/cellsurface_sorting_hat/calibration/test_phasec.py tests/cellsurface_sorting_hat/calibration/test_stability.py
 git commit -m "feat(sorting-hat): per-species Phase C converter and strain stability comparison
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
@@ -4422,7 +4422,7 @@ from cellsurface_sorting_hat.modules.base import ModuleSpec, write_module
 
 APPLICABLE_RS = {
     246410
-}  # C. immitis RS (taxon_id in analysis/step1_compare/phasec/tc_taxon_clades.tsv)
+}  # C. immitis RS (taxon_id in truth/step1_compare/phasec/tc_taxon_clades.tsv)
 
 
 def _common(p):
@@ -4484,7 +4484,7 @@ def build_parser():
     p.add_argument("--ranking", required=True)
     p.add_argument("--protein-map", required=True)
 
-    p = sub.add_parser("cys", help="Cys-rich tiers (analysis/cys_candidates candidates.tsv.gz)")
+    p = sub.add_parser("cys", help="Cys-rich tiers (pipelines/cys_candidates candidates.tsv.gz)")
     _common(p)
     _taxa_args(p)
     p.add_argument("--candidates", required=True)
@@ -5001,7 +5001,7 @@ Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
 ### Task 10: Job scripts
 
 **Files:**
-- Create: `scripts/sorting_hat/signalp_gpu.sbatch`, `pfam_hmmsearch.sbatch`, `repeats.sbatch`, `blast_allergen.sbatch`, `tmhmm.sbatch`, `fetch_proteomes.sh`, `submit_modules.sh`
+- Create: `pipelines/sorting_hat/signalp_gpu.sbatch`, `pfam_hmmsearch.sbatch`, `repeats.sbatch`, `blast_allergen.sbatch`, `tmhmm.sbatch`, `fetch_proteomes.sh`, `submit_modules.sh`
 - Test: `tests/cellsurface_sorting_hat/test_data_and_scripts.py`
 
 **Interfaces:**
@@ -5025,11 +5025,11 @@ import pytest
 from cellsurface_sorting_hat.modules.pfam import load_family_table
 
 ROOT = Path(__file__).resolve().parents[2]
-SCRIPTS = sorted((ROOT / "scripts" / "sorting_hat").glob("*"))
+SCRIPTS = sorted((ROOT / "pipelines" / "sorting_hat").glob("*"))
 
 
 def test_shipped_family_table_loads_and_starts_with_every_family_inactive():
-    families = load_family_table(ROOT / "data" / "sorting_hat" / "family_table.tsv")
+    families = load_family_table(ROOT / "resources" / "sorting_hat" / "family_table.tsv")
     assert len(families) == 15
     assert not any(
         f.active for f in families
@@ -5038,7 +5038,7 @@ def test_shipped_family_table_loads_and_starts_with_every_family_inactive():
 
 
 def test_phasec_species_table_has_one_row_per_species():
-    with open(ROOT / "data" / "sorting_hat" / "phasec_set_species.tsv") as fh:
+    with open(ROOT / "resources" / "sorting_hat" / "phasec_set_species.tsv") as fh:
         rows = list(csv.DictReader(fh, delimiter="\t"))
     assert len({r["scientific_name"] for r in rows}) == len(rows) == 6
 
@@ -5055,7 +5055,7 @@ def test_scripts_are_valid_bash_and_follow_the_site_rules(script):
 
 def test_there_is_a_script_for_every_job_that_submit_modules_starts():
     names = {p.stem for p in SCRIPTS if p.suffix == ".sbatch"}
-    text = (ROOT / "scripts" / "sorting_hat" / "submit_modules.sh").read_text()
+    text = (ROOT / "pipelines" / "sorting_hat" / "submit_modules.sh").read_text()
     for job in text.split("for job in ", 1)[1].split(";", 1)[0].split():
         assert job in names
 
@@ -5070,15 +5070,15 @@ def test_shellcheck(script):
 
 
 def test_the_pfam_job_checks_model_names_against_the_family_table():
-    text = (ROOT / "scripts" / "sorting_hat" / "pfam_hmmsearch.sbatch").read_text()
+    text = (ROOT / "pipelines" / "sorting_hat" / "pfam_hmmsearch.sbatch").read_text()
     assert "differ from the family table" in text and "hmmfetch -f" in text and "--cut_ga" in text
 
 
 def test_the_pfam_job_fetches_by_model_name_and_the_table_names_are_unique():
     """hmmfetch -f on the pressed Pfam database needs the NAME; an accession without a version is refused."""
-    text = (ROOT / "scripts" / "sorting_hat" / "pfam_hmmsearch.sbatch").read_text()
+    text = (ROOT / "pipelines" / "sorting_hat" / "pfam_hmmsearch.sbatch").read_text()
     assert "cut -f2 | sort -u" in text and "cut -f1 | sort -u" not in text
-    families = load_family_table(ROOT / "data" / "sorting_hat" / "family_table.tsv")
+    families = load_family_table(ROOT / "resources" / "sorting_hat" / "family_table.tsv")
     names = [f.name for f in families]
     assert len(names) == len(set(names))
     assert "Pfam${PFAM_RELEASE}/" in text  # the release must be a whole directory name
@@ -5097,15 +5097,15 @@ Expected: failures (the script glob finds no script, so the tests that read `sub
 
 - [ ] **Step 3: Write the scripts**
 
-Make the files executable (`chmod +x scripts/sorting_hat/*`). Each job script takes its inputs from exported variables, uses `$SCRATCH`, removes its scratch directory with a `trap`, and copies results back with a temporary name.
+Make the files executable (`chmod +x pipelines/sorting_hat/*`). Each job script takes its inputs from exported variables, uses `$SCRATCH`, removes its scratch directory with a `trap`, and copies results back with a temporary name.
 
-Create `scripts/sorting_hat/signalp_gpu.sbatch` with exactly this content:
+Create `pipelines/sorting_hat/signalp_gpu.sbatch` with exactly this content:
 
 ```bash
 #!/bin/bash -l
 # SignalP 6 (GPU build, fast mode) on one proteome FASTA. Output: $WORKDIR/raw/signalp/prediction_results.txt
 # Submit: sbatch --export=ALL,FASTA=/path/p.faa,WORKDIR=/path/work signalp_gpu.sbatch
-# Measured rate on gpu12: about 192 proteins/s (analysis/step1_compare/jobs/j1_features.sh, job 29280458).
+# Measured rate on gpu12: about 192 proteins/s (truth/step1_compare/jobs/j1_features.sh, job 29280458).
 # The GPU build refuses to run without a CUDA device. Do not use the CPU build (about 2 s/protein).
 #SBATCH -p exfab
 #SBATCH --gres=gpu:1
@@ -5126,7 +5126,7 @@ signalp6 --fastafile "$TMP/in.fasta" --organism eukarya --output_dir "$TMP/out" 
   --format none --mode fast --write_procs 4 --torch_num_threads 8
 cp "$TMP/out/prediction_results.txt" "$WORKDIR/raw/signalp/.tmp.prediction_results.txt"
 mv "$WORKDIR/raw/signalp/.tmp.prediction_results.txt" "$WORKDIR/raw/signalp/prediction_results.txt"
-# version.txt has two lines, as scripts/sorting_hat/signalp_gpu.sbatch writes it:
+# version.txt has two lines, as pipelines/sorting_hat/signalp_gpu.sbatch writes it:
 #   module=signalp/6-gpu
 #   signalp6_version=<output of signalp6 --version>
 SP_VERSION="$(signalp6 --version 2>&1)"  # a failure stops the job (set -e)
@@ -5134,11 +5134,11 @@ printf 'module=%s\nsignalp6_version=%s\n' "$SIGNALP_MODULE" "$SP_VERSION" > "$TM
 cp "$TMP/version.txt" "$WORKDIR/raw/signalp/.tmp.version.txt" && mv "$WORKDIR/raw/signalp/.tmp.version.txt" "$WORKDIR/raw/signalp/version.txt"
 ```
 
-Create `scripts/sorting_hat/pfam_hmmsearch.sbatch` with exactly this content:
+Create `pipelines/sorting_hat/pfam_hmmsearch.sbatch` with exactly this content:
 
 ```bash
 #!/bin/bash -l
-# Search the Pfam models of the family table with hmmsearch --cut_ga (as analysis/cys_candidates/01_known_family_hmm.sh).
+# Search the Pfam models of the family table with hmmsearch --cut_ga (as pipelines/cys_candidates/01_known_family_hmm.sh).
 # Output: $WORKDIR/raw/pfam/domtbl.txt and provenance.json (path, resolved path, sha256 of Pfam-A.hmm).
 # Submit: sbatch --export=ALL,FASTA=...,WORKDIR=...,FAMILY_TABLE=...,PFAM_RELEASE=38.2 pfam_hmmsearch.sbatch
 # PFAM_RELEASE is stated by the person who submits; it is checked against the file name of the resolved path.
@@ -5150,7 +5150,7 @@ Create `scripts/sorting_hat/pfam_hmmsearch.sbatch` with exactly this content:
 set -euo pipefail
 : "${FASTA:?export FASTA before sbatch}"
 : "${WORKDIR:?export WORKDIR before sbatch}"
-: "${FAMILY_TABLE:?export FAMILY_TABLE (data/sorting_hat/family_table.tsv) before sbatch}"
+: "${FAMILY_TABLE:?export FAMILY_TABLE (resources/sorting_hat/family_table.tsv) before sbatch}"
 : "${PFAM_RELEASE:?export PFAM_RELEASE, for example 38.2}"
 PFAM_HMM="${PFAM_HMM:-/bigdata/operations/pkgadmin/srv/projects/db/pfam/current/Pfam-A.hmm}"
 TMP="${SCRATCH:?SCRATCH is not set; run this as a SLURM job}/csh_pfam.$$"
@@ -5175,7 +5175,7 @@ printf '{"pfam_hmm": "%s", "resolved": "%s", "release": "%s", "sha256": "%s", "h
   "$PFAM_HMM" "$RESOLVED" "$PFAM_RELEASE" "$(sha256sum "$RESOLVED" | cut -d' ' -f1)" "$(hmmsearch -h | sed -n 2p)" > "$OUT/provenance.json"
 ```
 
-Create `scripts/sorting_hat/repeats.sbatch` with exactly this content:
+Create `pipelines/sorting_hat/repeats.sbatch` with exactly this content:
 
 ```bash
 #!/bin/bash -l
@@ -5196,12 +5196,12 @@ trap 'rm -rf "$TMP"' EXIT
 OUT="$WORKDIR/raw/repeats"
 mkdir -p "$TMP" "$OUT"
 case "$FASTA" in *.gz) zcat "$FASTA" > "$TMP/in.fasta" ;; *) cp "$FASTA" "$TMP/in.fasta" ;; esac
-/usr/bin/python3.12 "$PROJ_ROOT/analysis/cocci_repeats/02_repeat_profile.py" "$TMP/in.fasta" --out "$TMP/repeat02.tsv"
-/usr/bin/python3.12 "$PROJ_ROOT/analysis/cocci_repeats/14_repeat_detect_general.py" "$TMP/in.fasta" --out "$TMP/repeat14.tsv"
+/usr/bin/python3.12 "$PROJ_ROOT/pipelines/cocci_repeats/02_repeat_profile.py" "$TMP/in.fasta" --out "$TMP/repeat02.tsv"
+/usr/bin/python3.12 "$PROJ_ROOT/pipelines/cocci_repeats/14_repeat_detect_general.py" "$TMP/in.fasta" --out "$TMP/repeat14.tsv"
 for m in repeat02 repeat14; do cp "$TMP/$m.tsv" "$OUT/.tmp.$m.tsv" && mv "$OUT/.tmp.$m.tsv" "$OUT/$m.tsv"; done
 ```
 
-Create `scripts/sorting_hat/blast_allergen.sbatch` with exactly this content:
+Create `pipelines/sorting_hat/blast_allergen.sbatch` with exactly this content:
 
 ```bash
 #!/bin/bash -l
@@ -5233,11 +5233,11 @@ cp "$TMP/blast.tsv" "$OUT/.tmp.blast.tsv" && mv "$OUT/.tmp.blast.tsv" "$OUT/blas
 blastp -version | head -1 > "$OUT/version.txt"
 ```
 
-Create `scripts/sorting_hat/tmhmm.sbatch` with exactly this content:
+Create `pipelines/sorting_hat/tmhmm.sbatch` with exactly this content:
 
 ```bash
 #!/bin/bash -l
-# TMHMM 2.0c on one proteome FASTA. Output: $WORKDIR/raw/tmhmm/tmhmm.tsv (columns as analysis/cocci_spherule/01b_tmhmm.sh)
+# TMHMM 2.0c on one proteome FASTA. Output: $WORKDIR/raw/tmhmm/tmhmm.tsv (columns as pipelines/cocci_spherule/01b_tmhmm.sh)
 # Submit: sbatch --export=ALL,FASTA=...,WORKDIR=... tmhmm.sbatch
 #SBATCH -p short
 #SBATCH -c 2
@@ -5260,7 +5260,7 @@ awk 'BEGIN{OFS="\t"; print "protein_id","len","exp_aa","first60","pred_hel","top
 cp "$TMP/tmhmm.tsv" "$OUT/.tmp.tmhmm.tsv" && mv "$OUT/.tmp.tmhmm.tsv" "$OUT/tmhmm.tsv"
 ```
 
-Create `scripts/sorting_hat/fetch_proteomes.sh` with exactly this content:
+Create `pipelines/sorting_hat/fetch_proteomes.sh` with exactly this content:
 
 ```bash
 #!/bin/bash
@@ -5280,7 +5280,7 @@ mv "$DEST/.tmp.W72310.faa.gz" "$DEST/Afum_W72310_GCA_040167795.1.faa.gz"
 echo "downloaded; now write provenance (see Task 12 of the plan)"
 ```
 
-Create `scripts/sorting_hat/submit_modules.sh` with exactly this content:
+Create `pipelines/sorting_hat/submit_modules.sh` with exactly this content:
 
 ```bash
 #!/bin/bash
@@ -5295,7 +5295,7 @@ set -euo pipefail
 : "${FAMILY_TABLE:?export FAMILY_TABLE}"
 : "${PFAM_RELEASE:?export PFAM_RELEASE}"
 : "${ALLERGEN_FASTA:?export ALLERGEN_FASTA}"
-S="$PROJ_ROOT/scripts/sorting_hat"
+S="$PROJ_ROOT/pipelines/sorting_hat"
 mkdir -p "$WORKDIR/logs"
 for job in signalp_gpu pfam_hmmsearch repeats blast_allergen tmhmm; do
   sbatch --parsable --export=ALL -o "$WORKDIR/logs/$job.%j.log" -e "$WORKDIR/logs/$job.%j.log" "$S/$job.sbatch"
@@ -5305,14 +5305,14 @@ done
 - [ ] **Step 4: Run the tests and confirm they pass**
 
 Run: `PYTHONPATH=src /usr/bin/python3.12 -m pytest tests/cellsurface_sorting_hat/test_data_and_scripts.py -q`
-Expected: `13 passed, 7 skipped` (the skips are `shellcheck` tests; run `shellcheck -S warning scripts/sorting_hat/*` on a machine that has it). Then the whole suite: `PYTHONPATH=src /usr/bin/python3.12 -m pytest tests/cellsurface_sorting_hat -q`. Expected: `256 passed, 7 skipped`.
+Expected: `13 passed, 7 skipped` (the skips are `shellcheck` tests; run `shellcheck -S warning pipelines/sorting_hat/*` on a machine that has it). Then the whole suite: `PYTHONPATH=src /usr/bin/python3.12 -m pytest tests/cellsurface_sorting_hat -q`. Expected: `256 passed, 7 skipped`.
 
 Check the key extraction of the Pfam job against the real database (login node; this is the step that failed when keys were accessions):
 
 ```bash
 module load hmmer/3.4
 T="$SCRATCH/pfamcheck"; mkdir -p "$T"
-tail -n +2 data/sorting_hat/family_table.tsv | cut -f2 | sort -u > "$T/keys.txt"
+tail -n +2 resources/sorting_hat/family_table.tsv | cut -f2 | sort -u > "$T/keys.txt"
 hmmfetch -f /bigdata/operations/pkgadmin/srv/projects/db/pfam/current/Pfam-A.hmm "$T/keys.txt" | grep -c '^NAME'   # expected: 15
 readlink -f /bigdata/operations/pkgadmin/srv/projects/db/pfam/current/Pfam-A.hmm                                  # expected: a path with Pfam38.2/
 ```
@@ -5340,7 +5340,7 @@ Make each change in turn, run `PYTHONPATH=src /usr/bin/python3.12 -m pytest test
 
 ```bash
 git branch --show-current   # must print sorting-hat-modules
-git add scripts/sorting_hat tests/cellsurface_sorting_hat/test_data_and_scripts.py
+git add pipelines/sorting_hat tests/cellsurface_sorting_hat/test_data_and_scripts.py
 git commit -m "feat(sorting-hat): SLURM job scripts for the module tools
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
@@ -5367,7 +5367,7 @@ export PROJ_ROOT=$PWD WORKDIR=$PWD/_workdir/sorting_hat PYTHONPATH=$PWD/src
 ```bash
 mkdir -p "$WORKDIR/taxdump" && cd "$WORKDIR/taxdump"
 curl -fsSL https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/taxdump.tar.gz -o taxdump.tar.gz && tar xzf taxdump.tar.gz nodes.dmp names.dmp
-cd "$PROJ_ROOT" && bash scripts/sorting_hat/fetch_proteomes.sh
+cd "$PROJ_ROOT" && bash pipelines/sorting_hat/fetch_proteomes.sh
 ls "$WORKDIR/proteomes"
 ```
 
@@ -5419,7 +5419,7 @@ Expected: one line per proteome. RS prints 9,910 and the Fungi_5k Af293 file 9,1
 
 For S288C, make a second FASTA without the dubious ORFs (headers that contain `Dubious ORF`) and run both; report calls with and without them.
 
-- [ ] **Step 4: Commit nothing** (the files are under `_workdir`, which is git-ignored). Copy the provenance JSON files to `docs/reports/data/sorting_hat/provenance/` for Task 15.
+- [ ] **Step 4: Commit nothing** (the files are under `_workdir`, which is git-ignored). Copy the provenance JSON files to `report_data/sorting_hat/provenance/` for Task 15.
 
 ### Task 12: First end-to-end run on A. fumigatus Af293 (HPCC)
 
@@ -5446,15 +5446,15 @@ Expected: three usage lines. (`$SCRATCH` is set in a job shell; on a login node 
 ```bash
 export FASTA=$PROJ_ROOT/_workdir/step1_compare/downloads/UP000002530.fasta.gz
 export PROT=Afum_Af293_UniProt WORKDIR=$PROJ_ROOT/_workdir/sorting_hat/Afum_Af293_UniProt
-export FAMILY_TABLE=$PROJ_ROOT/data/sorting_hat/family_table.tsv PFAM_RELEASE=38.2
+export FAMILY_TABLE=$PROJ_ROOT/resources/sorting_hat/family_table.tsv PFAM_RELEASE=38.2
 export ALLERGEN_FASTA=$PROJ_ROOT/_workdir/sorting_hat/iuis_fungal_allergens.faa
 /usr/bin/python3.12 -c "
 import os
 from cellsurface_sorting_hat.modules.allergen import build_allergen_fasta as b
-n, skipped = b('analysis/allergen_scoping/iuis_fungal_isoallergens.tsv', os.environ['ALLERGEN_FASTA'], 'analysis/allergen_scoping/iuis_fungal_allergens.tsv')
+n, skipped = b('explorations/allergen_scoping/iuis_fungal_isoallergens.tsv', os.environ['ALLERGEN_FASTA'], 'explorations/allergen_scoping/iuis_fungal_allergens.tsv')
 print(n, skipped)"
 grep -c '>' "$ALLERGEN_FASTA"
-bash scripts/sorting_hat/submit_modules.sh | tee "$WORKDIR/jobs.txt"
+bash pipelines/sorting_hat/submit_modules.sh | tee "$WORKDIR/jobs.txt"
 ```
 
 Expected: the builder prints 111 and lists 5 skipped entries (measured 2026-10-05 on the extract of 2026-10-04: Epi p 1.0101 is free text; Asp fl 13.0101, Cur l 1.0101, Tri t 1.0101 and Tri t 4.0101 are peptide fragments of 9 to 29 residues, so two of the four Onygenales entries are not searchable); 97 of the 111 have IUIS evidence text in the meta table; `grep -c` gives the same number as the builder; five job IDs print. Wait until `squeue -u $USER` shows none of them. If a job fails, read its log in `$WORKDIR/logs/` before resubmitting; do not resubmit in a loop.
@@ -5472,8 +5472,8 @@ $M signalp --fasta $FQ --workdir $WORKDIR --results $WORKDIR/raw/signalp/predict
 $M tm --fasta $FQ --workdir $WORKDIR --table $WORKDIR/raw/tmhmm/tmhmm.tsv
 $M pfam --fasta $FQ --workdir $WORKDIR --domtbl $WORKDIR/raw/pfam/domtbl.txt --family-table $FAMILY_TABLE --pfam-release 38.2 \
   --pfam-sha256 "$SHA" --hmmer-version "$HMMER" --sp-module step1_rule@R0 --tm-module tm
-$M repeat02 --fasta $FQ --workdir $WORKDIR --table $WORKDIR/raw/repeats/repeat02.tsv --script $PROJ_ROOT/analysis/cocci_repeats/02_repeat_profile.py
-$M repeat14 --fasta $FQ --workdir $WORKDIR --table $WORKDIR/raw/repeats/repeat14.tsv --script $PROJ_ROOT/analysis/cocci_repeats/14_repeat_detect_general.py
+$M repeat02 --fasta $FQ --workdir $WORKDIR --table $WORKDIR/raw/repeats/repeat02.tsv --script $PROJ_ROOT/pipelines/cocci_repeats/02_repeat_profile.py
+$M repeat14 --fasta $FQ --workdir $WORKDIR --table $WORKDIR/raw/repeats/repeat14.tsv --script $PROJ_ROOT/pipelines/cocci_repeats/14_repeat_detect_general.py
 $M allergen --fasta $FQ --workdir $WORKDIR --blast $WORKDIR/raw/allergen/blast.tsv --allergen-fasta $ALLERGEN_FASTA --blast-version "$(head -1 $WORKDIR/raw/allergen/version.txt)" --evalue 1 --seg no --max-target-seqs 200
 cellsurface_sorting_hat --fasta $FQ --taxon 330879 --taxdump $T/nodes.dmp --workdir $WORKDIR --out $WORKDIR/out
 head -60 $WORKDIR/out/report.md
@@ -5517,7 +5517,7 @@ Record: the identical count (4,743 measured 2026-10-05 by the microbiology revie
 
 **Files:**
 - Create (not committed): `$WORKDIR/status/*.json`, `_workdir/sorting_hat/calibration/*`
-- Modify: `data/sorting_hat/family_table.tsv` (only for a family that passed review and has a sign-off)
+- Modify: `resources/sorting_hat/family_table.tsv` (only for a family that passed review and has a sign-off)
 
 **Interfaces:**
 - Consumes: Tasks 6, 7, 9 and the Phase C `metrics.json`.
@@ -5529,7 +5529,7 @@ Record: the identical count (4,743 measured 2026-10-05 by the microbiology revie
 cellsurface_sorting_hat_calibrate phasec --workdir $WORKDIR --metrics $PROJ_ROOT/_workdir/step1_compare/phasec/metrics.json \
   --clusters $PROJ_ROOT/_workdir/step1_compare/phasec/clusters.tsv.gz --eval-table $PROJ_ROOT/_workdir/step1_compare/phasec/eval_table.tsv.gz \
   --phasec-signalp-module signalp/6-gpu --phasec-signalp-mode fast \
-  --set-species $PROJ_ROOT/data/sorting_hat/phasec_set_species.tsv --names-dmp $T/names.dmp --nodes-dmp $T/nodes.dmp   # measured 2026-10-06: 10.9 s and 2.1 GB memory (with the cluster files)
+  --set-species $PROJ_ROOT/resources/sorting_hat/phasec_set_species.tsv --names-dmp $T/names.dmp --nodes-dmp $T/nodes.dmp   # measured 2026-10-06: 10.9 s and 2.1 GB memory (with the cluster files)
 cellsurface_sorting_hat --fasta $FQ --taxon 330879 --taxdump $T/nodes.dmp --workdir $WORKDIR --out $WORKDIR/out
 grep -A12 "Module calibration" $WORKDIR/out/report.md
 ```
@@ -5550,7 +5550,7 @@ Expected: the first line `sequences <n> species <k>` with `<n>` equal to the FAS
 
 - [ ] **Step 3: Pfam family specificity review (one table per family and proteome)**
 
-For each family in `data/sorting_hat/family_table.tsv`, run `pfam_hmmsearch.sbatch` (with the family table) on the proteomes of four clades (*A. fumigatus* Af293 UniProt, *S. cerevisiae* S288C, *C. immitis* RS, *C. neoformans* H99; their FASTA paths are in `analysis/step1_compare/species.tsv` and Task 11) and run TMHMM (`tmhmm.sbatch`) on the same files. Make `members.tsv` (TAB separated, header `pfam_acc`, `protein_id`) from the curated tables in `data/curated/` and the literature: proteins known to belong to the family by function, not because Pfam found a domain in them. Then, for each family and proteome:
+For each family in `resources/sorting_hat/family_table.tsv`, run `pfam_hmmsearch.sbatch` (with the family table) on the proteomes of four clades (*A. fumigatus* Af293 UniProt, *S. cerevisiae* S288C, *C. immitis* RS, *C. neoformans* H99; their FASTA paths are in `truth/step1_compare/species.tsv` and Task 11) and run TMHMM (`tmhmm.sbatch`) on the same files. Make `members.tsv` (TAB separated, header `pfam_acc`, `protein_id`) from the curated tables in `truth/curated/` and the literature: proteins known to belong to the family by function, not because Pfam found a domain in them. Then, for each family and proteome:
 
 ```bash
 cellsurface_sorting_hat_calibrate pfam-specificity --family PF05730 --domtbl <proteome>/raw/pfam/domtbl.txt \
@@ -5576,11 +5576,11 @@ The run that produced `calls.long.tsv.gz` must contain the truth proteins. Use `
 
 - [ ] **Step 5: Commit the family table change and the review tables only**
 
-Copy the `*.specificity.tsv` files to `docs/reports/data/sorting_hat/specificity/` first.
+Copy the `*.specificity.tsv` files to `report_data/sorting_hat/specificity/` first.
 
 ```bash
 git branch --show-current   # must print sorting-hat-modules
-git add data/sorting_hat/family_table.tsv docs/reports/data/sorting_hat/specificity
+git add resources/sorting_hat/family_table.tsv report_data/sorting_hat/specificity
 git commit -m "analysis(sorting-hat): Pfam specificity review tables; family table sign-offs
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
@@ -5597,15 +5597,15 @@ Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
 
 - [ ] **Step 1: Run each remaining proteome the way Task 12 does**
 
-Set `PROT`, `WORKDIR`, `FASTA` and the taxon: *C. immitis* RS (RefSeq protein file, taxon 246410), *S. cerevisiae* S288C (`orf_trans_all.fasta.gz`, taxon 559292; also the file without dubious ORFs), A1163 (taxon read in Task 11), W72310 (taxon 746128). Only the Af293 UniProt run gets the Phase C status source. [proposed, owner to confirm] Do not run `phasec` on A1163, W72310 or the Fungi_5k annotation; show the Af293 UniProt numbers as a cross-annotation reference only. For RS also build the lookup modules. The Cys-rich pipeline of `analysis/cys_candidates/README.md` must first run on the RefSeq FASTA (its IDs must be the `XP_...` IDs; a table made on the FungiDB IDs matches nothing and the command refuses). Use the per-proteome table that the pipeline writes (all tiers), not `candidates.tsv.gz`, which lists only the 304 non-`other` rows:
+Set `PROT`, `WORKDIR`, `FASTA` and the taxon: *C. immitis* RS (RefSeq protein file, taxon 246410), *S. cerevisiae* S288C (`orf_trans_all.fasta.gz`, taxon 559292; also the file without dubious ORFs), A1163 (taxon read in Task 11), W72310 (taxon 746128). Only the Af293 UniProt run gets the Phase C status source. [proposed, owner to confirm] Do not run `phasec` on A1163, W72310 or the Fungi_5k annotation; show the Af293 UniProt numbers as a cross-annotation reference only. For RS also build the lookup modules. The Cys-rich pipeline of `pipelines/cys_candidates/README.md` must first run on the RefSeq FASTA (its IDs must be the `XP_...` IDs; a table made on the FungiDB IDs matches nothing and the command refuses). Use the per-proteome table that the pipeline writes (all tiers), not `candidates.tsv.gz`, which lists only the 304 non-`other` rows:
 
 ```bash
-$M antigen --fasta $FASTA --workdir $WORKDIR --taxon 246410 --ranking analysis/cocci_antigens/cocci_antigen_ranking.tsv --protein-map _workdir/cocci_spherule/ref/protein_map.tsv
-$M expression --fasta $FASTA --workdir $WORKDIR --taxon 246410 --table analysis/cocci_spherule/spherule_surface_table.tsv.gz --protein-map _workdir/cocci_spherule/ref/protein_map.tsv
+$M antigen --fasta $FASTA --workdir $WORKDIR --taxon 246410 --ranking pipelines/cocci_antigens/cocci_antigen_ranking.tsv --protein-map _workdir/cocci_spherule/ref/protein_map.tsv
+$M expression --fasta $FASTA --workdir $WORKDIR --taxon 246410 --table pipelines/cocci_spherule/spherule_surface_table.tsv.gz --protein-map _workdir/cocci_spherule/ref/protein_map.tsv
 $M cys --fasta $FASTA --workdir $WORKDIR --taxon 246410 --candidates <the all-tier table of the RefSeq run, for example _workdir/cys_candidates_refseq/<proteome>.tsv.gz>
 ```
 
-Record, for RS: the number of proteins with `antigen_lookup` state `ok`, `not_in_reference` and `not_applicable` (the match rate of the ID map; 131 genes have more than one protein and 126 RefSeq proteins inherit the values of another transcript); how many of the 14 Tier 1 and 45 Tier 2 candidates have `cocci_specificity_rank_top15` called; how many of the calls have a signal peptide (expected 143 of 1,371, measured by the microbiology review); and how many of the 9,910 RS proteins have a signal peptide under rule R0 (460, counted from `analysis/cocci_repeats/signalp/CimmitisRS_FungiDB/prediction_results.txt` on 2026-10-05; the sequences of the FungiDB and RefSeq files are identical for all 9,910 proteins per the bioinformatics review, so the count should repeat). Print the expected number of false R0 calls per proteome (one minus specificity times the number of non-surface proteins), at stated assumed prevalences (for example 3% and 10%) and mark them assumed.
+Record, for RS: the number of proteins with `antigen_lookup` state `ok`, `not_in_reference` and `not_applicable` (the match rate of the ID map; 131 genes have more than one protein and 126 RefSeq proteins inherit the values of another transcript); how many of the 14 Tier 1 and 45 Tier 2 candidates have `cocci_specificity_rank_top15` called; how many of the calls have a signal peptide (expected 143 of 1,371, measured by the microbiology review); and how many of the 9,910 RS proteins have a signal peptide under rule R0 (460, counted from `pipelines/cocci_repeats/signalp/CimmitisRS_FungiDB/prediction_results.txt` on 2026-10-05; the sequences of the FungiDB and RefSeq files are identical for all 9,910 proteins per the bioinformatics review, so the count should repeat). Print the expected number of false R0 calls per proteome (one minus specificity times the number of non-surface proteins), at stated assumed prevalences (for example 3% and 10%) and mark them assumed.
 
 - [ ] **Step 2: Compare the three *A. fumigatus* runs**
 
@@ -5626,10 +5626,10 @@ Expected: the number of identical sequences and, per call, how many agree. This 
 
 - [ ] **Step 3: Report-only panel check, one call per proteome**
 
-Make `docs/reports/data/sorting_hat/panel.tsv` (columns `protein`, `call`, `variant`, `expected`, `source`, `tuning`) from the panel of spec section 4, with the renamed calls: SOWgp (`tandem_repeat_protein`, `cocci_specificity_rank_top15`; tuning `tuned` for the repeat detectors, which were set on it); Als1 and Flo11 (`tandem_repeat_protein`); Ag2/PRA and Rbt5 (`wall_family_domain`); RodA and CalA (`wall_family_domain`); Gel1 (`signal_peptide_protein` only); Asp f 1, Asp f 2 and Asp f 34 (`iuis_allergen_homolog`; tuning `in_reference`: they are in the reference set, so the expected result is guaranteed); at least one cross-species allergen row (a non-*Aspergillus* fungal protein with published IgE reactivity whose species is absent from the reference set); Hsp60 (`known_miss`). Each row needs the protein ID of the proteome it is in and a source (PMID or table row). A protein that is not in the proteome that was run gets `not_in_run`. Run the command once per proteome:
+Make `report_data/sorting_hat/panel.tsv` (columns `protein`, `call`, `variant`, `expected`, `source`, `tuning`) from the panel of spec section 4, with the renamed calls: SOWgp (`tandem_repeat_protein`, `cocci_specificity_rank_top15`; tuning `tuned` for the repeat detectors, which were set on it); Als1 and Flo11 (`tandem_repeat_protein`); Ag2/PRA and Rbt5 (`wall_family_domain`); RodA and CalA (`wall_family_domain`); Gel1 (`signal_peptide_protein` only); Asp f 1, Asp f 2 and Asp f 34 (`iuis_allergen_homolog`; tuning `in_reference`: they are in the reference set, so the expected result is guaranteed); at least one cross-species allergen row (a non-*Aspergillus* fungal protein with published IgE reactivity whose species is absent from the reference set); Hsp60 (`known_miss`). Each row needs the protein ID of the proteome it is in and a source (PMID or table row). A protein that is not in the proteome that was run gets `not_in_run`. Run the command once per proteome:
 
 ```bash
-cellsurface_sorting_hat_calibrate panel --calls-long <out>/calls.long.tsv.gz --panel docs/reports/data/sorting_hat/panel.tsv
+cellsurface_sorting_hat_calibrate panel --calls-long <out>/calls.long.tsv.gz --panel report_data/sorting_hat/panel.tsv
 ```
 
 Expected: one line per panel row and a summary on stderr (`agree`, `disagree`, `not_in_run`, `known_miss`, `excluded_leakage`). Nothing is gated on the result; list every disagreement in the report with the reason.
@@ -5639,7 +5639,7 @@ Expected: one line per panel row and a summary on stderr (`agree`, `disagree`, `
 ### Task 15: Calibration and run report
 
 **Files:**
-- Create: `docs/reports/2026-10-05-sorting-hat-run-and-calibration.md`, `docs/reports/data/sorting_hat/provenance/*.json`, `docs/reports/data/sorting_hat/panel.tsv`
+- Create: `docs/reports/2026-10-05-sorting-hat-run-and-calibration.md`, `report_data/sorting_hat/provenance/*.json`, `report_data/sorting_hat/panel.tsv`
 
 **Interfaces:**
 - Consumes: the numbers from Tasks 11 to 14.
@@ -5655,7 +5655,7 @@ Sections, each filled from a command above (copy the numbers, do not retype them
 3. Calibration table: one row per module, species and calibration set with positives, negatives, independent clusters where known, Sn and Sp with 95% intervals, per-stratum specificity, status, leakage, and "not measured" where nothing was measured. State the expected number of false calls per proteome at stated assumed prevalences.
 4. Allergen: leave-species-out recall per rule (Task 13 step 2), and the Af293 counts split into same-species and other-species hits, with the exposure route and the evidence of the matched allergens. State that Af293 counts are self-recognition and are not module performance.
 5. Pfam reviews: the three counts per family, the Cys-pattern share, and the sign-off decision per family.
-6. Antigen lookup on RS: match rate, the share of calls with a signal peptide, Tier 1 and Tier 2 coverage; a statement that the cut of 15 was set after the anchors were seen, that Ag2/PRA, PRA2 and PRA3 are one family, and that 15% of the proteome is called. Add the sentence of `data/curated/antigens/README.md` that sequence homology does not transfer epitopes.
+6. Antigen lookup on RS: match rate, the share of calls with a signal peptide, Tier 1 and Tier 2 coverage; a statement that the cut of 15 was set after the anchors were seen, that Ag2/PRA, PRA2 and PRA3 are one family, and that 15% of the proteome is called. Add the sentence of `truth/curated/antigens/README.md` that sequence homology does not transfer epitopes.
 7. Strain stability (Task 14 step 2) with the best-reciprocal-hit comparison.
 8. Panel check (disagreements and reasons).
 9. What is still not measured, by module, and which owner decision (C1 to C4) blocks it.
@@ -5664,7 +5664,7 @@ Sections, each filled from a command above (copy the numbers, do not retype them
 
 ```bash
 git branch --show-current   # must print sorting-hat-modules
-git add docs/reports/2026-10-05-sorting-hat-run-and-calibration.md docs/reports/data/sorting_hat
+git add docs/reports/2026-10-05-sorting-hat-run-and-calibration.md report_data/sorting_hat
 git commit -m "docs: sorting hat run and calibration report
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"

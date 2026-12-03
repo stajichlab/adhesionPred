@@ -1,4 +1,4 @@
-"""Tests for analysis/wall_fusion_report/wall_fusion_report.py.
+"""Tests for explorations/wall_fusion_report/wall_fusion_report.py.
 
 The tests use a stub hmmsearch and a tiny fake Pfam file. They do not need HMMER or Pfam.
 The stub reads hits from the FASTA headers: a header word ACC=SCORE (for example
@@ -18,8 +18,8 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 FAKE_PFAM_FIXTURE = Path(__file__).resolve().parent / "data/fake_pfam_models.tsv"
-SCRIPT = ROOT / "analysis/wall_fusion_report/wall_fusion_report.py"
-MODELS_TSV = ROOT / "analysis/wall_fusion_report/wall_fusion_models.tsv"
+SCRIPT = ROOT / "explorations/wall_fusion_report/wall_fusion_report.py"
+MODELS_TSV = ROOT / "explorations/wall_fusion_report/wall_fusion_models.tsv"
 spec = importlib.util.spec_from_file_location("wall_fusion_report", SCRIPT)
 wf = importlib.util.module_from_spec(spec)
 sys.modules["wall_fusion_report"] = wf
@@ -27,7 +27,7 @@ spec.loader.exec_module(wf)
 
 VERIFIED_TSV = Path(__file__).resolve().parent / "data/verified_pfam_ids.tsv"
 DOC05 = ROOT / "docs/reports/cell-wall-fusion/05-pfam-id-verification.md"
-SCAN_HITS = ROOT / "analysis/cell_wall_check/full_pfam_ga_hits.tsv"
+SCAN_HITS = ROOT / "explorations/cell_wall_check/full_pfam_ga_hits.tsv"
 
 
 def read_verified():

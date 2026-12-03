@@ -16,7 +16,7 @@ Access routes used:
 | WebFetch on the Oxford Academic page | Returned page text through a summarising model. Used for Sakai 2019 only. This is **not** a raw copy. |
 | PubMed tools (search, metadata, ID conversion) | Used for abstracts and PMCIDs. |
 
-Texts are kept in `/bigdata/stajichlab/jstajich/projects/adhesionPred/_workdir/curation_texts_archive/lectin_l3b/` (main checkout; not in git). SHA-256 hashes of every archived file are in `docs/reports/data/lectin_l3b/archive_sha256.txt`. Quotes below are short (one sentence or less). Helper scripts are in `_workdir/l3b_scripts/` of the worktree (untracked).
+Texts are kept in `/bigdata/stajichlab/jstajich/projects/adhesionPred/_workdir/curation_texts_archive/lectin_l3b/` (main checkout; not in git). SHA-256 hashes of every archived file are in `report_data/lectin_l3b/archive_sha256.txt`. Quotes below are short (one sentence or less). Helper scripts are in `_workdir/l3b_scripts/` of the worktree (untracked).
 
 ## 2. Per-paper table
 
@@ -70,7 +70,7 @@ Texts are kept in `/bigdata/stajichlab/jstajich/projects/adhesionPred/_workdir/c
 | (*Histoplasma* OR histoplasmosis) AND (same terms) | 80 |
 | (*Blastomyces* OR blastomycosis OR *Ajellomyces* OR *Emergomyces* OR *Emmonsia* OR *Talaromyces* OR *Penicillium marneffei* OR *Paracoccidioides*) AND (same terms) | 194 |
 
-Together 292 unique PMIDs. **I screened all 292 titles** (`docs/reports/data/lectin_l3b/pubmed_hits_titles.tsv`). I read the **abstract or the full text of 32** of them and read **titles only for 260**. Most of the 260 are host-side work (Dectin-1, Dectin-2, mannose receptor, collectins, galectin-3, TLRs), serology and lymphocyte-transformation papers from before 1990, case reports, and enzymology of other fungi. Limits: the PubMed parser mapped *Emmonsia* to *Chrysosporium*, so the *Emergomyces* and *Emmonsia* part is weak; a second narrower search on *Emergomyces*/*Emmonsia* with lectin, adhesin, hemagglutinin (Europe PMC) gave no lectin paper. Three more relevant papers (15283245, 7635937, 2194958) came from reference lists, not from these queries.
+Together 292 unique PMIDs. **I screened all 292 titles** (`report_data/lectin_l3b/pubmed_hits_titles.tsv`). I read the **abstract or the full text of 32** of them and read **titles only for 260**. Most of the 260 are host-side work (Dectin-1, Dectin-2, mannose receptor, collectins, galectin-3, TLRs), serology and lymphocyte-transformation papers from before 1990, case reports, and enzymology of other fungi. Limits: the PubMed parser mapped *Emmonsia* to *Chrysosporium*, so the *Emergomyces* and *Emmonsia* part is weak; a second narrower search on *Emergomyces*/*Emmonsia* with lectin, adhesin, hemagglutinin (Europe PMC) gave no lectin paper. Three more relevant papers (15283245, 7635937, 2194958) came from reference lists, not from these queries.
 
 | Genus | Paper | PMID / DOI | Read | Fungal-encoded carbohydrate-binding evidence | Gene or protein identified |
 |---|---|---|---|---|---|
@@ -173,5 +173,5 @@ So the owner decision on D9 is needed, as the rule says. The data support the re
 ## 7. Files
 
 - `docs/reports/2026-10-10-lectin-l3b-literature.md` (this report).
-- `docs/reports/data/lectin_l3b/pubmed_hits_titles.tsv` (292 PubMed hits: PMID, year, journal, title).
-- `docs/reports/data/lectin_l3b/archive_sha256.txt` (SHA-256 of the archived texts; the texts are not committed).
+- `report_data/lectin_l3b/pubmed_hits_titles.tsv` (292 PubMed hits: PMID, year, journal, title).
+- `report_data/lectin_l3b/archive_sha256.txt` (SHA-256 of the archived texts; the texts are not committed).

@@ -1,4 +1,4 @@
-"""Tests for analysis/ablation_power/learning_curve.py (subsampling and the exponent fit)."""
+"""Tests for explorations/ablation_power/learning_curve.py (subsampling and the exponent fit)."""
 
 import benchmark_data as bd
 import learning_curve as lc

@@ -12,8 +12,8 @@ command output. Where I did not check something, I say so.*
 - Per-call status code is **not on this branch**. I read it from local branch `per-call-status` (PR #76, open):
   `engine.py` (`call_eligible`, `call_hash`), `call_status.py`, `docs/design/paper/03` section 6a,
   `docs/reports/2026-10-08-repeat-call-calibration.md`.
-- Re-derived F2 and F3 from `analysis/hydrophobin_truth/` with Python.
-- Re-ran `analysis/sorting_hat_run/hydrophobin_discovery/analyse.py` (read-only) on the domain tables in
+- Re-derived F2 and F3 from `truth/hydrophobin_truth/` with Python.
+- Re-ran `pipelines/sorting_hat_run/hydrophobin_discovery/analyse.py` (read-only) on the domain tables in
   `_workdir/sorting_hat/calibration/hydrophobin_discovery/`, and counted hits per proteome with `awk`.
 - Fetched PubMed metadata for the seven PMIDs of F7 and `docs/design/paper/05` section 5.
 
@@ -295,9 +295,9 @@ Evidence:
   one of the seven models (PF01185 99, PF06766 47, PF22354 12, PF29802 2, PF28987 2, PF29785 2, PF29465 1; no
   entry has two); 9 with none; 15 rows do not match the name. No named entry has HsbA.
 - The `Pfam` column is UniProt's cross-reference. It is not an hmmsearch at Pfam 38.2 GA. The two can differ.
-- Section 4.2 says the query is "in `analysis/hydrophobin_truth/`". The directory holds only
+- Section 4.2 says the query is "in `truth/hydrophobin_truth/`". The directory holds only
   `sp_hydrophobin_query.tsv`, `nopfam9.faa` and `nopfam9.domtbl`. No query string, no UniProt release, no date.
-- `analysis/hydrophobin_truth/` is untracked (`git status`: `??`).
+- `truth/hydrophobin_truth/` is untracked (`git status`: `??`).
 
 Fix: store the query URL, the UniProt release and the fetch date. Say that F2 uses the UniProt cross-reference.
 Commit the directory.
@@ -324,7 +324,7 @@ changes when they change. Otherwise a call file stays valid after a rule change.
 
 ### 21. MINOR: family table note for PF01185 disagrees with the discovery tables
 
-`data/sorting_hat/family_table.tsv` line 4: "18 hits in 4 proteomes (A. fumigatus Af293, A1163, W72310 and
+`resources/sorting_hat/family_table.tsv` line 4: "18 hits in 4 proteomes (A. fumigatus Af293, A1163, W72310 and
 C. immitis RS)". The discovery tables give 6 + 5 + 6 + 1 = 18 in those four, plus 2 in Bder_ER3. Twenty hits
 in five proteomes.
 

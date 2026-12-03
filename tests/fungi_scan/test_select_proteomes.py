@@ -1,7 +1,7 @@
 import importlib.util
 from pathlib import Path
 
-SCRIPT = Path(__file__).resolve().parents[2] / "analysis/fungi_scan/select_proteomes.py"
+SCRIPT = Path(__file__).resolve().parents[2] / "explorations/fungi_scan/select_proteomes.py"
 spec = importlib.util.spec_from_file_location("select_proteomes", SCRIPT)
 m = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(m)

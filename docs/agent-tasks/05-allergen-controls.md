@@ -21,7 +21,7 @@ Build positive and negative controls for the two allergen evidence calls, and co
 
 ## Known today
 
-`docs/reports/2026-10-04-fungal-allergen-scoping.md`; files in `analysis/allergen_scoping/`:
+`docs/reports/2026-10-04-fungal-allergen-scoping.md`; files in `explorations/allergen_scoping/`:
 - WHO/IUIS: 120 fungal allergen molecules from 31 species (measured 2026-10-04). 121 isoallergen
   rows, 116 with a protein sequence, 111 usable (4 fragments, 1 free-text entry skipped).
 - UniProt keyword KW-0020 (Allergen), Fungi: 111 reviewed entries; 15 have "homolog" in the name

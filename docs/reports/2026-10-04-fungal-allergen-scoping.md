@@ -3,7 +3,7 @@
 Note, 2026-10-05: the call names `allergen_homolog_hit` and `allergen_candidate` were renamed to `iuis_allergen_similarity` and `iuis_allergen_homolog`. The text below keeps the old names.
 
 **Working note, 2026-10-04.** Input to `docs/decisions/2026-10-04-orchestrator-design.md`
-(category `allergen_candidate`, decision D6). Script and data: `analysis/allergen_scoping/`.
+(category `allergen_candidate`, decision D6). Script and data: `explorations/allergen_scoping/`.
 
 > **Status.** Computational summary of public data. No allergen module exists. No model was
 > trained or tested. Numbers marked "measured" come from the downloads on 2026-10-04
@@ -32,7 +32,7 @@ Note, 2026-10-05: the call names `allergen_homolog_hit` and `allergen_candidate`
 | **Fungal Allergen Database** (Iwate University, Bioinformation 2019, 15:820-823) | **Reported:** 2,486 entries from 105 fungal allergen genes, with genomic data from four *Aspergillus* species. Sources are WHO/IUIS, DDBJ and AspGD. Entries have an allergenicity rank (1 to 4) and a sequence-homology rank. | Web portal (`fungusallergen.agr.iwate-u.ac.jp`), full download through TogoDB. | Not stated. | **Maintenance unclear.** I did not open the portal. Treat as a derivative of WHO/IUIS. |
 | **AllFam** (Med. Univ. Vienna) | **Reported:** 151 allergen-containing Pfam families (all kingdoms) on Pfam 30.0 (2016). | Browse and search. Bulk export not confirmed. | Not stated. | **Stale.** Last update on the page: 2017-03-07. Local Pfam is release 38. |
 | **AlgPred 2.0** (Raghava group) | **Reported:** training set of 10,075 allergens and 10,075 non-allergens, built from COMPARE, AllergenOnline, Swiss-Prot, AllerTOP and AlgPred; no pair of proteins above 40% similarity across the train/validation split. | Web server | Not stated. | **Method reference and baseline**, not a source of fungal truth. |
-| **IEDB** | Already used for the antigen table (`data/curated/antigens/`). It has IgE epitope data. | Download | Not checked. | Possible epitope source. Not examined. |
+| **IEDB** | Already used for the antigen table (`truth/curated/antigens/`). It has IgE epitope data. | Download | Not checked. | Possible epitope source. Not examined. |
 | AllerBase, Allergome, SDAP, AllerTrans | Names appear in search results. **Not opened.** | | | Unchecked. |
 | A 2026 bibliographic review of airborne fungal allergens (*Medicina* 62:1186, PMC13302811) | Not opened. | | | A lead for under-sampled genera. |
 
@@ -136,7 +136,7 @@ Not answered by data here. I ran no prediction. The facts that bear on the quest
    allergen is known to the sources checked.
 6. **Licence and citation.** WHO/IUIS asks for citation of allergen.org and a recent IUIS
    publication. Check the terms for UniProt, AllergenOnline and COMPARE before any redistribution
-   of derived tables. The files in `analysis/allergen_scoping/` are WHO/IUIS and UniProt extracts
+   of derived tables. The files in `explorations/allergen_scoping/` are WHO/IUIS and UniProt extracts
    and are meant for internal analysis.
 
 ## 5. Open points

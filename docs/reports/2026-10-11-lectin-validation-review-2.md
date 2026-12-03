@@ -1,6 +1,6 @@
 # Review 2: lectin validation (branch `lectin-validation`, tip d9ecb86)
 
-*2026-10-11. Reviewer: Claude Code (claude-opus-5-5), independent review. Narrow scope: check that the fixes to review 1 are correct and that they added no new error. Read: `docs/reports/2026-10-11-lectin-validation.md` (revision 2), `analysis/lectin_validation/` (code, `results/`, `controls/`, `LOG.md`, `unverified_notes.md`, rejected tables), `tests/lectin_validation/`. Governing documents: lectin spec (owner decisions: option (c), report only, no call, no status, no threshold) and `docs/agent-tasks/COMMON-RULES.md`. I did not edit validation files, the spec or the scripts. All runs were on the login node. No SLURM job was used. My scratch scripts are in `/tmp/lvrev2/` and are not committed.*
+*2026-10-11. Reviewer: Claude Code (claude-opus-5-5), independent review. Narrow scope: check that the fixes to review 1 are correct and that they added no new error. Read: `docs/reports/2026-10-11-lectin-validation.md` (revision 2), `explorations/lectin_validation/` (code, `results/`, `controls/`, `LOG.md`, `unverified_notes.md`, rejected tables), `tests/lectin_validation/`. Governing documents: lectin spec (owner decisions: option (c), report only, no call, no status, no threshold) and `docs/agent-tasks/COMMON-RULES.md`. I did not edit validation files, the spec or the scripts. All runs were on the login node. No SLURM job was used. My scratch scripts are in `/tmp/lvrev2/` and are not committed.*
 
 ## Verdict
 

@@ -4,7 +4,7 @@
 
 ## Goal
 
-For each Pfam family in `data/sorting_hat/family_table.tsv`, build a reviewed list of **members** and
+For each Pfam family in `resources/sorting_hat/family_table.tsv`, build a reviewed list of **members** and
 **non-members**, so the owner can decide whether to activate the family.
 
 ## Why this matters
@@ -20,7 +20,7 @@ For each Pfam family in `data/sorting_hat/family_table.tsv`, build a reviewed li
 
 ## The families
 
-Read `data/sorting_hat/family_table.tsv` (15 families; columns include accession, model name,
+Read `resources/sorting_hat/family_table.tsv` (15 families; columns include accession, model name,
 second condition `no_tm` or `signal_peptide`, `active`). Model names were checked against Pfam 38.2
 on 2026-10-05 (`hmmfetch -f` by name gives 15 models). Do not change the table. Propose changes in
 your report.
@@ -47,7 +47,7 @@ function:
 
 1. `hmmsearch --cut_ga` with the family models on proteomes of **four clades** (use proteomes that
    exist locally: the Fungi_5k folder `/bigdata/stajichlab/shared/projects/Fungi_5k` (look for its
-   `input` folder and `samples.csv`) or the 831-proteome set of `analysis/pf28404_family/`; check the
+   `input` folder and `samples.csv`) or the 831-proteome set of `explorations/pf28404_family/`; check the
    path and the file names before you start). Use model **names**, not accessions, with `hmmfetch -f`.
    Write a SLURM script that follows the rules in `COMMON-RULES.md` and run it as one job per
    proteome set. Do not run on the login node.

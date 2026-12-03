@@ -1,12 +1,12 @@
 # PR 6 drift check of the iterated-only queries (job 30282220)
 
-*2026-10-22. Author: Claude Code (claude-sonnet-5-5). Run record: `docs/reports/data/pr6_drift_check_2026-10-22/`. Script and freeze: `analysis/wall_fusion_truth/pr6_drift_check.py`. Spec: `docs/decisions/2026-10-22-pr6-custom-hmms-design.md` (decisions 5 and 7). Owner choice c of 2026-10-22.*
+*2026-10-22. Author: Claude Code (claude-sonnet-5-5). Run record: `report_data/pr6_drift_check_2026-10-22/`. Script and freeze: `truth/wall_fusion_truth/pr6_drift_check.py`. Spec: `docs/decisions/2026-10-22-pr6-custom-hmms-design.md` (decisions 5 and 7). Owner choice c of 2026-10-22.*
 
 Descriptive only: no model is built, and no call, status, tier, `narrow_ok` or panel row changes. Every threshold below is a PROPOSAL of the freeze in `pr6_drift_check.py`, not a decision. Nothing in the script or the freeze is changed by this report.
 
 ## 1. What was asked
 
-aga1, ece1 and hyd1_like are `buildable_iterated_only`: the one-pass `phmmer` set does not meet the training rule, the `jackhmmer` set does (`docs/reports/2026-10-22-pr6-gap-search-uniref50.md`, with the clade-bucket re-derivation in `docs/reports/data/pr6_gap_uniref50_2026-10-22_rederived/`). Iteration can pull in unrelated proteins that share only a composition. The check asks of each of the 233 `jackhmmer` outside fungal hits whether a direct pairwise `phmmer` alignment to the query supports it (E <= 1e-5, aligned part >= 0.5 of the query or of the hit, and the same search against the hit with its residues shuffled scores less than half), then applies the training rule (5 sequences in at least 2 named clades) to the supported hits only.
+aga1, ece1 and hyd1_like are `buildable_iterated_only`: the one-pass `phmmer` set does not meet the training rule, the `jackhmmer` set does (`docs/reports/2026-10-22-pr6-gap-search-uniref50.md`, with the clade-bucket re-derivation in `report_data/pr6_gap_uniref50_2026-10-22_rederived/`). Iteration can pull in unrelated proteins that share only a composition. The check asks of each of the 233 `jackhmmer` outside fungal hits whether a direct pairwise `phmmer` alignment to the query supports it (E <= 1e-5, aligned part >= 0.5 of the query or of the hit, and the same search against the hit with its residues shuffled scores less than half), then applies the training rule (5 sequences in at least 2 named clades) to the supported hits only.
 
 ## 2. Result (recomputed from `drift_hits.tsv`)
 
@@ -24,7 +24,7 @@ aga1, ece1 and hyd1_like are `buildable_iterated_only`: the one-pass `phmmer` se
 
 The coverage rule of the freeze is "the LARGER of the query coverage and the hit coverage is at least 0.5". For aga1 this is what lets all 11 hits through:
 
-- **Query coverage of the 11 supported hits is 0.148 to 0.31 (median 0.217)** of the 725-aa Aga1 (the length in `analysis/wall_fusion_truth/results/row_mapping.tsv`). Not one reaches 0.5.
+- **Query coverage of the 11 supported hits is 0.148 to 0.31 (median 0.217)** of the 725-aa Aga1 (the length in `truth/wall_fusion_truth/results/row_mapping.tsv`). Not one reaches 0.5.
 - Their hit coverage is 0.549 to 0.946 (median 0.736): each hit is mostly covered by a short stretch of the query.
 - The Aga1 query is 64 percent S/T/N/Q/G/P with a low-complexity score of 0.67 (hyd1_like: 50 percent and 0.16; ece1: 31 percent and 0.11). Short Ser/Thr-rich matches are what a composition effect would produce.
 - **The shuffled null did not help here.** `bias_driven` is 0 for every query, but this is not evidence of no bias: every residue-shuffled hit scored 0 (no hit even at E 10), so the null ratio is 0.000 for every hit that has a real pairwise hit (32 for hyd1_like, 20 for aga1, 0 for ece1). With one shuffle per hit, the null cannot separate a composition match from a homolog in this data.
@@ -47,7 +47,7 @@ This is a descriptive re-reading of the committed `drift_hits.tsv`, **not a re-c
 
 | Target | State after the drift check |
 |---|---|
-| ecm33 (KS0086) | buildable on the one-pass `phmmer` set (round 2); drafts and freeze proposal in `analysis/wall_fusion_truth/README_pr6_ecm33.md` |
+| ecm33 (KS0086) | buildable on the one-pass `phmmer` set (round 2); drafts and freeze proposal in `truth/wall_fusion_truth/README_pr6_ecm33.md` |
 | hyd1_like (KS0017) | buildable on its 32 supported hits under either coverage definition; adhesion slice, so leave-cluster-out reported `partial` (decision 4) |
 | aga1 (KS0080) | left out of the PR 6 HMM work (owner decision d, below): `not_supported` under the query coverage; needs a different modeling approach |
 | ece1 (KS0107) | not buildable: drift confirmed (0 supported hits of 126) |

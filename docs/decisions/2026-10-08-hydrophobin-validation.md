@@ -43,7 +43,7 @@ message states which route was used.
 
 ### H0. Correct the PF01185 specificity note (PR #75 branch)
 
-Files: `data/sorting_hat/family_table.tsv`.
+Files: `resources/sorting_hat/family_table.tsv`.
 Steps:
 1. Count hits per proteome for PF01185 from `_workdir/sorting_hat/calibration/hydrophobin_discovery/*.domtbl`
    (`awk '!/^#/ && $4=="Hydrophobin"{print $1}' FILE | sort -u | wc -l` per file). Expected from the review: 6, 5, 6, 1 and 2 in Af293, A1163, W72310,
@@ -54,7 +54,7 @@ Steps:
 
 ### H3. Read the sources and freeze the pattern
 
-Files: `docs/design/paper/05-literature-verification.md` (new section 6), `data/sorting_hat/cys8_spacing.yaml` (new).
+Files: `docs/design/paper/05-literature-verification.md` (new section 6), `resources/sorting_hat/cys8_spacing.yaml` (new).
 Steps:
 1. Read Wessels 1994, Linder 2005 and Sunde 2008 for the class I and class II cysteine spacing. Use PubMed
    (`get_full_text_article` where open) and the project's own paper folder if the PDFs are there. If a source cannot be read in full, record
@@ -67,8 +67,8 @@ Steps:
    report to the owner**. Do not write a spacing from memory.
 4. Write `cys8_spacing.yaml`: for class I, class II and `other`, the min and max of each gap, each with a source
    field. Add a sentence on which spacing the module uses first.
-5. Commit with message "freeze literature spacing". **No truth protein is used in this task.** Acceptance (checkable): `grep -c "source:" data/sorting_hat/cys8_spacing.yaml` equals the number of spacing entries;
-   `git log --format=%h -1 -- data/sorting_hat/cys8_spacing.yaml` returns a hash that is an ancestor of the first H2 commit
+5. Commit with message "freeze literature spacing". **No truth protein is used in this task.** Acceptance (checkable): `grep -c "source:" resources/sorting_hat/cys8_spacing.yaml` equals the number of spacing entries;
+   `git log --format=%h -1 -- resources/sorting_hat/cys8_spacing.yaml` returns a hash that is an ancestor of the first H2 commit
    (`git merge-base --is-ancestor`). The hash is recorded in H2's provenance file.
 
 ### H3b. Wider prior-art search
@@ -79,9 +79,9 @@ prediction; search bioRxiv; read the InterPro entries for the Pfam models and th
 
 ### H2. Truth set (after H3)
 
-Files: `analysis/hydrophobin_truth/` (`build_truth.py`, `make_split.py`, tables, `provenance.json`, `README.md`).
+Files: `truth/hydrophobin_truth/` (`build_truth.py`, `make_split.py`, tables, `provenance.json`, `README.md`).
 Steps:
-1. **Test first.** `tests/hydrophobin_truth/test_hydrophobin_truth.py` (new, loads `analysis/hydrophobin_truth/build_truth.py` with `importlib`): tier assignment on a small fixture of UniProt JSON
+1. **Test first.** `tests/hydrophobin_truth/test_hydrophobin_truth.py` (new, loads `truth/hydrophobin_truth/build_truth.py` with `importlib`): tier assignment on a small fixture of UniProt JSON
    entries (the T2 rule applies only to entries whose protein name or function text mentions hydrophobin or rodlet; the 15 non-matching query rows, for example BRLA_EMENI, are never positives; an entry with ECO:0000269 on function is T2, an entry with only ECO:0000255 is T3, an entry with a
    PMID-backed manual row is T1); a fixture where a protein is named hydrophobin by rule only is T3; the split
    function puts every member of a cluster in one part and is the same for the same seed.
@@ -89,7 +89,7 @@ Steps:
    assign tiers per annotation, add T1 entries from PubMed searches (each with a PMID in `manual_entries.tsv`),
    restrict T1 phenotypes to hydrophobin-specific ones, and write `truth_all.tsv` with columns: accession, species, tier,
    pmid, evidence_code, sequence_sha, source.
-3. Cluster with MMseqs2 (30% identity, coverage 0.5, as in `analysis/calibration_truth/repeat_call_truth/`).
+3. Cluster with MMseqs2 (30% identity, coverage 0.5, as in `truth/calibration_truth/repeat_call_truth/`).
    Write `clusters.tsv`.
 4. `make_split.py`: 30% development and 70% test by cluster, seed recorded, written once to `split.tsv`. The file is
    committed before any measurement is run.
@@ -97,7 +97,7 @@ Steps:
    (Q4WUX0, Q4WBD4, Q4WBC1), the proteins named in review 2 (B0YAH7, B0Y4E8, KAK9640788.1, F00FD2C2_006465-T1,
    F00FD2C2_006466-T1), and every protein of the 20 screening candidates from `analyse.py` output in the in-scope proteomes
    (regenerate the list and store it).
-5a. Write `curated_entries.tsv` for hydrophobins already in `data/curated/` (grep the curated tables; report the count, even if 0).
+5a. Write `curated_entries.tsv` for hydrophobins already in `truth/curated/` (grep the curated tables; report the count, even if 0).
 5b. Write `hard_negatives_swissprot.tsv` (cross-species hard negatives of spec 4.3 item 2: CFEM, cerato-platanin, killer toxins, small
    cysteine-rich secreted proteins, PIR and Ccw12-like, ATP8/ATP9) for the sequence-level report table only.
 6. Split use: the development part is the only part on which the pattern or a threshold may change. The status files are
@@ -111,7 +111,7 @@ rescue-rule result has been computed.
 
 ### H2b. Map truth proteins to the proteomes
 
-Files: `analysis/hydrophobin_truth/map_to_proteomes.py`, `proteome_map.tsv`.
+Files: `truth/hydrophobin_truth/map_to_proteomes.py`, `proteome_map.tsv`.
 Proteomes: the in-scope eight in `_workdir/sorting_hat/*.faa` and the E1 files in
 `/bigdata/stajichlab/shared/projects/Fungi_5k/input/` (*B. bassiana* ARSEF_2860, *F. velutipes* 6-3, *F. fulva* Race5_Kim, *F. graminearum* PH-1,
 *P. expansum* MD-8, *P. ostreatus* PC9, *T. asperellum* FT101, *T. virens* Gv29-8).
@@ -128,10 +128,10 @@ Acceptance: tests pass; the unmatched list is stored; every mapping has an ident
 
 ### H2c. Inputs for `calibrate truth` (new, from review 1 blocker)
 
-Files: `analysis/hydrophobin_truth/make_calibration_inputs.py`, `calibration/<species>/truth.tsv`, `taxa.tsv`.
+Files: `truth/hydrophobin_truth/make_calibration_inputs.py`, `calibration/<species>/truth.tsv`, `taxa.tsv`.
 `calibrate truth` needs a `--truth` table with columns `id, label, cluster` where `id` is the proteome protein ID, and a taxon ID
 per proteome. Read the `truth` subcommand in `calibration/cli.py` and the repeat-call inputs under
-`analysis/calibration_truth/repeat_call_truth/` first, and copy their column names and rules.
+`truth/calibration_truth/repeat_call_truth/` first, and copy their column names and rules.
 Steps:
 1. Test first: a fixture proteome with two positives and three negatives gives a truth table with the three columns, a cluster for every row,
    and no id outside the proteome.
@@ -146,7 +146,7 @@ Acceptance: the CLI's own input check accepts each `truth.tsv`; tests pass.
 ### H1. Separate Pfam module and `hydrophobin_domain`
 
 Files: `src/cellsurface_sorting_hat/modules/pfam.py`, `modules/cli.py`, `categories.yaml`, `outputs.py`,
-`data/sorting_hat/family_table.tsv`, tests `test_data_and_scripts.py`, `test_cli.py`, golden files in
+`resources/sorting_hat/family_table.tsv`, tests `test_data_and_scripts.py`, `test_cli.py`, golden files in
 `tests/cellsurface_sorting_hat/golden/`.
 Steps:
 1. Tests first (red):
@@ -174,7 +174,7 @@ identities of `pfam_adhesion` change once; record this in the commit message. Ac
 
 ### H4. `cys8_pattern` module (after H3, H2)
 
-Files: `src/cellsurface_sorting_hat/modules/cys8.py` (new), `modules/cli.py`, `data/sorting_hat/cys8_spacing.yaml`, tests.
+Files: `src/cellsurface_sorting_hat/modules/cys8.py` (new), `modules/cli.py`, `resources/sorting_hat/cys8_spacing.yaml`, tests.
 Steps:
 1. Tests first, with **synthetic** sequences built from the frozen spacing (one class I-like, one class II-like, one with a
    gap out of range, one with seven cysteines) and a protein with no matching pattern; plus R0 `called` and `not_called` and a
@@ -192,8 +192,8 @@ Acceptance: tests pass; no change to `categories.yaml`.
 ### H5. Runs on the in-scope proteomes
 
 Steps:
-1. Reuse `scripts/sorting_hat/pfam_hmmsearch.sbatch` (it takes the family table and writes `provenance.json`). Add a short driver
-   `analysis/hydrophobin_truth/run/hydrophobin_runs.sbatch` only if a loop over proteomes is needed; test it with a dry run on one small FASTA. The driver uses
+1. Reuse `pipelines/sorting_hat/pfam_hmmsearch.sbatch` (it takes the family table and writes `provenance.json`). Add a short driver
+   `truth/hydrophobin_truth/run/hydrophobin_runs.sbatch` only if a loop over proteomes is needed; test it with a dry run on one small FASTA. The driver uses
    `$SCRATCH` and absolute paths. One job for all proteomes of this step (sizing rule 3a).
 2. Run `hmmsearch --cut_ga` of the full family table on the eight in-scope proteomes (old domain tables predate the new families).
 3. Run the module wrappers: `pfam_hydrophobin`, `pfam_hsba`, `pfam_adhesion`, `cys8_pattern`, plus the TMHMM module (CFEM is active with `no_tm`, so
@@ -210,7 +210,7 @@ and `run.json` exist for every E1 proteome, or the missing species is listed wit
 
 ### H6. Measurement
 
-Files: `analysis/hydrophobin_truth/measure.py`, `docs/reports/2026-10-xx-hydrophobin-validation.md`, status files.
+Files: `truth/hydrophobin_truth/measure.py`, `docs/reports/2026-10-xx-hydrophobin-validation.md`, status files.
 Steps:
 1. Test first: sensitivity, specificity, Wilson interval and cluster bootstrap on a fixture with known answers, and the rule 6.3 function.
    Expected values come from an independent calculation (for example `statsmodels` or `scipy`), stored in the test. Cases: 0/0 gives "no evidence";

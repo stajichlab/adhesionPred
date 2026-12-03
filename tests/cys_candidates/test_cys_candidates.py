@@ -1,4 +1,4 @@
-"""Tests for analysis/cys_candidates/cys_candidates.py.
+"""Tests for pipelines/cys_candidates/cys_candidates.py.
 
 Synthetic fixtures run everywhere. The real-data tests skip when the files are absent.
 """
@@ -585,7 +585,7 @@ RS_FASTA = Path(
     "/bigdata/stajichlab/shared/projects/Coccidioides/PopGenomics/2025_All_Cocci/Pangenome/"
     "input_run2/CimmitisRS_FungiDB.fasta"
 )
-RS_SP = PRIMARY / "analysis/cocci_repeats/signalp/CimmitisRS_FungiDB/prediction_results.txt"
+RS_SP = PRIMARY / "pipelines/cocci_repeats/signalp/CimmitisRS_FungiDB/prediction_results.txt"
 RS_DOM = PRIMARY / "_workdir/cys_candidates/CimmitisRS_FungiDB.domtbl.gz"
 RS_PROV = PRIMARY / "_workdir/cys_candidates/pfam_provenance.json"
 FASTA_DIR = PRIMARY / "_workdir/class2b_structure/fasta"

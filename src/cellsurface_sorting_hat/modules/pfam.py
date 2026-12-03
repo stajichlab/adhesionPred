@@ -7,7 +7,7 @@ from pathlib import Path
 from cellsurface_sorting_hat.family_tier import SMOKE, TIERS, UNTESTED
 from cellsurface_sorting_hat.modules.base import invalid_row
 
-# Columns of data/sorting_hat/family_table.tsv.
+# Columns of resources/sorting_hat/family_table.tsv.
 # `active` means the owner enabled the family. It does not mean tested.
 # The family tier describes the family model's own evidence; the call status describes the call's
 # measurement; neither implies the other.

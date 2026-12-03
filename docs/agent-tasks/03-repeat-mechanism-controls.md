@@ -19,8 +19,8 @@ repeat detector 14), by mechanism label, so that each detector can be calibrated
 
 ## Count made on 2026-10-06 (the starting point)
 
-Table `data/curated/adhesins/adhesins.tsv`; sequences fetched from UniProt; MMseqs2 30% identity,
-50% coverage. Script: `analysis/calibration_truth/c1_truth_count.py`.
+Table `truth/curated/adhesins/adhesins.tsv`; sequences fetched from UniProt; MMseqs2 30% identity,
+50% coverage. Script: `truth/calibration_truth/c1_truth_count.py`.
 
 | Set | Rows | Sequences | Clusters |
 |---|---|---|---|
@@ -47,7 +47,7 @@ Table `data/curated/adhesins/adhesins.tsv`; sequences fetched from UniProt; MMse
    `docs/design/TOOL-ARCHITECTURE.md` section 2: `2a` repeat/avidity, `2b-i` CFEM, `2b-ii` small Cys-knot,
    `2b-iii` Bys1, `2c` hydrophobin, `2d` moonlighting, or `other`, or `unknown`. Add
    `label_confidence` (`high`, `medium`, `low`). Base the label on the paper that gave the adhesion
-   evidence, quoted. Start from `data/controls/repeat-mechanism/curation_table.tsv`. Do not label by
+   evidence, quoted. Start from `truth/controls/repeat-mechanism/curation_table.tsv`. Do not label by
    running a repeat detector. The repeat call is calibrated with class `2a` as positives.
 2. **Find more repeat-mediated adhesins** outside Saccharomycotina: Pezizomycotina, Mucoromycota,
    Basidiomycota. Examples to check in the literature, not to assume: Msg family (*Pneumocystis*),
@@ -58,7 +58,7 @@ Table `data/curated/adhesins/adhesins.tsv`; sequences fetched from UniProt; MMse
    secreted proteins with repeats but no adhesion function (check each for evidence). Expand the
    hard negatives beyond *S. cerevisiae* to the species that the adhesins come from.
 4. **Mark leakage.** SOWgp alleles, and any protein used to tune or benchmark detector 02 or 14
-   (read the scripts' docstrings and `analysis/cocci_repeats/` and `analysis/model_review/` history),
+   (read the scripts' docstrings and `pipelines/cocci_repeats/` and `explorations/model_review/` history),
    are `tuned=yes`. Say in `README.md` how you checked.
 
 `stratum` values: positives `2a` (repeat call) and the other class codes; negatives
@@ -75,4 +75,4 @@ only in Saccharomycotina if that stays true.
 - Do not use detector output to decide a mechanism label.
 - Do not treat `surface_other_adhesion_phenotype` rows as positives (the effect may be indirect).
 - Do not edit `adhesins.tsv`. Record changes in `manual_overrides.tsv` so the table stays
-  reproducible (see `data/curated/adhesins/README.md`).
+  reproducible (see `truth/curated/adhesins/README.md`).

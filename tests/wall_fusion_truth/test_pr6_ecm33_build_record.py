@@ -5,7 +5,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-REC = ROOT / "docs/reports/data/pr6_ecm33_build_2026-10-23"
+REC = ROOT / "report_data/pr6_ecm33_build_2026-10-23"
 PIN = "ba15e0c83ed52b2636ef6837ad51e0edf3d4c698"
 FREEZE_SHA = "a7553076d4963e4daedf3d7fdf0eba28b8e8349847b2644482fc2e854d7ce915"
 

@@ -33,7 +33,7 @@ Decided by the owner (all from the committed records):
 | 2026-10-22 | Candidates = Pfam hit covering at least 50 percent OR E-value 1e-30 or better: 26 clusters, 30 families; each gets a specificity test before any panel addition | spec section 7b, S1 and S2 |
 | 2026-10-22 | Coverage rule for supported hits = query coverage at least 0.5; aga1 and ece1 left out of the HMM work; PR 6 targets are ecm33 and hyd1_like | drift-check report section 4b |
 | 2026-10-23 | The Ecm33 `all` model is integrated report-only, unvalidated | ecm33 build report section 6 |
-| 2026-10-24 | KEEP the custom Ecm33 model, report-only, and record that it may need additional development | this task's brief; recorded in `data/custom_models/ecm33_all_2026-10-23/README.md` |
+| 2026-10-24 | KEEP the custom Ecm33 model, report-only, and record that it may need additional development | this task's brief; recorded in `resources/custom_models/ecm33_all_2026-10-23/README.md` |
 
 Open:
 

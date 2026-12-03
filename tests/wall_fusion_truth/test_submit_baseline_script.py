@@ -5,7 +5,7 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-SH = ROOT / "analysis/wall_fusion_truth/submit_baseline.sbatch"
+SH = ROOT / "truth/wall_fusion_truth/submit_baseline.sbatch"
 
 
 def code():

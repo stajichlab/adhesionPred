@@ -1,11 +1,11 @@
-"""Tests for analysis/wall_fusion_truth/map_kiss.py (no network: the UniProt lookup is a stub)."""
+"""Tests for truth/wall_fusion_truth/map_kiss.py (no network: the UniProt lookup is a stub)."""
 
 import importlib.util
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-SCRIPT = ROOT / "analysis/wall_fusion_truth/map_kiss.py"
+SCRIPT = ROOT / "truth/wall_fusion_truth/map_kiss.py"
 spec = importlib.util.spec_from_file_location("map_kiss", SCRIPT)
 mk = importlib.util.module_from_spec(spec)
 sys.modules["map_kiss"] = mk

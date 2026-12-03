@@ -1,6 +1,6 @@
 # PANTHER (via InterPro) as a source of comprehensive, independent family definitions: scoping
 
-*2026-10-23. Author: Claude Code (claude-sonnet-5-5). Scoping only: no HPCC or SLURM step, no model scored, no sequence downloaded, and nothing here says how well any model performs. Tables, scripts and the exact API calls with dates: `docs/reports/data/panther_family_scoping/` (README there). Earlier work this builds on: `docs/reports/2026-10-23-ecm33-independent-set-scoping.md` (PTHR31018 only).*
+*2026-10-23. Author: Claude Code (claude-sonnet-5-5). Scoping only: no HPCC or SLURM step, no model scored, no sequence downloaded, and nothing here says how well any model performs. Tables, scripts and the exact API calls with dates: `report_data/panther_family_scoping/` (README there). Earlier work this builds on: `docs/reports/2026-10-23-ecm33-independent-set-scoping.md` (PTHR31018 only).*
 
 ## 1. Answer in short
 
@@ -11,13 +11,13 @@
 
 ## 2. How the questions were answered
 
-Per accession (InterPro REST, three calls each): PANTHER family and subfamily with the score InterPro reports, all InterPro entries, Pfam entries (`accession_to_panther.tsv`, 112 accessions: union of the 57 UniProt accessions of `clusters_missed.tsv` and the 112 `controls.tsv` rows). Per Pfam family of the panel (30 candidates of the specificity test, 18 active `family_table.tsv` rows, 21 wall/fusion models: 69 families, none in two sets): the PANTHER families that hold its fungal proteins (UniProt REST, all reviewed fungal proteins plus the first 500 unreviewed ones as a sample; `pfam_to_panther.tsv`). Per PANTHER family (61 families: the 41 named by an accession plus the families holding at least 10 percent of a Pfam sample): fungal and non-fungal counts, reviewed count, a fungal protein stream with UniProt lineage ids for the fine clade (rule of `analysis/wall_fusion_truth/map_kiss.py::clades_from_lineage`), Pfam cross-references (`family_summary.tsv`, `family_clade_counts.tsv`). The UniProt PANTHER cross-references lag InterPro (Ecm33: 1,757 against 1,929), so family counts here are UniProt counts.
+Per accession (InterPro REST, three calls each): PANTHER family and subfamily with the score InterPro reports, all InterPro entries, Pfam entries (`accession_to_panther.tsv`, 112 accessions: union of the 57 UniProt accessions of `clusters_missed.tsv` and the 112 `controls.tsv` rows). Per Pfam family of the panel (30 candidates of the specificity test, 18 active `family_table.tsv` rows, 21 wall/fusion models: 69 families, none in two sets): the PANTHER families that hold its fungal proteins (UniProt REST, all reviewed fungal proteins plus the first 500 unreviewed ones as a sample; `pfam_to_panther.tsv`). Per PANTHER family (61 families: the 41 named by an accession plus the families holding at least 10 percent of a Pfam sample): fungal and non-fungal counts, reviewed count, a fungal protein stream with UniProt lineage ids for the fine clade (rule of `truth/wall_fusion_truth/map_kiss.py::clades_from_lineage`), Pfam cross-references (`family_summary.tsv`, `family_clade_counts.tsv`). The UniProt PANTHER cross-references lag InterPro (Ecm33: 1,757 against 1,929), so family counts here are UniProt counts.
 
 PANTHER score field: InterPro gives one value per protein per family match, an E-value of the family HMM. Of the 91 mapped accessions, 58 report 0 (underflow), the largest is 6.4e-4 (opy2, PTHR14596:SF72), and 1 of 91 is above 1e-5. One oddity: in the all-taxa listing of PTHR31018 one protein (Paraphaeosphaeria minitans) has score 580, so the field is not always an E-value and needs a check before any cutoff is used. The PANTHER site itself (`geneinfo`, v19) returns family, subfamily and GO terms and no E-value; its reference proteomes are 144 genomes, of ours only S. cerevisiae, C. albicans, S. pombe, N. crassa, U. maydis, C. neoformans and B. dendrobatidis (no Aspergillus), so InterPro is the route for scoring all of UniProt.
 
 ## 3. (a) The 44 clusters the Pfam panel missed
 
-`missed44_cluster_panther.tsv`. Classes are those of the step 6.0 scan (`docs/reports/data/pr6_pfam_scan_2026-10-22/`).
+`missed44_cluster_panther.tsv`. Classes are those of the step 6.0 scan (`report_data/pr6_pfam_scan_2026-10-22/`).
 
 | Class (step 6.0) | Clusters | PANTHER family for at least one UniProt accession | JGI-only (not testable here) | UniProt accession, no PANTHER family |
 |---|---|---|---|---|

@@ -382,7 +382,7 @@ def _repo_file(*parts):
 
 
 def test_real_ranking_file_loads():
-    path = _repo_file("analysis", "cocci_antigens", "cocci_antigen_ranking.tsv")
+    path = _repo_file("pipelines", "cocci_antigens", "cocci_antigen_ranking.tsv")
     if not path.exists():
         pytest.skip("real ranking file not present")
     by_gene, several = ranking_by_gene(path)
@@ -391,7 +391,7 @@ def test_real_ranking_file_loads():
 
 
 def test_real_spherule_table_loads_with_blank_expression_values():
-    path = _repo_file("analysis", "cocci_spherule", "spherule_surface_table.tsv.gz")
+    path = _repo_file("pipelines", "cocci_spherule", "spherule_surface_table.tsv.gz")
     if not path.exists():
         pytest.skip("real spherule table not present")
     rows, _ = read_table(

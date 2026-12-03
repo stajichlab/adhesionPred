@@ -1,4 +1,4 @@
-"""Tests for analysis/curation/cluster_benchmark.py.
+"""Tests for truth/curation/cluster_benchmark.py.
 
 No network and no MMseqs2: fetching is driven through an injected `fetch`, and the clustering step
 is tested on a cluster map rather than by running the binary.
@@ -11,7 +11,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-SCRIPT = ROOT / "analysis/curation/cluster_benchmark.py"
+SCRIPT = ROOT / "truth/curation/cluster_benchmark.py"
 _spec = importlib.util.spec_from_file_location("cluster_benchmark", SCRIPT)
 cb = importlib.util.module_from_spec(_spec)
 sys.modules["cluster_benchmark"] = cb

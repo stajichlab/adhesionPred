@@ -1,7 +1,7 @@
 # Review 1 of the orchestrator design spec (revision 2), with dispositions
 
 *Reviewer: an independent Opus subagent, 2026-10-04. It read the spec, the plan, the architecture and
-status documents, the handoff, the analysis code and outputs, `data/curated/`, `src/surface_glyco/` and
+status documents, the handoff, the analysis code and outputs, `truth/curated/`, `src/surface_glyco/` and
 issues #14, #16 and #19. It changed no file and submitted no job. Verdict: **needs rework before a plan.**
 Count: 2 blocker, 13 major, 10 minor.*
 

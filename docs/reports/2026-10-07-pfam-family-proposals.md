@@ -1,6 +1,6 @@
 # Pfam families: proposals for sign-off (decision C4)
 
-*2026-10-07. Proposals only. Nothing is set to `active`, and `data/sorting_hat/family_table.tsv` is not changed. The owner decides each family. Per-hit data: `docs/reports/data/sorting_hat/specificity/pfam_proposals.tsv` (159 family-protein hits in 8 proteomes, including *C. neoformans* H99 with SignalP and *C. albicans* SC5314; script `analysis/sorting_hat_run/pfam_proposals.py`; the rules are at the top of the script). Research use only. A Pfam hit is domain evidence. It does not show adhesion.*
+*2026-10-07. Proposals only. Nothing is set to `active`, and `resources/sorting_hat/family_table.tsv` is not changed. The owner decides each family. Per-hit data: `report_data/sorting_hat/specificity/pfam_proposals.tsv` (159 family-protein hits in 8 proteomes, including *C. neoformans* H99 with SignalP and *C. albicans* SC5314; script `pipelines/sorting_hat_run/pfam_proposals.py`; the rules are at the top of the script). Research use only. A Pfam hit is domain evidence. It does not show adhesion.*
 
 ## What "active" means (owner decision 4)
 
@@ -45,7 +45,7 @@ Three families have no hit in any of the eight proteomes (Hydrophobin_2, Eas, Al
 ## What is needed before sign-off
 
 1. ~~SignalP on *C. neoformans* H99.~~ Done 2026-10-07 (job 29605895).
-2. ~~A *C. albicans* SC5314 run.~~ Done 2026-10-07 (the Phase C FASTA has 38 duplicate IDs with identical sequences; a deduplicated copy of 6,212 proteins was used; provenance `data/sorting_hat/provenance/Calb_SC5314.json`).
+2. ~~A *C. albicans* SC5314 run.~~ Done 2026-10-07 (the Phase C FASTA has 38 duplicate IDs with identical sequences; a deduplicated copy of 6,212 proteins was used; provenance `resources/sorting_hat/provenance/Calb_SC5314.json`).
 3. An *Alternaria* proteome for AltA1, or leave that family out of the first sign-off.
 4. An expert pass on the `needs_expert` rows (51 of 159), starting with CFEM and PA14.
 5. Reviewed member lists (agent task 04, issue #69) to replace the draft lists. The draft lists are not reviewed.

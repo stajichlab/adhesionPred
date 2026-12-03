@@ -1,4 +1,4 @@
-"""Tests for analysis/ablation_power/benchmark_data.py.
+"""Tests for explorations/ablation_power/benchmark_data.py.
 
 Fixtures are synthetic, so a change to the real curated tables cannot make these pass or fail for
 the wrong reason. The exception is the last group, which asserts facts about the REAL frozen
@@ -13,7 +13,7 @@ import numpy as np
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-REAL = ROOT / "data/benchmark/adhesion_v1"
+REAL = ROOT / "truth/benchmark/adhesion_v1"
 
 
 def _write(path, rows, columns):

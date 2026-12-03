@@ -38,7 +38,7 @@ Status codes: FV fixed and verified, FU fixed but unverified, OP open with a pla
 | 25 | Repeat-detector floor; `14` loses Pro/Cys candidates | ARCH "What the repeat detector measures" | ON |
 | 26 | `src/.../models/*_t6_8M.pkl` untracked though packaged | git status, #26 | ON |
 | 27 | `config.ESM2_MODELS` lists non-existent models | `config.py:41-46` | OP (delete) |
-| 28 | Curated labels are a draft (`needs_review=yes` nearly all); `adhesins.tsv` row 1 has no accession | `data/curated/README.md` | ON (#13, #14) |
+| 28 | Curated labels are a draft (`needs_review=yes` nearly all); `adhesins.tsv` row 1 has no accession | `truth/curated/README.md` | ON (#13, #14) |
 | 29 | Repo hygiene; 15 MB tracked file | #26 | ON |
 | **30** | **No CI test workflow.** `publish_release.yml:10,13` call `build_and_test.yml` and `conda_build_and_test.yml`, which do not exist. `version_bump.yml` needs `CHANGELOG.md`, which does not exist | `.github/` | ON, untracked |
 | **31** | `MODELS_DIR` and `DATA_DIR` resolve from the working directory; a `./models` in cwd silently replaces the packaged model | `config.py:16,31` | ON, untracked |

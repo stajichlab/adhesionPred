@@ -1,4 +1,4 @@
-"""Tests of analysis/aga1_class/broad_flag.py (synthetic rows) and of the real-record counts quoted in the report."""
+"""Tests of pipelines/aga1_class/broad_flag.py (synthetic rows) and of the real-record counts quoted in the report."""
 
 import csv
 import importlib.util
@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-SCRIPT = ROOT / "analysis/aga1_class/broad_flag.py"
+SCRIPT = ROOT / "pipelines/aga1_class/broad_flag.py"
 spec = importlib.util.spec_from_file_location("broad_flag", SCRIPT)
 bf = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(bf)
@@ -106,8 +106,8 @@ def test_cli_writes_default_200_and_refuses_overwrite(tmp_path):
     assert bad.returncode == 1 and "FATAL" in bad.stderr and not (tmp_path / "x.tsv").exists()
 
 
-REC = ROOT / "docs/reports/data/aga1_broad_flag_2026-10-24"
-RECORD = ROOT / "docs/reports/data/aga1_disorder_2026-10-24/aga1_signalp_predgpi_aiupred.tsv"
+REC = ROOT / "report_data/aga1_broad_flag_2026-10-24"
+RECORD = ROOT / "report_data/aga1_disorder_2026-10-24/aga1_signalp_predgpi_aiupred.tsv"
 
 
 def _table(path):
@@ -189,7 +189,7 @@ def test_record_hashes_match_every_committed_file():
 
 # ---- stalk_features.py and the stalk-aware flag (synthetic) ----
 sspec = importlib.util.spec_from_file_location(
-    "stalk_features", ROOT / "analysis/aga1_class/stalk_features.py"
+    "stalk_features", ROOT / "pipelines/aga1_class/stalk_features.py"
 )
 sf = importlib.util.module_from_spec(sspec)
 sspec.loader.exec_module(sf)

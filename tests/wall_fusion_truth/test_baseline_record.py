@@ -6,7 +6,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-REC = ROOT / "docs/reports/data/kiss_baseline_2026-10-22"
+REC = ROOT / "report_data/kiss_baseline_2026-10-22"
 PIN = "9472e32e319a213211a69051f87208c8ff2a3f5f"
 
 

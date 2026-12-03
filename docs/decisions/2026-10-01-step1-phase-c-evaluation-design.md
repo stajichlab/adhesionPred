@@ -45,8 +45,8 @@ parent section 5 with fixed definitions (section 3), evaluation with cluster-boo
 | Embeddings | `$STEP1_WORKDIR/phaseb/emb/<model>.nterm.npy`, `.cterm.npy` | float32; 8M 69,941 x 320 (C-terminal 5,541 x 320); 35M 69,941 x 480 (5,541 x 480) |
 | Unique sequences | `$STEP1_WORKDIR/phaseb/unique_sequences.tsv.gz` | `seq_sha256`, length, sequence |
 | Keyword tier | `$STEP1_WORKDIR/keyword_tier.tsv.gz`, `keyword_tier_removed.tsv` | T-c rows (3,092 kept, 448 removed); columns `accession`, `gene`, `genome`, `taxon_id`, `length`, `seq_sha256`, `tier` |
-| Literature rows | `data/curated/adhesins/eurotiomycetes_seeds.tsv`, `data/curated/surface/surface.tsv` | Eurotiomycetes seeds (21 rows) and the surface keyword table |
-| Species roles | `analysis/step1_compare/species.tsv` | train, test_species, test_clade, undecided, alternate_file |
+| Literature rows | `truth/curated/adhesins/eurotiomycetes_seeds.tsv`, `truth/curated/surface/surface.tsv` | Eurotiomycetes seeds (21 rows) and the surface keyword table |
+| Species roles | `truth/step1_compare/species.tsv` | train, test_species, test_clade, undecided, alternate_file |
 | Provenance | `phaseb/features_run.json`, `phaseb/emb/embedding_run.json`, `d8_run.json`, `keyword_tier_run.json` | hashes, `all_sources` |
 
 **Counts that size the problem.** Source: `truth_set_triaged.tsv.gz`, grouped by `source_id`, all
@@ -296,9 +296,9 @@ Follows parent section 6. Phase C adds these definitions.
 
 ## 5. Code layout
 
-New directory `analysis/step1_compare/phasec/` (not `eval/`, which shadows a built-in name), run with
+New directory `truth/step1_compare/phasec/` (not `eval/`, which shadows a built-in name), run with
 the conda environment Python (numpy, scipy, scikit-learn). The existing test
-`test_every_module_imports_only_stdlib_or_local` scans only `analysis/step1_compare/*.py`. Scripts 08 to
+`test_every_module_imports_only_stdlib_or_local` scans only `truth/step1_compare/*.py`. Scripts 08 to
 12 therefore live **inside** `phasec/` so that numpy imports do not fail it. `phasec/` gets its own
 allowed list (numpy, scipy, sklearn, stdlib, local), pinned by a test that fails on any other import.
 The scripts import the top-level modules (`truth_table`, `labels`, `runinfo`) through `PYTHONPATH`, set
@@ -326,7 +326,7 @@ small. *No run time is measured yet.* The first execution of each script logs wa
 C-15:* the SLURM job requests partition `epyc` with `--constraint=ryzen`. The MMseqs2 module build
 needs AVX2 and stops with exit 132 on the abu_dhabi Opterons of partition `batch`; the epyc nodes
 carry the features ryzen, amd and milan. A job that runs an AVX2 tool must request a node feature
-that has AVX2; a test scans every shell script of `analysis/step1_compare/` for this. The job
+that has AVX2; a test scans every shell script of `truth/step1_compare/` for this. The job
 copies its wall-time lines to the log directory on every exit path, also after a failed step. The plan runs
 the chain in as few SLURM jobs as the dependencies allow, on `$SCRATCH`, with results copied to
 `/bigdata`. They are not split into many small jobs (global rule on job sizing).
@@ -377,7 +377,7 @@ Every risk gets a test that can fail. Tests named in the parent spec keep their 
 | E1 | `phasec/` library and scripts 08 to 12 with the tests of section 6, passing |
 | E2 | `metrics.json`, `proteome_calls.tsv.gz`, `findings.json`, run JSONs for every script |
 | E3 | `report.md`: per-species, per-clade, per-stratum tables with intervals; estimate or smoke-test label on every test set; variant effect; calibration; agreement; named panel; what the data cannot show |
-| E4 | `analysis/step1_compare/COLUMNS.md` and `README.md` sections for every Phase C output (strict doc tests, as in Phase B) |
+| E4 | `truth/step1_compare/COLUMNS.md` and `README.md` sections for every Phase C output (strict doc tests, as in Phase B) |
 
 Done means: E1 to E4 exist, the full `tests/step1_compare` suite passes, an independent reviewer has
 checked the code and one re-run on the real data, and the owner has `report.md`. No accuracy statement

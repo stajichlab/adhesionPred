@@ -1,6 +1,6 @@
 # Kiss 2019 control set: cluster split (Task 5.3)
 
-*2026-10-22. Author: Claude Code (claude-sonnet-5-5). Record: `docs/reports/data/kiss_cluster_split_2026-10-22/` (job 30229366). Every number below was recomputed from `clusters_split.tsv`, `members_split.tsv` and `clade_floors.tsv` of that record. No recall, sensitivity or other performance number is made here (that is Task 5.4).*
+*2026-10-22. Author: Claude Code (claude-sonnet-5-5). Record: `report_data/kiss_cluster_split_2026-10-22/` (job 30229366). Every number below was recomputed from `clusters_split.tsv`, `members_split.tsv` and `clade_floors.tsv` of that record. No recall, sensitivity or other performance number is made here (that is Task 5.4).*
 
 ## 1. What was clustered
 
@@ -61,4 +61,4 @@ No recall or specificity. The clusters and seed classes only decide how Task 5.4
 
 ## 5. Control set
 
-`data/controls/wall-fusion-kiss2019/clusters.tsv` now holds these MMseqs2 cluster ids (it held the Kiss proxy before). `controls.tsv` and `controls_local_sequence.tsv` carry `cluster_id`, `seed_class_slice`, `seed_class_all39` and `leakage` (`none` or `in_reference`). The 112 + 20 rows fall in 76 clusters (67 in `controls.tsv`). The L1 validator passes.
+`truth/controls/wall-fusion-kiss2019/clusters.tsv` now holds these MMseqs2 cluster ids (it held the Kiss proxy before). `controls.tsv` and `controls_local_sequence.tsv` carry `cluster_id`, `seed_class_slice`, `seed_class_all39` and `leakage` (`none` or `in_reference`). The 112 + 20 rows fall in 76 clusters (67 in `controls.tsv`). The L1 validator passes.

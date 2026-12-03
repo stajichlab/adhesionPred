@@ -20,7 +20,7 @@ The scan found only the labels `SP` (31,977) and `OTHER` (457,496). So the R0 ru
 
 ## Consequence
 
-The discovery pass reuses the Fungi_5k SignalP and TMHMM results (decision O3). `analysis/fungi_scan/run/fungi5k_to_raw.py` writes the scan-format raw tables from them. One difference remains: the GFF3 holds the probability only for signal peptides, so a protein that is not `SP` gets SP probability 0 in the adapter output. The scan has the true small probability. This changes an evidence field, not a call. Checked on one proteome (*Uncinocarpus reesii* 1704): predictions and TMHMM rows are identical to the scan raw files.
+The discovery pass reuses the Fungi_5k SignalP and TMHMM results (decision O3). `explorations/fungi_scan/run/fungi5k_to_raw.py` writes the scan-format raw tables from them. One difference remains: the GFF3 holds the probability only for signal peptides, so a protein that is not `SP` gets SP probability 0 in the adapter output. The scan has the true small probability. This changes an evidence field, not a call. Checked on one proteome (*Uncinocarpus reesii* 1704): predictions and TMHMM rows are identical to the scan raw files.
 
 ## Limits
 

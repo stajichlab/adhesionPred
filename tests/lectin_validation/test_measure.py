@@ -12,7 +12,7 @@ from pathlib import Path
 
 import pytest
 
-ROOT = Path(__file__).resolve().parents[2] / "analysis" / "lectin_validation"
+ROOT = Path(__file__).resolve().parents[2] / "explorations" / "lectin_validation"
 sys.path.insert(0, str(ROOT))
 
 import lectin_metrics as lm  # noqa: E402

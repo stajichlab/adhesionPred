@@ -3,7 +3,7 @@
 The tier (``untested``, ``smoke``, ``estimated``) describes the family model's own evidence. The call
 status (``status.py``) describes the measurement of a call. Neither implies the other.
 
-``data/sorting_hat/family_measure.tsv`` has one row per family with the counts of a measurement.
+``resources/sorting_hat/family_measure.tsv`` has one row per family with the counts of a measurement.
 Nobody edits the ``specificity_tier`` column of ``family_table.tsv`` by hand: this module derives it
 and CI fails when the table disagrees (``tests/cellsurface_sorting_hat/test_family_tier.py``).
 
@@ -33,7 +33,7 @@ TIERS = (UNTESTED, SMOKE, ESTIMATED)
 # not made for this family. It gives counts and a coverage, not a sensitivity: capped at smoke.
 # per_family_reviewed: the family's own members and near-neighbour negatives, reviewed by a person.
 MEASURE_BASES = ("descriptive_shared_sets", "per_family_reviewed")
-DATA = Path(__file__).resolve().parents[2] / "data" / "sorting_hat"
+DATA = Path(__file__).resolve().parents[2] / "resources" / "sorting_hat"
 TABLE_PATH = DATA / "family_table.tsv"
 MEASURE_PATH = DATA / "family_measure.tsv"
 MEASURE_COLUMNS = [

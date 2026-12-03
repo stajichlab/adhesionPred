@@ -1,6 +1,6 @@
 # AGA1-class flags and classifier on five yeast proteomes
 
-Date: 2026-10-25. Record, inputs and hashes: `docs/reports/data/aga1_proteome_test_2026-10-25/`. Scripts: PR 147 (staging and the HPCC
+Date: 2026-10-25. Record, inputs and hashes: `report_data/aga1_proteome_test_2026-10-25/`. Scripts: PR 147 (staging and the HPCC
 array), PR 148 (classifier), and `merge_proteome_chunks.py`, `proteome_summary.py` here.
 
 ## What was done

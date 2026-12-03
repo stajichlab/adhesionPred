@@ -16,14 +16,14 @@ check something, I say so.*
   (`_eval_other`), `status.py` (`status_from_measure`), `call_status.py` (`LEAKAGE_VALUES`),
   `tests/cellsurface_sorting_hat/test_cli.py` (`test_golden_calls`, `test_run_output_is_pinned`),
   `test_data_and_scripts.py`. On this branch: `modules/pfam.py`, `modules/base.py`, `categories.yaml`,
-  `data/sorting_hat/family_table.tsv`, `scripts/sorting_hat/*.sbatch`, `pyproject.toml`.
+  `resources/sorting_hat/family_table.tsv`, `pipelines/sorting_hat/*.sbatch`, `pyproject.toml`.
 - `git diff --stat HEAD per-call-status -- src tests`: `modules/` and `categories.yaml` are identical on both
   branches; `engine.py`, `outputs.py`, `call_status.py`, `calibration/cli.py`, `test_cli.py` and the golden
   files differ or exist only on `per-call-status`.
 - Ran the test command of the plan's Global constraint 1 on this branch, with `tests/calibration_truth`
   added: 701 passed, 7 skipped.
 - Files: `_workdir/sorting_hat/` (FASTA, module tables, run records, status files, `sacct.txt`), the
-  discovery domain tables, `/bigdata/stajichlab/shared/projects/Fungi_5k/input/`, `analysis/hydrophobin_truth/`.
+  discovery domain tables, `/bigdata/stajichlab/shared/projects/Fungi_5k/input/`, `truth/hydrophobin_truth/`.
 - `sinfo -s`; `module avail` for ncbi-blast, MMseqs2, signalp.
 - Wilson lower bounds with z = 1.959964 (the value in `calibration/intervals.py`).
 
@@ -48,7 +48,7 @@ check something, I say so.*
 - The repeat values for H1b (0.435, 0.462, 0.987, 0.976) equal the call files in
   `_workdir/sorting_hat/{Scer_S288C,Calb_SC5314}/status/calls/tandem_repeat_protein.json` and the repeat
   report section 8.
-- No script in `scripts/sorting_hat/` uses `BASH_SOURCE`. All `.sbatch` files use `${SCRATCH:?}`.
+- No script in `pipelines/sorting_hat/` uses `BASH_SOURCE`. All `.sbatch` files use `${SCRATCH:?}`.
 - `per-call-status` and this branch merge without conflict (`git merge-tree`).
 
 ## Findings
@@ -152,7 +152,7 @@ Evidence:
   the in-scope proteomes. All were seen. They are the likely rescue-only calls of rule 6.3.
 
 Fix: build `seen.tsv` by script from (a) the IDs in both spec reviews and the spec, and (b) every
-candidate in the output of `analysis/sorting_hat_run/hydrophobin_discovery/analyse.py`. Store the
+candidate in the output of `pipelines/sorting_hat_run/hydrophobin_discovery/analyse.py`. Store the
 command. Add "every seen protein" to the H6 step 3 review list (spec 6.2).
 
 ### 7. MAJOR: the T2 rule can label a non-hydrophobin as positive
@@ -235,11 +235,11 @@ Fix: optional. H1c and H4 can move to Phase A. H1 still needs the golden files a
 
 - Cross-species hard-negative table (spec 4.3 item 2).
 - Leave-one-species-out table at sequence level (spec 7 item 6).
-- Curated entries from `data/curated/` as a truth source (spec 4.2 item 3); H2 uses them only for negatives.
+- Curated entries from `truth/curated/` as a truth source (spec 4.2 item 3); H2 uses them only for negatives.
 - Where the 2c display combination (`hydrophobin_domain` OR `hsba_domain`) is made (spec 3.2; review 2
   finding 7).
 - Seidl-Seiboth 2011 (spec 5.1) is not in H3. Peñas 1998 full text (spec 8) is not in H3 or H3b.
-- `analysis/hydrophobin_truth/README.md` lines 6 to 8 are still pasted HTTP headers (review 2 finding 10).
+- `truth/hydrophobin_truth/README.md` lines 6 to 8 are still pasted HTTP headers (review 2 finding 10).
 - Sensitivity of the pattern on the 165 Pfam-positive entries (spec 6.1) needs the pattern without the R0
   gate. H4 does not say that the pattern function is callable on its own.
 

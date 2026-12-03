@@ -1,6 +1,6 @@
 # Ecm33 custom model: how far scores sit from the cutoff
 
-*2026-10-24. Author: Claude Code (claude-sonnet-5-5). Built only from tables already committed (no search, no HPCC, no SLURM). Numbers come from `analysis/wall_fusion_truth/ecm33_margin_tables.py` (writes the small tables in `docs/reports/data/ecm33_margin_report_2026-10-24/`) and are recomputed by `tests/wall_fusion_truth/test_ecm33_model_card.py`. Model card: `data/custom_models/ecm33_all_2026-10-23/MODEL_CARD.md`.*
+*2026-10-24. Author: Claude Code (claude-sonnet-5-5). Built only from tables already committed (no search, no HPCC, no SLURM). Numbers come from `truth/wall_fusion_truth/ecm33_margin_tables.py` (writes the small tables in `report_data/ecm33_margin_report_2026-10-24/`) and are recomputed by `tests/wall_fusion_truth/test_ecm33_model_card.py`. Model card: `resources/custom_models/ecm33_all_2026-10-23/MODEL_CARD.md`.*
 
 **This report does NOT change the cutoff (29.6 bits), the model, any freeze, call, tier, panel or `narrow_ok`.** A real recalibration needs a new held-out set and a new signed freeze (section 7).
 
@@ -107,4 +107,4 @@ Two clusters are missed and the distribution has no pile-up just above 29.6: the
 
 - The model's scores for family members are far from the cutoff (lowest 41.7 in the independent set, 86.9 in the build). The cutoff is set by the false-hit side, and that side is thin: the next A. fumigatus hit is 0.1 bit below.
 - These are scores of known or PANTHER-called family members against false hits from four proteomes. They say nothing about whether a protein is an adhesin, and nothing about proteins outside fungi.
-- **The cutoff is NOT changed by this report.** It was set from false hits only under the signed freeze `analysis/wall_fusion_truth/pr6_ecm33_freeze.json`. Moving it, even by 0.1 bit, would be a new rule applied to data already seen. A real recalibration needs a new held-out set (see `2026-10-24-ecm33-curated-ortholog-count.md`: no curated independent set exists yet) and a new signed freeze.
+- **The cutoff is NOT changed by this report.** It was set from false hits only under the signed freeze `truth/wall_fusion_truth/pr6_ecm33_freeze.json`. Moving it, even by 0.1 bit, would be a new rule applied to data already seen. A real recalibration needs a new held-out set (see `2026-10-24-ecm33-curated-ortholog-count.md`: no curated independent set exists yet) and a new signed freeze.

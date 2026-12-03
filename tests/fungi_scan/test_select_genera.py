@@ -1,7 +1,7 @@
 import importlib.util
 from pathlib import Path
 
-SCRIPT = Path(__file__).resolve().parents[2] / "analysis/fungi_scan/select_genera.py"
+SCRIPT = Path(__file__).resolve().parents[2] / "explorations/fungi_scan/select_genera.py"
 spec = importlib.util.spec_from_file_location("select_genera", SCRIPT)
 m = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(m)

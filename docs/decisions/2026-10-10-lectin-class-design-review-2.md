@@ -1,6 +1,6 @@
 # Lectin class design: review 2
 
-*2026-10-10. Independent review of `docs/decisions/2026-10-10-lectin-class-design.md`, revision 2 (commit `76dc2f9`, branch `lectin-class-spec-r2`). Reviewer: Claude Code (claude-opus-5-5). Line numbers refer to the spec file at `76dc2f9`. The spec is not edited. Review files are in `analysis/lectin_class_spec/review2/`. No SLURM jobs were run.*
+*2026-10-10. Independent review of `docs/decisions/2026-10-10-lectin-class-design.md`, revision 2 (commit `76dc2f9`, branch `lectin-class-spec-r2`). Reviewer: Claude Code (claude-opus-5-5). Line numbers refer to the spec file at `76dc2f9`. The spec is not edited. Review files are in `truth/lectin_class_spec/review2/`. No SLURM jobs were run.*
 
 ## Verdict
 
@@ -168,4 +168,4 @@ No. Revision 3 is needed. Item 1 changes the main recommendation. Items 2 and 3 
 - My whole-proteome scan used five models only (the revision-1 M1 set). I did not measure whole-proteome U for the M2 models. They are already common on pool S, and whole-proteome U can only be equal or higher.
 - I did not check whether many of the 997 PF07938 hits are fragments. The score distribution in section 2 is the only check.
 - Papers in M4 and H2 were read at abstract level, except Pitangui 2021 (full text).
-- My scan commands are in `analysis/lectin_class_spec/review2/scan653.sh` (login node, `hmmsearch --cut_ga --cpu 2`, HMMER 3.4, Pfam 38.2). The script writes to a review scratch directory that is not committed. The combined hits are in `whole_proteome_hits.tsv`.
+- My scan commands are in `truth/lectin_class_spec/review2/scan653.sh` (login node, `hmmsearch --cut_ga --cpu 2`, HMMER 3.4, Pfam 38.2). The script writes to a review scratch directory that is not committed. The combined hits are in `whole_proteome_hits.tsv`.

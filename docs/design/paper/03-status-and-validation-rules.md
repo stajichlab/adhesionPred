@@ -134,9 +134,9 @@ Rules (owner decisions Q6 to Q8, 2026-10-07):
 
 | Claim | Basis |
 |---|---|
-| R0 is `estimated` in *A. nidulans*. | Re-derived on the curated negative strata (S1, 2026-10-17, `analysis/phasec_r0_floor_check/README.md`): 109 positives, 163 curated negatives in 150 clusters (164 and 151 pooled), half-widths 0.0935 (sensitivity) and 0.0174 (specificity). The old status file on disk carries the pooled numbers and is refused by the loader until `calibrate phasec` is run again (section 8). |
+| R0 is `estimated` in *A. nidulans*. | Re-derived on the curated negative strata (S1, 2026-10-17, `explorations/phasec_r0_floor_check/README.md`): 109 positives, 163 curated negatives in 150 clusters (164 and 151 pooled), half-widths 0.0935 (sensitivity) and 0.0174 (specificity). The old status file on disk carries the pooled numbers and is refused by the loader until `calibrate phasec` is run again (section 8). |
 | R0 is `smoke` in the other five Phase C species. | Re-derived: label or fewer than 20 positives. |
-| `pfam_hydrophobin` is `smoke` in 8 proteomes (negatives are assumed, so `smoke` is the most the measure allows; the 8 files stay valid after the Pfam rebuild because only `pfam_adhesion` has the tier and `narrow_ok` in its identity); the call `tandem_repeat_protein` is `smoke` in S288C and *C. albicans*. No other module or call has a status above `unvalidated`. | Re-derived 2026-10-09: `docs/reports/data/sorting_hat/call_status/` (hydrophobin x8, repeat call x2). The earlier statement (no calibration run) was true on 2026-10-06. |
+| `pfam_hydrophobin` is `smoke` in 8 proteomes (negatives are assumed, so `smoke` is the most the measure allows; the 8 files stay valid after the Pfam rebuild because only `pfam_adhesion` has the tier and `narrow_ok` in its identity); the call `tandem_repeat_protein` is `smoke` in S288C and *C. albicans*. No other module or call has a status above `unvalidated`. | Re-derived 2026-10-09: `report_data/sorting_hat/call_status/` (hydrophobin x8, repeat call x2). The earlier statement (no calibration run) was true on 2026-10-06. |
 
 ## 8. Decisions of 2026-10-17 (PR 3 of the review-fixes plan)
 
@@ -144,9 +144,9 @@ Source: `docs/decisions/2026-10-17-sorting-hat-review-fixes-and-wall-fusion-test
 (D1 to D22, owner decisions of 2026-10-17). Each rule is stated once here.
 
 - **`active` is not a test result (D2).** A Pfam family with `active = yes` is enabled by the owner.
-  The column `specificity_tier` of `data/sorting_hat/family_table.tsv` says how well the family model
+  The column `specificity_tier` of `resources/sorting_hat/family_table.tsv` says how well the family model
   is known: `untested`, `smoke` or `estimated`. The tier is derived by `cellsurface_sorting_hat.family_tier`
-  from `data/sorting_hat/family_measure.tsv` and CI fails when the table disagrees (D3). A measurement
+  from `resources/sorting_hat/family_measure.tsv` and CI fails when the table disagrees (D3). A measurement
   on shared descriptive sets (`measure_basis = descriptive_shared_sets`) gives `smoke` at most; its hit
   count is a `coverage`, never a sensitivity (D11, D19). *The family tier describes the family model's own
   evidence; the call status describes the call's measurement; neither implies the other.*

@@ -1,11 +1,11 @@
 # Hydrophobin unlabelled calls: evidence-based curation (tier T4) and the ship decision
 
-*2026-10-08. Branch `hydrophobin-validation` (PR #77, draft). The owner could not curate `evidence_sheets.tsv`, so the 61 calls were curated from evidence and literature under `analysis/hydrophobin_truth/curation_rubric.md`, which was committed before any decision (`a9b7a32`).
+*2026-10-08. Branch `hydrophobin-validation` (PR #77, draft). The owner could not curate `evidence_sheets.tsv`, so the 61 calls were curated from evidence and literature under `truth/hydrophobin_truth/curation_rubric.md`, which was committed before any decision (`a9b7a32`).
 Decisions are tier **T4: curator judgement from evidence, not owner-reviewed, not experimental**. They are kept in `curator_decisions.tsv`, apart from the owner columns, and never merged with T1/T2. The owner can audit and overrule any row.*
 
 ## 1. Method
 
-- Evidence lines A to E as in the rubric, gathered by a separate agent (`analysis/hydrophobin_truth/curation/`: `curation_evidence.tsv`, `literature.tsv` (21 papers, 10 species), `literature_gene_map.tsv` (98 paper gene IDs mapped by sequence), `NOTES.md`, `scripts/`).
+- Evidence lines A to E as in the rubric, gathered by a separate agent (`truth/hydrophobin_truth/curation/`: `curation_evidence.tsv`, `literature.tsv` (21 papers, 10 species), `literature_gene_map.tsv` (98 paper gene IDs mapped by sequence), `NOTES.md`, `scripts/`).
 - Decisions applied by `apply_rubric.py` (tested, 7 tests): hydrophobin if C, or A with B or D; not hydrophobin if E and not C; a conflict between hydrophobin evidence and E is unresolved; otherwise unresolved.
 - Line A (doublet architecture: 8 to 10 cysteines with the 2nd and 3rd and the 6th and 7th adjacent, R0 called, at most 300 aa) was tested on the known hydrophobins: it holds for 166 of 174 (161 yes; 5 fail only on length above 300; 8 have no such motif, among them RodD and the 7-cysteine HfbA).
 

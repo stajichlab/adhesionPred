@@ -82,7 +82,7 @@ Each block gives the decision, the alternatives, the reason, what changes and wh
   - New derived label code (PROPOSAL: `src/cellsurface_sorting_hat/labels.py`; precedence in code, not in `categories.yaml`).
   - `outputs.py:110-127` (`write_wide`): add the column for the default gate. `write_long` (`outputs.py:93-98`) is not changed.
   - `outputs.py:199-208` and the "Calls" section (`outputs.py:276-285`): a table "Primary label" with one count per label.
-  - `docs/design/class_descriptions.yaml`, `analysis/class_table/make_classes_md.py`, `docs/design/CLASSES.md`: the calls are labels, not a partition.
+  - `docs/design/class_descriptions.yaml`, `pipelines/class_table/make_classes_md.py`, `docs/design/CLASSES.md`: the calls are labels, not a partition.
   - Reports: reword `docs/reports/2026-10-07-classifier-runs-and-scale.md:30,70`.
 - **Acceptance tests.**
   - Fails before: a fixture with P1 = no SP and repeat02 called gets `mechanism_without_class`.
@@ -92,7 +92,7 @@ Each block gives the decision, the alternatives, the reason, what changes and wh
 
 ### 3.2 D2: family evidence tier; what `active` means
 
-- **Decision (Owner decision 2026-10-17).** The 8 untested families stay active (decision of 2026-10-09 stands). Add `specificity_tier` to `data/sorting_hat/family_table.tsv`. `active` means "enabled by owner", not "tested". Fix the docs that say otherwise.
+- **Decision (Owner decision 2026-10-17).** The 8 untested families stay active (decision of 2026-10-09 stands). Add `specificity_tier` to `resources/sorting_hat/family_table.tsv`. `active` means "enabled by owner", not "tested". Fix the docs that say otherwise.
 - **Alternatives.** (a) Switch the 8 off until tested. (b) Keep them active and say nothing. (c) Keep them active but out of the narrow call (D4, also taken).
 - **Reason.** The owner wants the families in the broader call now. The table must say how well each family is known.
 - **Changes.**
@@ -115,11 +115,11 @@ Each block gives the decision, the alternatives, the reason, what changes and wh
   - `smoke` means: member and non-member lists exist and are documented, below the floors of `docs/agent-tasks/COMMON-RULES.md` item 7. It does not say "owner-reviewed" (FD-A4).
   - CI fails if `family_table.tsv` disagrees with the derived tier.
   - One sentence goes into this spec, the CLASSES.md plan task and the table header (FD-A12): *the family tier describes the family model's own evidence; the call status describes the call's measurement; neither implies the other.*
-  - *Originally:* a script `analysis/family_tests/derive_tier.py`; `smoke` = "reviewed lists exist"; no `measure_basis`; no rule for missing cluster counts.
+  - *Originally:* a script `explorations/family_tests/derive_tier.py`; `smoke` = "reviewed lists exist"; no `measure_basis`; no rule for missing cluster counts.
 - **Alternatives.** A new vocabulary (`E0` to `E3`); a hand-edited column with a review rule.
 - **Reason.** One vocabulary for module status, call status and family tier. A derived value cannot drift from its evidence. The code location lets the blocking CI job import it without crossing the `analysis/` conftest boundary (FD-A10).
 - **Changes.**
-  - New committed measurement file (PROPOSAL `data/sorting_hat/family_measure.tsv`): one row per family with counts, clusters, intervals, `measure_basis`, list sources, date, HMMER and Pfam versions, per-positive `leakage` summary (D19).
+  - New committed measurement file (PROPOSAL `resources/sorting_hat/family_measure.tsv`): one row per family with counts, clusters, intervals, `measure_basis`, list sources, date, HMMER and Pfam versions, per-positive `leakage` summary (D19).
   - New test `tests/cellsurface_sorting_hat/test_family_tier.py` (blocking suite).
   - `status.py:128-130`: strict cluster rule (Owner decision 2026-10-17, Q7: it applies in `status_from_measure` to ALL module and call measures; the 20 committed call files stay `smoke`, and a test proves they load).
 - **Acceptance tests.**
@@ -171,7 +171,7 @@ Each block gives the decision, the alternatives, the reason, what changes and wh
     `and` and `or` never return NA. A leaf `test` or `flag` on an NA row returns NA. `not(NA)` is `not_applicable` (Owner decision 2026-10-17, on the Fable suggestion FD-A1: the neutral value must not turn into `called`). No call in `categories.yaml` uses `not` today (the grammar allows it, `categories.yaml:9`), so this affects only future calls.
   - In `_eval_other`, an NA mechanism is skipped; a called mechanism still gives `not_called`; an unknown mechanism gives `not_assessable`.
   - Status bookkeeping (FD-A13): an NA leaf contributes no status (like `not_assessable` in `engine.py:174-177`). The reason travels in the basis column: the basis lists `not_applicable: <module>`. So a `not_called` record caused by an NA leaf never has an empty basis; the engine currently gives such a record `unvalidated` with an empty basis (`engine.py:348-349`).
-- **Update 2026-10-18 (issue #93, owner decision, option a).** The absent-module case is now handled. Before, a work directory with no `antigen_lookup` table gave `not_assessable` for `cocci_specificity_rank_top15` (and so for `primary_label`) for every taxon. `categories.yaml` now has an optional block `species_limited: {antigen_lookup: [246410]}`. When a leaf (`call`, `flag` or `test`) reads a species-limited module and the run has NO table for it, the leaf is `not_applicable` for a protein whose taxon is not in the list (exact match, like `modules/lookups.py` `_applicable`; not a lineage match). It stays `not_assessable` for a protein whose taxon is in the list. When the table exists, the row states decide as before. The taxon is the per-protein taxon (`--taxon` or `--taxon-map`). The truth table above, the `other_*` rule and the basis rule (`not_applicable: <module>`, FD-A13) are unchanged; the new leaves follow them. `serodiagnostic_marker_candidate` stays `not_called` outside the list (FD-A1). `ENGINE_SEMANTICS` is now "3", so every call hash changes and the committed call status files are stale until the refresh chain is run again (`scripts/sorting_hat/refresh_3_10/README.md`, section "Re-run after issue #93"). The rule does not apply to an invalid protein (`na_invalid`): the module writes that state before it looks at the taxon, so the leaves stay `not_assessable` whether the table is absent or not (`evaluate(..., invalid_ids=...)`). The list also sits in the module record (`params.applicable_taxa`): when it differs from `species_limited`, the report has a warning and `run.json` lists it in `applicable_taxa_mismatch`. The report names an absent species-limited module apart from the modules that the rules need (`absent_species_limited` in `run.json`).
+- **Update 2026-10-18 (issue #93, owner decision, option a).** The absent-module case is now handled. Before, a work directory with no `antigen_lookup` table gave `not_assessable` for `cocci_specificity_rank_top15` (and so for `primary_label`) for every taxon. `categories.yaml` now has an optional block `species_limited: {antigen_lookup: [246410]}`. When a leaf (`call`, `flag` or `test`) reads a species-limited module and the run has NO table for it, the leaf is `not_applicable` for a protein whose taxon is not in the list (exact match, like `modules/lookups.py` `_applicable`; not a lineage match). It stays `not_assessable` for a protein whose taxon is in the list. When the table exists, the row states decide as before. The taxon is the per-protein taxon (`--taxon` or `--taxon-map`). The truth table above, the `other_*` rule and the basis rule (`not_applicable: <module>`, FD-A13) are unchanged; the new leaves follow them. `serodiagnostic_marker_candidate` stays `not_called` outside the list (FD-A1). `ENGINE_SEMANTICS` is now "3", so every call hash changes and the committed call status files are stale until the refresh chain is run again (`pipelines/sorting_hat/refresh_3_10/README.md`, section "Re-run after issue #93"). The rule does not apply to an invalid protein (`na_invalid`): the module writes that state before it looks at the taxon, so the leaves stay `not_assessable` whether the table is absent or not (`evaluate(..., invalid_ids=...)`). The list also sits in the module record (`params.applicable_taxa`): when it differs from `species_limited`, the report has a warning and `run.json` lists it in `applicable_taxa_mismatch`. The report names an absent species-limited module apart from the modules that the rules need (`absent_species_limited` in `run.json`).
 - **Alternatives.** Keep today's rule and report the count of `other_*` with a non-empty basis; mark such records `partial`; drop NA from operands (rejected, FD-A1).
 - **Reason.** SH-C1: probe P2 gets `other_surface_no_mechanism = called` while `surface_attachment_candidate = not_assessable`. FD-A1 shows the drop rule inverts a call for 283 to 774 proteins per proteome.
 - **Changes.**
@@ -230,30 +230,30 @@ Each block gives the decision, the alternatives, the reason, what changes and wh
   - Reconcile counts with the TSV (checked): adhesion 51 rows in 26 clusters; wall 122 in 44; fusion 8 in 6 (the fusion slice includes 4 pheromone-receptor rows). Report 06 states "23 clusters, 45 curated genes" for the set; the difference must be explained before `counts.md` is written.
   - A clade can be held out only if it has at least 5 independent clusters (PROVISIONAL: the owner was unsure of 5). The feasibility report must show how many clades each floor (for example 3, 5, 8) would admit; the owner may adjust it before any model is evaluated. Below the floor: descriptive recall and leave-cluster-out.
   - Second source for Basidiomycota and non-hyphal clades: UniProt reviewed entries plus literature rows (13 Basidiomycota rows only).
-  - Cluster at 30% identity and 50% coverage; split `seed-like` and `seed-independent` (`analysis/lectin_validation/measure.py:328-329,402-409`). Negatives: `data/curated/adhesins/hard_negative_seeds.tsv` and the shared set of 161 rows (`data/controls/hard-negatives-shared/controls.tsv`).
+  - Cluster at 30% identity and 50% coverage; split `seed-like` and `seed-independent` (`explorations/lectin_validation/measure.py:328-329,402-409`). Negatives: `truth/curated/adhesins/hard_negative_seeds.tsv` and the shared set of 161 rows (`truth/controls/hard-negatives-shared/controls.tsv`).
   - *Originally:* the set was taken as given, with a "known weakness" note and the count question as Q10.
 - **Decision (Owner decision 2026-10-17, D20).** Each Kiss slice measures its own thing:
   - Adhesion rows (51 / 26 clusters): recall of the active adhesion Pfam families. This is family coverage, not the sensitivity of the call.
-  - Wall rows (122 / 44): recall of the `analysis/wall_fusion_report` wall models.
+  - Wall rows (122 / 44): recall of the `explorations/wall_fusion_report` wall models.
   - Fusion rows (8 / 6): descriptive only; no tier claim.
   - Wall rows are never truth for the adhesion call. They serve only as a DESCRIPTIVE false-hit panel for the narrow call, never as negatives, because the Kiss cell-wall category includes structural proteins (FD-B1).
 - **Alternatives.** UniProt reviewed entries alone; Pfam seed members; the S. cerevisiae set of report 07 (23 proteins).
 - **Reason.** It is the only curated, clade-spread list in the repo. The Fable count shows 17 organism codes, four of which carry 78% of the rows, and 19 of 26 adhesion clusters hold one organism: per-clade and per-cluster recall are nearly the same number there.
-- **Changes.** None in `src/`. New data and scripts under `data/controls/wall-fusion-kiss2019/` and `analysis/` (PROPOSAL), after the feasibility report.
+- **Changes.** None in `src/`. New data and scripts under `truth/controls/wall-fusion-kiss2019/` and `analysis/` (PROPOSAL), after the feasibility report.
 - **Acceptance tests.** The feasibility report lists, per organism and clade, the rows with and without a sequence and the clusters; it states the loss. The L1 validator accepts the new directory. A three-row fixture shows recall per cluster and per clade and puts 35% identity in `seed-like` and 20% in `seed-independent`.
 
 ### 3.9 D9: model approach, in stages
 
 - **Decision (Owner decision 2026-10-17).** *Revised 2026-10-17 after the Fable review (FD-A8).* Step 0 is the feasibility stage (3.8).
-  1. Baseline: the current Pfam models (21 models of `analysis/wall_fusion_report/wall_fusion_models.tsv` and the active family rows) on the D8 truth set, per the D20 slices.
+  1. Baseline: the current Pfam models (21 models of `explorations/wall_fusion_report/wall_fusion_models.tsv` and the active family rows) on the D8 truth set, per the D20 slices.
   2. Custom profile HMMs (HMMER) only where Pfam fails. The baseline decides.
   3. Leave-clade-out (or leave-cluster-out where clades are too thin) is required before any tier above `smoke`.
   4. No ESM models now (issue #15; gate of 300 clusters).
   - *Originally:* no step 0; leave-clade-out only.
 - **Alternatives.** Embeddings first; custom HMMs for every cluster; fine-tuning a PLM.
 - **Reason.** Pfam is cheap and measured. The data, not the method, limits the design (FD-A8).
-- **Precedent.** `2026-10-08-hydrophobin-custom-hmm-design.md`; `analysis/hydrophobin_truth/lco.py` (test `tests/hydrophobin_truth/test_lco.py`).
-- **Acceptance tests.** A custom model without a leave-clade-out measurement cannot derive a tier above `smoke`. Stage 1 reproduces `analysis/wall_fusion_report/results/wall_fusion_counts.tsv` for the shared models.
+- **Precedent.** `2026-10-08-hydrophobin-custom-hmm-design.md`; `truth/hydrophobin_truth/lco.py` (test `tests/hydrophobin_truth/test_lco.py`).
+- **Acceptance tests.** A custom model without a leave-clade-out measurement cannot derive a tier above `smoke`. Stage 1 reproduces `explorations/wall_fusion_report/results/wall_fusion_counts.tsv` for the shared models.
 
 ### 3.10 D11 and D19: the family measurement
 
@@ -261,7 +261,7 @@ Each block gives the decision, the alternatives, the reason, what changes and wh
   - What the test can and cannot show (FD-A4). Every family is scored against adhesins of all classes, so a family for one clade (Candida_ALS_N, 10 of 54) shows its share of a mixed panel, not its sensitivity. Hyr1 scores 0 of 54 because no E1 protein belongs to its family (`2026-10-09-family-tests.md:39`). The negatives are not relatives of any family, so narrow families look near 1.0 by construction; the two families that hit negatives (CFEM 12, PIR1-like_C 3) are the broad ones. The report itself calls the lists agent-curated and not owner-reviewed (`:61`), the positives unclustered (`:62`), and the result "counts, not estimated sensitivity or specificity" (`:3`).
   - *Originally:* the conversion was proposed without a basis field and `smoke` meant "reviewed lists".
 - **Decision (Owner decision 2026-10-17, D19).** A per-family measurement uses the family's own, independently evidenced members as the sensitivity denominator. The all-E1 hit count is reported as coverage only and never called sensitivity. Each positive records `leakage`: 30% identity or more to the family's seed alignment is `in_reference`, else one of the five COMMON-RULES values, with the same cap as other statuses (`call_status.py:37`, `:98-100`). A family measure whose positives are mostly `unknown` or `in_reference` caps at `smoke` (FD-B6, FD-B7).
-- **Changes.** Measurement file columns for the basis, the denominator type and the leakage summary; `analysis/family_tests/README.md`: say that E1 gives coverage. `pfam.specificity_report` and `calibrate pfam-specificity` (`pfam.py:174-194`, `calibration/cli.py:530-556`) are the existing path for near-neighbour negatives and may be used by a later per-family measurement (PROPOSAL).
+- **Changes.** Measurement file columns for the basis, the denominator type and the leakage summary; `explorations/family_tests/README.md`: say that E1 gives coverage. `pfam.specificity_report` and `calibrate pfam-specificity` (`pfam.py:174-194`, `calibration/cli.py:530-556`) are the existing path for near-neighbour negatives and may be used by a later per-family measurement (PROPOSAL).
 - **Acceptance tests.** A row built from E1 and N1 derives `smoke` at most. A column `sensitivity` for a family uses its own members; the coverage column is named `coverage`. A family whose positives are mostly `in_reference` derives `smoke` at most.
 
 ### 3.11 D12: draft `narrow_ok` values
@@ -282,7 +282,7 @@ Each block gives the decision, the alternatives, the reason, what changes and wh
 ### 3.13 D15 and D22: where the guards live; test-first order
 
 - **Decision (Owner decision 2026-10-17, D15).** *Revised 2026-10-17 after the Fable review (FD-A10).* Tiered gating. The L1 control-set validator and the tier derivation live in `src/cellsurface_sorting_hat/`, with their tests in the blocking job. Blocking suites import nothing from `analysis/`. Any new test directory is added to the blocking job in `.github/workflows/build_and_test.yml:46`. Analysis suites stay informational (`:51`, `continue-on-error`) and the owner promotes them by hand.
-  - *Originally:* the validator at `analysis/_common/validate_controls.py` with tests in `tests/controls/`, and a derive script under `analysis/family_tests/`; both outside the blocking job.
+  - *Originally:* the validator at `pipelines/_common/validate_controls.py` with tests in `tests/controls/`, and a derive script under `explorations/family_tests/`; both outside the blocking job.
 - **Decision (Owner decision 2026-10-17, D22).** Code location and test-first order: see D15 and D10. All `ENGINE_SEMANTICS` and `categories.yaml` changes make the 20 committed call-status files stale (`call_status.py:179,194`); the plan says who refreshes them and when (D21).
 - **Alternatives.** Keep all new checks informational.
 - **Reason.** A check that cannot fail a PR does not guard anything.
@@ -302,7 +302,7 @@ Six layers. Accepted layers, and the decision that accepts each: L0 (D15), L1 an
 | Layer | What it checks | Where it runs | Label |
 |---|---|---|---|
 | L0 code and CI | Unit tests, lint. CI jobs for the 5 skipped test dirs; the 2 macOS job-script tests made portable. | GitHub CI | Accepted (D15; PR 2) |
-| L1 control-set integrity validator | One validator for every `data/controls/<task>/` set: COMMON-RULES columns, leakage values, sequences present, cluster file covers every row, counts match `counts.md`. Code in `src/cellsurface_sorting_hat/`. | CI, blocking | Accepted (D15, D22) |
+| L1 control-set integrity validator | One validator for every `truth/controls/<task>/` set: COMMON-RULES columns, leakage values, sequences present, cluster file covers every row, counts match `counts.md`. Code in `src/cellsurface_sorting_hat/`. | CI, blocking | Accepted (D15, D22) |
 | L2 family measurement | Counts, clusters, intervals, `measure_basis`, per-positive leakage on the control sets. Tier derived (D3). | HPCC | Accepted (D3, D11, D19) |
 | L3 golden pipeline fixtures and docs-consistency | Small FASTA and module tables through the engine to expected calls, including the gap cases. `CLASSES.md` agrees with `categories.yaml` and the family table. | CI, blocking | Accepted (D15, D22) |
 | L4 T0-T6 benchmark harness | Issue #12, per mechanism class and clade, never one pooled number (`docs/design/model-review/2026-09-27-review-and-framework-plan.md`, section 12 and P2). | HPCC | PROPOSAL |
@@ -332,7 +332,7 @@ Six layers. Accepted layers, and the decision that accepts each: L0 (D15), L1 an
 | Change | Who breaks | Default and migration |
 |---|---|---|
 | `family_table.tsv` gets 4 columns (D2, D4) | Any reader of the table; `load_family_table` requires all `FAMILY_COLUMNS` (`pfam.py:49-51`); the Pfam command (`modules/cli.py:253`). | The loader requires the new columns; the PR rewrites the table in the same commit with the D12 draft values, signed by the owner. |
-| `pfam_adhesion` gets `hit_narrow` (D4) | Old module tables stop with `missing column` (`cli.py:214-216`). | Rebuild the four Pfam modules (job scripts in `scripts/sorting_hat/`; D21 rules apply). Module identity changes (`_family_digest`). |
+| `pfam_adhesion` gets `hit_narrow` (D4) | Old module tables stop with `missing column` (`cli.py:214-216`). | Rebuild the four Pfam modules (job scripts in `pipelines/sorting_hat/`; D21 rules apply). Module identity changes (`_family_digest`). |
 | `categories.yaml` edit (D4) and `ENGINE_SEMANTICS` bump (D5) | `config_sha256` and every `call_hash` change; all 20 call-status files are stale (`call_status.py:179,194`; `engine.py:497-508`). A stale file never raises a status. | D21: refresh in PR 3 acceptance; interim sentence in CLASSES.md. |
 | New call value `not_applicable` (D5, D18) | Readers of `calls.long`/`calls.wide`; `calibration/cli.py:132,290-293`; `outputs.py:280-285`. | Document in `CLASSES.md`; handle in `truth`; grep other readers. |
 | Strict cluster rule (D3) | Any measure without cluster counts that today reaches `estimated`. | The 20 committed call files are `smoke`; a test proves they load. Scope of the rule: all measures (Q7, settled). |
@@ -384,7 +384,7 @@ STILL OPEN or PROVISIONAL:
 | 9 | No task re-ran `phasec` or the call files. | D21. |
 | 10 | Tier and call status use the same words for different objects (FD-A12). | D3 sentence. |
 | 11 | The Kiss TSV counts (51/26, 122/44, 8/6) differ from "23 clusters, 45 genes" of report 06. | D8 (reconcile in the feasibility stage). |
-| 12 | `data/curated/adhesins/hard_negative_seeds.tsv` is a smaller seed file (32 lines) next to the shared set of 161 rows. | D8 names both; the owner confirms both are meant. |
+| 12 | `truth/curated/adhesins/hard_negative_seeds.tsv` is a smaller seed file (32 lines) next to the shared set of 161 rows. | D8 names both; the owner confirms both are meant. |
 | 13 | D18 as first worded gave `not(NA)=called`; the Fable review suggested `not(NA)=NA` (FD-A1). No call in `categories.yaml` uses `not`. | RESOLVED (owner, 2026-10-17): `not(NA)` is `not_applicable`; `and` and `or` treat NA as `not_called`. The truth table in 3.5 and its unit test follow this. |
 
 ## 10. Not in this spec
@@ -396,4 +396,4 @@ STILL OPEN or PROVISIONAL:
 
 ## 11. Sources
 
-Reviews: `docs/decisions/2026-10-17-sorting-hat-logic-review.md`, `docs/decisions/2026-10-17-wall-fusion-products-review.md`, `docs/decisions/2026-10-17-decisions-d1-d18-review-fable.md`. Specs followed for form: `2026-10-07-per-call-status-design.md`, `2026-10-09-sowgp-like-calls-design.md`, `2026-10-10-lectin-class-design.md`. Code read: `engine.py`, `logic.py`, `status.py`, `call_status.py`, `outputs.py`, `cli.py`, `categories.yaml`, `modules/{pfam,cli,lookups}.py`, `calibration/{cli,measure,phasec}.py`. Data read: `data/sorting_hat/family_table.tsv`, `docs/reports/cell-wall-fusion/06-kiss2019-hypha-genes.tsv` (counted). Docs read: `docs/design/CLASSES.md`, `docs/design/paper/03-status-and-validation-rules.md`, `docs/agent-tasks/COMMON-RULES.md`, `docs/reports/2026-10-09-family-tests.md`. CI: `.github/workflows/build_and_test.yml`.
+Reviews: `docs/decisions/2026-10-17-sorting-hat-logic-review.md`, `docs/decisions/2026-10-17-wall-fusion-products-review.md`, `docs/decisions/2026-10-17-decisions-d1-d18-review-fable.md`. Specs followed for form: `2026-10-07-per-call-status-design.md`, `2026-10-09-sowgp-like-calls-design.md`, `2026-10-10-lectin-class-design.md`. Code read: `engine.py`, `logic.py`, `status.py`, `call_status.py`, `outputs.py`, `cli.py`, `categories.yaml`, `modules/{pfam,cli,lookups}.py`, `calibration/{cli,measure,phasec}.py`. Data read: `resources/sorting_hat/family_table.tsv`, `docs/reports/cell-wall-fusion/06-kiss2019-hypha-genes.tsv` (counted). Docs read: `docs/design/CLASSES.md`, `docs/design/paper/03-status-and-validation-rules.md`, `docs/agent-tasks/COMMON-RULES.md`, `docs/reports/2026-10-09-family-tests.md`. CI: `.github/workflows/build_and_test.yml`.

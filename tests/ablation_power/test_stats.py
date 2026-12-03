@@ -1,4 +1,4 @@
-"""Tests for analysis/ablation_power/stats.py.
+"""Tests for explorations/ablation_power/stats.py.
 
 The statistics are the part that can be wrong while looking right, so every one of these checks a
 value that was worked out independently of the implementation -- by hand, or against scipy/sklearn.

@@ -1,6 +1,6 @@
 # PR 6 gap search, round 1 on Swiss-Prot (job 30260197)
 
-*2026-10-22. Author: Claude Code (claude-sonnet-5-5). Run record: `docs/reports/data/pr6_gap_swissprot_2026-10-22/`. Spec: `docs/decisions/2026-10-22-pr6-custom-hmms-design.md` (decisions 3, 5, 7 and S3). Scripts: `analysis/wall_fusion_truth/pr6_gap_search.sbatch` and `pr6_gap_summary.py`. All numbers below are recomputed from the committed tables.*
+*2026-10-22. Author: Claude Code (claude-sonnet-5-5). Run record: `report_data/pr6_gap_swissprot_2026-10-22/`. Spec: `docs/decisions/2026-10-22-pr6-custom-hmms-design.md` (decisions 3, 5, 7 and S3). Scripts: `truth/wall_fusion_truth/pr6_gap_search.sbatch` and `pr6_gap_summary.py`. All numbers below are recomputed from the committed tables.*
 
 ## 1. What was run
 
@@ -37,7 +37,7 @@ Result: all four targets are `not_buildable` in this round; `buildable` 0 of 4.
 | Q5AGC4 (*C. albicans*) | 413 aa | 5.5 | 0.0022 | 4.0 | 0.610 | `below_GA` |
 | P38248 (*S. cerevisiae*) | 429 aa | 0.6 | 0.069 | 3.4 | 0.756 | `below_GA` |
 
-So the earlier "no GA hit, not explained" for Q5AGC4 (note `2026-10-22-pr6-pfam-scan.md`) is a real below-GA result: neither Ecm33 protein reaches the GA threshold of the shipped model,: Q5AGC4 has a sequence score of 5.5 against a GA of 23.2, and the *S. cerevisiae* protein has 0.6. The panel row for `PF12454` therefore cannot detect either protein it is named for. This agrees with what is already recorded: `analysis/wall_fusion_report/wall_fusion_models.tsv` (row 17) and report 07 (row 22, and the table row for ECM33 YBR078W) say that *S. cerevisiae* Ecm33 has no hit to the model, "so a hit does not mean Ecm33", with sensitivity for its namesake 0 of 1. This record adds the second species (Q5AGC4).
+So the earlier "no GA hit, not explained" for Q5AGC4 (note `2026-10-22-pr6-pfam-scan.md`) is a real below-GA result: neither Ecm33 protein reaches the GA threshold of the shipped model,: Q5AGC4 has a sequence score of 5.5 against a GA of 23.2, and the *S. cerevisiae* protein has 0.6. The panel row for `PF12454` therefore cannot detect either protein it is named for. This agrees with what is already recorded: `explorations/wall_fusion_report/wall_fusion_models.tsv` (row 17) and report 07 (row 22, and the table row for ECM33 YBR078W) say that *S. cerevisiae* Ecm33 has no hit to the model, "so a hit does not mean Ecm33", with sensitivity for its namesake 0 of 1. This record adds the second species (Q5AGC4).
 
 Not explained: why the model fails on its namesake. The files do not say how many seed sequences `PF12454` has or from which taxa; I found no committed file that records it, so I state nothing about it. One detail to look at: report 07 lists the length of P38248 as 406 aa, while the sequence in the committed shared negatives (the one searched here) is 429 aa. The files do not explain the difference.
 

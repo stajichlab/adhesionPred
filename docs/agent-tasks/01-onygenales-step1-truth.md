@@ -57,18 +57,18 @@ An unlabelled protein is never a negative.
 
 ## Where to start
 
-- `analysis/step1_compare/01_extract_go_truth.py` and `labels.py` (the D1 rule that turns GO into
-  labels), `analysis/step1_compare/README.md`.
+- `truth/step1_compare/01_extract_go_truth.py` and `labels.py` (the D1 rule that turns GO into
+  labels), `truth/step1_compare/README.md`.
 - GOA files per species (EBI) and UniProt. `docs/design/step1-plain-language-summary.md` for the label
   definitions.
 - RS proteome with 9,910 proteins: `_workdir/cocci_spherule/ref/GCF_000149335.2_ASM14933v2_protein.faa.gz`.
   The RS ranking IDs `CIMG_*` equal the RefSeq annotation. Do not use the Fungi_5k RS file (a
   different annotation).
-- `analysis/cocci_spherule/` for the spherule table (do not use expression as a label).
+- `pipelines/cocci_spherule/` for the spherule table (do not use expression as a label).
 
 ## Deliverables
 
-As in `COMMON-RULES.md`, in `data/controls/onygenales-step1/`. Add the column `go_evidence_code`
+As in `COMMON-RULES.md`, in `truth/controls/onygenales-step1/`. Add the column `go_evidence_code`
 and `annotation_source` to `controls.tsv`. The sequences must come from the **same annotation** as
 the IDs. Report how many controls have a protein that differs between annotations.
 

@@ -19,7 +19,7 @@
 - **Pooling:** only `residue_mean`. A card with any other `pooling` value is refused. `repr_layer` default 6, `MAX_RESIDUES` 1022, default ESM model `esm2_t6_8M_UR50D`, threshold 0.5 documented as uncalibrated.
 - **Python 3.12 is canonical; CI is CPU only.** `requires-python` becomes `>=3.11`. Lint is ruff 0.3.5 via pre-commit, line length 100; run `pre-commit run --all-files` before each commit. Each commit must pass `ruff check .` (import only what the task uses).
 - **No release is cut here.** The 0.2.0 tag is made later, when a validated model ships, through the `version_bump` workflow (`bump_type=minor`). The version comes from git tags (setuptools-scm).
-- **Do not edit historical documents:** `docs/decisions/2026-09-04-*`, `docs/decisions/2026-09-04-*`, `Changes.md`, `docs/design/model-review/*`, `analysis/embedding_clustering/REPORT.md` (generated), and `analysis/chytrid_batrach/*` (one-off analyses of frozen old result files).
+- **Do not edit historical documents:** `docs/decisions/2026-09-04-*`, `docs/decisions/2026-09-04-*`, `Changes.md`, `docs/design/model-review/*`, `analysis/embedding_clustering/REPORT.md` (generated), and `explorations/chytrid_batrach/*` (one-off analyses of frozen old result files).
 - Each commit message ends with: `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>`.
 - **Python environment.** `requires-python` becomes `>=3.11`, and the owner's default `python` is 3.9, which cannot `pip install -e .` this package. Use the conda environment `adhesionPred` (Python 3.14, torch, fair-esm, pandas): `PY=/rhome/jstajich/.conda/envs/adhesionPred/bin/python`. Run tests as `PYTHONPATH=$PWD/src $PY -m pytest ...`. That environment has an editable `adhesion_predict` install pointing at another checkout; do not uninstall it. Steps that need the console scripts or a wheel (Task 1 step 7, Task 7 step 6, Task 9 step 3) use a throwaway venv created from `$PY` (`$PY -m venv --system-site-packages /tmp/sg_venv`) or run in CI. On Python 3.9 `test_package.py` is skipped (no `tomllib`), so test counts below are for 3.11+.
 - **Ruff target changes with `requires-python`.** With `>=3.11`, ruff 0.3.5 reports 7 new auto-fixable findings in files outside this plan's rename: UP007 in `analysis/kingdom_survey/figures.py` (lines 57, 71, 233), `analysis/kingdom_survey/join.py:38`, `analysis/adhesion_properties/figures_ext.py:32`; B905 in `analysis/adhesion_properties/domains.py:39` and `src/surface_glyco/embeddings.py:175`. The first `pre-commit run --all-files` in Task 1 rewrites them and exits non-zero; run it again until it passes, review the diff, and include those files in the Task 1 commit.
@@ -49,7 +49,7 @@
 | `src/surface_glyco/config.py` | model directory, `model_filename`; delete `ESM2_MODELS` | 3 |
 | `tests/surface_glyco/` (from `tests/adhesion_predict/`) | package tests | 1-7 |
 | `analysis/kingdom_survey/{join.py,01_build_species_table.py}`, `analysis/adhesion_properties/universe.py` | result suffix, `read_called` | 4 |
-| `analysis/model_review/02_cv_and_proteome_eval.py` | `features.py` path | 1 |
+| `explorations/model_review/02_cv_and_proteome_eval.py` | `features.py` path | 1 |
 | `pyproject.toml`, `.coveragerc`, `CITATION.cff`, `.github/workflows/build_and_test.yml` | names, Python floor | 1 |
 | `CHANGELOG.md`, `README.md`, `AGENTS.md`, `docs/design/TOOL-ARCHITECTURE.md`, `docs/decisions/PLAN-2026-09-30-pipeline-and-decisions.md` | docs | 8 |
 
@@ -59,7 +59,7 @@
 
 **Files:**
 - Rename: `src/adhesion_predict/` to `src/surface_glyco/`; `tests/adhesion_predict/` to `tests/surface_glyco/`
-- Modify: `pyproject.toml` (name, scripts, package-data, `requires-python`, drop the dead `importlib-metadata` line, add `[tool.ruff.lint.isort] known-first-party = ["surface_glyco"]`), `.coveragerc:3`, `CITATION.cff` (title; add `version:` and `date-released:` lines), `.github/workflows/build_and_test.yml` (2 lines), `src/surface_glyco/__init__.py`, imports in `src/`, `tests/surface_glyco/`, `analysis/embedding_clustering/{00_feasibility_check,embed,recover_missing_esm2_embeddings}.py`, `analysis/model_review/02_cv_and_proteome_eval.py:21-23`
+- Modify: `pyproject.toml` (name, scripts, package-data, `requires-python`, drop the dead `importlib-metadata` line, add `[tool.ruff.lint.isort] known-first-party = ["surface_glyco"]`), `.coveragerc:3`, `CITATION.cff` (title; add `version:` and `date-released:` lines), `.github/workflows/build_and_test.yml` (2 lines), `src/surface_glyco/__init__.py`, imports in `src/`, `tests/surface_glyco/`, `analysis/embedding_clustering/{00_feasibility_check,embed,recover_missing_esm2_embeddings}.py`, `explorations/model_review/02_cv_and_proteome_eval.py:21-23`
 - Test: `tests/surface_glyco/test_package.py` (new)
 
 **Interfaces:**
@@ -127,7 +127,7 @@ Create `tests/surface_glyco/test_package.py` with the text from step 1.
 
 ```bash
 grep -rl "adhesion_predict" src tests/surface_glyco analysis/embedding_clustering/*.py tests/embedding_clustering \
-  analysis/model_review/02_cv_and_proteome_eval.py .coveragerc CITATION.cff .github/workflows/build_and_test.yml \
+  explorations/model_review/02_cv_and_proteome_eval.py .coveragerc CITATION.cff .github/workflows/build_and_test.yml \
   | xargs sed -i 's/adhesion_predict/surface_glyco/g'
 ```
 Do not run sed over `analysis/embedding_clustering/REPORT.md` (the glob above is `*.py`). Then edit by hand:
@@ -171,7 +171,7 @@ except PackageNotFoundError:  # a checkout that was not pip-installed under this
 ```
 and keep the existing `from surface_glyco.io import ...` / `from surface_glyco.model import ...` and `__all__`.
 
-In `analysis/model_review/02_cv_and_proteome_eval.py` the `features.py` path (lines 21-23) becomes `str(REPO) + "/src/surface_glyco/features.py"` (sed in step 4 already does this; confirm). The `shipped = pickle.load(...)` block near line 95 reads a deleted file after Task 3; wrap it as `if (REPO / "src/surface_glyco/models/<file>").exists():` in Task 3.
+In `explorations/model_review/02_cv_and_proteome_eval.py` the `features.py` path (lines 21-23) becomes `str(REPO) + "/src/surface_glyco/features.py"` (sed in step 4 already does this; confirm). The `shipped = pickle.load(...)` block near line 95 reads a deleted file after Task 3; wrap it as `if (REPO / "src/surface_glyco/models/<file>").exists():` in Task 3.
 
 - [ ] **Step 5: Run tests**
 
@@ -180,7 +180,7 @@ Expected: 15 passed (12 existing + 3 new) on Python >= 3.11.
 
 - [ ] **Step 6: Stale-reference scan of code**
 
-Run: `git grep -n "adhesion_predict\|adhesion_train\|adhesion_evaluate" -- src tests analysis/embedding_clustering analysis/kingdom_survey analysis/adhesion_properties analysis/model_review pyproject.toml .coveragerc CITATION.cff .github`
+Run: `git grep -n "adhesion_predict\|adhesion_train\|adhesion_evaluate" -- src tests analysis/embedding_clustering analysis/kingdom_survey analysis/adhesion_properties explorations/model_review pyproject.toml .coveragerc CITATION.cff .github`
 Expected: only the strings Task 4 and Task 3 change later (result suffix, pickle path). Note each remaining hit; none may be an `import`.
 
 - [ ] **Step 7: Reinstall in a throwaway environment and run the entry points**
@@ -293,7 +293,7 @@ Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
 **Files:**
 - Delete: `models/adhesion_model_esm2_t6_8M_UR50D.pkl`, `models/adhesion_model_esm2_t12_35M_UR50D.pkl`, `src/surface_glyco/models/adhesion_model_esm2_t12_35M_UR50D.pkl` (and the untracked `src/.../adhesion_model_esm2_t6_8M_UR50D.pkl` if present on your checkout)
 - Create: `src/surface_glyco/models/README.md`
-- Modify: `src/surface_glyco/config.py`, the three scripts (default model path and missing-model message), `analysis/model_review/02_cv_and_proteome_eval.py` (~line 95)
+- Modify: `src/surface_glyco/config.py`, the three scripts (default model path and missing-model message), `explorations/model_review/02_cv_and_proteome_eval.py` (~line 95)
 - Test: `tests/surface_glyco/test_config_paths.py` (new)
 
 **Interfaces:**
@@ -399,7 +399,7 @@ def model_filename(esm_model):
     """File name of the model trained on embeddings from esm_model."""
     return f"surface_glyco_model_{esm_model}.pkl"
 ```
-In `predict.py`, `train.py`, `evaluate.py`: import `get_models_dir`, `model_filename`; compute the default path inside `cli()` as `get_models_dir() / model_filename(args.model_name or DEFAULT_MODEL)` (train uses `args.model`). When the file does not exist, `predict` and `evaluate` print `Error: model file not found at <path>. Train one with surface_glyco_train, or pass --model.` to **stderr** and `sys.exit(1)`. In `train.py` add `default_output_path(esm_model) -> Path` returning `Path.cwd() / "models" / model_filename(esm_model)`; `train.cli` uses it when `--output` is omitted (it must not write into the installed package directory, which is read-only in a normal install). `analysis/model_review/02_cv_and_proteome_eval.py` compares three S288C score columns (`p_shipped`, `p_retrained`, `p_aacomp`). The shipped model is gone, so make the first optional: read its path from the environment variable `SHIPPED_MODEL` (unset by default); when set, load it and add `p_shipped`; otherwise skip it. Build `cols = [c for c in ("p_shipped", "p_retrained", "p_aacomp") if c in sc]` and use `cols` at the two places that currently name all three (the summary lines and the table printout around lines 141 and 154). Add a comment: the 0.1.0 model was removed on 2026-09-30; restore it with `git show 7f97c9a:models/adhesion_model_esm2_t6_8M_UR50D.pkl > /tmp/old.pkl` and set `SHIPPED_MODEL=/tmp/old.pkl`. The script cannot run in this repo without its `.npy` inputs (see `analysis/model_review/run.sh`), so verify with `python -m py_compile` and by reading the diff.
+In `predict.py`, `train.py`, `evaluate.py`: import `get_models_dir`, `model_filename`; compute the default path inside `cli()` as `get_models_dir() / model_filename(args.model_name or DEFAULT_MODEL)` (train uses `args.model`). When the file does not exist, `predict` and `evaluate` print `Error: model file not found at <path>. Train one with surface_glyco_train, or pass --model.` to **stderr** and `sys.exit(1)`. In `train.py` add `default_output_path(esm_model) -> Path` returning `Path.cwd() / "models" / model_filename(esm_model)`; `train.cli` uses it when `--output` is omitted (it must not write into the installed package directory, which is read-only in a normal install). `explorations/model_review/02_cv_and_proteome_eval.py` compares three S288C score columns (`p_shipped`, `p_retrained`, `p_aacomp`). The shipped model is gone, so make the first optional: read its path from the environment variable `SHIPPED_MODEL` (unset by default); when set, load it and add `p_shipped`; otherwise skip it. Build `cols = [c for c in ("p_shipped", "p_retrained", "p_aacomp") if c in sc]` and use `cols` at the two places that currently name all three (the summary lines and the table printout around lines 141 and 154). Add a comment: the 0.1.0 model was removed on 2026-09-30; restore it with `git show 7f97c9a:models/adhesion_model_esm2_t6_8M_UR50D.pkl > /tmp/old.pkl` and set `SHIPPED_MODEL=/tmp/old.pkl`. The script cannot run in this repo without its `.npy` inputs (see `explorations/model_review/run.sh`), so verify with `python -m py_compile` and by reading the diff.
 
 - [ ] **Step 4: Run tests**
 
@@ -547,7 +547,7 @@ Expected: PASS. These analysis modules now import `surface_glyco`; the package m
 
 - [ ] **Step 4b: Rename the leftover column in the property analyses**
 
-`analysis/adhesion_properties/universe.py` writes `probability_adhesion` into its universe table (lines ~99, 111), `01_build_protein_universe.py:32,48` declares it, `figures_ext.py:122-125` plots it, and `tests/adhesion_properties/test_figures_ext.py:22` and `test_universe.py` use it. Rename it to `surface_glycoprotein_score` everywhere in those files (code, axis label text "Surface glycoprotein score", tests). Also change the text mentions of the column in `analysis/kingdom_survey/04_generate_report.py:92`, `analysis/embedding_clustering/07_generate_report.py:188` and `analysis/model_review/01_embed_esm2_8M.py:2` (docstring). Do not edit the generated `REPORT.md` files. Run:
+`analysis/adhesion_properties/universe.py` writes `probability_adhesion` into its universe table (lines ~99, 111), `01_build_protein_universe.py:32,48` declares it, `figures_ext.py:122-125` plots it, and `tests/adhesion_properties/test_figures_ext.py:22` and `test_universe.py` use it. Rename it to `surface_glycoprotein_score` everywhere in those files (code, axis label text "Surface glycoprotein score", tests). Also change the text mentions of the column in `analysis/kingdom_survey/04_generate_report.py:92`, `analysis/embedding_clustering/07_generate_report.py:188` and `explorations/model_review/01_embed_esm2_8M.py:2` (docstring). Do not edit the generated `REPORT.md` files. Run:
 ```bash
 pytest tests/adhesion_properties tests/kingdom_survey -q
 ```
@@ -1128,7 +1128,7 @@ Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
 ### Task 8: Docs and decision records
 
 **Files:**
-- Modify: `CHANGELOG.md`, `README.md`, `AGENTS.md`, `docs/design/TOOL-ARCHITECTURE.md` (section 2.0 and line ~47 "keep old entry points as deprecated aliases"), `docs/decisions/PLAN-2026-09-30-pipeline-and-decisions.md`, `analysis/chytrid_batrach/NOTES.md`
+- Modify: `CHANGELOG.md`, `README.md`, `AGENTS.md`, `docs/design/TOOL-ARCHITECTURE.md` (section 2.0 and line ~47 "keep old entry points as deprecated aliases"), `docs/decisions/PLAN-2026-09-30-pipeline-and-decisions.md`, `explorations/chytrid_batrach/NOTES.md`
 - Test: `tests/surface_glyco/test_docs.py` (new)
 
 - [ ] **Step 1: Write the failing test**
@@ -1191,7 +1191,7 @@ and append at the end of the file (so a later `bump minor` has a base release):
 
 Initial tagged version (`v0.1.0`).
 ```
-`README.md`: replace old names with the new ones, state that no model ships yet and how to train one, and keep the scope paragraph from PR #28. `AGENTS.md`: replace the thread-safety claim with "the model cache is a module-level dict and is not thread-safe". `docs/design/TOOL-ARCHITECTURE.md` section 2.0: rename the table heading to "Names (implemented, unreleased)", mark rows done, and change the "keep old entry points as deprecated aliases" row to "no aliases (decision 4)". `analysis/chytrid_batrach/NOTES.md`: add "These scripts read frozen result files written by `adhesion_predict` 0.1.0 (`*.adhesion_predict.csv`, column `probability_adhesion`) and were not updated."
+`README.md`: replace old names with the new ones, state that no model ships yet and how to train one, and keep the scope paragraph from PR #28. `AGENTS.md`: replace the thread-safety claim with "the model cache is a module-level dict and is not thread-safe". `docs/design/TOOL-ARCHITECTURE.md` section 2.0: rename the table heading to "Names (implemented, unreleased)", mark rows done, and change the "keep old entry points as deprecated aliases" row to "no aliases (decision 4)". `explorations/chytrid_batrach/NOTES.md`: add "These scripts read frozen result files written by `adhesion_predict` 0.1.0 (`*.adhesion_predict.csv`, column `probability_adhesion`) and were not updated."
 
 `docs/decisions/PLAN-2026-09-30-pipeline-and-decisions.md`: add a section **"Changes made later on 2026-09-30"** after section 4:
 ```markdown
@@ -1230,7 +1230,7 @@ Expected: PASS.
 
 - [ ] **Step 1: Stale-name scan**
 
-Run: `git grep -n "adhesion_predict\|adhesion_train\|adhesion_evaluate\|adhesion_model_\|probability_adhesion" -- . ':!docs/decisions/2026-09-04-*' ':!docs/decisions/2026-09-04-*' ':!Changes.md' ':!docs/model-review' ':!analysis/chytrid_batrach' ':!analysis/embedding_clustering/REPORT.md' ':!CHANGELOG.md' ':!docs/decisions/PLAN-2026-09-30-pipeline-and-decisions.md' ':!docs/plans' ':!docs/decisions/2026-09-30-*' ':!docs/design/TOOL-ARCHITECTURE.md'`
+Run: `git grep -n "adhesion_predict\|adhesion_train\|adhesion_evaluate\|adhesion_model_\|probability_adhesion" -- . ':!docs/decisions/2026-09-04-*' ':!docs/decisions/2026-09-04-*' ':!Changes.md' ':!docs/model-review' ':!explorations/chytrid_batrach' ':!analysis/embedding_clustering/REPORT.md' ':!CHANGELOG.md' ':!docs/decisions/PLAN-2026-09-30-pipeline-and-decisions.md' ':!docs/plans' ':!docs/decisions/2026-09-30-*' ':!docs/design/TOOL-ARCHITECTURE.md'`
 Expected: no output. A hit is fixed, or added to the exclusion list with a reason in the PR description.
 
 - [ ] **Step 2: All test folders, one process each**

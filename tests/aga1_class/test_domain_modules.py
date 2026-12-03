@@ -7,7 +7,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 spec = importlib.util.spec_from_file_location(
-    "aga1_domain_modules", ROOT / "analysis/sorting_hat_run/aga1_domain_modules.py"
+    "aga1_domain_modules", ROOT / "pipelines/sorting_hat_run/aga1_domain_modules.py"
 )
 dm = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(dm)
@@ -60,7 +60,7 @@ def test_merge_domtbl_needs_the_trailer_in_every_chunk(tmp_path):
 aa = importlib.util.module_from_spec(
     importlib.util.spec_from_file_location(
         "aga1_allergen_antigen_modules",
-        ROOT / "analysis/sorting_hat_run/aga1_allergen_antigen_modules.py",
+        ROOT / "pipelines/sorting_hat_run/aga1_allergen_antigen_modules.py",
     )
 )
 aa.__spec__.loader.exec_module(aa)

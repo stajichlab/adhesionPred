@@ -1,6 +1,6 @@
 # Review 1: lectin validation (branch `lectin-validation`, tip 036c2b2)
 
-*2026-10-11. Reviewer: Claude Code (claude-opus-5-5), independent review. Scope: `docs/reports/2026-10-11-lectin-validation.md`, `analysis/lectin_validation/` (code, tables, `LOG.md`, `unverified_notes.md`), `analysis/lectin_validation/controls/`, `tests/lectin_validation/`. Governing documents: lectin spec (owner decisions block: option (c), report only), `docs/agent-tasks/COMMON-RULES.md`, hydrophobin validation spec. I did not edit the validation files, the spec or the scripts. All my runs were on the login node. No SLURM job was used. My scratch scripts are in `/tmp/lvrev_tools/` and are not committed.*
+*2026-10-11. Reviewer: Claude Code (claude-opus-5-5), independent review. Scope: `docs/reports/2026-10-11-lectin-validation.md`, `explorations/lectin_validation/` (code, tables, `LOG.md`, `unverified_notes.md`), `explorations/lectin_validation/controls/`, `tests/lectin_validation/`. Governing documents: lectin spec (owner decisions block: option (c), report only), `docs/agent-tasks/COMMON-RULES.md`, hydrophobin validation spec. I did not edit the validation files, the spec or the scripts. All my runs were on the login node. No SLURM job was used. My scratch scripts are in `/tmp/lvrev_tools/` and are not committed.*
 
 ## Verdict
 
@@ -100,7 +100,7 @@ Report line 24: "one UniParc ID, UPI000150AC21, has a sequence from the earlier 
 
 **m9. The `smoke` statement is correct.** The author did not re-read the code (line 180). I did. `status_from_measure` returns `smoke` unless there are 20 or more positives and negatives, 20 or more clusters of each (when recorded) and a half-width of 0.10 or less for both rates. `call_status._entries` caps any entry with leakage other than `none` at `smoke`. An entry may list several taxa, so a pooled entry is possible in code. A pooled entry would still be `smoke`: the cluster recall half-width is 0.16. A species without a positive is `unvalidated` (`n_pos < 1`). So "smoke at best" holds for any entry, pooled or not, from the size rule alone. The leakage cap is a second reason.
 
-**m10. Output location.** COMMON-RULES says control sets go to `data/controls/<task-name>/`. This set is in `analysis/lectin_validation/controls/`. Move it or record the exception.
+**m10. Output location.** COMMON-RULES says control sets go to `truth/controls/<task-name>/`. This set is in `explorations/lectin_validation/controls/`. Move it or record the exception.
 
 **m11. F28 values confirmed.** Report line 64 says the leakage method reproduces spec F28. My own search gives the same five values (FleA 81.7, SapL1 43.7, AOL 36.6, AAL 32.8, *A. oryzae* AOL 100.0).
 

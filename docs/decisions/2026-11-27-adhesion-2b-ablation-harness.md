@@ -27,7 +27,7 @@ library (2b part 2) comes after, because the harness is what makes a claim about
 checkable.
 
 Parent plan: `docs/decisions/2026-11-26-adhesion-round2-benchmark-cruft-and-layout-study.md`
-(owner decisions D3, D4 of 2026-11-26). Benchmark: `data/benchmark/adhesion_v1/`, frozen 2026-11-27.
+(owner decisions D3, D4 of 2026-11-26). Benchmark: `truth/benchmark/adhesion_v1/`, frozen 2026-11-27.
 
 ## Why
 
@@ -42,7 +42,7 @@ capable of detecting.
 
 ## What already exists
 
-`data/benchmark/adhesion_v1/`, frozen: 76 positives, 90 hard negatives, 8 moonlighting, 143 excluded
+`truth/benchmark/adhesion_v1/`, frozen: 76 positives, 90 hard negatives, 8 moonlighting, 143 excluded
 with reasons; 166 sequences in 113 MMseqs2 clusters at 30% identity; `folds.tsv` naming three
 scorable folds. Nothing of the harness exists — no baseline implementation, no CV loop, no metrics.
 
@@ -119,7 +119,7 @@ I recommend (1) and will write the plan against it unless told otherwise.
 
 ### P4. The AGA1 feature classifier was fitted on 40% of the benchmark, and cannot be scored on it
 
-Checked 2026-11-27 against `docs/reports/data/aga1_feature_classifier_2026-10-25/features.tsv`. The
+Checked 2026-11-27 against `report_data/aga1_feature_classifier_2026-10-25/features.tsv`. The
 classifier was fitted on 596 proteins (role `class_positive` tier A, plus `hard_negative` and
 `background_assumed_negative`). **66 of the benchmark's 166 scored proteins are among them**, with
 the labels agreeing — benchmark `positive` ↔ AGA1 `class_positive/A`, benchmark `hard_negative` ↔
@@ -150,7 +150,7 @@ is a v2 question, not a harness question.
   there is no training set to leak. Clean.
 - `hydrophobin_relaxed` uses the seven Pfam hydrophobin HMMs *unchanged*; only its bit-score cutoff
   was tuned, and that tuning was frozen with its own held-out folds and a written record of what
-  the author had seen (`analysis/hydrophobin_truth/freeze.json`). One tuned scalar is a far smaller
+  the author had seen (`truth/hydrophobin_truth/freeze.json`). One tuned scalar is a far smaller
   exposure than a fitted classifier, but its provenance file says "partial leakage" in as many
   words, so the overlap between its tuning set and the benchmark's hydrophobins must be checked
   before it is scored. Tracked as a task in PR 3, not a blocker for PR 1.
@@ -243,7 +243,7 @@ protocol), `metrics.py` (AP, recall at a given FPR, paired cluster bootstrap), `
 loop), `run_ablation.py` (CLI). Tests in `tests/ablation_harness/`, added to the no-torch CI job.
 
 **PR 2 — calibration report.** Step 0 above, run on the HPCC, written to
-`docs/reports/data/ablation_calibration_<date>/` with the minimum detectable improvement stated in
+`report_data/ablation_calibration_<date>/` with the minimum detectable improvement stated in
 the README.
 
 **PR 3 — first real components.** The cheap ones with no external dependency (`disorder`, `repeats`,

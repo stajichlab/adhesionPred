@@ -37,21 +37,21 @@ State on 2026-10-04. Items marked (review) were checked by the independent revie
 | Item | State | Where |
 |---|---|---|
 | Step 1, ESM-2 plus logistic regression | CLI exists. **No model ships**: `src/surface_glyco/models/` holds only a README. | `src/surface_glyco/` |
-| Step 1 rules R0, R1, R2 | R0 has no parameter ("SignalP calls a signal peptide"). R1 and R2 have fitted parameters (GPI cut g, Ser+Thr cut t) chosen per training fold by Youden's J. No frozen values. Not exposed as a tool. | `analysis/step1_compare/phasec/rules.py` (review) |
+| Step 1 rules R0, R1, R2 | R0 has no parameter ("SignalP calls a signal peptide"). R1 and R2 have fitted parameters (GPI cut g, Ser+Thr cut t) chosen per training fold by Youden's J. No frozen values. Not exposed as a tool. | `truth/step1_compare/phasec/rules.py` (review) |
 | Step 1 calls on *C. immitis* RS (9,910 proteins) | R0 460, R2 94, M8 V-go 758, M8 V-kw 5,706. The choice changes results a lot. | `_workdir/step1_compare/phasec/proteome_calls.tsv.gz` (review) |
 | Step 1 rule against ML agreement | Measured in Phase C per proteome (example: *A. fumigatus*, M8 V-go: 194 in both, 9 rule-only, 1,115 ML-only). | `_workdir/step1_compare/phasec/report.md` (review) |
-| Step 1 features | SignalP 6 and PredGPI run as jobs on a protein FASTA. 9,910 proteins in 2 min 54 s on one GPU. Not wrapped. | `analysis/step1_compare/jobs/j1_features.sh`; time from `docs/handoffs/HANDOFF-2026-10-03.md` |
-| TM evidence | Phobius (`docs/reports/2026-10-03-cocci-spherule-followup.md`) and TMHMM 2.0c (`analysis/cocci_spherule/01b_tmhmm.sh`) were run once. Not wrapped, no validation here. R2 calls the PM-TM negatives MSB2 and HKR1. | (review) |
-| Repeat detectors (2a) | Two scripts. Neither replaces the other. Measured on a synthetic divergence series plus one real family (SOWgp). **No clade truth set.** The PR-AUC 0.94 to 0.98 in Saccharomycotina belongs to the ESM classifiers, not to the detectors. | `analysis/cocci_repeats/02_repeat_profile.py`, `14_repeat_detect_general.py`; `REPORT_2026-09-29_repeat_detector_divergence.md` section 7 |
-| Family HMM scans (CFEM, Bys1, hydrophobin) | A script already runs `hmmsearch --cut_ga` for PF05730, PF04681, PF01185, PF06766, PF28987 (DewD) and PF28404, and records provenance. Hydrophobin model Eas PF22354 exists in Pfam but is not in the script. No specificity test. | `analysis/cys_candidates/01_known_family_hmm.sh` |
-| Pfam database | Central link `/bigdata/operations/pkgadmin/srv/projects/db/pfam/current/Pfam-A.hmm`, resolved with release recorded in `pfam_provenance.json` (release `2026-01-27-Pfam38.2` in the last run). The funannotate copy has no release file. | `analysis/cys_candidates/README.md` |
-| Cys-rich finder | No model, no training, "no accuracy claim". Thresholds from 7 controls. Calibrated on *Coccidioides* proteomes. Reads SignalP output. | `analysis/cys_candidates/` |
-| Antigen layer | *Coccidioides* only. 3 of 4 anchors pass the acceptance test (PRA3, Ag2/PRA, SOWgp pass; PRA2 fails). The script prints `NOT CALIBRATED` because one fails. Reads the Fungi_5k DuckDB (IDs `FA2214EC`), an ID map to `CIMG_` IDs, RS1 kallisto TPM and prevalence over 488 isolates. SOWgp (prevalence 0.9201) is in neither Tier 1 nor Tier 2. | `analysis/cocci_antigens/` |
-| Expression layer | One data set (*C. immitis* spherule against mycelium, 2 replicates). 21 spherule genes are absent from the Fungi_5k RS annotation. | `analysis/cocci_spherule/`, `docs/handoffs/HANDOFF-2026-10-03.md` |
-| Allergen layer | **No module.** Scoping done: WHO/IUIS lists 120 fungal allergen molecules (4 Onygenales, none from *Coccidioides*). 30 of the 97 IUIS accessions found in UniProt (31%) have a signal peptide feature. Extracts exist. | `docs/reports/2026-10-04-fungal-allergen-scoping.md`; `analysis/allergen_scoping/` |
+| Step 1 features | SignalP 6 and PredGPI run as jobs on a protein FASTA. 9,910 proteins in 2 min 54 s on one GPU. Not wrapped. | `truth/step1_compare/jobs/j1_features.sh`; time from `docs/handoffs/HANDOFF-2026-10-03.md` |
+| TM evidence | Phobius (`docs/reports/2026-10-03-cocci-spherule-followup.md`) and TMHMM 2.0c (`pipelines/cocci_spherule/01b_tmhmm.sh`) were run once. Not wrapped, no validation here. R2 calls the PM-TM negatives MSB2 and HKR1. | (review) |
+| Repeat detectors (2a) | Two scripts. Neither replaces the other. Measured on a synthetic divergence series plus one real family (SOWgp). **No clade truth set.** The PR-AUC 0.94 to 0.98 in Saccharomycotina belongs to the ESM classifiers, not to the detectors. | `pipelines/cocci_repeats/02_repeat_profile.py`, `14_repeat_detect_general.py`; `REPORT_2026-09-29_repeat_detector_divergence.md` section 7 |
+| Family HMM scans (CFEM, Bys1, hydrophobin) | A script already runs `hmmsearch --cut_ga` for PF05730, PF04681, PF01185, PF06766, PF28987 (DewD) and PF28404, and records provenance. Hydrophobin model Eas PF22354 exists in Pfam but is not in the script. No specificity test. | `pipelines/cys_candidates/01_known_family_hmm.sh` |
+| Pfam database | Central link `/bigdata/operations/pkgadmin/srv/projects/db/pfam/current/Pfam-A.hmm`, resolved with release recorded in `pfam_provenance.json` (release `2026-01-27-Pfam38.2` in the last run). The funannotate copy has no release file. | `pipelines/cys_candidates/README.md` |
+| Cys-rich finder | No model, no training, "no accuracy claim". Thresholds from 7 controls. Calibrated on *Coccidioides* proteomes. Reads SignalP output. | `pipelines/cys_candidates/` |
+| Antigen layer | *Coccidioides* only. 3 of 4 anchors pass the acceptance test (PRA3, Ag2/PRA, SOWgp pass; PRA2 fails). The script prints `NOT CALIBRATED` because one fails. Reads the Fungi_5k DuckDB (IDs `FA2214EC`), an ID map to `CIMG_` IDs, RS1 kallisto TPM and prevalence over 488 isolates. SOWgp (prevalence 0.9201) is in neither Tier 1 nor Tier 2. | `pipelines/cocci_antigens/` |
+| Expression layer | One data set (*C. immitis* spherule against mycelium, 2 replicates). 21 spherule genes are absent from the Fungi_5k RS annotation. | `pipelines/cocci_spherule/`, `docs/handoffs/HANDOFF-2026-10-03.md` |
+| Allergen layer | **No module.** Scoping done: WHO/IUIS lists 120 fungal allergen molecules (4 Onygenales, none from *Coccidioides*). 30 of the 97 IUIS accessions found in UniProt (31%) have a signal peptide feature. Extracts exist. | `docs/reports/2026-10-04-fungal-allergen-scoping.md`; `explorations/allergen_scoping/` |
 | Biofilm layer | Does not exist. Blocked on phenotype data. | `docs/design/TOOL-ARCHITECTURE.md` |
 | Orchestrator | Does not exist. | plan section 6 |
-| Curated tables | All drafts. Rows with `needs_review=yes` (review): adhesins 224 of 268, antigens 86 of 86, biofilm 207 of 207. `surface.tsv` has about 3,573 rows and no `needs_review` column. `antigens/coccidioides_candidates.tsv` has 1,069 rows. Hard-negative seeds: 31 rows. | `data/curated/` |
+| Curated tables | All drafts. Rows with `needs_review=yes` (review): adhesins 224 of 268, antigens 86 of 86, biofilm 207 of 207. `surface.tsv` has about 3,573 rows and no `needs_review` column. `antigens/coccidioides_candidates.tsv` has 1,069 rows. Hard-negative seeds: 31 rows. | `truth/curated/` |
 | Step 1 label classes | P-ext, P-gpi, N-int, N-sec, PM-TM, ambiguous. | step 1 spec 2.2 |
 
 ## 3. Design
@@ -200,7 +200,7 @@ do not depend on step 1 are written once. The default gate is `step1_rule@R0` (d
 | `other_not_surface[v]` | `signal_peptide_protein[v]` is F, and every mechanism call that is not U is F | `signal_peptide_protein[v]`, mechanism calls | derived |
 | `other_surface_no_mechanism[v]` | `signal_peptide_protein[v]` is T, and every mechanism call that is not U is F | `signal_peptide_protein[v]`, mechanism calls | derived |
 
-**Update 2026-10-17.** The `wall_family_domain` row above is the 2026-10-08 state. Since 2026-10-09 every `active=yes` row of module `pfam_adhesion` in `data/sorting_hat/family_table.tsv` sets `wall_family_domain` (the ALS, Flo11, GLEYA, Flocculin, Hyr1 and PIR1-like_C rows among them) and so feeds `cell_wall_adhesion_candidate`. Read the active rows from the table, not from this row. Only CFEM and PA14 carry a condition.
+**Update 2026-10-17.** The `wall_family_domain` row above is the 2026-10-08 state. Since 2026-10-09 every `active=yes` row of module `pfam_adhesion` in `resources/sorting_hat/family_table.tsv` sets `wall_family_domain` (the ALS, Flo11, GLEYA, Flocculin, Hyr1 and PIR1-like_C rows among them) and so feeds `cell_wall_adhesion_candidate`. Read the active rows from the table, not from this row. Only CFEM and PA14 carry a condition.
 
 Mechanism calls are `tandem_repeat_protein`, `wall_family_domain`, `hydrophobin_domain`, `hsba_domain` and `cocci_specificity_rank_top15`
 (the gated forms are implied by them; do not add them to the formulas).
@@ -258,7 +258,7 @@ Known limits, printed in the report header (the text is `_known_limits` in `src/
    measured. The status of rule R0 does not account for it. This is the owner's recorded
    exception: the R0 status entry carries `leakage_exception`, and its text is in the basis.
 
-**Update 2026-10-17.** Item 4 first named "CFEM, Bys1, Als" as examples. Bys1 is inactive in `data/sorting_hat/family_table.tsv`; the examples now read "CFEM, ALS, Flo11" (active rows), and the report text in `outputs.py` matches.
+**Update 2026-10-17.** Item 4 first named "CFEM, Bys1, Als" as examples. Bys1 is inactive in `resources/sorting_hat/family_table.tsv`; the examples now read "CFEM, ALS, Flo11" (active rows), and the report text in `outputs.py` matches.
 
 ### 3.5 The family table
 
@@ -273,7 +273,7 @@ Pfam accessions to a class. Rules:
    needs a second condition (signal peptide, GPI call) before it is `active`.
 4. Sub-class assignment inside a family (chitin synthase classes I to VII) is not done by this
    table.
-5. Start from `analysis/cys_candidates/01_known_family_hmm.sh`. Use the central Pfam path and record
+5. Start from `pipelines/cys_candidates/01_known_family_hmm.sh`. Use the central Pfam path and record
    the release (section 3.6).
 
 ### 3.6 Provenance, caching and files
@@ -379,7 +379,7 @@ cutoffs belong to the modules and come in through `params_hash`.
   (`known_miss`: moonlighting, no signal peptide; it is a known antigen and adhesin, so `not_called`
   would encode a false fact).
 - The hard-negative source is the 31-row seed list. Issue #14 (curated hard negatives) is open.
-- Whether these proteins have labels in `data/curated/` is not checked here.
+- Whether these proteins have labels in `truth/curated/` is not checked here.
 
 ### 4.1 First target proteomes (decision D13)
 
@@ -417,7 +417,7 @@ Estimates, not measurements, except where marked.
 | Item | Size |
 |---|---|
 | SignalP 6 plus PredGPI, 9,910 proteins | measured: 2 min 54 s on one GPU (`docs/handoffs/HANDOFF-2026-10-03.md`) |
-| Pfam scan of one proteome | not measured. A *Coccidioides* run took about 25 s on a login node for six models (`analysis/cys_candidates/README.md`); a full Pfam-A scan is much larger and was not timed. |
+| Pfam scan of one proteome | not measured. A *Coccidioides* run took about 25 s on a login node for six models (`pipelines/cys_candidates/README.md`); a full Pfam-A scan is much larger and was not timed. |
 | ESM embedding of one proteome | not measured here |
 | Fungi_5k embedding (issue #16) | about 58 M proteins; 60 to 150 GPU-hours for ESM C 300M (estimate in the issue) |
 | Code | driver, module interface, config reader, wrappers (SignalP/GPI, Pfam, repeat, allergen homology, lookup), report: not estimated |

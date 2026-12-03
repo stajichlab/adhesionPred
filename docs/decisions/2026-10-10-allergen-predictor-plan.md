@@ -17,7 +17,7 @@ Branch: a new feature branch, `allergen-predictor`, from `main`. No merges witho
 ## Phase 0: gates and counts (no training)
 
 T0.1 Count the non-fungal positive sources (AllerBase, SDAP 2.0, AlgPred2), with a scoping table in the same
-     format as `analysis/allergen_scoping/`. Record licence terms. Output: `analysis/allergen_model/positives/`.
+     format as `explorations/allergen_scoping/`. Record licence terms. Output: `analysis/allergen_model/positives/`.
 T0.2 Build the positive union by accession: IUIS (104) and KW-0020 fungal (111), 63 shared, one row per protein,
      source flags, `evidence_level`. Test: the union count is 152 for fungal alone; the script fails on a duplicate.
 T0.3 Weak-negative candidates: reviewed Swiss-Prot with the spec section 3.2 filters (no KW-0020, no allergen
@@ -37,7 +37,7 @@ T1.2 Pair each weak negative with a positive at identity >= T_C. A negative take
      Unpaired candidates are dropped and logged in `rejected.tsv`. Pair-in-cluster is allowed (decision F).
 T1.3 Remove T_S violations (T_S = 0.4, MMseqs2 all-vs-all, decision G(a)) across splits in both classes.
      Record the measured maximum inter-split identity. The split is valid only if that maximum is <= 0.4.
-T1.4 Write the control outputs under `data/controls/allergen_model/`: `sequences.faa`, `controls.tsv` (evidence rows,
+T1.4 Write the control outputs under `truth/controls/allergen_model/`: `sequences.faa`, `controls.tsv` (evidence rows,
      14 columns, source and quote on each row), `training_negatives.tsv` (weak rows), `clusters.tsv`, `rejected.tsv`,
      `counts.md`, `unverified_notes.md`, `README.md` (records the schema deviation). Taxon IDs checked against
      `/srv/projects/db/taxonomy/names.dmp`. Large tables compressed (`.tsv.gz` shared, `.zst` intermediates).

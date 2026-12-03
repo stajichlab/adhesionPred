@@ -11,11 +11,11 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 spec = importlib.util.spec_from_file_location(
-    "pride", ROOT / "analysis/aga1_class/pride_surface_evidence.py"
+    "pride", ROOT / "pipelines/aga1_class/pride_surface_evidence.py"
 )
 pr = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(pr)
-REC = ROOT / "docs/reports/data/aga1_pride_conidial_surface_2026-10-26"
+REC = ROOT / "report_data/aga1_pride_conidial_surface_2026-10-26"
 
 XML = """<?xml version="1.0"?>
 <protein_summary xmlns="http://regis-web.systemsbiology.net/protXML">

@@ -12,14 +12,14 @@ import pandas as pd
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-D = ROOT / "analysis/aga1_class"
+D = ROOT / "pipelines/aga1_class"
 spec = importlib.util.spec_from_file_location(
     "build_hand_check_sheet", D / "build_hand_check_sheet.py"
 )
 bh = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(bh)
-REC = ROOT / "docs/reports/data/aga1_hand_check_2026-10-26"
-SAMPLE_REC = ROOT / "docs/reports/data/aga1_candidate_tiers_2026-10-26/hand_check_sample.tsv"
+REC = ROOT / "report_data/aga1_hand_check_2026-10-26"
+SAMPLE_REC = ROOT / "report_data/aga1_candidate_tiers_2026-10-26/hand_check_sample.tsv"
 
 
 def sample():

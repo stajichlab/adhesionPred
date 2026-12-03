@@ -5,14 +5,14 @@ Companion to `docs/design/TOOL-ARCHITECTURE.md` (class 2a = repeat/avidity surfa
 `docs/reports/2026-09-27-coccidioides-antigen-findings.md`.
 
 > **Status: provisional, no experimental validation.** Reproducible from
-> `analysis/cocci_repeats/`. Read §5 before using the candidate list.
+> `pipelines/cocci_repeats/`. Read §5 before using the candidate list.
 
 ---
 
 ## 1. Why this was done
 
 The class-2a model (repeat/avidity surface proteins) works within Saccharomycotina but misses
-SOWgp. A transfer test (`analysis/model_review/repeat_structure_transfer.py`) showed
+SOWgp. A transfer test (`explorations/model_review/repeat_structure_transfer.py`) showed
 composition-agnostic repeat features help only marginally (2/5 → 3/5 recovered), and suggested
 the real gap is that **training positives are long and Ser/Thr-rich (FLO11 1367 aa, ALS1 1260 aa)
 while SOWgp is short and Pro/Cys-rich (324–422 aa)**. Length and composition are confounded
@@ -52,7 +52,7 @@ Run blind on known proteins, it reproduces the literature:
 ### 4.1 41 class-2a candidates
 
 71,044 proteins profiled → 58 with a substantial tandem repeat → **41 that are also secreted**
-(`analysis/cocci_repeats/class2a_candidates.tsv`).
+(`pipelines/cocci_repeats/class2a_candidates.tsv`).
 
 | composition class | n | exemplar |
 |---|---|---|
@@ -136,7 +136,7 @@ Neither is identified; both are single-family leads worth a targeted look.
 
 ### 4.5 Spherule vs mycelium expression of the Pro/Cys-rich (SOWgp-class) candidates
 
-`analysis/cocci_repeats/04_procys_rs_expression.py`. The RNA-seq
+`pipelines/cocci_repeats/04_procys_rs_expression.py`. The RNA-seq
 (`Coccidioides_UCSD_SpheruleMycelium/reports/RS1_kallisto.TPM.csv`) is quantified on
 *C. immitis* RS transcripts only. So each of the 20 `ProCys_rich(SOWgp_BAD1_type)` candidates
 was mapped to RS by DIAMOND blastp best hit (`--ultra-sensitive`, masking off, E ≤ 1e-5).
@@ -218,7 +218,7 @@ in the other strains.
 
 ## 6a. The retrain test (2026-09-28) — positive result, with a leakage caveat
 
-Item 6.1 above, done: `analysis/model_review/repeat_structure_transfer_2a_retrain.py` adds the
+Item 6.1 above, done: `explorations/model_review/repeat_structure_transfer_2a_retrain.py` adds the
 class2a candidates as training positives and re-runs `repeat_structure_transfer.py`'s transfer
 test. **Held-out integrity was checked by direct alignment, not by trusting the candidate
 table's own labels**: each of the 41 candidates was aligned (Biopython, BLOSUM62 local) against
@@ -258,7 +258,7 @@ predictions.
 
 ## 7. Files
 
-`analysis/cocci_repeats/`:
+`pipelines/cocci_repeats/`:
 
 | file | contents |
 |---|---|
@@ -267,7 +267,7 @@ predictions.
 | `03_repeat_surface_candidates.py` | join to class-2a candidates |
 | `04_procys_rs_expression.py` | §4.5: map Pro/Cys-rich candidates to RS (DIAMOND), join RS1 TPM → `procys_rs_map.tsv`, `procys_rs_tpm.tsv` |
 
-`analysis/model_review/`:
+`explorations/model_review/`:
 
 | file | contents |
 |---|---|
@@ -292,7 +292,7 @@ differently-derived candidate set now exists: `14_repeat_detect_general.py` + `0
 from different detectors with different failure modes.
 
 Run: `repeat_structure_transfer_2a_retrain.py --candidates
-analysis/cocci_repeats/class2a_candidates_general.tsv` (the `--candidates` flag was added for
+pipelines/cocci_repeats/class2a_candidates_general.tsv` (the `--candidates` flag was added for
 this; the default reproduces section 6a exactly).
 
 | arm | features | 41-set (36 kept) | 58-set (51 kept) |
@@ -328,7 +328,7 @@ staying under the 60% identity exclusion, a composition model can score SOWgp by
 "Coccidioides Pro/Cys protein" rather than adhesin architecture. The leakage filter did fire
 correctly and hard here — it excluded 7 of 58, including `VFC140_004201-T1` at **99.6%**
 identity to SOWgp58, a protein only identified as SOWgp on 2026-09-30 (see the correction in
-`analysis/cocci_repeats/REPORT_2026-09-29_sowgp_repeat_structure.md`). That it caught a
+`pipelines/cocci_repeats/REPORT_2026-09-29_sowgp_repeat_structure.md`). That it caught a
 previously unrecognised SOWgp ortholog by alignment alone is the strongest evidence so far that
 the held-out check works as intended.
 

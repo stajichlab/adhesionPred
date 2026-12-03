@@ -13,8 +13,8 @@ from cellsurface_sorting_hat.modules.cli import main
 from cellsurface_sorting_hat.taxonomy import Lineage
 
 ROOT = Path(__file__).resolve().parents[3]
-TABLE = ROOT / "data/sorting_hat/aga1_model_thresholds.tsv"
-RECORD = ROOT / "docs/reports/data/aga1_proteome_test_2026-10-25/thresholds.tsv"
+TABLE = ROOT / "resources/sorting_hat/aga1_model_thresholds.tsv"
+RECORD = ROOT / "report_data/aga1_proteome_test_2026-10-25/thresholds.tsv"
 
 # a tiny taxonomy: 1 root > 4751 fungi > 147537 Saccharomycotina (the real NCBI id) > 4932 S. cerevisiae > 559292 strain; 4751 > 5052 Aspergillus > 746128 A. fumigatus
 NODES = {1: 1, 4751: 1, 147537: 4751, 4932: 147537, 559292: 4932, 5052: 4751, 746128: 5052}

@@ -12,7 +12,7 @@ import pandas as pd
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-D = ROOT / "analysis/aga1_class"
+D = ROOT / "pipelines/aga1_class"
 
 
 def load(name):
@@ -24,7 +24,7 @@ def load(name):
 
 ct = load("candidate_tiers")
 fu = load("fetch_uniprot_annotations")
-REC = ROOT / "docs/reports/data/aga1_candidate_tiers_2026-10-26"
+REC = ROOT / "report_data/aga1_candidate_tiers_2026-10-26"
 
 
 def row(acc, species="S1", sp=1, broad=0, narrow=0, models=0, known="", score=0.5):

@@ -2,7 +2,7 @@ import importlib.util
 from pathlib import Path
 
 SCRIPT = (
-    Path(__file__).resolve().parents[2] / "analysis/hydrophobin_truth/make_calibration_inputs.py"
+    Path(__file__).resolve().parents[2] / "truth/hydrophobin_truth/make_calibration_inputs.py"
 )
 spec = importlib.util.spec_from_file_location("make_calibration_inputs", SCRIPT)
 m = importlib.util.module_from_spec(spec)

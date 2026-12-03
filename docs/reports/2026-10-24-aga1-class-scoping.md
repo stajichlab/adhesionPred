@@ -1,6 +1,6 @@
 # Scoping a model of the AGA1 class: Ser/Thr-rich, repeat-bearing, GPI-anchored adhesin-like proteins
 
-*2026-10-24. Author: Claude Code (claude-sonnet-5-5). For the project owner. Local study only: no HPCC or SLURM step, no GPU, no change to any call, tier, panel, `narrow_ok` or freeze. Every number was recomputed from committed tables (tables, scripts and exact commands in `docs/reports/data/aga1_class_scoping/`, with its README). The one outside source is read-only UniProt REST, used only to fetch sequences, lineages and feature lines of accessions already named in committed tables (cache outside the repo, no sequence committed). Treat all numbers as descriptive: n is small.*
+*2026-10-24. Author: Claude Code (claude-sonnet-5-5). For the project owner. Local study only: no HPCC or SLURM step, no GPU, no change to any call, tier, panel, `narrow_ok` or freeze. Every number was recomputed from committed tables (tables, scripts and exact commands in `report_data/aga1_class_scoping/`, with its README). The one outside source is read-only UniProt REST, used only to fetch sequences, lineages and feature lines of accessions already named in committed tables (cache outside the repo, no sequence committed). Treat all numbers as descriptive: n is small.*
 
 ## Words used (one line each, at first use)
 
@@ -31,7 +31,7 @@
 
 ## 2. What exists: the inventory
 
-Sources read (all committed): `analysis/calibration_truth/repeat_call_truth/truth_v3.{Scer_S288C,Calb_SC5314}.annotated.tsv`, `data/controls/repeat-mechanism/` (186-row curation table and the adjudicated consensus of 96 adhesins), `data/controls/repeat-adhesins-other-species/`, `data/controls/hard-negatives-shared/`, `data/controls/wall-fusion-kiss2019/`, `analysis/lectin_validation/controls/`, `data/curated/adhesins/adhesins.tsv` (Pfam list), `data/sorting_hat/family_table.tsv`, `docs/design/CLASSES.md`, `docs/design/class_descriptions.yaml`. 850 distinct proteins (accession-keyed; `proteins.tsv`).
+Sources read (all committed): `truth/calibration_truth/repeat_call_truth/truth_v3.{Scer_S288C,Calb_SC5314}.annotated.tsv`, `truth/controls/repeat-mechanism/` (186-row curation table and the adjudicated consensus of 96 adhesins), `truth/controls/repeat-adhesins-other-species/`, `truth/controls/hard-negatives-shared/`, `truth/controls/wall-fusion-kiss2019/`, `explorations/lectin_validation/controls/`, `truth/curated/adhesins/adhesins.tsv` (Pfam list), `resources/sorting_hat/family_table.tsv`, `docs/design/CLASSES.md`, `docs/design/class_descriptions.yaml`. 850 distinct proteins (accession-keyed; `proteins.tsv`).
 
 **Roles** (`source_counts.tsv`; a protein can come from several tables):
 
@@ -161,7 +161,7 @@ Order, cheapest and most informative first.
 | 1. Decide definitions | owner | See decisions below | none |
 | 2. Add non-yeast positives and ST-rich negatives by curation | local, literature | The bottleneck: 8 of 35 tier-A positives are S. pombe (6 of them Pfl), 6 more are non-yeast (Coccidioides SOWgp, Aspergillus, Metarhizium), none Basidiomycota; Mad1/Mad2, Coccidioides SOWgp, Aspergillus candidates are the leads | days of curation |
 | 3. Tool run on the 850 proteins (then on proteomes) | HPCC, CPU | SignalP 6 (module exists), a GPI predictor (owner picks: PredGPI or similar), AIUPred/IUPred, a glycosylation predictor if licence allows | about 1 to 2 CPU hours for 850 proteins, guess |
-| 4. Repeat-unit profile (cheap add-on 1) | local first, HPCC for proteomes | Build unit models from tier-A arrays (existing `analysis/cocci_repeats` unit scripts); test whether the unit finds members in another clade | hours |
+| 4. Repeat-unit profile (cheap add-on 1) | local first, HPCC for proteomes | Build unit models from tier-A arrays (existing `pipelines/cocci_repeats` unit scripts); test whether the unit finds members in another clade | hours |
 | 5. Orthology within a clade (cheap add-on 2) | HPCC | OrthoFinder or reciprocal best hits inside Saccharomycotina and Pezizomycotina proteome sets, to see which FLO/ALS/Hyr groups have orthologs | 4 to 12 hours on 32 cores for 30 to 50 proteomes, guess |
 | 6. Frozen ESM-2 embeddings (comparator only) | HPCC | 650M model, mask-aware mean pool (the shipped pooling includes padding, issue from the model review); proteins over 1,022 aa (17 of 35 tier-A positives) need tiling or truncation, which must be decided before the run | 850 proteins on 1 GPU roughly tens of minutes; on CPU roughly 1 to 3 hours (guess). ESM-2 35M or 150M on CPU is the cheap start. ProtT5 only if ESM-2 adds something over composition features |
 | 7. Re-run the baseline with step 3 to 6 features | local | Same leave-clade-out and leave-cluster-out; report against the composition baseline and the repeat call | minutes |

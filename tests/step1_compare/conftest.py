@@ -1,4 +1,4 @@
-"""Make analysis/step1_compare importable as plain modules for tests."""
+"""Make truth/step1_compare importable as plain modules for tests."""
 
 import importlib.util
 import sys
@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-STEP1_DIR = Path(__file__).resolve().parents[2] / "analysis" / "step1_compare"
+STEP1_DIR = Path(__file__).resolve().parents[2] / "truth" / "step1_compare"
 TESTS_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(STEP1_DIR))
 sys.path.insert(0, str(STEP1_DIR / "jobs"))

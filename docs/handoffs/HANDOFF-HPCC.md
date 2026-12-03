@@ -2,7 +2,7 @@
 
 > **2026-10-02:** see `docs/handoffs/HANDOFF-2026-10-02.md` for the current state and worklist. This
 > document is kept for its environment notes, standing rules and known traps. Its migration task
-> is partly done (`config/site.yaml` and `analysis/_common/paths.*` exist).
+> is partly done (`config/site.yaml` and `pipelines/_common/paths.*` exist).
 
 **Written 2026-09-28** for the agent taking over on UCR HPCC. Read this first, then
 `docs/design/TOOL-ARCHITECTURE.md`.
@@ -43,18 +43,18 @@ Files needing edits:
 analysis/adhesion_properties/01_build_protein_universe.py
 analysis/adhesion_properties/db.py
 analysis/adhesion_properties/run_task7_seq_props.sbatch
-analysis/chytrid_batrach/01_cbm18_vs_calls.py
-analysis/chytrid_batrach/02_cbm18_architecture.py
-analysis/chytrid_batrach/03_domain_enrichment.py
-analysis/chytrid_batrach/04_vwd_profile.py
-analysis/chytrid_batrach/05_known_virulence_families.py
-analysis/cocci_antigens/01_build_inputs.sh          <- also assumes scratch dir
-analysis/cocci_antigens/02_score_antigens.py
-analysis/cocci_antigens/03_run.sh                   <- also assumes scratch dir
-analysis/cocci_antigens/04_annotate_candidates.py
-analysis/cocci_antigens/05_secretion_filter.py
-analysis/cocci_antigens/06_tier_candidates.py
-analysis/cocci_repeats/01_signalp.sh
+explorations/chytrid_batrach/01_cbm18_vs_calls.py
+explorations/chytrid_batrach/02_cbm18_architecture.py
+explorations/chytrid_batrach/03_domain_enrichment.py
+explorations/chytrid_batrach/04_vwd_profile.py
+explorations/chytrid_batrach/05_known_virulence_families.py
+pipelines/cocci_antigens/01_build_inputs.sh          <- also assumes scratch dir
+pipelines/cocci_antigens/02_score_antigens.py
+pipelines/cocci_antigens/03_run.sh                   <- also assumes scratch dir
+pipelines/cocci_antigens/04_annotate_candidates.py
+pipelines/cocci_antigens/05_secretion_filter.py
+pipelines/cocci_antigens/06_tier_candidates.py
+pipelines/cocci_repeats/01_signalp.sh
 analysis/kingdom_survey/01_build_species_table.py
 ```
 
@@ -74,7 +74,7 @@ analysis/kingdom_survey/01_build_species_table.py
 ### 2.3 Suggested approach
 
 1. `config/site.yaml` (or `site.sh` if you prefer shell-native) holding the table above.
-2. A tiny loader — `analysis/_common/paths.py` and a shell equivalent — that reads it and
+2. A tiny loader — `pipelines/_common/paths.py` and a shell equivalent — that reads it and
    exposes the keys. Keep it dependency-light; `yaml` is fine, or use a flat `KEY=value` file
    readable from both Python and bash if you would rather avoid the dependency.
 3. Replace hardcoded strings file by file. Run each script after editing — most are fast.
@@ -90,7 +90,7 @@ analysis/kingdom_survey/01_build_species_table.py
   each is working. Reorganising for its own sake will only break provenance links in the docs.
 - **Do not rewrite the reports** in `docs/reports/`. They are shareable deliverables with
   collaborators; update them additively if results change.
-- **Do not regenerate** `data/curated/*.tsv` casually — they query live APIs and row counts
+- **Do not regenerate** `truth/curated/*.tsv` casually — they query live APIs and row counts
   drift. Rebuild only when intentionally refreshing, and note it in the commit.
 
 ---
@@ -107,7 +107,7 @@ analysis/kingdom_survey/01_build_species_table.py
 | **login-node memory cap** | loading PLM weights on the login node gets OOM-killed (exit 137). Do model loading inside `srun`, and download-only on the login node. |
 | **GPU partitions** | `short_gpu` has ada6000/a100/h100/blackwell. `exfab` (gpu12, 2× ada6000) is high-priority if you have access; the shared `gpu` partition had ~10 h fairshare waits. |
 | **DuckDB memory** | set `PRAGMA memory_limit='3GB'` explicitly — it auto-detects host RAM and ignores the cgroup cap, then gets OOM-killed. |
-| **Python env** | a working venv with torch/esm/transformers/duckdb/scipy/sklearn is at `adhesionPred_review/analysis/model_review/pilot/.venv`. Rebuild it properly in the new location — `esm` pulls a mismatched `torchvision` from PyPI, so install torch+torchvision together from the cu126 index, and `httpx` separately (the `esm` package imports it but does not declare it). |
+| **Python env** | a working venv with torch/esm/transformers/duckdb/scipy/sklearn is at `adhesionPred_review/explorations/model_review/pilot/.venv`. Rebuild it properly in the new location — `esm` pulls a mismatched `torchvision` from PyPI, so install torch+torchvision together from the cu126 index, and `httpx` separately (the `esm` package imports it but does not declare it). |
 
 ---
 
@@ -116,12 +116,12 @@ analysis/kingdom_survey/01_build_species_table.py
 Do this after the migration. It is the experiment that says whether the curation strategy works.
 
 **Background.** Class 2a (repeat/avidity surface proteins) works in Saccharomycotina but misses
-SOWgp. `analysis/model_review/repeat_structure_transfer.py` currently recovers **3/5** of the
+SOWgp. `explorations/model_review/repeat_structure_transfer.py` currently recovers **3/5** of the
 cross-clade repeat proteins. The hypothesis: the training positives are long and Ser/Thr-rich
 (FLO11 1367 aa, ALS1 1260 aa) while SOWgp is short and Pro/Cys-rich (324–422 aa), so length and
 composition are confounded with clade.
 
-**The test.** `analysis/cocci_repeats/class2a_candidates.tsv` holds 41 curated candidates,
+**The test.** `pipelines/cocci_repeats/class2a_candidates.tsv` holds 41 curated candidates,
 **20 of them Pro/Cys-rich** — exactly the architecture the training set lacks. Add them as
 training positives and re-run the transfer test.
 

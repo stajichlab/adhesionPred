@@ -6,7 +6,7 @@
 
 Find published, protein-level evidence of adhesins (and of look-alike proteins that are **not**
 adhesins) in the fungal groups below. Add them as new rows in the format of
-`data/controls/repeat-mechanism/curation_table.tsv`, with a mechanism class label. The aim is to
+`truth/controls/repeat-mechanism/curation_table.tsv`, with a mechanism class label. The aim is to
 widen the positive and negative controls of the repeat call beyond *Candida* and *S. cerevisiae*.
 
 ## Why this matters
@@ -48,7 +48,7 @@ words in the abstract. The count only shows where to expect little.
 | *Wallemia* | 0 | Nothing found by this query |
 | Plant pathogens (the seven genera above, with "fungus" or "fungal") | 148 | Moderate; includes appressorium and spore adhesion to leaves, much of it not a protein adhesin |
 
-Already in the table for these groups (`data/controls/repeat-mechanism/curation_table.agent-A.tsv`):
+Already in the table for these groups (`truth/controls/repeat-mechanism/curation_table.agent-A.tsv`):
 *Pneumocystis* 1 adhesin; *Ajellomyces* (Histoplasma/Blastomyces) 2 adhesins and 1 hard negative;
 *Pyricularia* 2 adhesins (for example the hydrophobin MPG1); *Mycosarcoma* 1; *Metarhizium* 2.
 None for *Cryptococcus* with an organism (the *CFL1* row has no accession), *Rhodotorula*,
@@ -67,7 +67,7 @@ from another species.
 2. **Qualify each protein.** A protein qualifies as an adhesin row only if the paper shows adhesion or
    binding for **that protein**: deletion, heterologous expression, antibody blocking, purified
    protein binding. Mark `evidence_level`: `E1` direct experimental, `E2` weaker or family-level.
-   Same definitions as `data/curated/adhesins/README.md`.
+   Same definitions as `truth/curated/adhesins/README.md`.
 3. **Label the mechanism** with the class codes of `docs/design/TOOL-ARCHITECTURE.md` section 2 (`2a`,
    `2b-i`, `2b-ii`, `2b-iii`, `2c`, `2d`, `other`, `unknown`), `label_confidence`, and
    `evidence_basis` (`stated_in_paper`, `family_inference`, `background_knowledge`). The quote must
@@ -91,16 +91,16 @@ from another species.
 
 - `docs/design/model-review/2026-09-27-review-and-framework-plan.md` section 7.1 (positive families and
   anchor references) and 7.3 (Onygenales and Eurotiales).
-- `analysis/curation/BASIDIOMYCETE_NOTES.md` (Basidiomycete adhesion notes; Cfl1 has adhesion evidence
+- `truth/curation/BASIDIOMYCETE_NOTES.md` (Basidiomycete adhesion notes; Cfl1 has adhesion evidence
   but the paralog Cpl1 is a secreted effector, so family membership does not imply adhesion).
-- `analysis/step1_compare/curated_basidiomycota.tsv` (58 rows; GO-derived location labels for
+- `truth/step1_compare/curated_basidiomycota.tsv` (58 rows; GO-derived location labels for
   *Cryptococcus* and *Ustilago*, not adhesion labels).
-- `data/curated/adhesins/literature_seeds.tsv`, `eurotiomycetes_seeds.tsv`, `hard_negative_seeds.tsv`.
+- `truth/curated/adhesins/literature_seeds.tsv`, `eurotiomycetes_seeds.tsv`, `hard_negative_seeds.tsv`.
 - Publisher texts are not committed. Keep them in `_workdir/curation_texts_archive/`.
 
 ## Deliverables
 
-`data/controls/repeat-adhesins-other-species/` with the files of `COMMON-RULES.md`, plus
+`truth/controls/repeat-adhesins-other-species/` with the files of `COMMON-RULES.md`, plus
 `curation_table.other_species.tsv` (same columns as `curation_table.tsv`; `evidence_basis` included),
 `hard_negatives_other_species.tsv`, `search_log.tsv`, `candidates.tsv`, and a table of
 rows and clusters per group.

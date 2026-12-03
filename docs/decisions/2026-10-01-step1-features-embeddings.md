@@ -6,9 +6,9 @@
 
 **Architecture:** A stdlib-only step (05) collects every input set, dedupes the sequences by `seq_sha256` and gives each unique sequence a fixed matrix row. J0 measures the real embedding throughput. A stdlib step (06) derives the chunk size and the J2 job count from that measurement. J1 (one GPU job) runs SignalP 6 and PredGPI on the unique sequences; J2 (GPU, one or more array tasks) embeds deterministic, length-sorted chunks through `surface_glyco.embeddings.get_esm_embeddings` and stores each chunk with a hash, so a rerun skips finished chunks. A stdlib step (07) merges the tool outputs into `features.tsv.gz` with the truth labels and the embedding row numbers; `assemble_embeddings.py` checks the chunks and builds one float32 matrix per model and window.
 
-**Tech Stack:** Python 3.12 standard library (`/usr/bin/python3.12`) for every module in `analysis/step1_compare/`; the conda env `adhesionPred` (Python 3.14.2, torch 2.10.0+cu128, fair-esm 2.0.0, numpy 2.4.2) for `analysis/step1_compare/jobs/*.py`; module `signalp/6-gpu` (SignalP 6.0i GPU build, its own env with torch 2.8.0+cu128); module `predgpi/202001` (Python 3.9.18 with numpy); SLURM partition `exfab` (node gpu12, 2 x ada6000); bash; pytest; ruff 0.3.5 through pre-commit.
+**Tech Stack:** Python 3.12 standard library (`/usr/bin/python3.12`) for every module in `truth/step1_compare/`; the conda env `adhesionPred` (Python 3.14.2, torch 2.10.0+cu128, fair-esm 2.0.0, numpy 2.4.2) for `truth/step1_compare/jobs/*.py`; module `signalp/6-gpu` (SignalP 6.0i GPU build, its own env with torch 2.8.0+cu128); module `predgpi/202001` (Python 3.9.18 with numpy); SLURM partition `exfab` (node gpu12, 2 x ada6000); bash; pytest; ruff 0.3.5 through pre-commit.
 
-**Spec:** `docs/decisions/2026-09-30-surface-glycoprotein-model-design.md` (sections 5, 6, 7, 8, decision Q10 in 10, deliverables D2 and D3 in 11). Phase A plan and code: `docs/decisions/2026-10-01-step1-truth-set.md`, `analysis/step1_compare/` (README.md, COLUMNS.md).
+**Spec:** `docs/decisions/2026-09-30-surface-glycoprotein-model-design.md` (sections 5, 6, 7, 8, decision Q10 in 10, deliverables D2 and D3 in 11). Phase A plan and code: `docs/decisions/2026-10-01-step1-truth-set.md`, `truth/step1_compare/` (README.md, COLUMNS.md).
 
 **Scope.** This plan covers D2, D3 and J0 only. It does not cover training, the evaluation harness, gates or rule fitting. It submits no job. The section "Run (controller, after review)" lists the exact `sbatch` commands and acceptance checks.
 
@@ -28,7 +28,7 @@ All numbers below were computed on 2026-10-01 from the files named. Numbers mark
 | CPU embedding rate (c01, 2 cores, 20 real truth sequences, batch 8) | 8M: 364.3 residues/s; 35M: 133.4 residues/s. At these rates 37.86 M residues take 28.9 h (8M) and 78.8 h (35M). J2 needs a GPU | `jobs/throughput_pilot.py --device cpu --n 20` |
 | GPU embedding rate for 8M and 35M | not measured. Review 9.1 gives ESM-2 150M at 60 proteins/s and 29,500 residues/s on one RTX 6000 Ada, but with bf16, HuggingFace transformers and token-budget batching, not the fp32 fair-esm code path of `get_esm_embeddings`. Used below only as an assumption for the worked example | `docs/design/model-review/2026-09-27-review-and-framework-plan.md` 9.1 |
 | SignalP 6 builds | Both `signalp/6-gpu` and `signalp/6` print `conda activate` in their modulefile, so they work only in a login shell (`bash -l`). GPU build on the CPU node c01: stops with `RuntimeError: The model checkpoint is configured to run on GPU, but no CUDA device was found`. CPU build (`signalp/6.0i/env`): now has `model_weights/distilled_model_signalp6.pt` (1,630,773,569 bytes, dated 2026-09-30 10:17); `--mode fast` with 2 threads on c01 took 15.0 s wall for 3 S288C proteins and 51.4 s for 20 (model load included; about 2.1 s per additional protein). At that rate 69,941 sequences take about 41 h, so J1 uses the GPU build (controller ruling, 2026-10-01) | runs on c01, 2026-10-01 |
-| SignalP 6 output format | `prediction_results.txt`: TAB separated, two `#` lines, header `# ID<TAB>Prediction<TAB>OTHER<TAB>SP(Sec/SPI)<TAB>CS Position`; SP rows end with `CS pos: 24-25. Pr: 0.5487`, OTHER rows with an empty field. `output.gff3`: one `signal_peptide` line per SP protein, start 1, end = first number of `CS pos`. The ID column is the whole FASTA header line, so J1 uses the 64-character `seq_sha256` as the only header token | `analysis/cocci_repeats/signalp/CimmitisRS_FungiDB/` (job 29280458) |
+| SignalP 6 output format | `prediction_results.txt`: TAB separated, two `#` lines, header `# ID<TAB>Prediction<TAB>OTHER<TAB>SP(Sec/SPI)<TAB>CS Position`; SP rows end with `CS pos: 24-25. Pr: 0.5487`, OTHER rows with an empty field. `output.gff3`: one `signal_peptide` line per SP protein, start 1, end = first number of `CS pos`. The ID column is the whole FASTA header line, so J1 uses the 64-character `seq_sha256` as the only header token | `pipelines/cocci_repeats/signalp/CimmitisRS_FungiDB/` (job 29280458) |
 | SignalP 6 GPU rate | 72,326 proteins (9,256 + 9,414 + 9,694 + 14,686 + 10,850 + 9,910 + 8,516) in 6 min 16 s wall time, about 192 proteins/s (7 proteomes, model load included; 217 to 244 proteins/s in the progress bar) on gpu12 with 8 cores and one ada6000 | `logs/signalp.29280458.log`, `sacct -j 29280458` |
 | PredGPI CLI | `predgpi.py -f FASTA -o OUT -m {json,gff3}`; writes one line per protein: `GPI-anchor` (omega site, score 1.0 if FPR <= 0.0015, 0.70 if <= 0.005, 0.55 if <= 0.01) or `Chain`. No continuous score. Sequences of 40 aa or less are never GPI. Duplicate FASTA IDs collapse (a dict) | `$PREDGPI_HOME/predgpi.py`, `predgpilib/utils.py` |
 | PredGPI rate | 1,000 S288C proteins (432,782 residues) in 32.5 s on one core of c01 (31 proteins/s) | `time predgpi.py` |
@@ -37,8 +37,8 @@ All numbers below were computed on 2026-10-01 from the files named. Numbers mark
 
 ## Global Constraints
 
-- Analysis modules in `analysis/step1_compare/` (not `jobs/`): Python 3.12 standard library only (`PY=/usr/bin/python3.12`); `test_every_module_imports_only_stdlib_or_local` must stay green.
-- `analysis/step1_compare/jobs/*.py`: the conda env Python `ENV_PY=/rhome/jstajich/.conda/envs/adhesionPred/bin/python` with `PYTHONPATH=$PROJ_ROOT/src:$PROJ_ROOT/analysis/step1_compare:$PROJ_ROOT/analysis/step1_compare/jobs`. `jobs/predgpi_scores.py` runs under the PredGPI module Python 3.9 and must stay Python 3.9 compatible.
+- Analysis modules in `truth/step1_compare/` (not `jobs/`): Python 3.12 standard library only (`PY=/usr/bin/python3.12`); `test_every_module_imports_only_stdlib_or_local` must stay green.
+- `truth/step1_compare/jobs/*.py`: the conda env Python `ENV_PY=/rhome/jstajich/.conda/envs/adhesionPred/bin/python` with `PYTHONPATH=$PROJ_ROOT/src:$PROJ_ROOT/truth/step1_compare:$PROJ_ROOT/truth/step1_compare/jobs`. `jobs/predgpi_scores.py` runs under the PredGPI module Python 3.9 and must stay Python 3.9 compatible.
 - Pooling is never re-implemented: every embedding comes from `surface_glyco.embeddings.get_esm_embeddings` (layer 6, residue mean, padding excluded, `MAX_RESIDUES = 1022`).
 - ruff 0.3.5 through pre-commit, line length 100. Run `pre-commit run --all-files` before every commit; re-stage if a hook reformats.
 - STOP contract (Phase A README): a script that cannot continue prints `STOP: <reason>` to stderr, exits with code 2 and writes no output. Outputs are written with `runinfo.atomic_write_all` (temp name, then `os.replace`). Run logs record input hashes, `all_sources`, git commit, Python version and arguments, and no time stamp.
@@ -70,7 +70,7 @@ All numbers below were computed on 2026-10-01 from the files named. Numbers mark
 
 ### Input sets (`sequence_sets.tsv`)
 
-D2 asks for features "for all truth species and *C. immitis* RS", and spec section 6 asks for a rule-versus-ML agreement matrix on whole S288C, *C. albicans*, *S. pombe* and *C. immitis* RS proteomes. So the universe is: `truth_sequences.tsv.gz`; all records of `keyword_sequences.fasta.gz` (T-c rows and literature seeds, needed for V-kw training); the eight proteome FASTA files that 00 downloaded; and the *C. immitis* RS FASTA that `analysis/cocci_repeats` uses (path from `config/site.yaml` key `cocci_pangenome`). The whole proteomes add 28,648 unique sequences to the 41,293 truth sequences (69,941 total). This is a design decision of this plan; the owner can drop a set by deleting its row.
+D2 asks for features "for all truth species and *C. immitis* RS", and spec section 6 asks for a rule-versus-ML agreement matrix on whole S288C, *C. albicans*, *S. pombe* and *C. immitis* RS proteomes. So the universe is: `truth_sequences.tsv.gz`; all records of `keyword_sequences.fasta.gz` (T-c rows and literature seeds, needed for V-kw training); the eight proteome FASTA files that 00 downloaded; and the *C. immitis* RS FASTA that `pipelines/cocci_repeats` uses (path from `config/site.yaml` key `cocci_pangenome`). The whole proteomes add 28,648 unique sequences to the 41,293 truth sequences (69,941 total). This is a design decision of this plan; the owner can drop a set by deleting its row.
 
 ### Windows (Q10)
 
@@ -93,7 +93,7 @@ r_m = residues per second of model m at its best batch size in `j0/throughput.js
 
 ### J1 sizing (one job)
 
-Measured rates: SignalP 6 on gpu12 about 192 proteins/s over a whole job (72,326 in 376 s); PredGPI 31 proteins/s per core. For 69,941 sequences: SignalP about 364 s; PredGPI 2,256 core-seconds, about 282 s per part with 8 parallel parts (assumption: gpu12 cores are as fast as c01 cores). The whole J1 work is about 10 minutes, so one job is the minimum count, and it cannot be sized up to 1 h. It runs on `exfab` with an explicit `--time=1:00:00`. `exfab` and not `short_gpu` (2 h limit, also enough): `analysis/cocci_repeats/01_signalp.sh` records that `short_gpu` scheduled about 4 h out on 2026-09-30 while `exfab` had no pending job. J1 uses the SignalP GPU build: the CPU build runs but needs about 2.1 s per protein on 2 threads (about 41 h for 69,941 sequences), and the GPU build refuses to run without a GPU. The FASTA is cut into 8 parts so a rerun resumes per part.
+Measured rates: SignalP 6 on gpu12 about 192 proteins/s over a whole job (72,326 in 376 s); PredGPI 31 proteins/s per core. For 69,941 sequences: SignalP about 364 s; PredGPI 2,256 core-seconds, about 282 s per part with 8 parallel parts (assumption: gpu12 cores are as fast as c01 cores). The whole J1 work is about 10 minutes, so one job is the minimum count, and it cannot be sized up to 1 h. It runs on `exfab` with an explicit `--time=1:00:00`. `exfab` and not `short_gpu` (2 h limit, also enough): `pipelines/cocci_repeats/01_signalp.sh` records that `short_gpu` scheduled about 4 h out on 2026-09-30 while `exfab` had no pending job. J1 uses the SignalP GPU build: the CPU build runs but needs about 2.1 s per protein on 2 threads (about 41 h for 69,941 sequences), and the GPU build refuses to run without a GPU. The FASTA is cut into 8 parts so a rerun resumes per part.
 
 ### Storage
 
@@ -103,23 +103,23 @@ Embeddings are binary float32 `.npy` files, not text, so the text compression ru
 
 | File | Responsibility | Task |
 |---|---|---|
-| `analysis/step1_compare/seqwindow.py` | N- and C-terminal windows, ESM-2 alphabet check | 1 |
-| `analysis/step1_compare/sequence_sets.tsv` | the 11 input sets | 2 |
-| `analysis/step1_compare/seqsets.py` | members, dedupe, unique rows | 2 |
-| `analysis/step1_compare/05_prepare_sequences.py` | Phase B step 1 script | 2 |
-| `analysis/step1_compare/runinfo.py` (modify) | two more entries in `PRODUCERS` | 2, 8 |
-| `analysis/step1_compare/chunk_plan.py` | chunks, job sizing formula, plan reader | 3 |
-| `analysis/step1_compare/06_plan_embedding.py` | chunk plan and job plan script | 3 |
-| `analysis/step1_compare/jobs/embed_store.py` | chunk files: save, verify, load | 4 |
-| `analysis/step1_compare/jobs/embed_chunks.py` | J2 runner | 4 |
-| `analysis/step1_compare/jobs/assemble_embeddings.py` | chunk check, matrices, chunk manifest | 5 |
-| `analysis/step1_compare/jobs/throughput_pilot.py` | J0 pilot | 6 |
-| `analysis/step1_compare/jobs/gpu_cpu_diff.py` | spec 7 GPU-CPU harness | 6 |
-| `analysis/step1_compare/feature_parsers.py` | SignalP and PredGPI parsers, Ser+Thr | 7 |
-| `analysis/step1_compare/jobs/predgpi_scores.py` | PredGPI with continuous scores | 7 |
-| `analysis/step1_compare/07_build_features.py` | feature table, coverage report | 8 |
-| `analysis/step1_compare/jobs/j0_pilot.sh`, `j1_features.sh`, `j2_embed.sh` | SLURM jobs | 9 |
-| `analysis/step1_compare/COLUMNS.md`, `README.md` (modify) | output columns, Phase B section | 10 |
+| `truth/step1_compare/seqwindow.py` | N- and C-terminal windows, ESM-2 alphabet check | 1 |
+| `truth/step1_compare/sequence_sets.tsv` | the 11 input sets | 2 |
+| `truth/step1_compare/seqsets.py` | members, dedupe, unique rows | 2 |
+| `truth/step1_compare/05_prepare_sequences.py` | Phase B step 1 script | 2 |
+| `truth/step1_compare/runinfo.py` (modify) | two more entries in `PRODUCERS` | 2, 8 |
+| `truth/step1_compare/chunk_plan.py` | chunks, job sizing formula, plan reader | 3 |
+| `truth/step1_compare/06_plan_embedding.py` | chunk plan and job plan script | 3 |
+| `truth/step1_compare/jobs/embed_store.py` | chunk files: save, verify, load | 4 |
+| `truth/step1_compare/jobs/embed_chunks.py` | J2 runner | 4 |
+| `truth/step1_compare/jobs/assemble_embeddings.py` | chunk check, matrices, chunk manifest | 5 |
+| `truth/step1_compare/jobs/throughput_pilot.py` | J0 pilot | 6 |
+| `truth/step1_compare/jobs/gpu_cpu_diff.py` | spec 7 GPU-CPU harness | 6 |
+| `truth/step1_compare/feature_parsers.py` | SignalP and PredGPI parsers, Ser+Thr | 7 |
+| `truth/step1_compare/jobs/predgpi_scores.py` | PredGPI with continuous scores | 7 |
+| `truth/step1_compare/07_build_features.py` | feature table, coverage report | 8 |
+| `truth/step1_compare/jobs/j0_pilot.sh`, `j1_features.sh`, `j2_embed.sh` | SLURM jobs | 9 |
+| `truth/step1_compare/COLUMNS.md`, `README.md` (modify) | output columns, Phase B section | 10 |
 | `tests/step1_compare/conftest.py` (modify) | put `jobs/` on `sys.path` | 4 |
 | `tests/step1_compare/phaseb_fixture.py` | tiny embedding plan for tests | 4 |
 | `tests/step1_compare/fixtures/phaseb/` | tool output fixtures, SignalP stub | 7, 9 |
@@ -143,7 +143,7 @@ The J1 smoke tests (Task 9) need the HPCC module system (`BASH_FUNC_module%%` in
 ### Task 1: ESM-2 windows
 
 **Files:**
-- Create: `analysis/step1_compare/seqwindow.py`
+- Create: `truth/step1_compare/seqwindow.py`
 - Test: `tests/step1_compare/test_seqwindow.py`
 
 **Interfaces:**
@@ -272,15 +272,15 @@ Expected: `10 passed`.
 
 ```bash
 pre-commit run --all-files
-git add analysis/step1_compare/seqwindow.py tests/step1_compare/test_seqwindow.py
+git add truth/step1_compare/seqwindow.py tests/step1_compare/test_seqwindow.py
 git commit -m "step1_compare: N- and C-terminal ESM-2 windows (Q10)"
 ```
 
 ### Task 2: Sequence universe and dedupe (05)
 
 **Files:**
-- Create: `analysis/step1_compare/sequence_sets.tsv`, `analysis/step1_compare/seqsets.py`, `analysis/step1_compare/05_prepare_sequences.py`
-- Modify: `analysis/step1_compare/runinfo.py` (`PRODUCERS`)
+- Create: `truth/step1_compare/sequence_sets.tsv`, `truth/step1_compare/seqsets.py`, `truth/step1_compare/05_prepare_sequences.py`
+- Modify: `truth/step1_compare/runinfo.py` (`PRODUCERS`)
 - Test: `tests/step1_compare/test_phaseb_prepare.py`
 
 **Interfaces:**
@@ -506,9 +506,9 @@ rows = [
     ('Cneo_H99_proteome', 'download', 'UP000010091.fasta.gz', 'whole proteome of a truth species'),
     ('Cneo_JEC21_proteome', 'download', 'UP000002149.fasta.gz', 'whole proteome of a truth species'),
     ('Umay_proteome', 'download', 'UP000000561.fasta.gz', 'whole proteome of a truth species'),
-    ('Cimm_RS_proteome', 'site', 'cocci_pangenome:input_run2/CimmitisRS_FungiDB.fasta', 'C. immitis RS (spec 5, 6, D2); FungiDB file used by analysis/cocci_repeats'),
+    ('Cimm_RS_proteome', 'site', 'cocci_pangenome:input_run2/CimmitisRS_FungiDB.fasta', 'C. immitis RS (spec 5, 6, D2); FungiDB file used by pipelines/cocci_repeats'),
 ]
-path = Path("analysis/step1_compare/sequence_sets.tsv")
+path = Path("truth/step1_compare/sequence_sets.tsv")
 path.parent.mkdir(parents=True, exist_ok=True)
 path.write_text("".join("\t".join(r) + "\n" for r in rows))
 EOF
@@ -814,8 +814,8 @@ if __name__ == "__main__":
 Add only the `keyword_tier_run.json` line now (the `d8_run.json` line is added in Task 8). The final state after Task 8 is:
 
 ```diff
---- a/analysis/step1_compare/runinfo.py
-+++ b/analysis/step1_compare/runinfo.py
+--- a/truth/step1_compare/runinfo.py
++++ b/truth/step1_compare/runinfo.py
 @@ -16,6 +16,8 @@
  PRODUCERS = {
      "extract_log.json": "01_extract_go_truth.py",
@@ -836,8 +836,8 @@ Expected: all pass (`test_phaseb_prepare.py`: 11 passed). `test_every_module_imp
 
 ```bash
 pre-commit run --all-files
-git add analysis/step1_compare/sequence_sets.tsv analysis/step1_compare/seqsets.py \
-  analysis/step1_compare/05_prepare_sequences.py analysis/step1_compare/runinfo.py \
+git add truth/step1_compare/sequence_sets.tsv truth/step1_compare/seqsets.py \
+  truth/step1_compare/05_prepare_sequences.py truth/step1_compare/runinfo.py \
   tests/step1_compare/test_phaseb_prepare.py
 git commit -m "step1_compare: 05 collects the Phase B input sets and dedupes by seq_sha256"
 ```
@@ -845,7 +845,7 @@ git commit -m "step1_compare: 05 collects the Phase B input sets and dedupes by 
 ### Task 3: Chunk plan and job sizing (06)
 
 **Files:**
-- Create: `analysis/step1_compare/chunk_plan.py`, `analysis/step1_compare/06_plan_embedding.py`
+- Create: `truth/step1_compare/chunk_plan.py`, `truth/step1_compare/06_plan_embedding.py`
 - Test: `tests/step1_compare/test_chunk_plan.py`
 
 **Interfaces:**
@@ -1334,7 +1334,7 @@ Expected: all pass (`test_chunk_plan.py`: 13 passed).
 
 ```bash
 pre-commit run --all-files
-git add analysis/step1_compare/chunk_plan.py analysis/step1_compare/06_plan_embedding.py \
+git add truth/step1_compare/chunk_plan.py truth/step1_compare/06_plan_embedding.py \
   tests/step1_compare/test_chunk_plan.py
 git commit -m "step1_compare: 06 cuts embedding chunks and sizes J2 from the J0 throughput"
 ```
@@ -1342,7 +1342,7 @@ git commit -m "step1_compare: 06 cuts embedding chunks and sizes J2 from the J0 
 ### Task 4: Chunk store and J2 runner
 
 **Files:**
-- Create: `analysis/step1_compare/jobs/embed_store.py`, `analysis/step1_compare/jobs/embed_chunks.py`, `tests/step1_compare/phaseb_fixture.py`
+- Create: `truth/step1_compare/jobs/embed_store.py`, `truth/step1_compare/jobs/embed_chunks.py`, `tests/step1_compare/phaseb_fixture.py`
 - Modify: `tests/step1_compare/conftest.py` (one line)
 - Test: `tests/step1_compare/test_phaseb_embed.py`
 
@@ -1356,7 +1356,7 @@ git commit -m "step1_compare: 06 cuts embedding chunks and sizes J2 from the J0 
 --- a/tests/step1_compare/conftest.py
 +++ b/tests/step1_compare/conftest.py
 @@ -9,6 +9,7 @@
- STEP1_DIR = Path(__file__).resolve().parents[2] / "analysis" / "step1_compare"
+ STEP1_DIR = Path(__file__).resolve().parents[2] / "truth" / "step1_compare"
  TESTS_DIR = Path(__file__).resolve().parent
  sys.path.insert(0, str(STEP1_DIR))
 +sys.path.insert(0, str(STEP1_DIR / "jobs"))
@@ -1697,7 +1697,7 @@ def chunk_is_done(publish: Path, model: str, chunk_id: str, members_sha256: str,
 """J2: embed the chunks of one job with ESM-2 (layer 6, residue-mean pooling). Resumable.
 
 Run with the adhesionPred conda env and
-PYTHONPATH=$PROJ_ROOT/src:$PROJ_ROOT/analysis/step1_compare:$PROJ_ROOT/analysis/step1_compare/jobs.
+PYTHONPATH=$PROJ_ROOT/src:$PROJ_ROOT/truth/step1_compare:$PROJ_ROOT/truth/step1_compare/jobs.
 Pooling is done by
 surface_glyco.embeddings.get_esm_embeddings; this script only cuts windows, groups chunks,
 checks the result and stores it. Reads $STEP1_WORKDIR/phaseb/unique_sequences.tsv.gz,
@@ -1858,7 +1858,7 @@ Expected: no failure; `test_phaseb_embed.py` is skipped (no torch), `test_every_
 
 ```bash
 pre-commit run --all-files
-git add analysis/step1_compare/jobs/embed_store.py analysis/step1_compare/jobs/embed_chunks.py \
+git add truth/step1_compare/jobs/embed_store.py truth/step1_compare/jobs/embed_chunks.py \
   tests/step1_compare/conftest.py tests/step1_compare/phaseb_fixture.py \
   tests/step1_compare/test_phaseb_embed.py
 git commit -m "step1_compare: resumable J2 embedding runner with hashed chunk files"
@@ -1867,7 +1867,7 @@ git commit -m "step1_compare: resumable J2 embedding runner with hashed chunk fi
 ### Task 5: Assembly and per-chunk manifest
 
 **Files:**
-- Create: `analysis/step1_compare/jobs/assemble_embeddings.py`
+- Create: `truth/step1_compare/jobs/assemble_embeddings.py`
 - Test: `tests/step1_compare/test_phaseb_assemble.py`
 
 **Interfaces:**
@@ -2111,14 +2111,14 @@ Expected: `3 passed`.
 
 ```bash
 pre-commit run --all-files
-git add analysis/step1_compare/jobs/assemble_embeddings.py tests/step1_compare/test_phaseb_assemble.py
+git add truth/step1_compare/jobs/assemble_embeddings.py tests/step1_compare/test_phaseb_assemble.py
 git commit -m "step1_compare: assemble J2 chunks into checked matrices with a chunk manifest"
 ```
 
 ### Task 6: J0 throughput pilot and GPU-CPU difference harness
 
 **Files:**
-- Create: `analysis/step1_compare/jobs/throughput_pilot.py`, `analysis/step1_compare/jobs/gpu_cpu_diff.py`
+- Create: `truth/step1_compare/jobs/throughput_pilot.py`, `truth/step1_compare/jobs/gpu_cpu_diff.py`
 - Test: `tests/step1_compare/test_phaseb_pilot.py`
 
 **Interfaces:**
@@ -2611,7 +2611,7 @@ Expected: `6 passed`. This is the CPU acceptance run of the J0 schema on 20 sequ
 
 ```bash
 pre-commit run --all-files
-git add analysis/step1_compare/jobs/throughput_pilot.py analysis/step1_compare/jobs/gpu_cpu_diff.py \
+git add truth/step1_compare/jobs/throughput_pilot.py truth/step1_compare/jobs/gpu_cpu_diff.py \
   tests/step1_compare/test_phaseb_pilot.py
 git commit -m "step1_compare: J0 throughput pilot and GPU-CPU difference harness"
 ```
@@ -2619,10 +2619,10 @@ git commit -m "step1_compare: J0 throughput pilot and GPU-CPU difference harness
 ### Task 7: SignalP and PredGPI parsers, PredGPI wrapper
 
 **Files:**
-- Create: `analysis/step1_compare/feature_parsers.py`, `analysis/step1_compare/jobs/predgpi_scores.py`, `tests/step1_compare/fixtures/phaseb/signalp_prediction_results.txt`, `tests/step1_compare/fixtures/phaseb/signalp_output.gff3`, `tests/step1_compare/fixtures/phaseb/predgpi_scores.tsv`
+- Create: `truth/step1_compare/feature_parsers.py`, `truth/step1_compare/jobs/predgpi_scores.py`, `tests/step1_compare/fixtures/phaseb/signalp_prediction_results.txt`, `tests/step1_compare/fixtures/phaseb/signalp_output.gff3`, `tests/step1_compare/fixtures/phaseb/predgpi_scores.tsv`
 - Test: `tests/step1_compare/test_feature_parsers.py`
 
-**Fixture provenance.** The two SignalP fixtures are four real rows of `analysis/cocci_repeats/signalp/CimmitisRS_FungiDB/prediction_results.txt` and the two matching `output.gff3` lines (SignalP 6.0i GPU build, job 29280458), with the long FASTA headers replaced by 64-character ids. The PredGPI fixture holds four real `predgpi_scores.py` rows from the 1,000-protein S288C run (YAL069W, YAL068W-A, YAR050W, YAL037C-A), with ids replaced. Nothing in the fixtures is invented except the ids.
+**Fixture provenance.** The two SignalP fixtures are four real rows of `pipelines/cocci_repeats/signalp/CimmitisRS_FungiDB/prediction_results.txt` and the two matching `output.gff3` lines (SignalP 6.0i GPU build, job 29280458), with the long FASTA headers replaced by 64-character ids. The PredGPI fixture holds four real `predgpi_scores.py` rows from the 1,000-protein S288C run (YAL069W, YAL068W-A, YAR050W, YAL037C-A), with ids replaced. Nothing in the fixtures is invented except the ids.
 
 **Interfaces:**
 - Consumes: `gaf.open_text` (Phase A).
@@ -2820,7 +2820,7 @@ SignalP 6 (`--organism eukarya --mode fast`) writes `prediction_results.txt`: tw
 lines, the second `# ID<TAB>Prediction<TAB>OTHER<TAB>SP(Sec/SPI)<TAB>CS Position`, then one TAB
 separated row per protein. The CS column is `CS pos: 24-25. Pr: 0.5487` for SP rows and empty
 for OTHER rows. Columns are found by header name, never by whitespace splitting (a whitespace
-split mis-columns the CS field; see analysis/cocci_repeats/01_signalp.sh). `output.gff3` has
+split mis-columns the CS field; see pipelines/cocci_repeats/01_signalp.sh). `output.gff3` has
 one `signal_peptide` line per SP protein (start 1, end = last residue of the signal peptide).
 
 PredGPI rows come from jobs/predgpi_scores.py (columns id, length, gpi_call, gpi_prob, omega,
@@ -3056,7 +3056,7 @@ Expected: `12 passed`. The wrapper test runs the PredGPI CLI and the wrapper on 
 
 ```bash
 pre-commit run --all-files
-git add analysis/step1_compare/feature_parsers.py analysis/step1_compare/jobs/predgpi_scores.py \
+git add truth/step1_compare/feature_parsers.py truth/step1_compare/jobs/predgpi_scores.py \
   tests/step1_compare/fixtures/phaseb/signalp_prediction_results.txt \
   tests/step1_compare/fixtures/phaseb/signalp_output.gff3 \
   tests/step1_compare/fixtures/phaseb/predgpi_scores.tsv tests/step1_compare/test_feature_parsers.py
@@ -3066,8 +3066,8 @@ git commit -m "step1_compare: SignalP 6 and PredGPI parsers; PredGPI wrapper wit
 ### Task 8: Feature table and coverage report (07)
 
 **Files:**
-- Create: `analysis/step1_compare/07_build_features.py`
-- Modify: `analysis/step1_compare/runinfo.py` (add `"d8_run.json": "03_triage_pm.py"` to `PRODUCERS`; final state shown in Task 2 Step 6)
+- Create: `truth/step1_compare/07_build_features.py`
+- Modify: `truth/step1_compare/runinfo.py` (add `"d8_run.json": "03_triage_pm.py"` to `PRODUCERS`; final state shown in Task 2 Step 6)
 - Test: `tests/step1_compare/test_phaseb_features.py`
 
 **Interfaces:**
@@ -3531,7 +3531,7 @@ if __name__ == "__main__":
 
 - [ ] **Step 4: Add the `d8_run.json` producer**
 
-In `analysis/step1_compare/runinfo.py`, add the line `"d8_run.json": "03_triage_pm.py",` to `PRODUCERS` after the `keyword_tier_run.json` line (Task 2 Step 6 shows the result).
+In `truth/step1_compare/runinfo.py`, add the line `"d8_run.json": "03_triage_pm.py",` to `PRODUCERS` after the `keyword_tier_run.json` line (Task 2 Step 6 shows the result).
 
 - [ ] **Step 5: Run the tests to verify they pass**
 
@@ -3542,7 +3542,7 @@ Expected: all pass (`test_phaseb_features.py`: 9 passed).
 
 ```bash
 pre-commit run --all-files
-git add analysis/step1_compare/07_build_features.py analysis/step1_compare/runinfo.py \
+git add truth/step1_compare/07_build_features.py truth/step1_compare/runinfo.py \
   tests/step1_compare/test_phaseb_features.py
 git commit -m "step1_compare: 07 merges SignalP, PredGPI and Ser+Thr into features.tsv.gz"
 ```
@@ -3550,7 +3550,7 @@ git commit -m "step1_compare: 07 merges SignalP, PredGPI and Ser+Thr into featur
 ### Task 9: SLURM jobs J0, J1, J2
 
 **Files:**
-- Create: `analysis/step1_compare/jobs/j0_pilot.sh`, `analysis/step1_compare/jobs/j1_features.sh`, `analysis/step1_compare/jobs/j2_embed.sh`, `tests/step1_compare/fixtures/phaseb/stub_signalp/bin/signalp6` (executable), `tests/step1_compare/fixtures/phaseb/stub_signalp/modules/signalp/6-gpu`
+- Create: `truth/step1_compare/jobs/j0_pilot.sh`, `truth/step1_compare/jobs/j1_features.sh`, `truth/step1_compare/jobs/j2_embed.sh`, `tests/step1_compare/fixtures/phaseb/stub_signalp/bin/signalp6` (executable), `tests/step1_compare/fixtures/phaseb/stub_signalp/modules/signalp/6-gpu`
 - Test: `tests/step1_compare/test_phaseb_jobs.py`
 
 **Interfaces:**
@@ -3773,7 +3773,7 @@ set -euo pipefail
 : "${STEP1_WORKDIR:?export STEP1_WORKDIR before sbatch}"
 TMP="${SCRATCH:?SCRATCH is not set; run this as a SLURM job}/step1_j0"
 ENV_PY="${STEP1_ENV_PY:-/rhome/jstajich/.conda/envs/adhesionPred/bin/python}"
-S1="$PROJ_ROOT/analysis/step1_compare"
+S1="$PROJ_ROOT/truth/step1_compare"
 export PYTHONPATH="$PROJ_ROOT/src:$S1:$S1/jobs"
 OUT="$STEP1_WORKDIR/phaseb/j0"
 mkdir -p "$TMP" "$OUT"
@@ -3819,7 +3819,7 @@ set -euo pipefail
 : "${PROJ_ROOT:?export PROJ_ROOT (repository root) before sbatch}"
 : "${STEP1_WORKDIR:?export STEP1_WORKDIR before sbatch}"
 TMP="${SCRATCH:?SCRATCH is not set; run this as a SLURM job}/step1_j1"
-S1="$PROJ_ROOT/analysis/step1_compare"
+S1="$PROJ_ROOT/truth/step1_compare"
 OUT="$STEP1_WORKDIR/phaseb"
 PARTS="${J1_PARTS:-8}"
 SIGNALP_MODULE="${J1_SIGNALP_MODULE:-signalp/6-gpu}"  # tests pass a stub modulefile path
@@ -3927,7 +3927,7 @@ JOB_INDEX="${SLURM_ARRAY_TASK_ID:-0}"
 JOB_COUNT="${J2_JOB_COUNT:-1}"
 TMP="${SCRATCH:?SCRATCH is not set; run this as a SLURM job}/step1_j2_${JOB_INDEX}"
 ENV_PY="${STEP1_ENV_PY:-/rhome/jstajich/.conda/envs/adhesionPred/bin/python}"
-S1="$PROJ_ROOT/analysis/step1_compare"
+S1="$PROJ_ROOT/truth/step1_compare"
 export PYTHONPATH="$PROJ_ROOT/src:$S1:$S1/jobs"
 LOGDIR="$STEP1_WORKDIR/phaseb/emb/logs"
 mkdir -p "$TMP" "$LOGDIR"
@@ -3955,8 +3955,8 @@ Expected: all pass (`test_phaseb_jobs.py`: 8 passed on the HPCC; the two J1 test
 
 ```bash
 pre-commit run --all-files
-git add analysis/step1_compare/jobs/j0_pilot.sh analysis/step1_compare/jobs/j1_features.sh \
-  analysis/step1_compare/jobs/j2_embed.sh tests/step1_compare/fixtures/phaseb/stub_signalp \
+git add truth/step1_compare/jobs/j0_pilot.sh truth/step1_compare/jobs/j1_features.sh \
+  truth/step1_compare/jobs/j2_embed.sh tests/step1_compare/fixtures/phaseb/stub_signalp \
   tests/step1_compare/test_phaseb_jobs.py
 git commit -m "step1_compare: SLURM jobs J0 (pilot), J1 (SignalP 6, PredGPI), J2 (embeddings)"
 ```
@@ -3964,7 +3964,7 @@ git commit -m "step1_compare: SLURM jobs J0 (pilot), J1 (SignalP 6, PredGPI), J2
 ### Task 10: Documentation of the Phase B outputs
 
 **Files:**
-- Modify: `analysis/step1_compare/COLUMNS.md` (append), `analysis/step1_compare/README.md`
+- Modify: `truth/step1_compare/COLUMNS.md` (append), `truth/step1_compare/README.md`
 - Test: `tests/step1_compare/test_phaseb_docs.py`
 
 **Interfaces:**
@@ -4010,7 +4010,7 @@ Expected: FAIL with `COLUMNS.md has no heading for ['sequence_members.tsv.gz', .
 
 - [ ] **Step 3: Append the Phase B section to `COLUMNS.md`**
 
-Append this text at the end of `analysis/step1_compare/COLUMNS.md`:
+Append this text at the end of `truth/step1_compare/COLUMNS.md`:
 
 ```markdown
 
@@ -4183,8 +4183,8 @@ Keys: `models` (per model and window: `shape`, `dtype`, `array_sha256`), `unique
 - [ ] **Step 4: Update `README.md`**
 
 ```diff
---- a/analysis/step1_compare/README.md
-+++ b/analysis/step1_compare/README.md
+--- a/truth/step1_compare/README.md
++++ b/truth/step1_compare/README.md
 @@ -9,12 +9,14 @@
  
  - Use Python 3.12 or later: `PY=/usr/bin/python3.12`.
@@ -4228,7 +4228,7 @@ Keys: `models` (per model and window: `shape`, `dtype`, `array_sha256`), `unique
 +
 +- The `jobs/` Python scripts run with the conda env Python
 +  (`/rhome/jstajich/.conda/envs/adhesionPred/bin/python`) and
-+  `PYTHONPATH=$PROJ_ROOT/src:$PROJ_ROOT/analysis/step1_compare:$PROJ_ROOT/analysis/step1_compare/jobs`.
++  `PYTHONPATH=$PROJ_ROOT/src:$PROJ_ROOT/truth/step1_compare:$PROJ_ROOT/truth/step1_compare/jobs`.
 +  `jobs/predgpi_scores.py` runs with the Python of `module load predgpi/202001` (3.9).
 +- Every sequence is embedded and scored once: members with the same `seq_sha256` share one row.
 +- The chunk size and the J2 job count come from the measured J0 throughput (formula in
@@ -4251,7 +4251,7 @@ Expected (prototype): `305 passed` (220 Phase A tests + 85 new).
 
 ```bash
 pre-commit run --all-files
-git add analysis/step1_compare/COLUMNS.md analysis/step1_compare/README.md \
+git add truth/step1_compare/COLUMNS.md truth/step1_compare/README.md \
   tests/step1_compare/test_phaseb_docs.py
 git commit -m "step1_compare: document the Phase B outputs and the run order"
 ```
@@ -4267,7 +4267,7 @@ export PROJ_ROOT=/bigdata/stajichlab/jstajich/projects/adhesionPred-feat   # che
 export STEP1_WORKDIR=/bigdata/stajichlab/jstajich/projects/adhesionPred/_workdir/step1_compare
 PY=/usr/bin/python3.12
 ENV_PY=/rhome/jstajich/.conda/envs/adhesionPred/bin/python
-S1=$PROJ_ROOT/analysis/step1_compare
+S1=$PROJ_ROOT/truth/step1_compare
 LOG=$STEP1_WORKDIR/logs
 cd "$S1"
 ```
@@ -4339,7 +4339,7 @@ Accept: every array task log ends with `exit 0`; the number of `.json` files in 
 ```bash
 $PY 07_build_features.py
 ```
-Accept: exit 0; every coverage line has `no_signalp=0 no_predgpi=0`; `features_run.json` has `members` 123567 and `unique_sequences` 69941. Cross-check with the earlier tracked run (same tool, same FASTA, same mode): the number of `Cimm_RS_proteome` members with `sp_prediction == "SP"` should be 460 (`analysis/cocci_repeats/signalp_summary.tsv`, 460 of 9,910). Report any difference; it is not a STOP.
+Accept: exit 0; every coverage line has `no_signalp=0 no_predgpi=0`; `features_run.json` has `members` 123567 and `unique_sequences` 69941. Cross-check with the earlier tracked run (same tool, same FASTA, same mode): the number of `Cimm_RS_proteome` members with `sp_prediction == "SP"` should be 460 (`pipelines/cocci_repeats/signalp_summary.tsv`, 460 of 9,910). Report any difference; it is not a STOP.
 
 ```bash
 $PY - <<'EOF'
@@ -4391,7 +4391,7 @@ A prototype of every file was built in a scratch copy of the worktree (outside t
 
 ## Spec issues found while planning
 
-1. Deviation: spec 8 says jobs copy results "to `analysis/step1_compare/`". That folder is in the repository, and the Phase A README says data never go into the repository. This plan copies to `$STEP1_WORKDIR/phaseb/`.
+1. Deviation: spec 8 says jobs copy results "to `truth/step1_compare/`". That folder is in the repository, and the Phase A README says data never go into the repository. This plan copies to `$STEP1_WORKDIR/phaseb/`.
 2. Spec 8 says J1 is "sized to 1 to 1.5 h". With the measured rates (SignalP 6 about 192 proteins/s on gpu12; PredGPI 31 proteins/s per core), all 69,941 sequences take about 10 minutes. One job is the minimum; it cannot reach 1 h.
 3. Spec 5 lists a "GPI score" as an input of the hybrid H. The PredGPI CLI writes only a class (score 1.0, 0.70, 0.55, or a non-GPI line). This plan adds `jobs/predgpi_scores.py`, which writes the PredGPI FPR and SVM output with the CLI's classes (0 mismatches on 1,000 proteins).
 4. Spec 8 assumes 8M and 35M are "at least" as fast as ESM-2 150M at 60 proteins/s (review 9.1). That number came from bf16, HuggingFace transformers and token-budget batching; `get_esm_embeddings` uses fp32 fair-esm with a fixed number of sequences per batch. The assumption cannot be checked before J0.

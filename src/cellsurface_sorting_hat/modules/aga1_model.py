@@ -1,4 +1,4 @@
-"""Classifier scores of ``analysis/aga1_class/feature_classifier.py apply`` -> module ``aga1_model`` (at least 2 of 3 models at their threshold).
+"""Classifier scores of ``pipelines/aga1_class/feature_classifier.py apply`` -> module ``aga1_model`` (at least 2 of 3 models at their threshold).
 
 The engine and this wrapper never import scikit-learn: the wrapper reads the score tables (one per model, columns ``accession`` and ``score_<model>``) and
 the signed thresholds table, and writes the scores, the thresholds used, the clade of the row, whether that row is calibrated, the number of models that

@@ -19,7 +19,7 @@ The suite went from 683 to 782 tests passed (7 skipped: shellcheck is not instal
 
 ## 2. The truth set
 
-Per species, one row per protein, in `analysis/calibration_truth/repeat_call_truth/` (`truth_v2.<proteome>.tsv`, annotated versions, and the scripts that build them).
+Per species, one row per protein, in `truth/calibration_truth/repeat_call_truth/` (`truth_v2.<proteome>.tsv`, annotated versions, and the scripts that build them).
 
 - **Positive:** a paper statement of a repeat region (adjudicated curation table), or two or more UniProt `Repeat` features.
 - **Negative:** no UniProt `Repeat` feature and no Region, Compositional bias or Domain feature that mentions a repeat. **This is an assumed negative: an absent annotation is not proof.** UniProt lacks features for some repeat proteins (SOWgp, BAD1).
@@ -36,7 +36,7 @@ Cluster bootstrap, 95% intervals, leakage `tuned_on_truth` (FLO1, FLO5, FLO9, FL
 | *S. cerevisiae* (4932) | 31 (22) | 297 (227) | 0.323 [0.043, 0.535] | 0.987 [0.962, 1.000] | `smoke` |
 | *C. albicans* (5476) | 16 (9) | 210 (155) | 0.375 [0.000, 0.680] | 0.976 [0.938, 0.995] | `smoke` |
 
-An earlier version on the 155 curated proteins only gave S288C 0.474 [0.111, 0.724] / 0.960 [0.800, 1.000] (19 positives, 14 clusters) and *C. albicans* 0.385 [0.000, 0.737] / 1.000 [0.952, 1.000] (13 positives, 6 clusters). Files: `docs/reports/data/sorting_hat/call_status/`.
+An earlier version on the 155 curated proteins only gave S288C 0.474 [0.111, 0.724] / 0.960 [0.800, 1.000] (19 positives, 14 clusters) and *C. albicans* 0.385 [0.000, 0.737] / 1.000 [0.952, 1.000] (13 positives, 6 clusters). Files: `report_data/sorting_hat/call_status/`.
 
 How to read it:
 - **Specificity is high** (at least 0.976 in both species, upper bound 1.0), but the negatives are assumed.
@@ -57,7 +57,7 @@ Of the 31 S288C positives, 18 have no periodicity in either detector (period 0).
 
 So the misses are about half arrays and half repeat domains. The detectors are tandem-array detectors, so the domain-type misses are by design. **The array-type misses are not**: AGA1, HPF1, EAP1 and PGA18 have 18 to 25 short repeats and get no period. Section 4's next paragraph shows where each missed positive stops.
 
-Where `repeat14` stops, by running its stages on each of the 31 missed positives (`detector14_stopping_points.tsv`, from `analysis/cocci_repeats/14_repeat_detect_general.py`; I corrected an earlier reading of the code after running it on ALS5):
+Where `repeat14` stops, by running its stages on each of the 31 missed positives (`detector14_stopping_points.tsv`, from `pipelines/cocci_repeats/14_repeat_detect_general.py`; I corrected an earlier reading of the code after running it on ALS5):
 - **22 stop at the sequence-level gate**: the best period has `z_seq` below `Z_MIN` = 4.0. This includes FLO11 (3.3), EAP1 (3.4), AGA1 (3.7), SED1 (3.7), ALS7 (2.7) and PGA55 (2.8; 88 UniProt repeats).
 - **5 stop at the pre-filter**: z is 4.2 to 5.4 but the composition-corrected score is below `MIN_SCORE` = 0.15: ALS5 (0.104), ALS6 (0.083), HPF1 (0.138), EGT2 (0.119), MSB2 (0.100).
 - **4 pass both and fail at the region test or the call's coverage cutoff**: PGA18, DAN4, HKR1, HWP1.
@@ -107,7 +107,7 @@ Independent positive clusters (at least 20, and about 60 for a half-width of 0.1
 | *S. cerevisiae* (4932) | 23 (16) | 297 (227) | 0.435 [0.067, 0.667] | 0.987 [0.962, 1.000] | `smoke` |
 | *C. albicans* (5476) | 13 (6) | 211 (155) | 0.462 [0.000, 0.788] | 0.976 [0.938, 0.996] | `smoke` |
 
-Sensitivity rises from 0.32 and 0.38 to 0.44 and 0.46 because the domain proteins are no longer counted as misses. The intervals stay wide (16 and 6 positive clusters). Leakage `tuned_on_truth` caps both at `smoke`. These entries replace the broad-truth entries of section 3; the earlier files are kept as `*.broad_truth.json` in `docs/reports/data/sorting_hat/call_status/`.
+Sensitivity rises from 0.32 and 0.38 to 0.44 and 0.46 because the domain proteins are no longer counted as misses. The intervals stay wide (16 and 6 positive clusters). Leakage `tuned_on_truth` caps both at `smoke`. These entries replace the broad-truth entries of section 3; the earlier files are kept as `*.broad_truth.json` in `report_data/sorting_hat/call_status/`.
 
 **All 20 remaining misses are arrays** (`detector14_stopping_points_v3.tsv`): 11 stop at detector 14's sequence-level z gate (FLO11, KRE1, SAG1, CNE1, AGA1, SED1, CCW12, PIR5, EAP1, ALS7, PGA55), 5 at the score pre-filter (MSB2, EGT2, HPF1, ALS5, ALS6) and 4 at the region test or the coverage cutoff (HKR1, DAN4, HWP1, PGA18). They include classes the owner named: FLO11 (Ser/Thr-rich), HWP1 (Hwp1 repeats) and the Als repeats.
 

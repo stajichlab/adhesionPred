@@ -1,7 +1,7 @@
 # AGA1-class prediction step: disorder results (AIUPred and IUPred3)
 
 Date: 2026-10-24. Third and last tool run of the prediction step planned in `2026-10-24-aga1-prediction-step-plan.md`.
-Record and hashes: `docs/reports/data/aga1_disorder_2026-10-24/`. SignalP and PredGPI: `2026-10-24-aga1-signalp-predgpi-results.md`.
+Record and hashes: `report_data/aga1_disorder_2026-10-24/`. SignalP and PredGPI: `2026-10-24-aga1-signalp-predgpi-results.md`.
 Nothing here defines the broad flag; that is the owner's call (decision 4 of the AGA1 grilling).
 
 ## What ran

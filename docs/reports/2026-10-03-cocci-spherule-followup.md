@@ -1,7 +1,7 @@
 # Spherule follow-up: specificity, gene models, Cys domains and signal peptides
 
 *2026-10-03. Branch `cocci-extreme-genes`. Follows `2026-10-03-cocci-spherule-surface-table.md` (PR #56).
-Scripts: `analysis/cocci_spherule/10_` to `13_`. Counts are computed from the output files.*
+Scripts: `pipelines/cocci_spherule/10_` to `13_`. Counts are computed from the output files.*
 
 ## 1. What I checked and what came out
 

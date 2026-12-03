@@ -7,7 +7,7 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-REC = ROOT / "docs/reports/data/pr6_drift_check_2026-10-22"
+REC = ROOT / "report_data/pr6_drift_check_2026-10-22"
 PIN = "e333a66565fdd21c0fc95743958b08d013a5efed"
 NAMES = {"A0ACE4KFX7": "hyd1_like", "P32323": "aga1", "Q07730": "ece1"}
 VERDICT = {
