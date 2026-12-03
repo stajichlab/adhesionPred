@@ -208,9 +208,7 @@ def test_write_changes_only_the_tier_column(tmp_path):
 def test_the_measurement_file_is_what_the_converter_makes_from_the_family_test(tmp_path):
     from cellsurface_sorting_hat.family_tier import main
 
-    source = (
-        ROOT / "report_data" / "sorting_hat" / "family_tests" / "family_tests.tsv"
-    )
+    source = ROOT / "report_data" / "sorting_hat" / "family_tests" / "family_tests.tsv"
     out = tmp_path / "family_measure.tsv"
     assert main(["--convert", str(source), "--out", str(out)]) == 0
     assert out.read_text() == MEASURE.read_text()

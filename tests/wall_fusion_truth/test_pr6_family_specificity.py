@@ -532,6 +532,8 @@ def test_the_pinned_counts_match_the_committed_tables():
     split = tsv(ROOT / "report_data/kiss_cluster_split_2026-10-22/members_split.tsv")
     assert n["N_POS_EXP"] == len([r for r in split if r["class"] == "positive"]) == 132
     assert (
-        n["N_NEG_EXP"] == len(tsv(ROOT / "truth/controls/hard-negatives-shared/controls.tsv")) == 161
+        n["N_NEG_EXP"]
+        == len(tsv(ROOT / "truth/controls/hard-negatives-shared/controls.tsv"))
+        == 161
     )
     assert n["N_FAM_EXP"] == len(tsv(CAND / "candidate_families.tsv")) == 30
