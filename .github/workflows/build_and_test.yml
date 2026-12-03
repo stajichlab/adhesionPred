@@ -43,9 +43,14 @@ jobs:
       - name: Run tests
         env:
           PYTHONPATH: src
-        run: >
-          pytest tests/cellsurface_sorting_hat tests/class_table
-          tests/crossclade_domain_search tests/curation tests/ablation_power
+        # tests/ablation_power has its own conftest.py, and a second top-level module named conftest
+        # shadows the one of tests/cellsurface_sorting_hat in the same process (ImportError: TOY_NODES),
+        # so it gets its own pytest process. Both run even if the first fails.
+        run: |
+          failed=""
+          pytest tests/cellsurface_sorting_hat tests/class_table tests/crossclade_domain_search tests/curation || failed="$failed core"
+          pytest tests/ablation_power || failed="$failed ablation_power"
+          if [ -n "$failed" ]; then echo "FAILED:$failed"; exit 1; fi
 
   # Nine of the ten analysis suites do not need torch. Measured on a real run of main, the matrix
   # that installed torch ten times cost 881 runner-seconds while the tests themselves took about
