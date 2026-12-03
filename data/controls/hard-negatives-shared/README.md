@@ -66,7 +66,7 @@ UniProt organism taxon), `protein_name`, `origin` (`new`, `adhesins.tsv`, `task0
    on the negatives plus 104 positives: `adhesins.tsv` rows with `cls=adhesin`, E1 or E2 and an
    accession (96), plus the 8 task 08 adhesin rows. UniProt sequences of 2026-10-08.
 10. **Leakage.** `leakage_step1`: `none` for all rows. R0 has no tuned cutoffs and no reference set
-    (decision 1 in `docs/paper/03-status-and-validation-rules.md`); SignalP 6 training overlap is
+    (decision 1 in `docs/design/paper/03-status-and-validation-rules.md`); SignalP 6 training overlap is
     not measured. `leakage_repeat`: the repeat call was tuned on SOWgp; `easy-search` against SOWgp58,
     SOWgp66, SOWgp82 (Q8NK60, Q8NK61, Q96V71) at 30% identity and 50% coverage found no hit, so
     `none`. I did not audit other sources of the repeat detectors. `leakage_family_domain`:

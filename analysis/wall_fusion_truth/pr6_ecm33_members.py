@@ -2,7 +2,7 @@
 """PR 6 steps 6.1 and 6.2 for ecm33 (KS0086, Q5AGC4): the family members and the held-out units.
 
 DRAFT, not run on HPCC. Stdlib only; run with `python3 -I`. It reads a table and writes tables. It writes no call, no status, no tier
-and NO SEQUENCE (ids, clades, scores and counts only). Spec: docs/superpowers/specs/2026-10-22-pr6-custom-hmms-design.md
+and NO SEQUENCE (ids, clades, scores and counts only). Spec: docs/decisions/2026-10-22-pr6-custom-hmms-design.md
 (decisions 2, 3, 4, 5, 7; sections 4.1 to 4.4).
 
 Input

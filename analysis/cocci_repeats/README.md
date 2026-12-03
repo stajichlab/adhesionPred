@@ -1,7 +1,7 @@
 # `analysis/cocci_repeats/`: repeat surface proteins in *Coccidioides*, and SOWgp
 
 This directory holds the class-2a curation work (repeat/avidity surface proteins, see
-`docs/TOOL-ARCHITECTURE.md`) for *Coccidioides*. It then follows one protein family, SOWgp,
+`docs/design/TOOL-ARCHITECTURE.md`) for *Coccidioides*. It then follows one protein family, SOWgp,
 across the 496-genome pangenome.
 
 The work has three parts:

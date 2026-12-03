@@ -1,6 +1,6 @@
 # Kiss 2019 control set and cluster split: Tasks 5.2 and 5.3 (DRAFT)
 
-*2026-10-22. Author: Claude Code (claude-sonnet-5-5). Plan: `docs/superpowers/plans/2026-10-17-sorting-hat-review-fixes-and-wall-fusion-testing.md`, section PR 5. Decisions: section 10 of `docs/reports/2026-10-18-kiss-feasibility.md` and the owner's answers of 2026-10-22 (below). **Nothing here has run on HPCC and nothing is submitted.** `cluster_split.sh` is a draft that needs the owner's go-ahead for each step (D21).*
+*2026-10-22. Author: Claude Code (claude-sonnet-5-5). Plan: `docs/decisions/2026-10-17-sorting-hat-review-fixes-and-wall-fusion-testing.md`, section PR 5. Decisions: section 10 of `docs/reports/2026-10-18-kiss-feasibility.md` and the owner's answers of 2026-10-22 (below). **Nothing here has run on HPCC and nothing is submitted.** `cluster_split.sh` is a draft that needs the owner's go-ahead for each step (D21).*
 
 ## Owner decisions that shape these scripts (2026-10-22)
 

@@ -2,7 +2,7 @@
 # PR 6 steps 6.1 and 6.2 for ecm33 (DRAFT, NOT SUBMITTED; nothing of PR 6 beyond the gap search has run on HPCC): select the family members
 # of Q5AGC4 from the committed round 2 record (the conservative phmmer set, pr6_ecm33_members.py) and extract their sequences from
 # UniRef50 2025_03 into a staged FASTA for the build job. It builds no model and writes no call, no status and no tier.
-# Spec: docs/superpowers/specs/2026-10-22-pr6-custom-hmms-design.md (decisions 2, 5, 7; sections 4.1 to 4.4).
+# Spec: docs/decisions/2026-10-22-pr6-custom-hmms-design.md (decisions 2, 5, 7; sections 4.1 to 4.4).
 #
 # Needs the owner's go-ahead for EACH step before it is submitted (D21): the clone update and this job. Heavy work is a SLURM
 # job, never on the login node. $SCRATCH is the temporary directory; there is no /tmp and no BASH_SOURCE.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Status report: what can the stage-2 model do in a target clade, and what is validatable?
 
-Reproduces the tables in docs/model-review/STATUS.md. Trains stage 2 on Saccharomycotina
+Reproduces the tables in docs/design/model-review/STATUS.md. Trains stage 2 on Saccharomycotina
 only and applies it cold to the Eurotiomycetes genomes (Aspergillus + Coccidioides), then
 scores the characterized surface proteins of those clades individually.
 

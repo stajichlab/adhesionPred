@@ -3,7 +3,7 @@
 # only from jackhmmer iteration (aga1 P32323, ece1 Q07730 and, after the clade-bucket fix, hyd1_like A0ACE4KFX7) ask of every
 # jackhmmer outside fungal hit whether a direct pairwise alignment to the query supports it or composition explains it.
 # It builds no model and writes no call, no status and no tier. Design, freeze and classes: pr6_drift_check.py (docstring).
-# Spec: docs/superpowers/specs/2026-10-22-pr6-custom-hmms-design.md (decision 5, decision 7, 6.2); owner choice c of 2026-10-22.
+# Spec: docs/decisions/2026-10-22-pr6-custom-hmms-design.md (decision 5, decision 7, 6.2); owner choice c of 2026-10-22.
 #
 # What it does (no jackhmmer is run again; the raw output holds the final iteration only):
 #   1. python pr6_drift_check.py extract-ids   the jackhmmer outside fungal hits of the three queries, read from the COMMITTED

@@ -3,7 +3,7 @@
 # custom Ecm33 HMM from the OTHER clades, set its cutoff from the false-hit side only, then score the held-out members and the three
 # comparators. A SLURM array: task i is the i-th (unit, mode) pair: for every held-out unit (status `unit` of units.tsv) the HEADLINE independence mode (cluster30) and the second, DESCRIPTIVE one (none), then the `all` model (no held-out unit, built once). 2 x units + 1 tasks (23 for the 11 units of the 2026-10-22 members).
 # It writes no call, no status and no tier and does not touch data/sorting_hat. A custom model is report-only (decision 6).
-# Spec: docs/superpowers/specs/2026-10-22-pr6-custom-hmms-design.md (sections 4.3 to 4.8).
+# Spec: docs/decisions/2026-10-22-pr6-custom-hmms-design.md (sections 4.3 to 4.8).
 #
 # THE FREEZE COMES FIRST. $FREEZE (analysis/wall_fusion_truth/pr6_ecm33_freeze.json in the clone) must exist and say "frozen": true before
 # this job starts: the proposal is analysis/wall_fusion_truth/pr6_ecm33_freeze_PROPOSED.json and only the owner turns it into the freeze

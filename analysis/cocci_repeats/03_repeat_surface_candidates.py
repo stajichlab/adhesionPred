@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Join repeat structure + SignalP + composition into class-2a candidates.
 
-Class 2a is repeat/avidity surface proteins (docs/TOOL-ARCHITECTURE.md). A candidate needs
+Class 2a is repeat/avidity surface proteins (docs/design/TOOL-ARCHITECTURE.md). A candidate needs
 all three: a tandem repeat array, a secretion signal, and the composition of one of the two
 known sub-classes (Ser/Thr-rich FLO/ALS type, or Pro/Cys-rich SOWgp/BAD1 type).
 """

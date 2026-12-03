@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Class 2a retrain test (docs/HANDOFF-HPCC.md §4): does adding the 41 curated
+"""Class 2a retrain test (docs/handoffs/HANDOFF-HPCC.md §4): does adding the 41 curated
 Coccidioides class2a candidates as training positives improve cross-clade
 repeat-structure recovery, specifically for SOWgp58/SOWgp66?
 

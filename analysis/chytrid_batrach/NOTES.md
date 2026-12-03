@@ -55,7 +55,7 @@ Copy number and length vary as expected for this family: 1–6 CBM18 repeats per
 
 **This is the model's opinion, not evidence of adhesion.** The same model calls the whole
 Ser/Thr-rich surface-glycoprotein class at ~12% adhesin precision (see
-`docs/model-review/`). A repeat-rich, signal-peptide-bearing, non-catalytic cell-surface
+`docs/design/model-review/`). A repeat-rich, signal-peptide-bearing, non-catalytic cell-surface
 protein is exactly what it flags, whatever that protein actually binds. The enrichment is
 real and specific to the two pathogens, but it is a hypothesis generator.
 

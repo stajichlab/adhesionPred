@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Profile tandem-repeat structure, composition and size for every protein in a proteome.
 
-Built to curate more class-2a examples (docs/TOOL-ARCHITECTURE.md): repeat/avidity surface
+Built to curate more class-2a examples (docs/design/TOOL-ARCHITECTURE.md): repeat/avidity surface
 proteins. The transfer test in analysis/model_review/repeat_structure_transfer.py showed that
 the current 2a model misses SOWgp because the training positives are long and Ser/Thr-rich
 while SOWgp is short and Pro/Cys-rich. Finding more short, Pro/Cys-rich repeat proteins in

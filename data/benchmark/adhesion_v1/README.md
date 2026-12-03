@@ -1,7 +1,7 @@
 # adhesion_v1 — frozen benchmark for fungal adhesion prediction (built 2026-11-27)
 
 Built by `analysis/curation/build_benchmark.py` (owner decisions D3 and D4 of 2026-11-26; plan
-`docs/superpowers/plans/2026-11-26-adhesion-round2-benchmark-cruft-and-layout-study.md`).
+`docs/decisions/2026-11-26-adhesion-round2-benchmark-cruft-and-layout-study.md`).
 
 **Status: FROZEN 2026-11-27 by Jason Stajich.** Membership, tiers and folds are fixed. A change to
 the rules, the sources or the clustering is a new version directory (`adhesion_v2`), never an edit
@@ -15,7 +15,7 @@ The fold list below is computed on **clusters**, not proteins: MMseqs2 17-b804f,
 ## Why this exists
 
 Every model the project has trained reduces to amino-acid composition plus length
-(`docs/model-review/`, `docs/reports/data/aga1_feature_classifier_2026-10-25/ablation.tsv`). This set
+(`docs/design/model-review/`, `docs/reports/data/aga1_feature_classifier_2026-10-25/ablation.tsv`). This set
 exists so that a component has to beat that baseline against proteins it cannot separate on
 composition, with whole clades held out.
 

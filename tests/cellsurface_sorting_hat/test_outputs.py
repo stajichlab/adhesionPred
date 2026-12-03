@@ -130,7 +130,7 @@ def _spec_limits():
     from pathlib import Path
 
     text = (
-        Path(__file__).parents[2] / "docs/superpowers/specs/2026-10-04-orchestrator-design.md"
+        Path(__file__).parents[2] / "docs/decisions/2026-10-04-orchestrator-design.md"
     ).read_text()
     block = text.split("Known limits, printed in the report header", 1)[1].split("\n### ", 1)[0]
     items = []

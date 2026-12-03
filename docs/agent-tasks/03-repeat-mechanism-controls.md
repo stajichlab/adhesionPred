@@ -44,7 +44,7 @@ Table `data/curated/adhesins/adhesins.tsv`; sequences fetched from UniProt; MMse
 ## Tasks
 
 1. **Add a mechanism label** to each E1/E2 adhesin, using the class codes of
-   `docs/TOOL-ARCHITECTURE.md` section 2: `2a` repeat/avidity, `2b-i` CFEM, `2b-ii` small Cys-knot,
+   `docs/design/TOOL-ARCHITECTURE.md` section 2: `2a` repeat/avidity, `2b-i` CFEM, `2b-ii` small Cys-knot,
    `2b-iii` Bys1, `2c` hydrophobin, `2d` moonlighting, or `other`, or `unknown`. Add
    `label_confidence` (`high`, `medium`, `low`). Base the label on the paper that gave the adhesion
    evidence, quoted. Start from `data/controls/repeat-mechanism/curation_table.tsv`. Do not label by

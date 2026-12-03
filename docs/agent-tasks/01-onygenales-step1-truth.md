@@ -59,7 +59,7 @@ An unlabelled protein is never a negative.
 
 - `analysis/step1_compare/01_extract_go_truth.py` and `labels.py` (the D1 rule that turns GO into
   labels), `analysis/step1_compare/README.md`.
-- GOA files per species (EBI) and UniProt. `docs/step1-plain-language-summary.md` for the label
+- GOA files per species (EBI) and UniProt. `docs/design/step1-plain-language-summary.md` for the label
   definitions.
 - RS proteome with 9,910 proteins: `_workdir/cocci_spherule/ref/GCF_000149335.2_ASM14933v2_protein.faa.gz`.
   The RS ranking IDs `CIMG_*` equal the RefSeq annotation. Do not use the Fungi_5k RS file (a

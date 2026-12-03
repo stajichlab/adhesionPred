@@ -84,8 +84,8 @@ def main():
     ]
     freeze = {
         "frozen": "v1 extended level (relaxed Pfam first; custom HMM candidate)",
-        "spec": "docs/superpowers/specs/2026-10-08-hydrophobin-custom-hmm-design.md (revision 4, E11)",
-        "plan": "docs/superpowers/plans/2026-10-08-hydrophobin-extended-level.md (revision 2)",
+        "spec": "docs/decisions/2026-10-08-hydrophobin-custom-hmm-design.md (revision 4, E11)",
+        "plan": "docs/decisions/2026-10-08-hydrophobin-extended-level.md (revision 2)",
         "relaxed_pfam": {
             "models": json.load(open(d / "relaxed/template.provenance.json"))["models"],
             "search_option": opt,

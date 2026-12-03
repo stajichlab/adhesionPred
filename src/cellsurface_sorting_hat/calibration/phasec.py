@@ -47,11 +47,11 @@ LEAKAGE_NOTE = (
     "leakage: unknown (overlap between the Phase C positives and the SignalP 6 training data "
     "was not measured)"
 )
-# The owner's exception (docs/paper/03-status-and-validation-rules.md, section 6, item 1): the
+# The owner's exception (docs/design/paper/03-status-and-validation-rules.md, section 6, item 1): the
 # unmeasured overlap does not cap the status of R0. The key lets the loaders accept `estimated`.
 LEAKAGE_EXCEPTION = {
     "reason": "leakage unmeasured (SignalP training overlap), uncapped by owner decision",
-    "signer": "owner (docs/paper/03-status-and-validation-rules.md section 6, item 1)",
+    "signer": "owner (docs/design/paper/03-status-and-validation-rules.md section 6, item 1)",
     "date": "2026-10-06",
 }
 # the call and module that the R0 measurement belongs to (decision of 2026-10-06)

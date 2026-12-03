@@ -1,6 +1,6 @@
 # PR 6 gap search, round 1 on Swiss-Prot (job 30260197)
 
-*2026-10-22. Author: Claude Code (claude-sonnet-5-5). Run record: `docs/reports/data/pr6_gap_swissprot_2026-10-22/`. Spec: `docs/superpowers/specs/2026-10-22-pr6-custom-hmms-design.md` (decisions 3, 5, 7 and S3). Scripts: `analysis/wall_fusion_truth/pr6_gap_search.sbatch` and `pr6_gap_summary.py`. All numbers below are recomputed from the committed tables.*
+*2026-10-22. Author: Claude Code (claude-sonnet-5-5). Run record: `docs/reports/data/pr6_gap_swissprot_2026-10-22/`. Spec: `docs/decisions/2026-10-22-pr6-custom-hmms-design.md` (decisions 3, 5, 7 and S3). Scripts: `analysis/wall_fusion_truth/pr6_gap_search.sbatch` and `pr6_gap_summary.py`. All numbers below are recomputed from the committed tables.*
 
 ## 1. What was run
 

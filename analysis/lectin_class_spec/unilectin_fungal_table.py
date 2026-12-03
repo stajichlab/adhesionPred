@@ -1,5 +1,5 @@
 #!/usr/bin/python3.12
-"""Evidence table for the lectin class spec (docs/superpowers/specs/2026-10-10-lectin-class-design.md, section 2).
+"""Evidence table for the lectin class spec (docs/decisions/2026-10-10-lectin-class-design.md, section 2).
 
 Steps run on 2026-10-10 (login node, no SLURM):
 1. Query the public UniLectin search API (POST https://unilectin.unige.ch/api/search-module, module unilectin3d,

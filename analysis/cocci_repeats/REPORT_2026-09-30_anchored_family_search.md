@@ -250,7 +250,7 @@ called `SP` with an identical cleavage site (19-20) and an identical probability
 
 So this is a **secreted, Pro/Cys-rich, tandem-repeat protein family, universal across the seven
 genomes, with variable unit count (2-4), that no detector in this project has ever called.** By
-the class-2a definition in `docs/TOOL-ARCHITECTURE.md` it is a class-2a candidate, and it is a
+the class-2a definition in `docs/design/TOOL-ARCHITECTURE.md` it is a class-2a candidate, and it is a
 new one. Its unit count varies between strains in the same way SOWgp's does, which makes it a
 candidate for the same antigenic-variation question.
 

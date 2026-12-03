@@ -1,4 +1,4 @@
-"""docs/class_descriptions.yaml and docs/CLASSES.md against src/cellsurface_sorting_hat/categories.yaml (M2c of the v1 class list spec)."""
+"""docs/design/class_descriptions.yaml and docs/design/CLASSES.md against src/cellsurface_sorting_hat/categories.yaml (M2c of the v1 class list spec)."""
 
 import importlib.util
 import re
@@ -14,7 +14,7 @@ spec = importlib.util.spec_from_file_location(
 )
 gen = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(gen)
-DESC = yaml.safe_load((ROOT / "docs/class_descriptions.yaml").read_text())
+DESC = yaml.safe_load((ROOT / "docs/design/class_descriptions.yaml").read_text())
 SUFFIXES = ("_domain", "_protein", "_ortholog", "_similarity", "_homolog", "_candidate")
 EXCEPTIONS = {"cocci_specificity_rank_top15"}
 
@@ -74,4 +74,4 @@ def test_reads_match_the_modules_the_config_uses():
 
 
 def test_classes_md_is_current():
-    assert (ROOT / "docs/CLASSES.md").read_text() == gen.render(DESC, load_config())
+    assert (ROOT / "docs/design/CLASSES.md").read_text() == gen.render(DESC, load_config())

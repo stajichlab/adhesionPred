@@ -26,7 +26,7 @@ Reproduce with `analysis/class2b_structure/run.sh`.
    queries. For a class defined by being small, "no Foldseek hit" is not evidence of no fold
    relationship. §6.1.
 
-The practical consequence: the `docs/TOOL-ARCHITECTURE.md` row "2b. Small receptor-binding
+The practical consequence: the `docs/design/TOOL-ARCHITECTURE.md` row "2b. Small receptor-binding
 invasins" describes a residual bucket, not a mechanism class. It should be split.
 
 ## 1. How many class 2b positives exist
@@ -89,7 +89,7 @@ Two things to read here.
 **SOWgp has no folded part at all.** Not one residue reaches pLDDT 70. The class 2a repeat
 proteins and the class 2b small proteins are not two points on a size axis; one class has a
 fold and the other does not. This is consistent with the repeat-coverage measurement in
-`docs/TOOL-ARCHITECTURE.md` and gives it a structural reading.
+`docs/design/TOOL-ARCHITECTURE.md` and gives it a structural reading.
 
 **PRA3's folded part is 38 residues.** Residues 9–46 carry 7 cysteines (18.4% Cys) at
 pLDDT 80–90. Residues 47–140 are Pro/Thr/Glu low-complexity at pLDDT 35–50. Residues 141–153
@@ -253,7 +253,7 @@ Replace the single class 2b row with what the structures support:
 | Bys1-domain invasins | CalA | Bys1 (PF04681), thaumatin-*like* fold | **PF04681 HMM** |
 
 Two of the three are HMM problems, not ML problems — the same conclusion standing rule 6 in
-`docs/HANDOFF-HPCC.md` records for hydrophobins. The remaining open structural question is
+`docs/handoffs/HANDOFF-HPCC.md` records for hydrophobins. The remaining open structural question is
 PRA3, and it is a question about one protein, not a classification task.
 
 ---

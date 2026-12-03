@@ -9,7 +9,7 @@
 # does not, the search is broken and nothing else here can be read.
 #
 # Foldseek is built with AVX2 and dies with "Illegal instruction" on some UCR HPCC login and
-# `short` nodes. Run it under srun on epyc (same trap as MMseqs2, see docs/HANDOFF-HPCC.md).
+# `short` nodes. Run it under srun on epyc (same trap as MMseqs2, see docs/handoffs/HANDOFF-HPCC.md).
 #   srun -p epyc -c 8 --mem 16G -t 60 bash 04_foldseek_pdb.sh <workdir> <foldseek> <dbdir>
 set -euo pipefail
 

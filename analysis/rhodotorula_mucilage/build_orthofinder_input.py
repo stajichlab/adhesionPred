@@ -1,6 +1,6 @@
 """Build the OrthoFinder input folder for the two-tier subtraction: focal Rhodotorula plus BFD outgroups.
 
-Plan: docs/superpowers/plans/2026-11-28-rhodotorula-mucilage-candidate-discovery.md (Step 2).
+Plan: docs/decisions/2026-11-28-rhodotorula-mucilage-candidate-discovery.md (Step 2).
 
 Inputs are the two signed lists (focal_signed.tsv from focal_set.py, outgroups_gate80.tsv from
 outgroup_set.py). The folder holds one plain FASTA per genome, named <Genus_species_...>.proteins.fa,

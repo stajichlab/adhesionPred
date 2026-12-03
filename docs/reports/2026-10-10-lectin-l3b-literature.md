@@ -1,6 +1,6 @@
 # Lectin class, task L3b: full-text literature pass
 
-*2026-10-10. Author: Claude Code (claude-sonnet-5-5). Branch `lectin-l3b` (from `lectin-class-spec-r5`). Input: `docs/superpowers/specs/2026-10-10-lectin-class-design.md` (revision 5; F14, F20, F21 to F24, D7, D9, section 10, task L3b). The spec is not edited. Section 6 lists proposed edits.*
+*2026-10-10. Author: Claude Code (claude-sonnet-5-5). Branch `lectin-l3b` (from `lectin-class-spec-r5`). Input: `docs/decisions/2026-10-10-lectin-class-design.md` (revision 5; F14, F20, F21 to F24, D7, D9, section 10, task L3b). The spec is not edited. Section 6 lists proposed edits.*
 
 ## 1. Scope and method
 

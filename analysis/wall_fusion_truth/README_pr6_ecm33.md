@@ -1,6 +1,6 @@
 # PR 6 steps 6.1 and 6.2 for ecm33: build and leave-clade-out (DRAFT, nothing run on HPCC)
 
-Owner decisions of 2026-10-22 that bind this work (spec `docs/superpowers/specs/2026-10-22-pr6-custom-hmms-design.md`, sections 4 to 7b): **ecm33 only** is built
+Owner decisions of 2026-10-22 that bind this work (spec `docs/decisions/2026-10-22-pr6-custom-hmms-design.md`, sections 4 to 7b): **ecm33 only** is built
 (KS0086, Q5AGC4, wall slice); hyd1_like is a known gap under the strict reading; aga1 and ece1 wait for a drift check. One model per
 homologous family from the **conservative one-pass phmmer set** (never the jackhmmer set). Wall = leave-clade-out per held-out clade at the fine level.
 Training rule: at least 5 sequences in at least 2 clades outside the held-out unit (provisional). Cutoff by the hydrophobin rule:

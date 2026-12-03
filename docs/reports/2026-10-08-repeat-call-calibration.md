@@ -4,7 +4,7 @@
 
 ## 1. What was built
 
-`tandem_repeat_protein` reads two modules (`repeat02` or `repeat14`). A status belonged to one module, so this call could never be calibrated (decision 3 of 2026-10-06). Per-call status entries remove that limit. Spec: `docs/superpowers/specs/2026-10-07-per-call-status-design.md`; plan and independent reviews: `docs/superpowers/plans/2026-10-08-per-call-status*.md`; rules: `docs/paper/03`, section 6a.
+`tandem_repeat_protein` reads two modules (`repeat02` or `repeat14`). A status belonged to one module, so this call could never be calibrated (decision 3 of 2026-10-06). Per-call status entries remove that limit. Spec: `docs/decisions/2026-10-07-per-call-status-design.md`; plan and independent reviews: `docs/decisions/2026-10-08-per-call-status*.md`; rules: `docs/design/paper/03`, section 6a.
 
 | piece | where | tests |
 |---|---|---|

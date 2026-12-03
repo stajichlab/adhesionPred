@@ -1,6 +1,6 @@
 # PR 6 step 6.0: the whole-Pfam scan of the clusters the panel misses (DRAFT, not submitted)
 
-Plan: `docs/superpowers/specs/2026-10-22-pr6-custom-hmms-design.md`, decision 1 and section 6. Nothing here has run on HPCC. Decision 1 (owner, 2026-10-22): the whole-Pfam scan comes first; only a cluster with no Pfam hit becomes a custom-HMM target; a cluster that hits is dropped from the custom list and flagged (the proposal for it is to add that Pfam model to the panel, a separate later decision per model). Fusion clusters are scanned too, descriptively.
+Plan: `docs/decisions/2026-10-22-pr6-custom-hmms-design.md`, decision 1 and section 6. Nothing here has run on HPCC. Decision 1 (owner, 2026-10-22): the whole-Pfam scan comes first; only a cluster with no Pfam hit becomes a custom-HMM target; a cluster that hits is dropped from the custom list and flagged (the proposal for it is to add that Pfam model to the panel, a separate later decision per model). Fusion clusters are scanned too, descriptively.
 
 ## Files
 

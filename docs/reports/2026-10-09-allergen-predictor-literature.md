@@ -81,4 +81,4 @@ Key facts, each checked in the full text:
 Open items:
 - Whether the 2017 fungal SVM files still exist.
 - Licences of the DeepPlantAllergy, AllerTrans and Applm code before any reuse.
-- Owner decisions Q1-Q4 in `docs/superpowers/specs/2026-10-09-allergen-predictor-spec.md`.
+- Owner decisions Q1-Q4 in `docs/decisions/2026-10-09-allergen-predictor-spec.md`.

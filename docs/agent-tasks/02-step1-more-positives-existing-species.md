@@ -19,12 +19,12 @@ controls that would let them reach `estimated` for rule R0.
 | *U. maydis* | 9 / 28 | 9 / 24 | 0.150 | 0.144 | `smoke` |
 
 Sources: `_workdir/step1_compare/phasec/metrics.json`, `clusters.tsv.gz`, `eval_table.tsv.gz`;
-`docs/paper/02-training-and-testing-ledger.md` table B7.
+`docs/design/paper/02-training-and-testing-ledger.md` table B7.
 
 ## Questions to answer first (no new data needed)
 
 1. Why does Phase C label the *S. cerevisiae* and *C. albicans* per-species sets `smoke test` when
-   they have 79 and 153 positives? Read `docs/superpowers/specs/2026-10-01-step1-phase-c-evaluation-design.md`
+   they have 79 and 153 positives? Read `docs/decisions/2026-10-01-step1-phase-c-evaluation-design.md`
    (section 4, ruling C-8) and `analysis/step1_compare/phasec/`. The label may depend on the ML
    candidates and not on R0. State the exact rule and which candidate fails it.
 2. The truth set counts 23 direct-evidence surface genes for *A. fumigatus* but the Phase C set has

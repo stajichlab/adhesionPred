@@ -1,8 +1,8 @@
 # step1_compare: the step 1 GO truth set (Phase A)
 
 This folder implements deliverables D1, D8, D10 and the extraction half of D9 of
-`docs/superpowers/specs/2026-09-30-surface-glycoprotein-model-design.md`.
-The plan is `docs/superpowers/plans/2026-10-01-step1-truth-set.md`.
+`docs/decisions/2026-09-30-surface-glycoprotein-model-design.md`.
+The plan is `docs/decisions/2026-10-01-step1-truth-set.md`.
 `COLUMNS.md` lists the columns of every output file.
 
 ## Requirements
@@ -225,7 +225,7 @@ direct-evidence count (`direct_p_ext`) in brackets.
 
 ## Phase B: features and embeddings (D2, D3)
 
-The plan is `docs/superpowers/plans/2026-10-01-step1-features-embeddings.md`. `COLUMNS.md`
+The plan is `docs/decisions/2026-10-01-step1-features-embeddings.md`. `COLUMNS.md`
 lists every Phase B output. All Phase B outputs go to `$STEP1_WORKDIR/phaseb/`.
 
 | Step | Where | Command | Output |
@@ -314,8 +314,8 @@ J2 needs two more arguments (see "Rules for the jobs").
 
 ## Phase C: rule versus ML evaluation (E1 to E4)
 
-The spec is `docs/superpowers/specs/2026-10-01-step1-phase-c-evaluation-design.md`; the plan is
-`docs/superpowers/plans/2026-10-01-step1-phase-c-evaluation.md`. `COLUMNS.md` lists every
+The spec is `docs/decisions/2026-10-01-step1-phase-c-evaluation-design.md`; the plan is
+`docs/decisions/2026-10-01-step1-phase-c-evaluation.md`. `COLUMNS.md` lists every
 Phase C output. All Phase C outputs go to `$STEP1_WORKDIR/phasec/`.
 No Phase C job has been run on the real data. The tests run the scripts on a small fixture with
 a stub MMseqs2.

@@ -1,6 +1,6 @@
 # Task 3.10: results of the refresh of the sorting hat runs
 
-*2026-10-18. Author: Claude Code (claude-sonnet-5-5). Plan: `docs/superpowers/plans/2026-10-17-sorting-hat-review-fixes-and-wall-fusion-testing.md`, Task 3.10. Scripts: `scripts/sorting_hat/refresh_3_10/`. Run records: `docs/reports/data/sorting_hat/runs_2026-10-17_pr3/`. Research use only.*
+*2026-10-18. Author: Claude Code (claude-sonnet-5-5). Plan: `docs/decisions/2026-10-17-sorting-hat-review-fixes-and-wall-fusion-testing.md`, Task 3.10. Scripts: `scripts/sorting_hat/refresh_3_10/`. Run records: `docs/reports/data/sorting_hat/runs_2026-10-17_pr3/`. Research use only.*
 
 ## 1. What was run and why
 

@@ -1,6 +1,6 @@
 # Baseline recall of the Pfam models on the Kiss 2019 control set (Task 5.4)
 
-*2026-10-22. Author: Claude Code (claude-sonnet-5-5). Plan: `docs/superpowers/plans/2026-10-17-sorting-hat-review-fixes-and-wall-fusion-testing.md`, Task 5.4. Run record: `docs/reports/data/kiss_baseline_2026-10-22/` (job 30233470, code `9472e32`, HMMER 3.4, Pfam 38.2). Every number below was recomputed from the committed tables.*
+*2026-10-22. Author: Claude Code (claude-sonnet-5-5). Plan: `docs/decisions/2026-10-17-sorting-hat-review-fixes-and-wall-fusion-testing.md`, Task 5.4. Run record: `docs/reports/data/kiss_baseline_2026-10-22/` (job 30233470, code `9472e32`, HMMER 3.4, Pfam 38.2). Every number below was recomputed from the committed tables.*
 
 ## 1. What this measures, and what it does not
 

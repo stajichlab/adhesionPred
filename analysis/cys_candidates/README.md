@@ -2,7 +2,7 @@
 
 This analysis lists short proteins that have a signal peptide and many Cys in a short window.
 The aim is to find proteins that might behave like PRA3 (class "2b-ii" in
-`docs/TOOL-ARCHITECTURE.md`). It is a read-only filter. It has no model, no training and no
+`docs/design/TOOL-ARCHITECTURE.md`). It is a read-only filter. It has no model, no training and no
 accuracy claim. Python 3.12, standard library only.
 
 ## Files

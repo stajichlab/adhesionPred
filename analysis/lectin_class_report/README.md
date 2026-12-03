@@ -1,6 +1,6 @@
 # Lectin-like family report (spec option c-i)
 
-This folder holds a script that reports hits to the lectin-like Pfam models. It makes no call. It writes no status file. It claims no function. Spec: `docs/superpowers/specs/2026-10-10-lectin-class-design.md` (sections 3.1, 3.4, 6.2).
+This folder holds a script that reports hits to the lectin-like Pfam models. It makes no call. It writes no status file. It claims no function. Spec: `docs/decisions/2026-10-10-lectin-class-design.md` (sections 3.1, 3.4, 6.2).
 
 ## Files
 

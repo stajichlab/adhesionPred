@@ -1,6 +1,6 @@
 # B2a: do the Fungi_5k SignalP 6 and TMHMM results agree with the scan run?
 
-*2026-10-09. Claude Code (claude-sonnet-5-5). Check required by `docs/superpowers/specs/2026-10-09-secretome-discovery-pass-design.md`, section 4 (owner decision O3).*
+*2026-10-09. Claude Code (claude-sonnet-5-5). Check required by `docs/decisions/2026-10-09-secretome-discovery-pass-design.md`, section 4 (owner decision O3).*
 
 ## Method
 

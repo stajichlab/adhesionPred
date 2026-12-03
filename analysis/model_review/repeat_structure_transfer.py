@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Class 2a: can composition-agnostic REPEAT-STRUCTURE features transfer across clades?
 
-Motivation (docs/TOOL-ARCHITECTURE.md §2): SOWgp and BAD1 sit in the FLO11 repeat class
+Motivation (docs/design/TOOL-ARCHITECTURE.md §2): SOWgp and BAD1 sit in the FLO11 repeat class
 (repeat coverage 1.00) but with inverted composition -- Pro/Cys-rich rather than Ser/Thr-rich.
 If class 2a is to become clade-general rather than Saccharomycotina-only, it has to key on
 repeat *structure* (period, copy number, periodicity) rather than on which residues repeat.

@@ -3,7 +3,7 @@
 
 DRAFT, not run on HPCC. Stdlib only; `python3 -I`. It reads the tables of the build job and writes tables. It writes no call, no status,
 no tier, no sequence, and it does not touch data/sorting_hat/family_measure.tsv or family_table.tsv (a custom model is report-only,
-decision 6). Spec: docs/superpowers/specs/2026-10-22-pr6-custom-hmms-design.md (sections 4.2, 4.6, 4.7, 5).
+decision 6). Spec: docs/decisions/2026-10-22-pr6-custom-hmms-design.md (sections 4.2, 4.6, 4.7, 5).
 
 It REFUSES to run unless the freeze file is frozen and the cutoff files record that very file (sha256): scoring comes after the freeze.
 

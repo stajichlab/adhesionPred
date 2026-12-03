@@ -27,7 +27,7 @@ Common rules: `docs/agent-tasks/COMMON-RULES.md`.*
    binding for that protein (deletion, heterologous expression, antibody blocking, or purified
    protein). `E1` direct, `E2` weaker/family-level; negatives `N1` (characterized non-adhesive) or
    `N2` (adhesin-like, no adhesion evidence).
-3. Labelled the mechanism with `docs/TOOL-ARCHITECTURE.md` section 2 class codes (`2a`, `2b-i`,
+3. Labelled the mechanism with `docs/design/TOOL-ARCHITECTURE.md` section 2 class codes (`2a`, `2b-i`,
    `2b-ii`, `2b-iii`, `2c`, `2d`, `other`, `unknown`) plus `label_confidence` and `evidence_basis`,
    each with a `mechanism_quote`. No repeat detector was used; repeats were never inferred from a
    database annotation or from an ortholog in another species.

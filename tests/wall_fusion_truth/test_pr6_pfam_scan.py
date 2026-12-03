@@ -14,7 +14,7 @@ WF = ROOT / "analysis/wall_fusion_truth"
 SBATCH = WF / "pr6_pfam_scan.sbatch"
 BASE = ROOT / "docs/reports/data/kiss_baseline_2026-10-22"
 REC = ROOT / "docs/reports/data/kiss_cluster_split_2026-10-22"
-GROUPS = ROOT / "docs/superpowers/specs/2026-10-22-pr6-custom-hmms-data/candidate_groups.tsv"
+GROUPS = ROOT / "docs/decisions/2026-10-22-pr6-custom-hmms-data/candidate_groups.tsv"
 
 
 def load():

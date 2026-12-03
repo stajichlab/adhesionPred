@@ -2,7 +2,7 @@
 # PR 6 gap search (DRAFT, NOT SUBMITTED; nothing of PR 6 has run on HPCC after step 6.0): the outside-homolog search of
 # steps 6.1 and 6.2 for the clusters that have NO Pfam hit (the four rows of custom_targets.tsv of the step 6.0 record:
 # hyd1_like, aga1, ece1, ecm33), and the Ecm33 check. It builds no model and writes no call, no status and no tier.
-# Spec: docs/superpowers/specs/2026-10-22-pr6-custom-hmms-design.md, decisions 3, 5 and 7.
+# Spec: docs/decisions/2026-10-22-pr6-custom-hmms-design.md, decisions 3, 5 and 7.
 #
 # 1. The Ecm33 check FIRST. Q5AGC4 (C. albicans Ecm33) has no GA hit although Ecm33 (PF12454) is in the panel, and report 07
 #    row 22 found no hit of S. cerevisiae Ecm33 (P38248) even at E 10. The job runs `hmmsearch --max -E 10` of the model PF12454

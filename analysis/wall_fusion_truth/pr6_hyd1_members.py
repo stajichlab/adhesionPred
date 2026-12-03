@@ -2,7 +2,7 @@
 """PR 6 for hyd1_like (KS0017, A0ACE4KFX7, H. capsulatum, adhesion slice): the family members and the held-out units.
 
 DRAFT, not run on HPCC. Stdlib only; run with `python3 -I`. It reads two committed tables and writes tables. It writes no call, no status, no
-tier and NO SEQUENCE. Spec: docs/superpowers/specs/2026-10-23-pr6-hyd1-like-design.md. Owner decisions: spec 2026-10-22 (sections 4 to 7b) and
+tier and NO SEQUENCE. Spec: docs/decisions/2026-10-23-pr6-hyd1-like-design.md. Owner decisions: spec 2026-10-22 (sections 4 to 7b) and
 docs/reports/2026-10-22-pr6-drift-check.md section 4b (the rule is QUERY coverage >= 0.5; hyd1_like stays a target).
 
 Inputs

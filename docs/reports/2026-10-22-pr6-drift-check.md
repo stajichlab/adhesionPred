@@ -1,6 +1,6 @@
 # PR 6 drift check of the iterated-only queries (job 30282220)
 
-*2026-10-22. Author: Claude Code (claude-sonnet-5-5). Run record: `docs/reports/data/pr6_drift_check_2026-10-22/`. Script and freeze: `analysis/wall_fusion_truth/pr6_drift_check.py`. Spec: `docs/superpowers/specs/2026-10-22-pr6-custom-hmms-design.md` (decisions 5 and 7). Owner choice c of 2026-10-22.*
+*2026-10-22. Author: Claude Code (claude-sonnet-5-5). Run record: `docs/reports/data/pr6_drift_check_2026-10-22/`. Script and freeze: `analysis/wall_fusion_truth/pr6_drift_check.py`. Spec: `docs/decisions/2026-10-22-pr6-custom-hmms-design.md` (decisions 5 and 7). Owner choice c of 2026-10-22.*
 
 Descriptive only: no model is built, and no call, status, tier, `narrow_ok` or panel row changes. Every threshold below is a PROPOSAL of the freeze in `pr6_drift_check.py`, not a decision. Nothing in the script or the freeze is changed by this report.
 
