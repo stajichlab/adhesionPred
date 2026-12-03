@@ -15,7 +15,7 @@ protein can be several things at once: an adhesin that is also a biofilm factor 
 ## Why the split
 
 The shipped classifier detects the **whole surface class**, not adhesins specifically
-(~12% adhesin precision on S288C; see `docs/design/model-review/`). Stage 1 is therefore a
+(~12% adhesin precision on S288C; see `docs/model-review/`). Stage 1 is therefore a
 legitimate predictor in its own right and is already close to solved. The hard problem is
 stage 2: telling adhesins apart from the other surface glycoproteins. That needs the
 non-adhesive members as explicit negatives, which is what `surface.tsv` supplies.

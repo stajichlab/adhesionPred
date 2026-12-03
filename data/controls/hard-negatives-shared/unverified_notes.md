@@ -39,7 +39,7 @@
    the seed domain sequences. The full-length sequences of 74 seed members are no longer in UniProt.
    The search used the domain sequences, so these are covered for the domain only.
 10. **SignalP 6 training data.** Overlap between these rows and the SignalP 6 training set is not
-    measured (same limit as for R0 in `docs/design/paper/03-status-and-validation-rules.md`, decision 1).
+    measured (same limit as for R0 in `docs/paper/03-status-and-validation-rules.md`, decision 1).
 
 ## Open questions for the owner
 
@@ -47,7 +47,7 @@
    *A. nidulans* ortholog MsbA influences adhesion (PMID 25294314), and `manual_overrides.tsv` already
    classes msbA as `surface_other_adhesion_phenotype`. I rejected all Msb2 rows, including
    *S. cerevisiae* MSB2, to follow the task rule. Do you want Msb2 back as a flagged hard negative?
-2. **What does `serves=step1` mean?** I read step 1 as "outside the plasma membrane" (docs/design/paper/01).
+2. **What does `serves=step1` mean?** I read step 1 as "outside the plasma membrane" (docs/paper/01).
    A wall enzyme is then a step 1 positive. I marked `step1` only for signal-peptide or membrane
    proteins that are not at the surface (ER, vacuole, plasma membrane sensors; 9 rows). I added the
    value `adhesion_level` for the other rows. Please confirm.
