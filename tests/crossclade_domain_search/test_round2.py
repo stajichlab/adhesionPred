@@ -416,7 +416,8 @@ def test_gene_model_check():
 # parts of that logic that would silently produce a wrong result if they regressed.
 
 SBATCH = (
-    Path(__file__).resolve().parents[2] / "explorations/crossclade_domain_search/round2_search.sbatch"
+    Path(__file__).resolve().parents[2]
+    / "explorations/crossclade_domain_search/round2_search.sbatch"
 )
 
 

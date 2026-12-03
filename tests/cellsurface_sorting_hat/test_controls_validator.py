@@ -245,7 +245,11 @@ KNOWN_FAILURES = {"explorations/lectin_validation/controls": 2}
 
 def _committed_sets():
     found = [p.parent for p in (REPO / "data").rglob("controls.tsv")]
-    found += [p.parent for d in ("truth", "explorations", "pipelines") for p in (REPO / d).rglob("controls.tsv")]
+    found += [
+        p.parent
+        for d in ("truth", "explorations", "pipelines")
+        for p in (REPO / d).rglob("controls.tsv")
+    ]
     return sorted(found)
 
 

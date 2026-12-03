@@ -120,9 +120,7 @@ def test_species_table_covers_the_ten_proteomes_once():
         "aga1_nonyeast_test_2026-10-26",
         "aga1_cpar_test_2026-10-26",
     ):
-        with (ROOT / "report_data" / folder / "summary_by_species.tsv").open(
-            newline=""
-        ) as fh:
+        with (ROOT / "report_data" / folder / "summary_by_species.tsv").open(newline="") as fh:
             assert {r["species"] for r in csv.DictReader(fh, delimiter="\t")} <= set(taxa)
 
 
