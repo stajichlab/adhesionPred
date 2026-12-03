@@ -603,7 +603,9 @@ def test_precheck_lists_family_members_and_panel_hits_separately(tmp_path):
 
 def test_shared_negatives_have_no_hydrophobin_named_entry_but_mp1_has_hsba():
     """What reading controls.tsv can say (the job decides the rest): no name or protein_name contains hydrophobin/rodlet; B6QUR1 carries Pfam HsbA."""
-    with open(ROOT / "truth/controls/hard-negatives-shared/controls.tsv", encoding="utf-8-sig") as f:
+    with open(
+        ROOT / "truth/controls/hard-negatives-shared/controls.tsv", encoding="utf-8-sig"
+    ) as f:
         rows = list(csv.DictReader(f, delimiter="\t"))
     assert len(rows) == 161
     named = [

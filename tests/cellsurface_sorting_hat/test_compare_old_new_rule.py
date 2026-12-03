@@ -8,7 +8,8 @@ from pathlib import Path
 import pytest
 
 SCRIPT = (
-    Path(__file__).resolve().parents[2] / "pipelines/sorting_hat/refresh_3_10/compare_old_new_rule.py"
+    Path(__file__).resolve().parents[2]
+    / "pipelines/sorting_hat/refresh_3_10/compare_old_new_rule.py"
 )
 spec = importlib.util.spec_from_file_location("compare_old_new_rule", SCRIPT)
 cmp = importlib.util.module_from_spec(spec)
