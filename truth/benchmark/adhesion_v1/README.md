@@ -1,6 +1,6 @@
 # adhesion_v1 — frozen benchmark for fungal adhesion prediction (built 2026-11-27)
 
-Built by `truth/curation/build_benchmark.py` (owner decisions D3 and D4 of 2026-11-26; plan
+Built by `analysis/curation/build_benchmark.py` (owner decisions D3 and D4 of 2026-11-26; plan
 `docs/superpowers/plans/2026-11-26-adhesion-round2-benchmark-cruft-and-layout-study.md`).
 
 **Status: FROZEN 2026-11-27 by Jason Stajich.** Membership, tiers and folds are fixed. A change to
@@ -137,11 +137,11 @@ cleanest negatives in the set: both had adhesion measured and unchanged.
 
 ```bash
 # 1. membership and tiers (laptop or HPCC)
-python3 -I truth/curation/build_benchmark.py --version adhesion_v1 --out truth/benchmark/adhesion_v1 --force
+python3 -I analysis/curation/build_benchmark.py --version adhesion_v1 --out data/benchmark/adhesion_v1 --force
 # 2. sequences and cluster-based folds (HPCC: needs the network, then MMseqs2)
-python3 -I truth/curation/cluster_benchmark.py fetch   --benchmark truth/benchmark/adhesion_v1
+python3 -I analysis/curation/cluster_benchmark.py fetch   --benchmark data/benchmark/adhesion_v1
 module load MMseqs2/17-b804f
-python3 -I truth/curation/cluster_benchmark.py cluster --benchmark truth/benchmark/adhesion_v1 --tmpdir "$SCRATCH/mmseqs_benchmark"
+python3 -I analysis/curation/cluster_benchmark.py cluster --benchmark data/benchmark/adhesion_v1 --tmpdir "$SCRATCH/mmseqs_benchmark"
 ```
 
 Step 1 rewrites `folds.tsv` with protein counts, so step 2 must be re-run after it.
