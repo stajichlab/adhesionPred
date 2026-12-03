@@ -34,7 +34,7 @@ Numbers were measured on 2026-10-08. Items marked "(reviewer)" were re-derived b
 | # | Fact | Source |
 |---|---|---|
 | F1 | Pfam 38.2 has seven hydrophobin-class models: PF01185 Hydrophobin, PF06766 Hydrophobin_2, PF22354 Eas, PF28987 DewD, PF29785 Hydrophobin_D, PF29802 Hyd1F, PF29465 Hydrophobin_like. HsbA (PF12296) is a related model. Clan CL0925 holds only PF01185, PF06766 and PF22354. A search of `Pfam-A.hmm.dat` for hydrophobin-related terms found no other model. | `Pfam-A.hmm.dat` (HPCC) |
-| F2 | UniProt Swiss-Prot (reviewed), Fungi: 174 entries have "hydrophobin" or "rodlet" in the protein name (189 rows returned, 15 do not match the name). 165 carry one of the seven models **in the UniProt Pfam cross-reference** (PF01185 99, PF06766 47, PF22354 12, PF29802 2, PF28987 2, PF29785 2, PF29465 1; no entry has two). 9 carry none. The cross-reference is not an `hmmsearch` at Pfam 38.2 GA, and the two can differ. UniProt release 2026_03. (reviewer) | `analysis/hydrophobin_truth/` (`README.md` has the query) |
+| F2 | UniProt Swiss-Prot (reviewed), Fungi: 174 entries have "hydrophobin" or "rodlet" in the protein name (189 rows returned, 15 do not match the name). 165 carry one of the seven models **in the UniProt Pfam cross-reference** (PF01185 99, PF06766 47, PF22354 12, PF29802 2, PF28987 2, PF29785 2, PF29465 1; no entry has two). 9 carry none. The cross-reference is not an `hmmsearch` at Pfam 38.2 GA, and the two can differ. UniProt release 2026_03. (reviewer) | `truth/hydrophobin_truth/` (`README.md` has the query) |
 | F3 | The 9 entries without a model all match my screening regex (8 to 11 cysteines; `nopfam9_regex.tsv`). Best full-sequence hit to the 18 searched models, from `hmmsearch -E 1e-3`: HCF2_FULFL Eas 2.1e-8; PSH_FLAVE Hydrophobin 2.4e-8 (domain score 22.1 against a domain GA of 23.0); HYD1_GIBZE Eas 7.6e-7; HFBE_PENEN Hydrophobin 7.4e-6; HYD2_GIBZE Eas 9.9e-4. 4 entries have no hit at E <= 1e-3. | `nopfam9.domtbl`, `nopfam9_regex.tsv` |
 | F4 | `categories.yaml` has no hydrophobin call. `wall_family_domain` is `pfam_adhesion.hit`, true for a hit to any active family. The `pfam_adhesion` module output has the columns `hit` and `families` only. | `categories.yaml`, `modules/pfam.py` |
 | F5 | PR #75 (open, not merged) activates the hydrophobin models in `pfam_adhesion`. Once merged, a hydrophobin hit sets `wall_family_domain` and, with a signal peptide, `cell_wall_adhesion_candidate`. A hydrophobin is category 2c of the five categories, not a wall adhesin. | derived from F4 |
@@ -154,9 +154,9 @@ unknown hydrophobins. The report says this beside the number.
 ### 4.2 Sources
 
 1. UniProt Swiss-Prot reviewed, Fungi. The query string, release (2026_03) and date are in
-   `analysis/hydrophobin_truth/README.md`. Evidence codes per annotation come from the UniProt JSON API.
+   `truth/hydrophobin_truth/README.md`. Evidence codes per annotation come from the UniProt JSON API.
 2. PubMed for papers that purify or knock out a hydrophobin. Every added protein has a PMID.
-3. Curated entries in the repository (`data/curated/`).
+3. Curated entries in the repository (`truth/curated/`).
 
 The counts of T1 and T2 entries and of clusters are not known yet. Task H2 measures them before any
 threshold is chosen. A rough proxy from the review: Swiss-Prot entries with a PubMed citation in the function
@@ -336,20 +336,20 @@ proteome is dropped from that species and listed.
 | D6 | Are HsbA and Hydrophobin_like in `pfam_hydrophobin`? | Seven hydrophobin-class models in `pfam_hydrophobin`. HsbA in `pfam_hsba`. Combine for display only. Owner decides. |
 | D7 | Download the E1 proteomes (about seven fungal proteomes) to measure the rescue? | Yes, after the owner agrees. Without E1 the rescue is not measured in whole proteomes. |
 | D8 | Confirm the "assumed negative" exception of the repeat work for this call? | Yes, labelled "assumed". |
-| D9 | Which frozen spacing sets does `cys8_pattern` use? (`data/sorting_hat/cys8_spacing.yaml` holds class I and class II sets from several papers, which disagree: class II C5-C6 is 8 in four places and 2-7 in Mgbeahuruike 2013 Table 1.) | A protein matches if it fits any one published set as stated, with no merging of ranges. `spacing_class` records which. Owner decides. |
+| D9 | Which frozen spacing sets does `cys8_pattern` use? (`resources/sorting_hat/cys8_spacing.yaml` holds class I and class II sets from several papers, which disagree: class II C5-C6 is 8 in four places and 2-7 in Mgbeahuruike 2013 Table 1.) | A protein matches if it fits any one published set as stated, with no merging of ranges. `spacing_class` records which. Owner decides. |
 | D10 | Is the R0 signal-peptide condition acceptable? Lovett 2022 (bioRxiv) reports hydrophobin candidates without a predicted signal peptide. | Keep the condition. Report in the measurement how many labelled hydrophobins lack an R0 call. |
 
 ## 10. Work plan
 
 | Task | Content | Output |
 |---|---|---|
-| H0 | Correct the PF01185 `specificity_note` (it says 18 hits in 4 proteomes; the discovery tables give 20 hits in 5 proteomes, adding *B. dermatitidis* ER3). The note is on the PR #75 branch, so the change goes there. `analysis/hydrophobin_truth/` is already committed (78b0739). | data commit on PR #75 branch |
+| H0 | Correct the PF01185 `specificity_note` (it says 18 hits in 4 proteomes; the discovery tables give 20 hits in 5 proteomes, adding *B. dermatitidis* ER3). The note is on the PR #75 branch, so the change goes there. `truth/hydrophobin_truth/` is already committed (78b0739). | data commit on PR #75 branch |
 | H1 | After PR #75 and #76 merge: new module `pfam_hydrophobin` (and `pfam_hsba` by D6), `hydrophobin_domain` (and `hsba_domain`); update `MODULES`, `test_data_and_scripts.py` module-set assertion, `outputs.py` report text, golden files and `other_basis` strings in `test_cli.py`, and the D2 mechanism lists | code, tests pass |
 | H1b | After the last edit of `categories.yaml` (after H6 and rule 6.3): re-run `calibrate truth --call-status` for `tandem_repeat_protein` in S288C and *C. albicans*; check the numbers match | status files |
 | H1c | Per-module family digest | code, tests |
 | H3 | Read the source papers; record the exact cysteine spacing with page and sentence; freeze the pattern in a commit | table in `docs/design/paper/05`, frozen commit |
 | H3b | Read Yang 2006, Kubicek 2008 and Peñas 1998 in full; wider prior-art search | `docs/design/paper/05` |
-| H2 | After H3: build the truth set, fetch evidence codes, assign tiers, add PMID-backed entries, cluster, make the unconditional split, record "seen" proteins | `analysis/hydrophobin_truth/` tables with provenance |
+| H2 | After H3: build the truth set, fetch evidence codes, assign tiers, add PMID-backed entries, cluster, make the unconditional split, record "seen" proteins | `truth/hydrophobin_truth/` tables with provenance |
 | H4 | Write the `cys8_pattern` wrapper and tests (synthetic sequences and proteins outside the truth set). Register the module. Add `hydrophobin_protein` to `categories.yaml` only after rule 6.3 keeps the rescue (so after H6). | module, tests |
 | H5 | Re-run `hmmsearch` with the new family table, then the wrappers, on the measured proteomes | module tables |
 | H5b | If D7 is yes: download and run the E1 proteomes | module tables |

@@ -19,14 +19,14 @@ Spec: `docs/decisions/2026-09-30-surface-glycoprotein-model-design.md`.
 | `surface_glyco` package (ESM-2 + logistic regression, legacy code only) | renamed from `adhesion_predict` (PR #31). The two old pickles are deleted. `predict` and `evaluate` read the model, layer and pooling from a model card and refuse on mismatch | `src/surface_glyco/` on `main` |
 | Residue-only pooling, no silent batch drops, all scores written, duplicate positives dropped | on `main` (PRs #18, #23, #24) | |
 | CI: lint (ruff 0.3.5) and unit tests | on `main` (PR #27). The Lint job passes on PR #36 after `zip(strict=True)` | `.github/workflows/` |
-| Step 1 truth set (Phase A), features and embeddings (Phase B), rule-versus-ML evaluation (Phase C) | built, run on HPCC, and on `main` since PR #38 (2026-10-02). The reported numbers come from the run with the widened C grid | `analysis/step1_compare/`, outputs in `_workdir/step1_compare/` (git-ignored) |
-| Step 2a repeat detectors | two detectors, validated only in Saccharomycotina | `analysis/cocci_repeats/` |
-| Step 2b/2c HMM scans (CFEM, Bys1, hydrophobin) | Wrapper built (2026-10-06): `modules/pfam.py` reads `hmmsearch --domtblout` results and `data/sorting_hat/family_table.tsv` (24 families; 10 active since 2026-10-08: PA14, CFEM, the seven hydrophobin-class models and HsbA; the others inactive). A family writes `unavailable` until the owner signs it off. **The strict hydrophobin call has a `smoke` status in 8 proteomes; no other family has a status, and there are no reviewed member lists** (agent task 04) | `src/cellsurface_sorting_hat/modules/pfam.py`, `docs/agent-tasks/04-wall-family-domain-controls.md` |
-| Step 3 antigen layer | *Coccidioides* only | `analysis/cocci_antigens/` |
-| Cysteine-rich secreted candidates (PRA3-like) | on `main` (PR #36). Full-length PRA3 structure re-run found no fold (PR #42, merged) | `analysis/cys_candidates/` |
-| PF28404 (ARB_05178) family | search of 831 proteomes and a 217-protein tree (PR #44, merged). Not specific to *Coccidioides*; four paralog groups older than the genus. Function unknown | `analysis/pf28404_family/`, `docs/reports/2026-10-02-pf28404-family.md` |
+| Step 1 truth set (Phase A), features and embeddings (Phase B), rule-versus-ML evaluation (Phase C) | built, run on HPCC, and on `main` since PR #38 (2026-10-02). The reported numbers come from the run with the widened C grid | `truth/step1_compare/`, outputs in `_workdir/step1_compare/` (git-ignored) |
+| Step 2a repeat detectors | two detectors, validated only in Saccharomycotina | `pipelines/cocci_repeats/` |
+| Step 2b/2c HMM scans (CFEM, Bys1, hydrophobin) | Wrapper built (2026-10-06): `modules/pfam.py` reads `hmmsearch --domtblout` results and `resources/sorting_hat/family_table.tsv` (24 families; 10 active since 2026-10-08: PA14, CFEM, the seven hydrophobin-class models and HsbA; the others inactive). A family writes `unavailable` until the owner signs it off. **The strict hydrophobin call has a `smoke` status in 8 proteomes; no other family has a status, and there are no reviewed member lists** (agent task 04) | `src/cellsurface_sorting_hat/modules/pfam.py`, `docs/agent-tasks/04-wall-family-domain-controls.md` |
+| Step 3 antigen layer | *Coccidioides* only | `pipelines/cocci_antigens/` |
+| Cysteine-rich secreted candidates (PRA3-like) | on `main` (PR #36). Full-length PRA3 structure re-run found no fold (PR #42, merged) | `pipelines/cys_candidates/` |
+| PF28404 (ARB_05178) family | search of 831 proteomes and a 217-protein tree (PR #44, merged). Not specific to *Coccidioides*; four paralog groups older than the genus. Function unknown | `explorations/pf28404_family/`, `docs/reports/2026-10-02-pf28404-family.md` |
 | Orchestrator `cellsurface_sorting_hat` (one table, one column per tool) | built and run end to end (PRs #62 to #77); spec `docs/decisions/2026-10-04-orchestrator-design.md`; the calls, their meaning and their status are in `docs/design/CLASSES.md` | `src/cellsurface_sorting_hat/`, `docs/design/CLASSES.md` |
-| Stage-2 adhesin classifier prototype (ESM C 300M) | prototype, not packaged | `analysis/model_review/stage2_proof_of_concept.py` |
+| Stage-2 adhesin classifier prototype (ESM C 300M) | prototype, not packaged | `explorations/model_review/stage2_proof_of_concept.py` |
 
 No model ships. Version 0.2.0 is cut only after a validated surface-glycoprotein model exists.
 
@@ -143,8 +143,8 @@ Short answer to "what can this predict today, and how well in Onygenales and *As
 |---|---|---|
 | `adhesion_predict` CLI (ESM-2 + logistic regression) | **shipped, in use** — but it is a *surface glycoprotein* detector, ~12% adhesin precision on S288C | `src/adhesion_predict/` |
 | Embedding bugs (padding in mean-pool, silent batch drops) | **fixed**, not yet merged to `main` | PR #18 |
-| Stage-2 adhesin classifier (ESM C 300M) | **prototype only** — not packaged, no CLI, no model file | `analysis/model_review/stage2_proof_of_concept.py` |
-| Curated labels | 75 adhesins / 63 hard negatives, ~87% Saccharomycotina | `data/curated/` |
+| Stage-2 adhesin classifier (ESM C 300M) | **prototype only** — not packaged, no CLI, no model file | `explorations/model_review/stage2_proof_of_concept.py` |
+| Curated labels | 75 adhesins / 63 hard negatives, ~87% Saccharomycotina | `truth/curated/` |
 | Kingdom screen (5,802 species) | done, but reads as *surface glycoprotein* counts, and used the pre-fix embedding code | `analysis/kingdom_survey/` |
 
 So there is no deployable adhesin predictor today. There is a deployable surface-protein
@@ -152,7 +152,7 @@ predictor, and a stage-2 prototype that works in one clade.
 
 ## 2. Label coverage for the clades in question
 
-From `data/curated/surface/surface.tsv`:
+From `truth/curated/surface/surface.tsv`:
 
 | genome | surface proteins | adhesin | non-adhesin | labeled |
 |---|---|---|---|---|
@@ -237,14 +237,14 @@ In order:
 Until step 1 exists, any *Coccidioides* or *Aspergillus* adhesin call from this tool should be
 labelled explicitly as **a hypothesis with unknown error rate**.
 
-*Reproduce the tables here with `analysis/model_review/clade_status_report.py`.*
+*Reproduce the tables here with `explorations/model_review/clade_status_report.py`.*
 
 
 ---
 
 ## 7. After curating Onygenales + Eurotiales (added 2026-09-27)
 
-`data/curated/adhesins/eurotiomycetes_seeds.tsv` adds 21 literature-curated rows (10
+`truth/curated/adhesins/eurotiomycetes_seeds.tsv` adds 21 literature-curated rows (10
 Onygenales, 11 Eurotiales). Trainable Eurotiomycetes labels went **7 → 22** (8 adhesin,
 14 non-adhesin). Onygenales went from zero labels to seven.
 

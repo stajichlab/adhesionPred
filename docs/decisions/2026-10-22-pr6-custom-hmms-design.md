@@ -1,6 +1,6 @@
 # PR 6: custom profile HMMs for what Pfam misses, with leave-clade-out
 
-*2026-10-22. Author: Claude Code (claude-sonnet-5-5). Status: owner decisions recorded (section 7, final 2026-10-22); the body follows them. This is the own spec that the plan (section "PR 6") requires before work starts. Plan: `docs/decisions/2026-10-17-sorting-hat-review-fixes-and-wall-fusion-testing.md`. Decisions already made by the owner: D8, D9, D19, D20 (2026-10-17 spec) and the Kiss decisions of 2026-10-22 (`docs/reports/2026-10-18-kiss-feasibility.md`, section 10). Numbers below were recomputed from `candidate_groups.tsv` (this folder's `2026-10-22-pr6-custom-hmms-data/`), the Task 5.4 outputs (job 30233470, `recall_by_slice.tsv`, `clusters_missed.tsv`) and the cluster record (`docs/reports/data/kiss_cluster_split_2026-10-22/`).*
+*2026-10-22. Author: Claude Code (claude-sonnet-5-5). Status: owner decisions recorded (section 7, final 2026-10-22); the body follows them. This is the own spec that the plan (section "PR 6") requires before work starts. Plan: `docs/decisions/2026-10-17-sorting-hat-review-fixes-and-wall-fusion-testing.md`. Decisions already made by the owner: D8, D9, D19, D20 (2026-10-17 spec) and the Kiss decisions of 2026-10-22 (`docs/reports/2026-10-18-kiss-feasibility.md`, section 10). Numbers below were recomputed from `candidate_groups.tsv` (this folder's `2026-10-22-pr6-custom-hmms-data/`), the Task 5.4 outputs (job 30233470, `recall_by_slice.tsv`, `clusters_missed.tsv`) and the cluster record (`report_data/kiss_cluster_split_2026-10-22/`).*
 
 ## 1. What the Task 5.4 baseline showed
 
@@ -77,13 +77,13 @@ Missed clusters by stratum: wall 8 shared and 20 clade-only; adhesion 0 shared a
 - **Leave-species-out inside a clade** (for example hold out *Candida* and train on *Saccharomyces*): `descriptive` only.
 
 **4.3 Training sequences (decisions 5, 7).** In order of trust:
-1. Kiss members of the family outside the held-out unit (the control set, `data/controls/wall-fusion-kiss2019/`).
+1. Kiss members of the family outside the held-out unit (the control set, `truth/controls/wall-fusion-kiss2019/`).
 2. Outside homologs found by `jackhmmer` or `phmmer` against UniProt (reviewed fungal proteins are the first choice; the exact set, its download date and hash are fixed at step 6.2). The search is by sequence, so it also reaches families without a Pfam model, which the Pfam-keyed second source of the feasibility report (section 7 there) does not. Step 6.2 reports **how many clade-only clusters (adhesion 12, wall 20 among the 44) have any outside homolog**. The ones with none are left to a non-homology module outside this PR.
 3. Family representatives (the 35 *A. fumigatus* orthologs) may be training seeds (Kiss decision 6); never test members, never counted toward a floor.
 
 **Minimum training set (decision 7, provisional like the floor):** at least 5 sequences in at least 2 clades outside the held-out unit. A unit that cannot meet it is recorded as `not_buildable` and reported, not built.
 
-**4.4 Independence rule.** For each held-out unit (a clade, or a cluster for leave-cluster-out) the build alignment contains no member of the unit, none that clusters with it at 30% identity and 50% coverage (the Task 5.3 rule), and no Kiss family-mate in the held-out clade. The build writes a manifest (training accessions with cluster ids and clades, aligner and HMMER versions, commands, file hashes). A test checks that the held-out accessions and their 30% neighbours are absent from the manifest (precedent: `analysis/hydrophobin_truth/lco.py`).
+**4.4 Independence rule.** For each held-out unit (a clade, or a cluster for leave-cluster-out) the build alignment contains no member of the unit, none that clusters with it at 30% identity and 50% coverage (the Task 5.3 rule), and no Kiss family-mate in the held-out clade. The build writes a manifest (training accessions with cluster ids and clades, aligner and HMMER versions, commands, file hashes). A test checks that the held-out accessions and their 30% neighbours are absent from the manifest (precedent: `truth/hydrophobin_truth/lco.py`).
 
 **4.5 Build and cutoff (decision 8).** Align with MAFFT L-INS-i (the precedent used it after `--auto` failed a pre-registered column check; availability on HPCC to be checked), `hmmbuild`, then a cutoff set from the training clades only, by the hydrophobin rule: the lowest bit score at or above a floor at which the unlabelled extra calls on the false-hit proteomes (4.8) are at most **5 per 10,000 proteins** and the call rate on the shared hard negatives (161 rows; 6 `#neg` copies of overlap accessions sit in mixed clusters) is at most a rate fixed in advance. Over the four kept proteomes (32,491 proteins) the extra-call limit is 16.2, so **about 16 extra calls in all**. Both limits are written at the freeze commit, before any held-out score is looked at. No positive's score sets a cutoff. The freeze also fixes the aligner command line, the cutoff floor, the held-out units, the minimum training set and the thresholds of 4.6, and lists the weak-evidence rows by name (decision 12).
 
@@ -95,7 +95,7 @@ The comparison is paired: a custom model counts as adding recall only for cluste
 
 **4.7 False hits.** Each custom model is scored on the shared negatives (per group, never pooled) and on the wall false-hit panel for its slice, descriptively (wall rows are never negatives for the adhesion call, D20). A model that hits above the fixed rate is reported and not shipped.
 
-**4.8 Proteome set (decision 9b).** One proteome per species in any analysis or testing, from now on. Proteomes with internal-ID headers are removed (`Afum_Af293_Fungi5k`, `Bder_ER3`). The kept proteomes are `Afum_Af293_UniProt` (9,647 proteins), `Calb_SC5314` (6,212), `Cimm_RS` (9,910) and `Scer_S288C` (6,722): 32,491 in all (`scripts/sorting_hat/refresh_3_10/inputs.tsv`). The other proteomes of that file (`Afum_A1163`, `Afum_W72310`, `Scer_S288C_nodubious`, and the two removed) are not used. The 2026-10-17 run records and the 2026-10-22 re-run records are history and are not changed; the rule applies to what is run from now on, including the PR 6 false-hit checks. The proteome split used for tuning and testing the cutoff (hydrophobin precedent: tuning and test halves, seeded and stored before scoring) has to fit four species; how many tuning proteomes remain is fixed at the freeze.
+**4.8 Proteome set (decision 9b).** One proteome per species in any analysis or testing, from now on. Proteomes with internal-ID headers are removed (`Afum_Af293_Fungi5k`, `Bder_ER3`). The kept proteomes are `Afum_Af293_UniProt` (9,647 proteins), `Calb_SC5314` (6,212), `Cimm_RS` (9,910) and `Scer_S288C` (6,722): 32,491 in all (`pipelines/sorting_hat/refresh_3_10/inputs.tsv`). The other proteomes of that file (`Afum_A1163`, `Afum_W72310`, `Scer_S288C_nodubious`, and the two removed) are not used. The 2026-10-17 run records and the 2026-10-22 re-run records are history and are not changed; the rule applies to what is run from now on, including the PR 6 false-hit checks. The proteome split used for tuning and testing the cutoff (hydrophobin precedent: tuning and test halves, seeded and stored before scoring) has to fit four species; how many tuning proteomes remain is fixed at the freeze.
 
 ## 5. Status and tier consequences
 
@@ -139,7 +139,7 @@ PR order: **6a** this spec merged; **6b** tests first, the tier-derivation chang
 
 ## 7b. Owner decisions after the step 6.0 scan (final, 2026-10-22)
 
-Step 6.0 (job 30235946, record in `docs/reports/data/pr6_pfam_scan_2026-10-22/`, note `docs/reports/2026-10-22-pr6-pfam-scan.md`) found: of the 44 missed clusters, 2 hit a panel model, 38 hit another Pfam family and 4 have no Pfam hit. The owner decided how to use this:
+Step 6.0 (job 30235946, record in `report_data/pr6_pfam_scan_2026-10-22/`, note `docs/reports/2026-10-22-pr6-pfam-scan.md`) found: of the 44 missed clusters, 2 hit a panel model, 38 hit another Pfam family and 4 have no Pfam hit. The owner decided how to use this:
 
 | # | Decision |
 |---|---|

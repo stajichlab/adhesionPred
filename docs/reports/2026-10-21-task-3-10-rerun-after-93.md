@@ -22,4 +22,4 @@ Code commit `7ed2065` (clean clone on HPCC), `categories.yaml` sha256 `f50e1684â
 
 ## Files
 
-`data/sorting_hat/runs_2026-10-21_post93/` (run records) and the two `call_status/*/tandem_repeat_protein.owner_definition.config-of-2026-10-21-post93.json` files. On HPCC the `*_before_93` items, the clone, the wheelhouse and `$NEW` are kept until the owner approves a cleanup.
+`resources/sorting_hat/runs_2026-10-21_post93/` (run records) and the two `call_status/*/tandem_repeat_protein.owner_definition.config-of-2026-10-21-post93.json` files. On HPCC the `*_before_93` items, the clone, the wheelhouse and `$NEW` are kept until the owner approves a cleanup.

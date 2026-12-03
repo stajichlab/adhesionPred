@@ -13,10 +13,10 @@ posadasii* Silveira, 220 aa, v6).
 
 ## What was run
 
-- Candidate list: `analysis/class2b_pra3_fulllength/candidates_fulllength.tsv`. It is a copy of
-  `analysis/class2b_structure/candidates.tsv` plus one row, E9CRM7 (label `PRA3_full`). The
+- Candidate list: `explorations/class2b_pra3_fulllength/candidates_fulllength.tsv`. It is a copy of
+  `explorations/class2b_structure/candidates.tsv` plus one row, E9CRM7 (label `PRA3_full`). The
   original file is unchanged. Q2TVJ9 stays in the list for comparison.
-- Scripts `01`, `02`, `03`, `04`, `05`, `06` in `analysis/class2b_structure/` were used
+- Scripts `01`, `02`, `03`, `04`, `05`, `06` in `explorations/class2b_structure/` were used
   unchanged. Candidate list and work directory were passed on the command line.
 - Work directory: `_workdir/class2b_pra3_fulllength/` (not committed).
 - Foldseek 427df8a6b5d0ef78bee0f98cd3e6faaca18f172d (release 9-427df8a, avx2 build).
@@ -165,16 +165,16 @@ run: Ag2_PRA to 4Y7S 0.807 / 0.77, PRA2 0.799 / 0.76, Ag2 0.797 / 0.76, CalA to 
 
 ## Files
 
-- `analysis/class2b_pra3_fulllength/candidates_fulllength.tsv`
+- `explorations/class2b_pra3_fulllength/candidates_fulllength.tsv`
 - Outputs (not committed): `_workdir/class2b_pra3_fulllength/` (`cif/`, `core_pdb/`,
   `plddt_per_residue.tsv`, `confidence_summary.tsv`, `foldseek/*.tsv`, `logs/`).
 - Command line used for the tables:
-  `05_summarize.py --workdir _workdir/class2b_pra3_fulllength --candidates analysis/class2b_pra3_fulllength/candidates_fulllength.tsv`
+  `05_summarize.py --workdir _workdir/class2b_pra3_fulllength --candidates explorations/class2b_pra3_fulllength/candidates_fulllength.tsv`
 
 ## Follow-up (2026-10-02, later): AlphaFold DB search, disulfide pairing, ARB_05178
 
 Questions from the first report: does a search against AlphaFold DB find anything, and does the
-core keep a consistent disulfide pattern? Scripts: `analysis/class2b_pra3_fulllength/05_afdb_search.sh`
+core keep a consistent disulfide pattern? Scripts: `explorations/class2b_pra3_fulllength/05_afdb_search.sh`
 and `candidates_d4ali1.tsv`.
 
 ### Disulfide pairing in the model

@@ -1,6 +1,6 @@
 # Lectin-like Pfam models: recovery of known fungal lectins and rejection of look-alikes
 
-*2026-10-11. Author: Claude Code (claude-sonnet-5-5). Branch `lectin-validation`. Revision 3. Revision 2 followed independent review 1 (six must-fix items M1 to M6). Revision 3 follows review 2 (`2026-10-11-lectin-validation-review-2.md`, pass with changes; item N1 and minors N2 to N7 are fixed here; one row, PPL, was added, so several numbers changed: see section 11). Task: measure only. The owner decision of the lectin spec (D1, option (c)) stands: there is no lectin call in v1 and no status file. This work creates no call, no status file and no threshold. Code and tables: `analysis/lectin_validation/` (log: `LOG.md`; unchecked claims: `unverified_notes.md`). Tests: `tests/lectin_validation/` (34 pass). Every number below comes from a file in `analysis/lectin_validation/results/` or `controls/`.*
+*2026-10-11. Author: Claude Code (claude-sonnet-5-5). Branch `lectin-validation`. Revision 3. Revision 2 followed independent review 1 (six must-fix items M1 to M6). Revision 3 follows review 2 (`2026-10-11-lectin-validation-review-2.md`, pass with changes; item N1 and minors N2 to N7 are fixed here; one row, PPL, was added, so several numbers changed: see section 11). Task: measure only. The owner decision of the lectin spec (D1, option (c)) stands: there is no lectin call in v1 and no status file. This work creates no call, no status file and no threshold. Code and tables: `explorations/lectin_validation/` (log: `LOG.md`; unchecked claims: `unverified_notes.md`). Tests: `tests/lectin_validation/` (34 pass). Every number below comes from a file in `explorations/lectin_validation/results/` or `controls/`.*
 
 ## 1. Summary
 
@@ -210,7 +210,7 @@ Circularity. (1) The class is defined by Pfam models and positives of mapped fam
 - The 12 `er_housekeeping` rows without an experimental code have function text by similarity.
 - The report script check covers parsing of hit sets only.
 - Data sources are live web resources (UniProt 2026_03, InterPro, UniLectin3D, RCSB, PubMed) on 2026-10-11. The data files are saved in `data/`, except the two raw Swiss-Prot lists (fetch command in `controls/README.md`).
-- The control set is in `analysis/lectin_validation/controls/`, not in `data/controls/` as COMMON-RULES asks. This is an exception recorded here: the set is a measurement table, not a calibration set.
+- The control set is in `explorations/lectin_validation/controls/`, not in `truth/controls/` as COMMON-RULES asks. This is an exception recorded here: the set is a measurement table, not a calibration set.
 
 ## 10. Decisions for the owner
 
@@ -232,9 +232,9 @@ Circularity. (1) The class is defined by Pfam models and positives of mapped fam
 
 ## Files
 
-- Results: `analysis/lectin_validation/results/` (`counts.tsv`, `recall_by_group.tsv`, `false_hits.tsv`, `construction_check.tsv`, `floors.tsv`, `family_recall.tsv`, `leakage_split.tsv`, `identity_bins.tsv`, `strata_shared_clusters.tsv`, `species_count.tsv`, `pf07938_xref_names.tsv`, `misses.tsv`, `ga_margins.tsv`, `species_clusters.tsv`, `per_row_hits.tsv`, `mixed_clusters.tsv`, `report_script_check.tsv`, `swissprot_background.*`, `d4al26_vs_six.m8`).
-- Truth set: `analysis/lectin_validation/controls/` (`controls.tsv`, `sequences.faa`, `clusters.tsv`, `rejected.tsv`, `counts.md`, `README.md`, `unverified_notes.md`).
-- Code: `analysis/lectin_validation/*.py`, `run_all.sh`. Tests: `tests/lectin_validation/`.
+- Results: `explorations/lectin_validation/results/` (`counts.tsv`, `recall_by_group.tsv`, `false_hits.tsv`, `construction_check.tsv`, `floors.tsv`, `family_recall.tsv`, `leakage_split.tsv`, `identity_bins.tsv`, `strata_shared_clusters.tsv`, `species_count.tsv`, `pf07938_xref_names.tsv`, `misses.tsv`, `ga_margins.tsv`, `species_clusters.tsv`, `per_row_hits.tsv`, `mixed_clusters.tsv`, `report_script_check.tsv`, `swissprot_background.*`, `d4al26_vs_six.m8`).
+- Truth set: `explorations/lectin_validation/controls/` (`controls.tsv`, `sequences.faa`, `clusters.tsv`, `rejected.tsv`, `counts.md`, `README.md`, `unverified_notes.md`).
+- Code: `explorations/lectin_validation/*.py`, `run_all.sh`. Tests: `tests/lectin_validation/`.
 - Sources: PubMed (abstracts of the PMIDs named); UniProtKB 2026_03; UniLectin3D (CC BY 4.0); RCSB PDB; InterPro (Pfam seeds); Pfam 38.2.
 
 ## 11. What changed in revision 3 (review 2)

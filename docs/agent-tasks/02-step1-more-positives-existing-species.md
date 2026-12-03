@@ -25,7 +25,7 @@ Sources: `_workdir/step1_compare/phasec/metrics.json`, `clusters.tsv.gz`, `eval_
 
 1. Why does Phase C label the *S. cerevisiae* and *C. albicans* per-species sets `smoke test` when
    they have 79 and 153 positives? Read `docs/decisions/2026-10-01-step1-phase-c-evaluation-design.md`
-   (section 4, ruling C-8) and `analysis/step1_compare/phasec/`. The label may depend on the ML
+   (section 4, ruling C-8) and `truth/step1_compare/phasec/`. The label may depend on the ML
    candidates and not on R0. State the exact rule and which candidate fails it.
 2. The truth set counts 23 direct-evidence surface genes for *A. fumigatus* but the Phase C set has
    19 positives. Where do the 4 go (no sequence, dedupe, ambiguous, other)? Use `sequence_counts.tsv`,
@@ -42,7 +42,7 @@ of 0.131). Do not estimate how many rows are needed; report what you find.
 - Positives: GO cell wall / extracellular / cell surface terms with direct evidence codes (IDA, HDA,
   IMP, IGI, EXP) that are **newer than** the annotation files used in Phase A, or that Phase A
   rejected for a stated reason that you can now resolve. Compare with
-  `analysis/step1_compare/01_extract_go_truth.py` and `labels.py` (rule D1).
+  `truth/step1_compare/01_extract_go_truth.py` and `labels.py` (rule D1).
 - Negatives: only if a stratum is thin (N-sec, PM-TM). Same evidence rules.
 - Literature rows: PMID and quote.
 
@@ -53,7 +53,7 @@ supports.
 
 ## Deliverables
 
-`data/controls/step1-existing-species/` as in `COMMON-RULES.md`, plus `findings.md` with the
+`truth/controls/step1-existing-species/` as in `COMMON-RULES.md`, plus `findings.md` with the
 answers to the three questions. Do not change anything in `_workdir/step1_compare/phasec/`. A new
 Phase C run is a separate task for the owner.
 

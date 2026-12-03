@@ -1,4 +1,4 @@
-"""Tests of the AGA1-class prediction step drafts (analysis/aga1_class/).
+"""Tests of the AGA1-class prediction step drafts (pipelines/aga1_class/).
 
 ALL tool outputs below are SYNTHETIC, hand-written, tiny, and only follow the documented or assumed layouts (UNVERIFIED until the
 first real output is seen). No real sequence or prediction is used.
@@ -13,7 +13,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-D = ROOT / "analysis/aga1_class"
+D = ROOT / "pipelines/aga1_class"
 
 
 def load(name):
@@ -316,7 +316,7 @@ def test_build_fasta_synthetic_and_failures():
 
 def test_stage_refuses_output_inside_repo_or_existing(tmp_path):
     with pytest.raises(SystemExit, match="outside the repo"):
-        stage.main(["--out", str(ROOT / "analysis/aga1_class/staged_here")])
+        stage.main(["--out", str(ROOT / "pipelines/aga1_class/staged_here")])
     with pytest.raises(SystemExit, match="exists"):
         stage.main(["--out", str(tmp_path)])
 

@@ -183,7 +183,7 @@ def antigen_rows(proteins, taxa, protein_map, by_gene, applicable_taxa):
 
 
 def cys_rows(proteins, taxa, cys_table, applicable_taxa):
-    """``cys_table``: ``{protein_id: row}`` from ``candidates.tsv.gz`` of ``analysis/cys_candidates``."""
+    """``cys_table``: ``{protein_id: row}`` from ``candidates.tsv.gz`` of ``pipelines/cys_candidates``."""
     _check_taxa(proteins, taxa, "cys")
     rows = []
     for p in proteins:

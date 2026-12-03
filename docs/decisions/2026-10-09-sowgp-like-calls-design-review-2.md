@@ -23,10 +23,10 @@ Fix. State that specificity-only entries get `unvalidated` and that their specif
 
 Evidence.
 - `call_status.py` lines 177 to 180: `stale_reason` returns "config differs" when `source.config_sha256` differs from the run's config hash. `call_status.py` line 8: "A stale file is never used."
-- M5b2 adds two calls, two thresholds and mechanism-list entries to `categories.yaml`. The config hash changes. The `tandem_repeat_protein` call status files (`docs/reports/data/sorting_hat/call_status/{Scer_S288C,Calb_SC5314}/tandem_repeat_protein.owner_definition.config-with-surface-attachment.json`, the current ones per the M2 spec line 41) become stale.
+- M5b2 adds two calls, two thresholds and mechanism-list entries to `categories.yaml`. The config hash changes. The `tandem_repeat_protein` call status files (`report_data/sorting_hat/call_status/{Scer_S288C,Calb_SC5314}/tandem_repeat_protein.owner_definition.config-with-surface-attachment.json`, the current ones per the M2 spec line 41) become stale.
 - The M2 spec line 131 says "M5 ... require[s] the repeat re-measurement again". The M5 spec line 48 says a threshold change "changes `config_sha256` only", and M5b2's check is "config hash change noted". Neither says that the existing statuses stop applying or that they must be measured again.
 
-Fix. In M5b2 (or a new task after it) re-run `calibrate truth --call-status` for `tandem_repeat_protein` in S288C and *C. albicans* with the new config, using `analysis/calibration_truth/repeat_call_truth/truth_v3.{Scer_S288C,Calb_SC5314}.tsv`. Rewrite line 48: "any `categories.yaml` change changes `config_sha256`, which makes every call status file stale".
+Fix. In M5b2 (or a new task after it) re-run `calibrate truth --call-status` for `tandem_repeat_protein` in S288C and *C. albicans* with the new config, using `truth/calibration_truth/repeat_call_truth/truth_v3.{Scer_S288C,Calb_SC5314}.tsv`. Rewrite line 48: "any `categories.yaml` change changes `config_sha256`, which makes every call status file stale".
 
 ### M3. MAJOR: the `sowgp_unit` module as written makes every non-hit protein `not_assessable`; the `sowgp_ortholog` expression is not given
 
@@ -41,7 +41,7 @@ Fix. Write "one row per protein in the FASTA; `hit` 1 and `n_units` the row coun
 
 ### m1. MINOR: the BAD1 control row repeats "not verified", but review 1 verified that it was not run
 
-Evidence. `analysis/cocci_repeats/unit_bad1_like.tsv` does not exist. `analysis/cocci_repeats/logs/` has no log for script 38 or 39 (checked again). Spec section 2 row "BAD1 control" still says "whether it was run is not verified".
+Evidence. `pipelines/cocci_repeats/unit_bad1_like.tsv` does not exist. `pipelines/cocci_repeats/logs/` has no log for script 38 or 39 (checked again). Spec section 2 row "BAD1 control" still says "whether it was run is not verified".
 
 Fix. Write "not run: `unit_bad1_like.tsv` absent, no log".
 
@@ -65,13 +65,13 @@ Fix. RS row: positive = `XP_001245172.2` only. Silveira row: state the tier of `
 
 ### m5. MINOR: the `tuned_on_truth` label for the RS positive is verified, not only plausible
 
-Evidence. `docs/reports/data/sorting_hat/panel.tsv` line 2: `XP_001245172.2`, `tandem_repeat_protein`, tuning `tuned`. The `pro_cys_array_protein` call reads the same `repeat02`/`repeat14` modules. The source of the 15% and 4% thresholds is still unrecorded, as the spec says.
+Evidence. `report_data/sorting_hat/panel.tsv` line 2: `XP_001245172.2`, `tandem_repeat_protein`, tuning `tuned`. The `pro_cys_array_protein` call reads the same `repeat02`/`repeat14` modules. The source of the 15% and 4% thresholds is still unrecorded, as the spec says.
 
 Fix. Section 4 row 4: "`tuned_on_truth` (SOWgp tuned the repeat modules, panel.tsv; the source of the composition thresholds is not recorded)".
 
 ### m6. MINOR: name the truth files for the specificity-only `pro_cys_array_protein` entries
 
-Evidence. Section 4 row 5 says "repeat-truth proteins that are not Pro/Cys-rich arrays". The files are `analysis/calibration_truth/repeat_call_truth/truth_v3.Scer_S288C.tsv` and `truth_v3.Calb_SC5314.tsv` (commit 5b27195). The spec does not name them or say how a label 1 there becomes label 0 here.
+Evidence. Section 4 row 5 says "repeat-truth proteins that are not Pro/Cys-rich arrays". The files are `truth/calibration_truth/repeat_call_truth/truth_v3.Scer_S288C.tsv` and `truth_v3.Calb_SC5314.tsv` (commit 5b27195). The spec does not name them or say how a label 1 there becomes label 0 here.
 
 Fix. Name the files and the relabel rule.
 
@@ -127,7 +127,7 @@ Code and docs:
 - `status.py` lines 112 to 133: `estimated` needs 20 positives, 20 negatives and 20 clusters per class; the spec's "neither can reach `estimated`" holds.
 - `hydrophobin_relaxed.model_info` and `check_table` accept any single GA pair and check `--cut_ga`, query file name and model length; they can be reused as the spec says.
 - `2026-10-08-hydrophobin-validation-design.md` line 147: T4 "Never added to the truth set, never used for sensitivity."
-- `docs/reports/data/sorting_hat/panel.tsv` lines 2 and 3: SOWgp rows as stated.
+- `report_data/sorting_hat/panel.tsv` lines 2 and 3: SOWgp rows as stated.
 - `REPORT_2026-10-01_sowgp_depth_vs_repeats.md` line 88 (39 of 488) and `REPORT_2026-10-01_sowgp_longread_annotation.md` line 80 (3 of 6 loci split): risk 4 numbers hold.
 - `_workdir/sorting_hat/` has no *C. posadasii* proteome (checked).
 - Not re-run in this review (taken from review 1): the HMMER GA-line tests, the 1,000 synthetic arrays (264 proteins), the sequence-versus-domain counts, and the RS `XP_001245172.2` domain scores.

@@ -5,7 +5,7 @@ A control set is a directory with ``controls.tsv``, ``sequences.faa``, ``cluster
 reported, because a small set is not a defect. The taxon name check needs ``names.dmp`` and is
 skipped when the file is not given.
 
-    python -m cellsurface_sorting_hat.controls data/controls/<dir> [--names-dmp names.dmp]
+    python -m cellsurface_sorting_hat.controls truth/controls/<dir> [--names-dmp names.dmp]
 """
 
 import argparse

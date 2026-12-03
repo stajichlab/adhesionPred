@@ -1,7 +1,7 @@
 import importlib.util
 from pathlib import Path
 
-SCRIPT = Path(__file__).resolve().parents[2] / "analysis/hydrophobin_truth/make_hard_negatives.py"
+SCRIPT = Path(__file__).resolve().parents[2] / "truth/hydrophobin_truth/make_hard_negatives.py"
 spec = importlib.util.spec_from_file_location("make_hard_negatives", SCRIPT)
 m = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(m)

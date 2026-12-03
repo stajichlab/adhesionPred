@@ -6,7 +6,7 @@ question, because most of PRA is not a stable fold at all.
 
 ## 1. PRA/Ag2 is not one fold — most of it is disordered
 
-`analysis/cocci_antigens/literature_antigens.fa` carries PRA's sequence (UniProt Q6QJA6, from
+`pipelines/cocci_antigens/literature_antigens.fa` carries PRA's sequence (UniProt Q6QJA6, from
 Zhu et al. 1996, *Gene* 181:121-125, [doi:10.1016/S0378-1119(96)00486-6](https://doi.org/10.1016/S0378-1119(96)00486-6)).
 AlphaFold DB already has a model (`AF-Q6QJA6-F1`, v6, mean pLDDT 62 — moderate/low overall).
 Per-residue pLDDT lines up exactly with the domain boundaries the 1996 paper reported from
@@ -28,7 +28,7 @@ prediction had to be run — AlphaFold DB already covers this TrEMBL accession.
 
 Queried the Fungi_5k `functionalDB` duckdb's precomputed Pfam scan (no new HMMER run needed) for
 PF05730 across all 71 Onygenales genomes in Fungi_5k — script:
-`analysis/model_review/pra_cfem_survey.py`, output: `analysis/model_review/cfem_onygenales.tsv`
+`explorations/model_review/pra_cfem_survey.py`, output: `explorations/model_review/cfem_onygenales.tsv`
 (untracked/regenerable, same convention as other `*_profile_*.tsv` outputs).
 
 - **415 CFEM-domain proteins across 71 Onygenales genomes** (~6/genome on average).
@@ -70,5 +70,5 @@ PF05730 across all 71 Onygenales genomes in Fungi_5k — script:
 
 Map the 6 non-PRA Coccidioides CFEM proteins to FungiDB locus tags, check whether they score as
 antigens/adhesins in the existing pipelines, and check pangenome prevalence/copy-number the same
-way `analysis/cocci_antigens/NOTES.md` did for SOWgp and Ag2/PRA — this is the natural
+way `pipelines/cocci_antigens/NOTES.md` did for SOWgp and Ag2/PRA — this is the natural
 continuation of both class 2a (pangenome variability) and this class 2b survey.

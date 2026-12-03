@@ -1,5 +1,5 @@
-"""Site rules for the one-off run drivers in analysis/hydrophobin_truth/run/ (the lint tests of
-scripts/sorting_hat do not look here)."""
+"""Site rules for the one-off run drivers in truth/hydrophobin_truth/run/ (the lint tests of
+pipelines/sorting_hat do not look here)."""
 
 import re
 import subprocess
@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-RUN = Path(__file__).resolve().parents[2] / "analysis/hydrophobin_truth/run"
+RUN = Path(__file__).resolve().parents[2] / "truth/hydrophobin_truth/run"
 SCRIPTS = sorted(p for p in RUN.iterdir() if p.suffix in (".sh", ".sbatch"))
 
 

@@ -11,8 +11,8 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-WF = ROOT / "analysis/wall_fusion_truth"
-NEG = ROOT / "data/controls/hard-negatives-shared"
+WF = ROOT / "truth/wall_fusion_truth"
+NEG = ROOT / "truth/controls/hard-negatives-shared"
 
 
 def load(name):

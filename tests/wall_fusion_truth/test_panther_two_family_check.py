@@ -5,7 +5,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-REC = ROOT / "docs/reports/data/panther_two_family_check"
+REC = ROOT / "report_data/panther_two_family_check"
 COLUMNS = {
     "family_totals.tsv": [
         "panther_family",

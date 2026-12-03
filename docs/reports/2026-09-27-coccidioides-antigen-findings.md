@@ -4,7 +4,7 @@
 Analysis: Claude Code (Opus 5) with J. Stajich.
 
 > **Status: internal working report, shared for comment. Provisional. No experimental
-> validation of anything below. Every number is reproducible from `analysis/cocci_antigens/`;
+> validation of anything below. Every number is reproducible from `pipelines/cocci_antigens/`;
 > every claim traces to a script, a database record, or a PMID. Please read §7 (limitations)
 > before using any candidate list.**
 
@@ -138,7 +138,7 @@ Pro/Asp-rich repeat; Hung et al. 2002) appearing directly in the alignment.
 > but the check below shows it measures a gene-model gap).** Read depth over the RS gene
 > (`GG704914:970,094..971,690`) was measured with mosdepth 0.3.12 in 559 CRAMs aligned to the
 > *C. immitis* RS reference. Full method, paths and tables:
-> `analysis/cocci_repeats/REPORT_2026-10-01_sowgp_depth_vs_repeats.md`. Ratio = gene depth /
+> `pipelines/cocci_repeats/REPORT_2026-10-01_sowgp_depth_vs_repeats.md`. Ratio = gene depth /
 > strain genome-wide depth.
 >
 > - **The 39 of 488 strains with no SOWgp gene model (8.0%) all have normal depth.** Ratios are
@@ -200,7 +200,7 @@ The lists below add the secretion requirement.
 
 ### 5.2 Tier 1 — secreted + universal + *Coccidioides*-specific + spherule-induced (n = 14)
 
-`analysis/cocci_antigens/TIER1_candidates.tsv`
+`pipelines/cocci_antigens/TIER1_candidates.tsv`
 
 | protein | len | TM | mycelia TPM | spherule 48 h | log2FC | prevalence | Pfam |
 |---|---|---|---|---|---|---|---|
@@ -226,7 +226,7 @@ The lists below add the secretion requirement.
 
 ### 5.3 Tier 2 — secreted + universal + *Coccidioides*-specific (n = 45)
 
-`analysis/cocci_antigens/TIER2_candidates.tsv`. Superset of Tier 1 without the expression
+`pipelines/cocci_antigens/TIER2_candidates.tsv`. Superset of Tier 1 without the expression
 requirement. Use this if spherule-stage expression is not a requirement, e.g. for antigens
 detectable in mycelial-phase laboratory exposure.
 
@@ -314,7 +314,7 @@ This work doubled as a test of whether a protein language model helps in a searc
 
 ## 9. Files
 
-All under `analysis/cocci_antigens/`:
+All under `pipelines/cocci_antigens/`:
 
 | file | contents |
 |---|---|

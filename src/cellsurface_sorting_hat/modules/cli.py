@@ -28,7 +28,7 @@ from cellsurface_sorting_hat.modules.base import (
 
 APPLICABLE_RS = {
     246410
-}  # C. immitis RS (taxon_id in analysis/step1_compare/phasec/tc_taxon_clades.tsv)
+}  # C. immitis RS (taxon_id in truth/step1_compare/phasec/tc_taxon_clades.tsv)
 
 
 # blanks are real: the spherule table has rows without a padj or a day 8 value
@@ -118,7 +118,7 @@ def build_parser():
         metavar="MODEL=FILE",
         help="logreg=F rf=F gboost=F (feature_classifier.py apply)",
     )
-    p.add_argument("--thresholds", required=True, help="data/sorting_hat/aga1_model_thresholds.tsv")
+    p.add_argument("--thresholds", required=True, help="resources/sorting_hat/aga1_model_thresholds.tsv")
     p.add_argument(
         "--taxdump", required=True, help="nodes.dmp of the NCBI taxonomy (lineage of each taxon)"
     )
@@ -159,7 +159,7 @@ def build_parser():
     p.add_argument("--ranking", required=True)
     p.add_argument("--protein-map", required=True)
 
-    p = sub.add_parser("cys", help="Cys-rich tiers (analysis/cys_candidates candidates.tsv.gz)")
+    p = sub.add_parser("cys", help="Cys-rich tiers (pipelines/cys_candidates candidates.tsv.gz)")
     _common(p)
     _taxa_args(p)
     p.add_argument("--candidates", required=True)

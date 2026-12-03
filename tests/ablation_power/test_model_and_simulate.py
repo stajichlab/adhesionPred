@@ -1,4 +1,4 @@
-"""Tests for analysis/ablation_power/model.py and simulate.py."""
+"""Tests for explorations/ablation_power/model.py and simulate.py."""
 
 import benchmark_data as bd
 import model

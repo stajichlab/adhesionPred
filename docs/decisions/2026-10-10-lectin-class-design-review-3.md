@@ -1,6 +1,6 @@
 # Lectin class design: review 3
 
-*2026-10-10. Independent review of `docs/decisions/2026-10-10-lectin-class-design.md`, revision 3 (commit `2cc718c`, branch `lectin-class-spec-r3`). Reviewer: Claude Code (claude-opus-5-5). The spec is not edited. Review files are in `analysis/lectin_class_spec/review3/`. Login-node runs only. No SLURM jobs. Section numbers and fact numbers (F1 to F26) refer to revision 3.*
+*2026-10-10. Independent review of `docs/decisions/2026-10-10-lectin-class-design.md`, revision 3 (commit `2cc718c`, branch `lectin-class-spec-r3`). Reviewer: Claude Code (claude-opus-5-5). The spec is not edited. Review files are in `truth/lectin_class_spec/review3/`. Login-node runs only. No SLURM jobs. Section numbers and fact numbers (F1 to F26) refer to revision 3.*
 
 ## Verdict
 
@@ -40,7 +40,7 @@ Four problems remain. Two of them change what the owner reads about the main dec
 
 | Claim | Check | Result |
 |---|---|---|
-| F25 whole-proteome U | `review3/recount_u.py` on `review2/whole_proteome_hits.tsv` and `r3/cbm_whole_proteome_hits.tsv`, against `analysis/fungi_scan/selection_discovery.tsv` (653 proteomes, 653 distinct genera, 6,847,098 proteins) | PF07938: 997 proteins, 392 genera (60.0%); Onygenales 11, Aspergillaceae 4. Score 50 or more 188 (28.8%); 100 or more 104 (15.9%); 200 or more 52 (8.0%); 300 or more 40 (6.1%). FB_lectin 75 / 68 (10.4%). LDL 39 / 36 (5.5%). Gal-bind_lectin 41 / 31 (4.7%). CCL2-like 2 / 2 (0.3%). CBM_14 54 / 31 (4.7%). Chitin_bind_1 2,222 / 572 (87.6%). **All match.** Output: `review3/recount_u.txt`. |
+| F25 whole-proteome U | `review3/recount_u.py` on `review2/whole_proteome_hits.tsv` and `r3/cbm_whole_proteome_hits.tsv`, against `explorations/fungi_scan/selection_discovery.tsv` (653 proteomes, 653 distinct genera, 6,847,098 proteins) | PF07938: 997 proteins, 392 genera (60.0%); Onygenales 11, Aspergillaceae 4. Score 50 or more 188 (28.8%); 100 or more 104 (15.9%); 200 or more 52 (8.0%); 300 or more 40 (6.1%). FB_lectin 75 / 68 (10.4%). LDL 39 / 36 (5.5%). Gal-bind_lectin 41 / 31 (4.7%). CCL2-like 2 / 2 (0.3%). CBM_14 54 / 31 (4.7%). Chitin_bind_1 2,222 / 572 (87.6%). **All match.** Output: `review3/recount_u.txt`. |
 | Independent hmmsearch | `review3/rescan_pf07938.sh`: `hmmsearch --cut_ga` (HMMER 3.4), PF07938 from Pfam 38.2 (`hmmfetch`; GA 25.3, NSEQ 3), 25 proteomes drawn at random (seeded `shuf`) from the 653 | 36 proteins in 14 of 25 proteomes. **Identical protein set and identical scores** to the committed table (maximum difference 0.0). Output: `review3/compare_rescan.txt`, `rescan_sample.txt`. |
 | F26 SignalP 6 | Read `signalp6/prediction_results.txt` (57 rows: 15 SP, 42 OTHER). Re-ran `signalp6 --organism eukarya --mode fast` on the 6 AAL-like sequences plus Ecp6 (B3VBK9) and Emp46 (Q12396) (`review3/signalp6_check.sh`) | All 6 AAL-like OTHER; P(SP) FleA 0.000002, SapL1 0.000000, AAL 0.000420, AOL 0.000017, *A. oryzae* 0.000001, *Ralstonia* 0.002805. Ecp6 SP (cleavage 18-19), Emp46 SP 0.711751 (cleavage 46-47). **Identical to the committed values.** Note: the module `signalp/6` points to the 6.0i package; its binary reports "6.0h". F26 says "6.0h ... module `signalp/6`". Both are true; say so (L4). |
 | F25 truth scores, F24 Avr4 | Read `r3/pf07938_truth_scores.tbl`, `r3/avr4_hmmscan.tbl`; CBM_14 GA from Pfam 38.2 | Q2UNX8 525.1, FleA 489.1, SapL1 300.7, AAL 158.6, AOL 132.6, *Ralstonia* 42.3. Avr4 CBM_14 28.7, E 1.8e-6, GA 22.1. **Match.** |
@@ -175,4 +175,4 @@ Minor (can go with the above): L1 (Pitangui 2021 is a review), L2 (seed leakage 
 - I did not test whether the engine accepts a module that no call reads (H1). I read the Pfam module code only.
 - I did not check whether the 6 Onygenales proteins are orthologs of each other or of FleA. Their scores and lengths are the only evidence that they are full-length AAL-like proteins.
 - Searches beyond those listed in L5 and M1 were not made. Negative results are "not found by these searches".
-- Scratch files (`_review3_scratch/` in the worktree) are not committed. The scripts and small outputs are in `analysis/lectin_class_spec/review3/`.
+- Scratch files (`_review3_scratch/` in the worktree) are not committed. The scripts and small outputs are in `truth/lectin_class_spec/review3/`.

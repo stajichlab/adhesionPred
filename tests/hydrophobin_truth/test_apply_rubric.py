@@ -1,7 +1,7 @@
 import importlib.util
 from pathlib import Path
 
-SCRIPT = Path(__file__).resolve().parents[2] / "analysis/hydrophobin_truth/apply_rubric.py"
+SCRIPT = Path(__file__).resolve().parents[2] / "truth/hydrophobin_truth/apply_rubric.py"
 spec = importlib.util.spec_from_file_location("apply_rubric", SCRIPT)
 m = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(m)

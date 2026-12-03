@@ -1,7 +1,7 @@
 # Adhesion predictor: code/model review, validation experiments, and a framework plan
 
 *2026-09-27. Review by Claude Code (Opus 5.5) at the request of J. Stajich.
-Experiments are reproducible with `analysis/model_review/run.sh`.*
+Experiments are reproducible with `explorations/model_review/run.sh`.*
 
 ## 1. Bottom line
 
@@ -93,7 +93,7 @@ Length: positives have median length 715–1,414 aa (by source file), negatives 
 ## 4. Experiments run for this review
 
 §4.1–4.3 are on CPU (M-series Mac) with ESM-2 t6_8M; §4.4–4.7 use ESM C 300M embeddings
-computed on HPCC GPUs. Scripts: `analysis/model_review/`.
+computed on HPCC GPUs. Scripts: `explorations/model_review/`.
 Classifier for all rows: `StandardScaler → LogisticRegression(C=1)`. Metrics are pooled
 out-of-fold predictions. "fpr" and "recall" are at p>0.5.
 
@@ -172,8 +172,8 @@ retrained with hard negatives. Correcting the pooling (C1) changes individual ca
 ### 4.4 Stage-2 proof of concept: adhesins vs other surface glycoproteins (2026-09-27)
 
 The central question of this review is whether the *hard* discrimination is learnable at
-all. Using the curated labels (§7, `data/curated/surface/surface.tsv`) and ESM C 300M
-embeddings of those same proteins, `analysis/model_review/stage2_proof_of_concept.py`
+all. Using the curated labels (§7, `truth/curated/surface/surface.tsv`) and ESM C 300M
+embeddings of those same proteins, `explorations/model_review/stage2_proof_of_concept.py`
 answers it. Groups for CV are MMseqs2 30%-identity clusters, so no protein family spans a
 fold; leave-genome-out additionally holds out a whole species.
 
@@ -214,7 +214,7 @@ has not had expert review.
 ### 4.5 Adhesin families are clade-specific, and so is the model (2026-09-27)
 
 Two independent lines of evidence say a single kingdom-wide adhesin model is the wrong
-target. Script: `analysis/model_review/stage2_clade_transfer.py`.
+target. Script: `explorations/model_review/stage2_clade_transfer.py`.
 
 **Pfam census.** UniProt protein counts per subphylum for the families that define known
 adhesins. AMP-binding is a housekeeping control for how deeply each clade is sequenced;
@@ -278,10 +278,10 @@ model:
 2. **Pezizomycotina** — Flo11, PA14, CFEM and CBM18 dominate; needs its own positives. The
    filamentous adhesins already seeded (Mad1/2, MPG1, CspA) are the starting point.
 3. **Basidiomycota** — needs a CPL1-like-centred label set; see
-   `analysis/curation/BASIDIOMYCETE_NOTES.md`. Expect near-zero recall from any
+   `truth/curation/BASIDIOMYCETE_NOTES.md`. Expect near-zero recall from any
    Saccharomycotina-trained model, since the composition is inverted (Cfl1 family: 199–409 aa,
    5–10% Cys, secreted, not GPI; vs Als: 1,155–1,260 aa, ~1% Cys, GPI-anchored).
-4. **Chytridiomycota** — no labels; VWD and CBM18 are leads only (`analysis/chytrid_batrach/`).
+4. **Chytridiomycota** — no labels; VWD and CBM18 are leads only (`explorations/chytrid_batrach/`).
 
 Stage 1 (surface glycoprotein) may still generalize, since signal peptides, GPI anchors and
 Ser/Thr enrichment are universal. That split — **general stage 1, clade-specific stage 2** —
@@ -291,7 +291,7 @@ is the design the evidence supports.
 
 The question that decides whether a PLM earns its place at all: if a Pfam rule matches it,
 the cheaper and more interpretable method should win. Script:
-`analysis/model_review/esm_vs_hmm.py`. Homology-grouped CV, 75 curated adhesins vs 63
+`explorations/model_review/esm_vs_hmm.py`. Homology-grouped CV, 75 curated adhesins vs 63
 curated non-adhesins.
 
 | features | ROC-AUC | PR-AUC | ROC on domain-blind subset | PR on domain-blind subset |
@@ -330,7 +330,7 @@ The Eurotiomycetes labels (§7.3) exposed a consistent failure pattern: BAD1, SO
 are found, while rodA, CalA and gp43 are missed entirely. Testing whether that tracks repeat
 content rather than clade or training composition — out-of-fold scores under homology-grouped
 CV, correlated against sequence properties of the 95 curated adhesins. Script:
-`analysis/model_review/what_the_model_detects.py`.
+`explorations/model_review/what_the_model_detects.py`.
 
 | property | Spearman rho | p |
 |---|---|---|
@@ -429,7 +429,7 @@ Existing labelled sets to harvest and de-duplicate: **FungalRV** (Chaudhuri et a
 10 human pathogens), **FaaPred** (Ramana & Gupta 2010) and Nath 2019. All three used compositional SVMs and
 reported ≥0.87 MCC under random CV, which is the same saturated-benchmark problem described here.
 
-Curation deliverable: `data/curated/adhesins.tsv` with UniProt/NCBI accession, species, family,
+Curation deliverable: `truth/curated/adhesins.tsv` with UniProt/NCBI accession, species, family,
 **evidence level** (E1 = experimental adhesion/binding phenotype; E2 = member of an experimentally
 characterized family with a conserved adhesion domain; E3 = computational only), and PMID.
 Train on E1+E2, report E3 separately.
@@ -446,7 +446,7 @@ Experimentally characterized, non-adhesive proteins that share the adhesin archi
 
 ### 7.3 Onygenales and Eurotiales (curated 2026-09-27)
 
-`data/curated/adhesins/eurotiomycetes_seeds.tsv` — 21 rows, 10 Onygenales and 11 Eurotiales,
+`truth/curated/adhesins/eurotiomycetes_seeds.tsv` — 21 rows, 10 Onygenales and 11 Eurotiales,
 12 adhesins (4 at E1) and 9 hard negatives, all with PMIDs and resolved accessions. Trainable
 Eurotiomycetes labels went 7 → 22; Onygenales went from zero to seven.
 
@@ -510,7 +510,7 @@ first, then fold the globular candidates.
 
 Adhesins sit disproportionately in subtelomeric, repeat-rich, copy-number-variable regions.
 This is the same two-speed genome architecture documented for *Batrachochytrium* virulence
-factors (Wacker et al. 2023; see `analysis/chytrid_batrach/`). **Genomic context — subtelomeric
+factors (Wacker et al. 2023; see `explorations/chytrid_batrach/`). **Genomic context — subtelomeric
 position, TE proximity, copy-number variation between isolates — is information no
 sequence-only model uses.** It is cheap to compute from existing assemblies and is worth
 testing as a feature.
@@ -554,7 +554,7 @@ Scores from both stages are kept, so kingdom-wide analyses can use either level.
 
 ### 9.1 Sizing — **measured**, not estimated (pilot run 2026-09-27, HPCC `short_gpu` gpu09, RTX 6000 Ada)
 
-`analysis/model_review/pilot/` embedded all six reference proteomes with three models
+`explorations/model_review/pilot/` embedded all six reference proteomes with three models
 (length-sorted token-budget batching, bf16, residue-only mean pooling, sliding windows for
 long proteins plus a separate N-terminal embedding). Raw numbers: `pilot/throughput.jsonl`.
 
@@ -670,7 +670,7 @@ Tracking: GitHub issues on `stajichlab/adhesionPred` (§12).
 - `analysis/kingdom_survey/REPORT.md`, `tables/species_adhesion_summary.csv`
 - `analysis/adhesion_properties/REPORT.md` (domain/topology enrichment, AA1 laccases)
 - `analysis/embedding_clustering/REPORT.md`
-- `analysis/model_review/` (this review's scripts)
+- `explorations/model_review/` (this review's scripts)
 
 ## 12. Tracking issues (filed 2026-09-27)
 
@@ -689,13 +689,13 @@ Tracking: GitHub issues on `stajichlab/adhesionPred` (§12).
 | [#17](https://github.com/stajichlab/adhesionPred/issues/17) | Docs/data hygiene |
 
 ## Appendix: files from this review
-- `analysis/model_review/run.sh`: end-to-end reproduction (downloads S288C from SGD, MMseqs2 clustering, embeddings, CV, proteome check)
-- `analysis/model_review/01_embed_esm2_8M.py`: legacy vs. masked pooling embeddings
-- `analysis/model_review/02_cv_and_proteome_eval.py`: CV schemes × feature sets; S288C adhesin and hard-negative panel
-- `analysis/model_review/stage2_proof_of_concept.py`: stage-2 separability (§4.4)
-- `analysis/model_review/stage2_clade_transfer.py`: clade-specificity and the size-matched control (§4.5)
-- `analysis/model_review/esm_vs_hmm.py`: PLM vs domain-annotation baselines (§4.6)
-- `analysis/model_review/what_the_model_detects.py`: repeat-content analysis (§4.7)
-- `analysis/model_review/clade_status_report.py`: per-clade status tables (STATUS.md)
-- `analysis/model_review/pilot/`: measured PLM throughput on HPCC GPUs (§9.1)
-- `analysis/model_review/cv_results.tsv`, `s288c_scores.tsv`, `results.txt`: outputs quoted above
+- `explorations/model_review/run.sh`: end-to-end reproduction (downloads S288C from SGD, MMseqs2 clustering, embeddings, CV, proteome check)
+- `explorations/model_review/01_embed_esm2_8M.py`: legacy vs. masked pooling embeddings
+- `explorations/model_review/02_cv_and_proteome_eval.py`: CV schemes × feature sets; S288C adhesin and hard-negative panel
+- `explorations/model_review/stage2_proof_of_concept.py`: stage-2 separability (§4.4)
+- `explorations/model_review/stage2_clade_transfer.py`: clade-specificity and the size-matched control (§4.5)
+- `explorations/model_review/esm_vs_hmm.py`: PLM vs domain-annotation baselines (§4.6)
+- `explorations/model_review/what_the_model_detects.py`: repeat-content analysis (§4.7)
+- `explorations/model_review/clade_status_report.py`: per-clade status tables (STATUS.md)
+- `explorations/model_review/pilot/`: measured PLM throughput on HPCC GPUs (§9.1)
+- `explorations/model_review/cv_results.tsv`, `s288c_scores.tsv`, `results.txt`: outputs quoted above

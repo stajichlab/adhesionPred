@@ -1,8 +1,8 @@
 # Hydrophobin call validation: first measurement
 
 *2026-10-08. Branch `hydrophobin-validation` (local, not pushed). Spec: `docs/decisions/2026-10-08-hydrophobin-validation-design.md`.
-Plan: `docs/decisions/2026-10-08-hydrophobin-validation.md`. Data: `docs/reports/data/sorting_hat/hydrophobin/` and
-`docs/reports/data/sorting_hat/call_status/hydrophobin/`. Every number below comes from those files or from the commands named.*
+Plan: `docs/decisions/2026-10-08-hydrophobin-validation.md`. Data: `report_data/sorting_hat/hydrophobin/` and
+`report_data/sorting_hat/call_status/hydrophobin/`. Every number below comes from those files or from the commands named.*
 
 ## 1. Summary
 
@@ -14,7 +14,7 @@ Plan: `docs/decisions/2026-10-08-hydrophobin-validation.md`. Data: `docs/reports
 
 ## 2. What was run
 
-- Truth: UniProt release 2026_03, 131 T2 and 43 T3 entries, mapped to the proteomes by BLASTP (at least 95% identity and 90% coverage). Positives are T1/T2 only. T3 mapped proteins are excluded. See `analysis/hydrophobin_truth/README.md`.
+- Truth: UniProt release 2026_03, 131 T2 and 43 T3 entries, mapped to the proteomes by BLASTP (at least 95% identity and 90% coverage). Positives are T1/T2 only. T3 mapped proteins are excluded. See `truth/hydrophobin_truth/README.md`.
 - Negatives: every other protein of the proteome. They are **assumed** negatives.
 - Calls: `hydrophobin_domain` (module `pfam_hydrophobin`, Pfam 38.2 GA, seven hydrophobin-class models) from the core run `out_hyd`; `cys8_pattern` from `cellsurface_sorting_hat_module cys8` with the spacing file `cys8_spacing.yaml` (14 sets, any one set matches, R0 signal peptide required).
 - Status files: `cellsurface_sorting_hat_calibrate truth --module pfam_hydrophobin --leakage partial`, whole truth table (no usable test split, section 6).

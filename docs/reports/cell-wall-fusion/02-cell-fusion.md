@@ -5,7 +5,7 @@ Errata applied 2026-10-17 from reports 05 to 07; items still unverified are mark
 Literature research only. No code was changed. Date: 2026-10-17.
 Sources: PubMed metadata (all PMIDs below were resolved by the PubMed tool and the title matches), and PMC full text through the PubMed tool or Europe PMC XML. Where only an abstract was available this is stated.
 
-Conventions: "Stated" means a sentence in the cited paper says it. "Inference" is mine and is labelled. "Unverified" means I did not find it stated in a paper I read. Pfam IDs are given only when they come from this repo's own `data/sorting_hat/family_table.tsv` (and are marked as such). None of the fusion papers read name a Pfam ID, so the Pfam column is "unverified (no ID stated)" unless a domain name is stated, which is then written as the domain name.
+Conventions: "Stated" means a sentence in the cited paper says it. "Inference" is mine and is labelled. "Unverified" means I did not find it stated in a paper I read. Pfam IDs are given only when they come from this repo's own `resources/sorting_hat/family_table.tsv` (and are marked as such). None of the fusion papers read name a Pfam ID, so the Pfam column is "unverified (no ID stated)" unless a domain name is stated, which is then written as the domain name.
 
 ---
 

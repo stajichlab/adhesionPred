@@ -21,7 +21,7 @@
 - `gene_id` in `curated_gpi.tsv` is the native identifier of the source (for example SGD `S000004924`). D8 matches on `(source_id, gene_id)`.
 - A `curated_gpi.tsv` without the new columns stops step 03 with exit code 2 and a `STOP:` message.
 - Predictor output never counts as evidence for a curated row (decision Q2). Nothing in this plan reads predictor output.
-- New output files need a heading in `analysis/step1_compare/COLUMNS.md` (`tests/step1_compare/test_paths.py::test_every_output_file_has_a_columns_md_heading` checks this).
+- New output files need a heading in `truth/step1_compare/COLUMNS.md` (`tests/step1_compare/test_paths.py::test_every_output_file_has_a_columns_md_heading` checks this).
 - Documents use Simplified Technical English: short sentences, active voice, no idioms.
 - Lint with `uvx ruff@0.3.5 check analysis tests` (CI pins ruff 0.3.5). The pre-commit hook may reformat a file and fail the commit once. Stage and commit again.
 - Every commit message ends with the attribution line that the executing session is told to use. The examples below show `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>`.
@@ -47,10 +47,10 @@ Each line has a test in the task named in brackets.
 
 | File | Change |
 |---|---|
-| `analysis/step1_compare/d8_triage.py` | add `CURATED_GPI_COLUMNS`, `CuratedGpiError`, `read_curated_gpi`, `check_curated_gpi`, `tm_conflicts`; change `classify_pm` |
-| `analysis/step1_compare/03_triage_pm.py` | read validated rows; dictionary instead of set; write `d8_curated_conflicts.tsv` and `curated_gpi_unmatched.tsv` |
-| `analysis/step1_compare/curated_gpi.tsv` | new header (no rows) |
-| `analysis/step1_compare/COLUMNS.md`, `README.md` | document the two new files and the new columns |
+| `truth/step1_compare/d8_triage.py` | add `CURATED_GPI_COLUMNS`, `CuratedGpiError`, `read_curated_gpi`, `check_curated_gpi`, `tm_conflicts`; change `classify_pm` |
+| `truth/step1_compare/03_triage_pm.py` | read validated rows; dictionary instead of set; write `d8_curated_conflicts.tsv` and `curated_gpi_unmatched.tsv` |
+| `truth/step1_compare/curated_gpi.tsv` | new header (no rows) |
+| `truth/step1_compare/COLUMNS.md`, `README.md` | document the two new files and the new columns |
 | `tests/step1_compare/test_d8.py` | new tests; five changes to existing tests, found by content (see Task 3) |
 
 ---
@@ -58,7 +58,7 @@ Each line has a test in the task named in brackets.
 ### Task 1: `classify_pm` with `override_tm`
 
 **Files:**
-- Modify: `analysis/step1_compare/d8_triage.py:108-120`
+- Modify: `truth/step1_compare/d8_triage.py:108-120`
 - Test: `tests/step1_compare/test_d8.py` (add after `test_classify_pm`, line 68)
 
 **Interfaces:**
@@ -105,7 +105,7 @@ def test_classify_pm_unreviewed_gpi_evidence_does_not_beat_tm():
 Run: `PYTHONPATH=src python3.12 -m pytest tests/step1_compare/test_d8.py::test_classify_pm_literature_row_is_blocked_by_tm_unless_override -q`
 Expected: FAIL with `AssertionError` (`assert 'P-gpi' == 'PM-TM'`), because the old `classify_pm` returns P-gpi for any literature row. The keyword argument is not reached.
 
-- [ ] **Step 3: Write the implementation.** Replace `classify_pm` in `analysis/step1_compare/d8_triage.py`:
+- [ ] **Step 3: Write the implementation.** Replace `classify_pm` in `truth/step1_compare/d8_triage.py`:
 
 ```python
 def classify_pm(
@@ -181,7 +181,7 @@ The whole file is not green yet. `test_literature_row_makes_p_gpi_and_missing_cu
 - [ ] **Step 5: Commit.**
 
 ```bash
-git add analysis/step1_compare/d8_triage.py tests/step1_compare/test_d8.py
+git add truth/step1_compare/d8_triage.py tests/step1_compare/test_d8.py
 git commit -m "feat(d8): a TM feature blocks a literature GPI row unless override_tm is set
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
@@ -192,7 +192,7 @@ Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
 ### Task 2: reader, match check and conflict helper in `d8_triage.py`
 
 **Files:**
-- Modify: `analysis/step1_compare/d8_triage.py` (the imports; add code at the end of the file)
+- Modify: `truth/step1_compare/d8_triage.py` (the imports; add code at the end of the file)
 - Test: `tests/step1_compare/test_d8.py` (add after the tests of Task 1)
 
 **Interfaces:**
@@ -347,7 +347,7 @@ def test_tm_conflicts_lists_only_blocked_literature_genes():
 Run: `PYTHONPATH=src python3.12 -m pytest tests/step1_compare/test_d8.py -q -k "curated_gpi or tm_conflicts"`
 Expected: ERROR at collection with `AttributeError: module 'd8_triage' has no attribute 'CURATED_GPI_COLUMNS'`. The helper at the top of the file needs the new constant, so the whole file fails to import.
 
-- [ ] **Step 3: Write the implementation.** In `analysis/step1_compare/d8_triage.py`, change the imports and add the code. Replace the two lines `import urllib.parse` and `from dataclasses import dataclass, field` (lines 20-21 after Task 1 added four docstring lines) with:
+- [ ] **Step 3: Write the implementation.** In `truth/step1_compare/d8_triage.py`, change the imports and add the code. Replace the two lines `import urllib.parse` and `from dataclasses import dataclass, field` (lines 20-21 after Task 1 added four docstring lines) with:
 
 ```python
 import csv
@@ -498,7 +498,7 @@ Expected: PASS (27 passed with this selection). Do not run the whole file yet: `
 - [ ] **Step 5: Commit.**
 
 ```bash
-git add analysis/step1_compare/d8_triage.py tests/step1_compare/test_d8.py
+git add truth/step1_compare/d8_triage.py tests/step1_compare/test_d8.py
 git commit -m "feat(d8): read, check and report curated GPI rows
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
@@ -509,7 +509,7 @@ Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
 ### Task 3: step 03 uses the validated rows and writes two new files
 
 **Files:**
-- Modify: `analysis/step1_compare/03_triage_pm.py` (lines 41-48, 77-98, 197-234)
+- Modify: `truth/step1_compare/03_triage_pm.py` (lines 41-48, 77-98, 197-234)
 - Modify: `tests/step1_compare/test_d8.py` (five existing places, found by their content, not by line number: Tasks 1 and 2 add about 160 lines first)
 - Test: `tests/step1_compare/test_d8.py` (new tests at the end)
 
@@ -692,7 +692,7 @@ def test_header_only_curated_file_gives_empty_review_files(tmp_path, capsys):
 Run: `PYTHONPATH=src python3.12 -m pytest tests/step1_compare/test_d8.py -q`
 Expected: FAIL. Several tests fail because step 03 does not yet write the two files or read the new columns (for example `FileNotFoundError` on the two new files, `assert 0 == 2` in the stop tests, and a wrong class `'PM-TM' == 'P-gpi'` for a row with `override_tm=yes`).
 
-- [ ] **Step 3: Write the implementation.** In `analysis/step1_compare/03_triage_pm.py`:
+- [ ] **Step 3: Write the implementation.** In `truth/step1_compare/03_triage_pm.py`:
 
 (a) Replace the `OUTPUT_NAMES` tuple (lines 42-48):
 
@@ -805,7 +805,7 @@ Do not run `tests/step1_compare/test_paths.py` yet. Its heading test fails until
 - [ ] **Step 5: Commit.**
 
 ```bash
-git add analysis/step1_compare/03_triage_pm.py tests/step1_compare/test_d8.py
+git add truth/step1_compare/03_triage_pm.py tests/step1_compare/test_d8.py
 git commit -m "feat(d8): step 03 checks curated_gpi.tsv, honours override_tm, writes review files
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
@@ -816,9 +816,9 @@ Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
 ### Task 4: tracked header, documentation, full check
 
 **Files:**
-- Modify: `analysis/step1_compare/curated_gpi.tsv`
-- Modify: `analysis/step1_compare/COLUMNS.md` (insert after the `d8_gpi_outside_pext.tsv` section, line 127)
-- Modify: `analysis/step1_compare/README.md` (lines 50-51 and 195-196)
+- Modify: `truth/step1_compare/curated_gpi.tsv`
+- Modify: `truth/step1_compare/COLUMNS.md` (insert after the `d8_gpi_outside_pext.tsv` section, line 127)
+- Modify: `truth/step1_compare/README.md` (lines 50-51 and 195-196)
 - Test: `tests/step1_compare/test_paths.py` (existing test checks the headings)
 
 **Interfaces:**
@@ -849,13 +849,13 @@ Run:
 ```bash
 python3.12 - <<'EOF'
 import sys
-sys.path.insert(0, "analysis/step1_compare")
+sys.path.insert(0, "truth/step1_compare")
 import d8_triage
-open("analysis/step1_compare/curated_gpi.tsv", "w").write("\t".join(d8_triage.CURATED_GPI_COLUMNS) + "\n")
+open("truth/step1_compare/curated_gpi.tsv", "w").write("\t".join(d8_triage.CURATED_GPI_COLUMNS) + "\n")
 EOF
 ```
 
-- [ ] **Step 3: Write the documentation.** In `analysis/step1_compare/COLUMNS.md`, insert this text after the table of the `d8_gpi_outside_pext.tsv` section (after the line that starts `| gpi_eco | ECO codes of the GPI-anchor features of that entry`):
+- [ ] **Step 3: Write the documentation.** In `truth/step1_compare/COLUMNS.md`, insert this text after the table of the `d8_gpi_outside_pext.tsv` section (after the line that starts `| gpi_eco | ECO codes of the GPI-anchor features of that entry`):
 
 ```markdown
 
@@ -911,7 +911,7 @@ that run.
 | label | The label of the gene in `truth_set.tsv.gz`. |
 ```
 
-In `analysis/step1_compare/README.md`, replace lines 50-51:
+In `truth/step1_compare/README.md`, replace lines 50-51:
 
 ```
 $PY 03_triage_pm.py                    # d8_triage.tsv, d8_gpi_outside_pext.tsv, d8_counts.tsv,
@@ -967,7 +967,7 @@ Expected: PASS. A failure in a test that does not mention `curated_gpi` or `d8` 
 - [ ] **Step 5: Commit.**
 
 ```bash
-git add analysis/step1_compare/curated_gpi.tsv analysis/step1_compare/COLUMNS.md analysis/step1_compare/README.md tests/step1_compare/test_d8.py
+git add truth/step1_compare/curated_gpi.tsv truth/step1_compare/COLUMNS.md truth/step1_compare/README.md tests/step1_compare/test_d8.py
 git commit -m "docs(d8): new curated_gpi.tsv header and the two review files
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"

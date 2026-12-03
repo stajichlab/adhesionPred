@@ -34,7 +34,7 @@ Issue #9 has three parts. Two are partly done in `main`.
 
 ## 2. Facts that shape the plan
 
-1. **The evaluated model is not the shipped model.** `analysis/model_review/02_cv_and_proteome_eval.py`
+1. **The evaluated model is not the shipped model.** `explorations/model_review/02_cv_and_proteome_eval.py`
    uses `make_pipeline(StandardScaler(), LogisticRegression(C=1.0))`. `model.py` fits an unscaled
    `LogisticRegression`. Every CV figure in the 2026-09-27 review describes the first. The shipped
    `.pkl` files are the second. **Nobody has measured the shipped model with the review's CV.**

@@ -14,7 +14,7 @@ All hydrophobin statuses are `smoke`. The 8-cysteine rescue with the published s
 ## Owner decisions waiting
 1. Rescue: leave out (default) or build a data-derived spacing from the 122 Pfam-positive T2 entries, freeze it, and test it on the 9 no-model entries (report section 8).
 2. PRs: #75 (CFEM and hydrophobin activation) puts hydrophobin hits in `wall_family_domain`. The module split is on this branch. Merge order: #76, #75, then this branch (it already contains #76).
-3. Review the 22 unlabelled Pfam hydrophobin calls (`docs/reports/data/sorting_hat/hydrophobin/review_lists.tsv`, list `pfam_call_not_positive`) to add labels.
+3. Review the 22 unlabelled Pfam hydrophobin calls (`report_data/sorting_hat/hydrophobin/review_lists.tsv`, list `pfam_call_not_positive`) to add labels.
 4. HsbA (`hsba_domain`) has no truth set. Decide whether it is worth one.
 
 ## Not done
@@ -22,7 +22,7 @@ All hydrophobin statuses are `smoke`. The 8-cysteine rescue with the published s
 - No push, PR or merge since the owner authorised #75 and #76.
 
 ## Update (late 2026-10-08)
-- L5, aligner comparison, L6a (`hydrophobin_relaxed` module), L7a (cost), L8 (evidence sheets) and the evidence-based curation (T4) are done. Ship decision (`analysis/hydrophobin_truth/ship_decision.json`): **not shipped** (cost failed in 2 of 7 test proteomes; precision failed with 0 hydrophobin of 7 resolved clusters). See `docs/reports/2026-10-08-hydrophobin-curation-and-ship-decision.md`.
+- L5, aligner comparison, L6a (`hydrophobin_relaxed` module), L7a (cost), L8 (evidence sheets) and the evidence-based curation (T4) are done. Ship decision (`truth/hydrophobin_truth/ship_decision.json`): **not shipped** (cost failed in 2 of 7 test proteomes; precision failed with 0 hydrophobin of 7 resolved clusters). See `docs/reports/2026-10-08-hydrophobin-curation-and-ship-decision.md`.
 - Merged: PR #76 is in main. This branch merged main (`bcc0c6d`) and carries the PF01185 note fix (`97f2676`). PR #75 should be closed unmerged. PR #77 is the draft PR of this branch.
 - Owner decisions open: whether to keep only the strict call (relaxed module as an experimental column) or start a v1.1 with a new pre-registration; whether one-way coverage is enough for two named-gene matches; whether hydrophobins and HsbA count in `cell_wall_adhesion_candidate`; the SOWgp-like call (decided: both an ortholog call and an architecture call; spec not written).
 - **Owner decision (2026-10-08): keep the strict call only.** "Not enough proof to bring in relaxed level." `hydrophobin_extended` is not added to `categories.yaml`; no job for `hydrophobin_relaxed` is added to `submit_modules.sh`; the module and its frozen model file stay as an experimental, unreferenced component. L6c and L7b are therefore not done. L6b is satisfied: `categories.yaml` has not changed since the repeat-call files were re-measured (`config_sha256` of both call files equals the current file).

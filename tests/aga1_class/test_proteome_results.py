@@ -13,7 +13,7 @@ import pandas as pd
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-D = ROOT / "analysis/aga1_class"
+D = ROOT / "pipelines/aga1_class"
 
 
 def load(name):
@@ -25,7 +25,7 @@ def load(name):
 
 mc = load("merge_proteome_chunks")
 ps = load("proteome_summary")
-REC = ROOT / "docs/reports/data/aga1_proteome_test_2026-10-25"
+REC = ROOT / "report_data/aga1_proteome_test_2026-10-25"
 
 SIG = "# SignalP-6.0\tOrganism: Eukarya\tTimestamp: 1\n# ID\tPrediction\tOTHER\tSP(Sec/SPI)\tCS Position\n"
 
@@ -205,7 +205,7 @@ def test_committed_record_hashes_and_headline_counts():
     ],
 )
 def test_later_proteome_records_hashes_and_headline_counts(folder, n_proteins, broad):
-    rec = ROOT / "docs/reports/data" / folder
+    rec = ROOT / "report_data" / folder
     text = (rec / "README.md").read_text()
     found = {p: s for s, p in re.findall(r"^([0-9a-f]{64})  (\S+)$", text, flags=re.M)}
     committed = {p.name for p in rec.iterdir() if p.is_file() and p.name != "README.md"}

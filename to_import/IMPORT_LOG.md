@@ -31,12 +31,12 @@ patients with confirmed coccidioidomycosis, with BLAST cross-reactivity against 
 (*C. immitis*/*C. posadasii*, *H. capsulatum*, *A. fumigatus*, *P. brasiliensis*, *P. lutzi*).
 
 **Extracted into:**
-- `analysis/cocci_antigens/literature_antigens.fa` — full-length sequences for the 3
+- `pipelines/cocci_antigens/literature_antigens.fa` — full-length sequences for the 3
   accessions (A0A0J6YAG6, A0A0J8R1I4, A0A0J6F383). All three are now **deleted from UniProtKB**
   ("not part of a reference proteome") and were recovered from **UniParc** instead
   (UPI0000D87081, UPI00065EBA54, UPI0001A7E586) — UniProt's archive keeps sequences after
   UniProtKB deletion.
-- `analysis/cocci_antigens/literature_antigens_meta.tsv` — per-protein band, source species,
+- `pipelines/cocci_antigens/literature_antigens_meta.tsv` — per-protein band, source species,
   and the paper's own cross-reactivity BLAST results (species, % identity), transcribed
   directly from Table 3.
 
@@ -47,7 +47,7 @@ serum-validated *Coccidioides* antigens, not cross-reactivity confounders from o
 **Why this matters beyond antigen scoring:** A0A0J6YAG6 ("GPI anchored serine/threonine-rich
 protein") is architecturally similar to the tandem-repeat surface proteins (class 2a) in the
 queued retrain-test task (`docs/handoffs/HANDOFF-HPCC.md` §4) — worth checking against
-`analysis/model_review/repeat_structure_transfer.py` as a possible *Coccidioides*-native
+`explorations/model_review/repeat_structure_transfer.py` as a possible *Coccidioides*-native
 positive example, not just an antigen candidate.
 
 ---
@@ -67,14 +67,14 @@ mycelial-phase genomic DNA by PCR: 582 bp ORF split by two introns, 194 aa trans
 N-terminal signal peptide, C-terminal GPI-anchor signal, and an 11-repeat Pro-Thr tetrapeptide
 (TXX'P) region (aa 89–141) that is the dominant predicted antigenic/surface-exposed epitope.
 
-**Extracted into:** `analysis/cocci_antigens/literature_antigens.fa` and
+**Extracted into:** `pipelines/cocci_antigens/literature_antigens.fa` and
 `..._meta.tsv` — full 194 aa sequence. **Not reconstructed from this paper's own (OCR-noisy)
 sequence figure** — instead fetched directly from UniProt accession **Q6QJA6** (`pra` gene,
 "Proline-rich antigen", *C. immitis*, 194 aa), confirmed to match this paper's reported ORF
 length and translation length exactly.
 
 **Why this matters:** Ag2/PRA is already one of the acceptance-test anchor genes in
-`analysis/cocci_antigens/NOTES.md` (matched by gene name against the pangenome), but the
+`pipelines/cocci_antigens/NOTES.md` (matched by gene name against the pangenome), but the
 pipeline had no primary-literature reference sequence or citation for it until now.
 
 ---
@@ -200,7 +200,7 @@ PubMed on 2026-10-06: the DOI and title match this PDF).
 The PDF is gitignored (Elsevier). Only the extracted facts below are committed.
 
 **Why it was imported:** PMID 15128742 was already listed in the `pmids` of the `ALS9`, `ALS3`,
-`ALS6`, `ALS5` and `ALS1` rows of `data/curated/adhesins/adhesins.tsv`, but nothing had been
+`ALS6`, `ALS5` and `ALS1` rows of `truth/curated/adhesins/adhesins.tsv`, but nothing had been
 extracted from the paper. The repeat-mechanism curation cited a different paper (PMID 15116430, the
 ALS1 paper) as the mechanism source for ALS9.
 
@@ -226,7 +226,7 @@ immunoglobulin superfamily.
 **Other family members extracted:** Als1p, Als3p and Als5p bound all substrates tested; Als6p bound
 gelatin only; **Als7p bound none of the substrates tested**.
 
-**Extracted into:** `data/controls/repeat-mechanism/paper_extractions.tsv` (12 rows; page, method,
+**Extracted into:** `truth/controls/repeat-mechanism/paper_extractions.tsv` (12 rows; page, method,
 result, a short quote, what it supports, limits). No sequence was taken from the paper.
 
 **Consequences for the curation tables (not applied to the agent tables):**

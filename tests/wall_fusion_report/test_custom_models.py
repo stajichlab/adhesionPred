@@ -16,10 +16,10 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-SCRIPT = ROOT / "analysis/wall_fusion_report/wall_fusion_report.py"
-MODELS_TSV = ROOT / "analysis/wall_fusion_report/wall_fusion_models.tsv"
-CUSTOM_TSV = ROOT / "analysis/wall_fusion_report/wall_fusion_custom_models.tsv"
-MODEL_DIR = ROOT / "data/custom_models/ecm33_all_2026-10-23"
+SCRIPT = ROOT / "explorations/wall_fusion_report/wall_fusion_report.py"
+MODELS_TSV = ROOT / "explorations/wall_fusion_report/wall_fusion_models.tsv"
+CUSTOM_TSV = ROOT / "explorations/wall_fusion_report/wall_fusion_custom_models.tsv"
+MODEL_DIR = ROOT / "resources/custom_models/ecm33_all_2026-10-23"
 FAKE_PFAM_FIXTURE = Path(__file__).resolve().parent / "data/fake_pfam_models.tsv"
 spec = importlib.util.spec_from_file_location("wall_fusion_report_c", SCRIPT)
 wf = importlib.util.module_from_spec(spec)
@@ -152,7 +152,7 @@ def test_committed_table_parses_and_matches_committed_model():
 
 
 def test_sbatch_pins_the_same_sha():
-    text = (ROOT / "analysis/wall_fusion_report/submit_wall_fusion_report.sbatch").read_text()
+    text = (ROOT / "explorations/wall_fusion_report/submit_wall_fusion_report.sbatch").read_text()
     pinned = re.search(r"ECM33_PINNED_SHA256=([0-9a-f]{64})", text).group(1)
     assert pinned == sha(MODEL_DIR / "model.hmm")
     assert "Refusing" in text

@@ -1,4 +1,4 @@
-"""Fixture tests for round 2 of analysis/crossclade_domain_search (offline: no network, no HPCC)."""
+"""Fixture tests for round 2 of explorations/crossclade_domain_search (offline: no network, no HPCC)."""
 
 import csv
 import importlib.util
@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-DIR = ROOT / "analysis/crossclade_domain_search"
+DIR = ROOT / "explorations/crossclade_domain_search"
 
 
 def _load(name):
@@ -416,7 +416,7 @@ def test_gene_model_check():
 # parts of that logic that would silently produce a wrong result if they regressed.
 
 SBATCH = (
-    Path(__file__).resolve().parents[2] / "analysis/crossclade_domain_search/round2_search.sbatch"
+    Path(__file__).resolve().parents[2] / "explorations/crossclade_domain_search/round2_search.sbatch"
 )
 
 

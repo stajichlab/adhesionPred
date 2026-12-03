@@ -4,11 +4,11 @@
 
 **Goal:** Build the Phase C evaluation (deliverables E1 to E4): the evaluation table with the class mapping, dedupe and T-c precedence; MMseqs2 clusters and the S1, S2, S3 splits with the T-c leakage controls; the nested fit of B0, B1, R0 to R2, M8, M35, M8-C, M35-C and H under V-go and V-kw; cluster-bootstrap metrics, strata, agreement, calibration and findings in `metrics.json` and `findings.json`; and `report.md`, so that a controller can submit one CPU job after an independent review.
 
-**Architecture:** A new folder `analysis/step1_compare/phasec/` holds seven library modules from the spec (`labelmap`, `dedupe`, `splits`, `rules`, `models`, `metrics`, `bootstrap`), four helper modules (`evalio`, `universe`, `findings`, `agreement`) and the scripts 08 to 12. 08 (login node) builds one row per unique sequence from the Phase A and Phase B outputs. One SLURM CPU job C1 (`phasec/c1_evaluate.sh`) runs 09 (MMseqs2, splits), 10 (fits, in parallel processes) and 11 (metrics with 2,000 cluster-bootstrap resamples as a weight matrix shared by all candidates). 12 (login node) writes `report.md` and refuses any number that is not in `metrics.json` or `findings.json`. Every script follows the Phase B STOP contract and records the SHA-256 of its outputs, which the next script checks.
+**Architecture:** A new folder `truth/step1_compare/phasec/` holds seven library modules from the spec (`labelmap`, `dedupe`, `splits`, `rules`, `models`, `metrics`, `bootstrap`), four helper modules (`evalio`, `universe`, `findings`, `agreement`) and the scripts 08 to 12. 08 (login node) builds one row per unique sequence from the Phase A and Phase B outputs. One SLURM CPU job C1 (`phasec/c1_evaluate.sh`) runs 09 (MMseqs2, splits), 10 (fits, in parallel processes) and 11 (metrics with 2,000 cluster-bootstrap resamples as a weight matrix shared by all candidates). 12 (login node) writes `report.md` and refuses any number that is not in `metrics.json` or `findings.json`. Every script follows the Phase B STOP contract and records the SHA-256 of its outputs, which the next script checks.
 
 **Tech Stack:** conda env `adhesionPred` Python 3.14.2 (`ENV_PY=/rhome/jstajich/.conda/envs/adhesionPred/bin/python`) with numpy 2.4.2, scipy 1.17.0, scikit-learn 1.8.0 for `phasec/`; the Phase A standard-library modules (`truth_table`, `runinfo`, `manifest`, `paths`) through `PYTHONPATH`; MMseqs2 17-b804f (`module load MMseqs2/17-b804f`, AVX2 build; non-AVX2 binary at `/opt/linux/rocky/8.x/x86_64/pkgs/mmseqs2/17-b804f/bin/mmseqs`); SLURM partition `epyc`; bash; pytest 9.1.1; ruff 0.3.5 through pre-commit.
 
-**Spec:** `docs/decisions/2026-10-01-step1-phase-c-evaluation-design.md` (binding; rulings C-1 to C-15; owner answers of 2026-10-01 on the `t` grid, the estimate floor and the `hard_negative` rows). Parent spec: `docs/decisions/2026-09-30-surface-glycoprotein-model-design.md` (sections 2 to 6, 10, 11; in the worktree `/bigdata/stajichlab/jstajich/projects/adhesionPred-spec`). Phase B plan and code (conventions): `docs/decisions/2026-10-01-step1-features-embeddings.md`, `analysis/step1_compare/`.
+**Spec:** `docs/decisions/2026-10-01-step1-phase-c-evaluation-design.md` (binding; rulings C-1 to C-15; owner answers of 2026-10-01 on the `t` grid, the estimate floor and the `hard_negative` rows). Parent spec: `docs/decisions/2026-09-30-surface-glycoprotein-model-design.md` (sections 2 to 6, 10, 11; in the worktree `/bigdata/stajichlab/jstajich/projects/adhesionPred-spec`). Phase B plan and code (conventions): `docs/decisions/2026-10-01-step1-features-embeddings.md`, `truth/step1_compare/`.
 
 **Scope.** E1 (library, scripts 08 to 12, the tests of spec section 6), the code that produces E2 and E3, and E4 (COLUMNS.md and README.md sections). The plan submits no job. The section "Run (controller, after review)" gives the commands and acceptance checks R0 to R6 for the real run. Gate values, a model card and Basidiomycota curation are out of scope (spec 1).
 
@@ -38,15 +38,15 @@ All numbers come from read-only runs on `$STEP1_WORKDIR=/bigdata/stajichlab/jsta
 
 ## Global Constraints
 
-- `phasec/*.py` imports only the standard library, numpy, scipy, scikit-learn and local modules (`phasec/` and the top-level `analysis/step1_compare/*.py`); `test_phasec_imports_only_allowed` pins this. The top-level modules stay standard library only (`test_every_module_imports_only_stdlib_or_local` scans only `analysis/step1_compare/*.py`).
-- Run `phasec/` code with `ENV_PY=/rhome/jstajich/.conda/envs/adhesionPred/bin/python` and `PYTHONPATH=$PROJ_ROOT/src:$PROJ_ROOT/analysis/step1_compare:$PROJ_ROOT/analysis/step1_compare/phasec`.
+- `phasec/*.py` imports only the standard library, numpy, scipy, scikit-learn and local modules (`phasec/` and the top-level `truth/step1_compare/*.py`); `test_phasec_imports_only_allowed` pins this. The top-level modules stay standard library only (`test_every_module_imports_only_stdlib_or_local` scans only `truth/step1_compare/*.py`).
+- Run `phasec/` code with `ENV_PY=/rhome/jstajich/.conda/envs/adhesionPred/bin/python` and `PYTHONPATH=$PROJ_ROOT/src:$PROJ_ROOT/truth/step1_compare:$PROJ_ROOT/truth/step1_compare/phasec`.
 - STOP contract: a script that cannot continue prints `STOP: <reason>` to stderr, exits with code 2 and writes no output; outputs go to temp names and then `os.replace` (`runinfo.atomic_write_all` through `evalio.write_outputs`).
 - Run JSONs record `all_sources`, `truth_set_sha256`, input hashes, `git_commit`, library versions (Python, numpy, scipy, scikit-learn), MMseqs2 version (09), seeds and arguments; no time stamp. Each run JSON records `outputs_sha256`; the next script stops when a file differs (`evalio.require_current`).
 - 08 stops unless `features_run.json` `input_sha256["unique_sequences.tsv.gz"]` equals `embedding_run.json` `unique_sequences_sha256` (Phase B review item M3).
 - Seed 20261001 (`evalio.SEED`) for every fold split and every bootstrap; 2,000 resamples (`bootstrap.N_RESAMPLES`).
 - No file uses `BASH_SOURCE`, not even in a comment.
 - SLURM scripts: `#!/bin/bash -l`, `set -euo pipefail`, `${SCRATCH:?}` node-local work, `PROJ_ROOT` and `STEP1_WORKDIR` required (`: "${PROJ_ROOT:?...}"`), explicit `#SBATCH --time`; results on `/bigdata` before the job ends.
-- A job that runs an AVX2 tool must request a node feature that has AVX2 (`-p epyc` with `#SBATCH --constraint=ryzen`; ruling C-15). `test_avx2_tools_have_a_cpu_constraint` scans every `*.sh` file of `analysis/step1_compare/` (Task 11).
+- A job that runs an AVX2 tool must request a node feature that has AVX2 (`-p epyc` with `#SBATCH --constraint=ryzen`; ruling C-15). `test_avx2_tools_have_a_cpu_constraint` scans every `*.sh` file of `truth/step1_compare/` (Task 11).
 - Job size: about 1 to 1.5 h of real run time per job. No run time is measured on the real data for C1; the first submission is the pilot and later submissions are sized from its `wall_seconds` lines.
 - Compress large text outputs with gzip (`truth_table.write_tsv` with a `.gz` path, byte-stable).
 - ruff 0.3.5 through pre-commit, line length 100: `pre-commit run --all-files` before every commit; re-stage if a hook reformats.
@@ -118,29 +118,29 @@ S1:all (pooled out-of-fold), S1:Scer_SGD, S1:Calb_CGD; S2-<source>:<source>; S3-
 
 | File | Responsibility | Task |
 |---|---|---|
-| `analysis/step1_compare/phasec/evalio.py` | STOP error, `write_outputs` (run JSON with `outputs_sha256`), `require_current`, seed, variants | 1 |
-| `analysis/step1_compare/phasec/labelmap.py` | `class_of`, `stratum_of` (spec 3.1) | 1 |
+| `truth/step1_compare/phasec/evalio.py` | STOP error, `write_outputs` (run JSON with `outputs_sha256`), `require_current`, seed, variants | 1 |
+| `truth/step1_compare/phasec/labelmap.py` | `class_of`, `stratum_of` (spec 3.1) | 1 |
 | `tests/step1_compare/conftest.py` (modify) | `phasec/` on `sys.path`, `load_phasec`; Task 8 adds the session fixture `phasec_chain` | 1, 8 |
-| `analysis/step1_compare/phasec/dedupe.py` | dedupe within the GO truth, precedence over T-c (C-6) | 2 |
-| `analysis/step1_compare/phasec/tc_taxon_clades.tsv` | clade per T-c `taxon_id` (C-7) | 2 |
-| `analysis/step1_compare/phasec/08_build_eval_tables.py` | input checks, table, literature, FASTA | 2 |
+| `truth/step1_compare/phasec/dedupe.py` | dedupe within the GO truth, precedence over T-c (C-6) | 2 |
+| `truth/step1_compare/phasec/tc_taxon_clades.tsv` | clade per T-c `taxon_id` (C-7) | 2 |
+| `truth/step1_compare/phasec/08_build_eval_tables.py` | input checks, table, literature, FASTA | 2 |
 | `tests/step1_compare/phasec_fixture.py` | small realistic work directory; Task 7 appends the chain helpers | 2, 7 |
-| `analysis/step1_compare/phasec/metrics.py` | weighted metrics on W | 3 |
-| `analysis/step1_compare/phasec/bootstrap.py` | cluster weights, seeds, intervals | 4 |
-| `analysis/step1_compare/phasec/rules.py` | R0, R1, R2, Youden fit of g and t | 5 |
-| `analysis/step1_compare/phasec/universe.py` | per-sequence inputs, C-terminal row choice | 6 |
-| `analysis/step1_compare/phasec/models.py` | nested protocol, Platt, work units | 6 |
-| `analysis/step1_compare/phasec/splits.py` | clusters, S1-S3, T-c removals, checks, identity parsing | 7 |
-| `analysis/step1_compare/phasec/09_make_splits.py` | MMseqs2 calls and split tables | 7 |
+| `truth/step1_compare/phasec/metrics.py` | weighted metrics on W | 3 |
+| `truth/step1_compare/phasec/bootstrap.py` | cluster weights, seeds, intervals | 4 |
+| `truth/step1_compare/phasec/rules.py` | R0, R1, R2, Youden fit of g and t | 5 |
+| `truth/step1_compare/phasec/universe.py` | per-sequence inputs, C-terminal row choice | 6 |
+| `truth/step1_compare/phasec/models.py` | nested protocol, Platt, work units | 6 |
+| `truth/step1_compare/phasec/splits.py` | clusters, S1-S3, T-c removals, checks, identity parsing | 7 |
+| `truth/step1_compare/phasec/09_make_splits.py` | MMseqs2 calls and split tables | 7 |
 | `tests/step1_compare/fixtures/phasec/stub_mmseqs/mmseqs` | test stub of MMseqs2 | 7 |
-| `analysis/step1_compare/phasec/10_fit_and_score.py` | units, parallel fits, `scores.tsv.gz` | 8 |
-| `analysis/step1_compare/phasec/findings.py` | estimate label, findings (a) to (c) | 9 |
-| `analysis/step1_compare/phasec/agreement.py` | score_source, named panel, agreement counts | 9 |
-| `analysis/step1_compare/phasec/11_evaluate.py` | metrics.json, findings.json, proteome_calls.tsv.gz | 9 |
+| `truth/step1_compare/phasec/10_fit_and_score.py` | units, parallel fits, `scores.tsv.gz` | 8 |
+| `truth/step1_compare/phasec/findings.py` | estimate label, findings (a) to (c) | 9 |
+| `truth/step1_compare/phasec/agreement.py` | score_source, named panel, agreement counts | 9 |
+| `truth/step1_compare/phasec/11_evaluate.py` | metrics.json, findings.json, proteome_calls.tsv.gz | 9 |
 | `tests/step1_compare/fixtures/phasec/golden_metrics.json.gz` | frozen metrics.json of the golden fixture | 9 |
-| `analysis/step1_compare/phasec/12_report.py` | report.md and the number check | 10 |
-| `analysis/step1_compare/phasec/09_cluster_and_split.sh`, `phasec/c1_evaluate.sh` | MMseqs2 wrapper; SLURM job C1 | 11 |
-| `analysis/step1_compare/COLUMNS.md`, `README.md` (modify) | Phase C sections | 12 |
+| `truth/step1_compare/phasec/12_report.py` | report.md and the number check | 10 |
+| `truth/step1_compare/phasec/09_cluster_and_split.sh`, `phasec/c1_evaluate.sh` | MMseqs2 wrapper; SLURM job C1 | 11 |
+| `truth/step1_compare/COLUMNS.md`, `README.md` (modify) | Phase C sections | 12 |
 | `tests/step1_compare/test_phasec_*.py` (12 files) | tests | 1 to 12 |
 
 ## How to run the tests
@@ -164,7 +164,7 @@ The real-MMseqs2 test skips where no working `mmseqs` exists. On c01 the module 
 ### Task 1: Phase C package scaffold, import rule, class mapping
 
 **Files:**
-- Create: `analysis/step1_compare/phasec/evalio.py`, `analysis/step1_compare/phasec/labelmap.py`
+- Create: `truth/step1_compare/phasec/evalio.py`, `truth/step1_compare/phasec/labelmap.py`
 - Modify: `tests/step1_compare/conftest.py` (put `phasec/` on `sys.path`; add `load_phasec`)
 - Test: `tests/step1_compare/test_phasec_scaffold.py`
 
@@ -283,7 +283,7 @@ Expected: collection error `ModuleNotFoundError: No module named 'labelmap'` (pr
 - [ ] **Step 3: Modify `tests/step1_compare/conftest.py`**
 
 ```diff
-@@ -10,6 +10,7 @@ STEP1_DIR = Path(__file__).resolve().parents[2] / "analysis" / "step1_compare"
+@@ -10,6 +10,7 @@ STEP1_DIR = Path(__file__).resolve().parents[2] / "truth" / "step1_compare"
  TESTS_DIR = Path(__file__).resolve().parent
  sys.path.insert(0, str(STEP1_DIR))
  sys.path.insert(0, str(STEP1_DIR / "jobs"))
@@ -309,7 +309,7 @@ Expected: collection error `ModuleNotFoundError: No module named 'labelmap'` (pr
      return TESTS_DIR / "fixtures"
 ```
 
-- [ ] **Step 4: Write `analysis/step1_compare/phasec/evalio.py`**
+- [ ] **Step 4: Write `truth/step1_compare/phasec/evalio.py`**
 
 ```python
 """Shared helpers of the Phase C scripts: STOP error, run JSON, output hashes.
@@ -405,7 +405,7 @@ def float_or_stop(text: str, what: str) -> float:
     return value
 ```
 
-- [ ] **Step 5: Write `analysis/step1_compare/phasec/labelmap.py`**
+- [ ] **Step 5: Write `truth/step1_compare/phasec/labelmap.py`**
 
 ```python
 """Phase C class mapping (Phase C spec 3.1): one function maps a truth row to its class.
@@ -470,7 +470,7 @@ Expected: `18 passed`. Also with `$PY` (no numpy needed): the same count.
 
 ```bash
 pre-commit run --all-files
-git add analysis/step1_compare/phasec/evalio.py analysis/step1_compare/phasec/labelmap.py \
+git add truth/step1_compare/phasec/evalio.py truth/step1_compare/phasec/labelmap.py \
   tests/step1_compare/conftest.py tests/step1_compare/test_phasec_scaffold.py
 git commit -m "phasec: package scaffold, import rule, class mapping (spec 3.1)
 
@@ -480,7 +480,7 @@ Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
 ### Task 2: Dedupe, precedence and the evaluation table (08)
 
 **Files:**
-- Create: `analysis/step1_compare/phasec/dedupe.py`, `analysis/step1_compare/phasec/tc_taxon_clades.tsv`, `analysis/step1_compare/phasec/08_build_eval_tables.py`, `tests/step1_compare/phasec_fixture.py` (first part; Task 7 appends)
+- Create: `truth/step1_compare/phasec/dedupe.py`, `truth/step1_compare/phasec/tc_taxon_clades.tsv`, `truth/step1_compare/phasec/08_build_eval_tables.py`, `tests/step1_compare/phasec_fixture.py` (first part; Task 7 appends)
 - Test: `tests/step1_compare/test_phasec_build.py`
 
 **Interfaces:**
@@ -1098,7 +1098,7 @@ def test_identical_sequence_in_two_sources_is_one_row(fx):
 Run: `PYTHONPATH=src $ENV_PY -m pytest tests/step1_compare/test_phasec_build.py -q`
 Expected: collection error `ModuleNotFoundError: No module named 'dedupe'`.
 
-- [ ] **Step 4: Write `analysis/step1_compare/phasec/dedupe.py`**
+- [ ] **Step 4: Write `truth/step1_compare/phasec/dedupe.py`**
 
 ```python
 """Dedupe and precedence for the Phase C table (Phase C spec 3.4 item 2, ruling C-6).
@@ -1260,7 +1260,7 @@ def apply_precedence(
     return rows, log
 ```
 
-- [ ] **Step 5: Write `analysis/step1_compare/phasec/tc_taxon_clades.tsv`**
+- [ ] **Step 5: Write `truth/step1_compare/phasec/tc_taxon_clades.tsv`**
 
 TAB separated; one row per `taxon_id` of the Phase A `keyword_tier.tsv.gz` (7 taxa, counted 2026-10-01). Clade names are the `in_clade` values of `species.tsv`.
 
@@ -1275,7 +1275,7 @@ taxon_id	organism	clade
 559292	Saccharomyces cerevisiae S288C	Saccharomycotina
 ```
 
-- [ ] **Step 6: Write `analysis/step1_compare/phasec/08_build_eval_tables.py`**
+- [ ] **Step 6: Write `truth/step1_compare/phasec/08_build_eval_tables.py`**
 
 ```python
 #!/usr/bin/env python3
@@ -1284,7 +1284,7 @@ taxon_id	organism	clade
 Reads from $STEP1_WORKDIR: truth_set_triaged.tsv.gz (03), keyword_tier.tsv.gz (04),
 phaseb/features.tsv.gz, phaseb/features_unique.tsv.gz (07), phaseb/unique_sequences.tsv.gz
 (05), and the run JSONs d8_run.json, keyword_tier_run.json, phaseb/features_run.json,
-phaseb/emb/embedding_run.json. Reads species.tsv, data/curated/adhesins/eurotiomycetes_seeds.tsv
+phaseb/emb/embedding_run.json. Reads species.tsv, truth/curated/adhesins/eurotiomycetes_seeds.tsv
 and phasec/tc_taxon_clades.tsv. Writes to $STEP1_WORKDIR/phasec/:
 
   eval_table.tsv.gz        one row per unique sequence: GO truth genes of non-alternate sources
@@ -1343,7 +1343,7 @@ LITERATURE_COLUMNS = (
 )
 GPI_CALLS = ("highly_probable", "probable", "weakly", "none", "too_short")
 EVIDENCE_COLUMNS = ("surface_evidence", "internal_evidence", "secretory_evidence")
-DEFAULT_SEEDS = Path("data/curated/adhesins/eurotiomycetes_seeds.tsv")
+DEFAULT_SEEDS = Path("truth/curated/adhesins/eurotiomycetes_seeds.tsv")
 
 
 def check_chain(work: Path) -> dict:
@@ -1717,7 +1717,7 @@ mkdir -p $RW/phaseb/emb
 for f in truth_set_triaged.tsv.gz keyword_tier.tsv.gz d8_run.json keyword_tier_run.json; do ln -sf $W/$f $RW/$f; done
 for f in features.tsv.gz features_unique.tsv.gz unique_sequences.tsv.gz features_run.json sequence_members.tsv.gz; do ln -sf $W/phaseb/$f $RW/phaseb/$f; done
 ln -sf $W/phaseb/emb/*.npy $W/phaseb/emb/embedding_run.json $RW/phaseb/emb/
-PYTHONPATH=src:analysis/step1_compare:analysis/step1_compare/phasec $ENV_PY analysis/step1_compare/phasec/08_build_eval_tables.py --work-dir $RW
+PYTHONPATH=src:truth/step1_compare:truth/step1_compare/phasec $ENV_PY truth/step1_compare/phasec/08_build_eval_tables.py --work-dir $RW
 ```
 
 Expected (prototype, 17.5 s): `table_rows=23338 sequences=23351 literature=20`, `go:excluded=266`, `go:neg=19776`, `go:pos=752`, `tc:pos=2544`, `tc_dropped_go_class_excluded=65`, `tc_dropped_go_class_neg=224`, `tc_dropped_go_class_pos=208`.
@@ -1726,8 +1726,8 @@ Expected (prototype, 17.5 s): `table_rows=23338 sequences=23351 literature=20`, 
 
 ```bash
 pre-commit run --all-files
-git add analysis/step1_compare/phasec/dedupe.py analysis/step1_compare/phasec/tc_taxon_clades.tsv \
-  analysis/step1_compare/phasec/08_build_eval_tables.py tests/step1_compare/phasec_fixture.py \
+git add truth/step1_compare/phasec/dedupe.py truth/step1_compare/phasec/tc_taxon_clades.tsv \
+  truth/step1_compare/phasec/08_build_eval_tables.py tests/step1_compare/phasec_fixture.py \
   tests/step1_compare/test_phasec_build.py
 git commit -m "phasec: evaluation table, dedupe, GO-over-T-c precedence (C-6), input checks (08)
 
@@ -1737,7 +1737,7 @@ Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
 ### Task 3: Weighted metrics
 
 **Files:**
-- Create: `analysis/step1_compare/phasec/metrics.py`
+- Create: `truth/step1_compare/phasec/metrics.py`
 - Test: `tests/step1_compare/test_phasec_metrics.py`
 
 **Interfaces:**
@@ -1893,7 +1893,7 @@ def test_scored_summary_equals_the_single_functions():
 Run: `PYTHONPATH=src $ENV_PY -m pytest tests/step1_compare/test_phasec_metrics.py -q`
 Expected: collection error `ModuleNotFoundError: No module named 'metrics'`.
 
-- [ ] **Step 3: Write `analysis/step1_compare/phasec/metrics.py`**
+- [ ] **Step 3: Write `truth/step1_compare/phasec/metrics.py`**
 
 ```python
 """Weighted classification metrics for Phase C (Phase C spec 4). Needs numpy.
@@ -2087,7 +2087,7 @@ Expected: `12 passed`.
 
 ```bash
 pre-commit run --all-files
-git add analysis/step1_compare/phasec/metrics.py tests/step1_compare/test_phasec_metrics.py
+git add truth/step1_compare/phasec/metrics.py tests/step1_compare/test_phasec_metrics.py
 git commit -m "phasec: weighted metrics for the cluster bootstrap (spec 4)
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
@@ -2096,7 +2096,7 @@ Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
 ### Task 4: Cluster bootstrap
 
 **Files:**
-- Create: `analysis/step1_compare/phasec/bootstrap.py`
+- Create: `truth/step1_compare/phasec/bootstrap.py`
 - Test: `tests/step1_compare/test_phasec_bootstrap.py`
 
 **Interfaces:**
@@ -2191,7 +2191,7 @@ def test_empty_test_set_gives_an_empty_matrix():
 Run: `PYTHONPATH=src $ENV_PY -m pytest tests/step1_compare/test_phasec_bootstrap.py -q`
 Expected: collection error `ModuleNotFoundError: No module named 'bootstrap'`.
 
-- [ ] **Step 3: Write `analysis/step1_compare/phasec/bootstrap.py`**
+- [ ] **Step 3: Write `truth/step1_compare/phasec/bootstrap.py`**
 
 ```python
 """Cluster bootstrap for Phase C (Phase C spec 4). Needs numpy.
@@ -2262,7 +2262,7 @@ Expected: `7 passed`.
 
 ```bash
 pre-commit run --all-files
-git add analysis/step1_compare/phasec/bootstrap.py tests/step1_compare/test_phasec_bootstrap.py
+git add truth/step1_compare/phasec/bootstrap.py tests/step1_compare/test_phasec_bootstrap.py
 git commit -m "phasec: cluster bootstrap weights, seeds, intervals (spec 4)
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
@@ -2271,7 +2271,7 @@ Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
 ### Task 5: Rules R0, R1, R2
 
 **Files:**
-- Create: `analysis/step1_compare/phasec/rules.py`
+- Create: `truth/step1_compare/phasec/rules.py`
 - Test: `tests/step1_compare/test_phasec_rules.py`
 
 **Interfaces:**
@@ -2380,7 +2380,7 @@ def test_fit_rule_refuses_rows_without_a_class():
 Run: `PYTHONPATH=src $ENV_PY -m pytest tests/step1_compare/test_phasec_rules.py -q`
 Expected: collection error `ModuleNotFoundError: No module named 'rules'`.
 
-- [ ] **Step 3: Write `analysis/step1_compare/phasec/rules.py`**
+- [ ] **Step 3: Write `truth/step1_compare/phasec/rules.py`**
 
 ```python
 """The rule candidates R0, R1, R2 (Phase C spec 3.3, rulings C-2, C-3). Needs numpy.
@@ -2460,7 +2460,7 @@ Expected: `9 passed`.
 
 ```bash
 pre-commit run --all-files
-git add analysis/step1_compare/phasec/rules.py tests/step1_compare/test_phasec_rules.py
+git add truth/step1_compare/phasec/rules.py tests/step1_compare/test_phasec_rules.py
 git commit -m "phasec: rules R0-R2 and the Youden fit of g and t (spec 3.3, C-2, C-3)
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
@@ -2469,7 +2469,7 @@ Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
 ### Task 6: Universe and models (nested protocol)
 
 **Files:**
-- Create: `analysis/step1_compare/phasec/universe.py`, `analysis/step1_compare/phasec/models.py`
+- Create: `truth/step1_compare/phasec/universe.py`, `truth/step1_compare/phasec/models.py`
 - Test: `tests/step1_compare/test_phasec_models.py`
 
 **Interfaces:**
@@ -2640,7 +2640,7 @@ def test_rules_in_fit_unit_use_training_rows_only():
 Run: `PYTHONPATH=src $ENV_PY -m pytest tests/step1_compare/test_phasec_models.py -q`
 Expected: collection error `ModuleNotFoundError: No module named 'universe'`.
 
-- [ ] **Step 3: Write `analysis/step1_compare/phasec/universe.py`**
+- [ ] **Step 3: Write `truth/step1_compare/phasec/universe.py`**
 
 ```python
 """Per-sequence inputs of the Phase C models: features, composition, embeddings. Needs numpy.
@@ -2785,7 +2785,7 @@ def load(phaseb: Path, verify: bool = True) -> Universe:
     return u
 ```
 
-- [ ] **Step 4: Write `analysis/step1_compare/phasec/models.py`**
+- [ ] **Step 4: Write `truth/step1_compare/phasec/models.py`**
 
 ```python
 """Fit and score the Phase C candidates on one outer training set (Phase C spec 3.3).
@@ -2999,7 +2999,7 @@ Expected: `9 passed`.
 
 ```bash
 pre-commit run --all-files
-git add analysis/step1_compare/phasec/universe.py analysis/step1_compare/phasec/models.py \
+git add truth/step1_compare/phasec/universe.py truth/step1_compare/phasec/models.py \
   tests/step1_compare/test_phasec_models.py
 git commit -m "phasec: universe and nested protocol for B0, B1, M8, M35, M8-C, M35-C, H (spec 3.3)
 
@@ -3009,7 +3009,7 @@ Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
 ### Task 7: Clusters, splits and T-c removals (09)
 
 **Files:**
-- Create: `analysis/step1_compare/phasec/splits.py`, `analysis/step1_compare/phasec/09_make_splits.py`, `tests/step1_compare/fixtures/phasec/stub_mmseqs/mmseqs` (executable)
+- Create: `truth/step1_compare/phasec/splits.py`, `truth/step1_compare/phasec/09_make_splits.py`, `tests/step1_compare/fixtures/phasec/stub_mmseqs/mmseqs` (executable)
 - Modify: `tests/step1_compare/phasec_fixture.py` (append the chain helpers)
 - Test: `tests/step1_compare/test_phasec_splits.py`
 
@@ -3480,7 +3480,7 @@ def test_make_splits_with_real_mmseqs(tmp_path):
 Run: `PYTHONPATH=src $ENV_PY -m pytest tests/step1_compare/test_phasec_splits.py -q`
 Expected: collection error `ModuleNotFoundError: No module named 'splits'`.
 
-- [ ] **Step 5: Write `analysis/step1_compare/phasec/splits.py`**
+- [ ] **Step 5: Write `truth/step1_compare/phasec/splits.py`**
 
 ```python
 """Clusters, split schemes S1, S2, S3, the T-c leakage controls (Phase C spec 3.4 items 3-6).
@@ -3817,7 +3817,7 @@ def identity_rows(split_id: str, test_hashes, best: dict) -> list[dict]:
     return rows
 ```
 
-- [ ] **Step 6: Write `analysis/step1_compare/phasec/09_make_splits.py`**
+- [ ] **Step 6: Write `truth/step1_compare/phasec/09_make_splits.py`**
 
 ```python
 #!/usr/bin/env python3
@@ -4074,7 +4074,7 @@ Expected: `18 passed` (prototype: 46 s on c01; each MMseqs2 call costs a few sec
 
 ```bash
 pre-commit run --all-files
-git add analysis/step1_compare/phasec/splits.py analysis/step1_compare/phasec/09_make_splits.py \
+git add truth/step1_compare/phasec/splits.py truth/step1_compare/phasec/09_make_splits.py \
   tests/step1_compare/fixtures/phasec/stub_mmseqs/mmseqs tests/step1_compare/phasec_fixture.py \
   tests/step1_compare/test_phasec_splits.py
 git commit -m "phasec: MMseqs2 clusters, S1-S3 splits, T-c removals a-c, maximum identity (09)
@@ -4085,7 +4085,7 @@ Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
 ### Task 8: Fit and score every unit (10)
 
 **Files:**
-- Create: `analysis/step1_compare/phasec/10_fit_and_score.py`
+- Create: `truth/step1_compare/phasec/10_fit_and_score.py`
 - Modify: `tests/step1_compare/conftest.py` (add the session fixture `phasec_chain`)
 - Test: `tests/step1_compare/test_phasec_fit.py`
 
@@ -4285,7 +4285,7 @@ def test_too_few_positive_clusters_stops(phasec_chain, tmp_path, capsys):
 Run: `PYTHONPATH=src $ENV_PY -m pytest tests/step1_compare/test_phasec_fit.py -q`
 Expected: `9 errors`: the session fixture `phasec_chain` stops with `FileNotFoundError: ... phasec/10_fit_and_score.py`.
 
-- [ ] **Step 4: Write `analysis/step1_compare/phasec/10_fit_and_score.py`**
+- [ ] **Step 4: Write `truth/step1_compare/phasec/10_fit_and_score.py`**
 
 ```python
 #!/usr/bin/env python3
@@ -4510,7 +4510,7 @@ Expected: `9 passed`.
 
 ```bash
 pre-commit run --all-files
-git add analysis/step1_compare/phasec/10_fit_and_score.py tests/step1_compare/conftest.py \
+git add truth/step1_compare/phasec/10_fit_and_score.py tests/step1_compare/conftest.py \
   tests/step1_compare/test_phasec_fit.py
 git commit -m "phasec: fit and score all candidates, both variants, all splits (10)
 
@@ -4520,7 +4520,7 @@ Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
 ### Task 9: Evaluation, findings and proteome calls (11)
 
 **Files:**
-- Create: `analysis/step1_compare/phasec/findings.py`, `analysis/step1_compare/phasec/agreement.py`, `analysis/step1_compare/phasec/11_evaluate.py`, `tests/step1_compare/fixtures/phasec/golden_metrics.json.gz` (generated in Step 6)
+- Create: `truth/step1_compare/phasec/findings.py`, `truth/step1_compare/phasec/agreement.py`, `truth/step1_compare/phasec/11_evaluate.py`, `tests/step1_compare/fixtures/phasec/golden_metrics.json.gz` (generated in Step 6)
 - Test: `tests/step1_compare/test_phasec_evaluate.py`
 
 **Interfaces:**
@@ -4813,7 +4813,7 @@ def test_golden_metrics(tmp_path):
 Run: `PYTHONPATH=src $ENV_PY -m pytest tests/step1_compare/test_phasec_evaluate.py -q`
 Expected: collection error `ModuleNotFoundError: No module named 'findings'`.
 
-- [ ] **Step 3: Write `analysis/step1_compare/phasec/findings.py`**
+- [ ] **Step 3: Write `truth/step1_compare/phasec/findings.py`**
 
 ```python
 """Estimate label and machine-checked findings (Phase C spec 4, rulings C-8, C-11).
@@ -4881,7 +4881,7 @@ def finding_c(per_test_set: dict) -> dict:
     return {"test_sets": per_test_set, "holds_for": holds_for}
 ```
 
-- [ ] **Step 4: Write `analysis/step1_compare/phasec/agreement.py`**
+- [ ] **Step 4: Write `truth/step1_compare/phasec/agreement.py`**
 
 ```python
 """Score lookup for whole proteomes, agreement counts, named panel (Phase C spec 4).
@@ -4954,7 +4954,7 @@ def agreement_counts(rule_calls, ml_calls) -> dict:
     return out
 ```
 
-- [ ] **Step 5: Write `analysis/step1_compare/phasec/11_evaluate.py`**
+- [ ] **Step 5: Write `truth/step1_compare/phasec/11_evaluate.py`**
 
 ```python
 #!/usr/bin/env python3
@@ -5644,8 +5644,8 @@ Expected: `13 passed`.
 
 ```bash
 pre-commit run --all-files
-git add analysis/step1_compare/phasec/findings.py analysis/step1_compare/phasec/agreement.py \
-  analysis/step1_compare/phasec/11_evaluate.py tests/step1_compare/test_phasec_evaluate.py \
+git add truth/step1_compare/phasec/findings.py truth/step1_compare/phasec/agreement.py \
+  truth/step1_compare/phasec/11_evaluate.py tests/step1_compare/test_phasec_evaluate.py \
   tests/step1_compare/fixtures/phasec/golden_metrics.json.gz
 git commit -m "phasec: metrics.json, findings.json, proteome calls, named panel (11)
 
@@ -5655,7 +5655,7 @@ Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
 ### Task 10: Report (12)
 
 **Files:**
-- Create: `analysis/step1_compare/phasec/12_report.py`
+- Create: `truth/step1_compare/phasec/12_report.py`
 - Test: `tests/step1_compare/test_phasec_report.py`
 
 **Interfaces:**
@@ -5781,7 +5781,7 @@ def test_stale_input_stops(phasec_chain, tmp_path, capsys):
 Run: `PYTHONPATH=src $ENV_PY -m pytest tests/step1_compare/test_phasec_report.py -q`
 Expected: `2 failed, 4 errors`, each with `FileNotFoundError: ... phasec/12_report.py` (the four tests that use the fixture `reported` error).
 
-- [ ] **Step 3: Write `analysis/step1_compare/phasec/12_report.py`**
+- [ ] **Step 3: Write `truth/step1_compare/phasec/12_report.py`**
 
 ```python
 #!/usr/bin/env python3
@@ -6126,7 +6126,7 @@ Expected: `6 passed`.
 
 ```bash
 pre-commit run --all-files
-git add analysis/step1_compare/phasec/12_report.py tests/step1_compare/test_phasec_report.py
+git add truth/step1_compare/phasec/12_report.py tests/step1_compare/test_phasec_report.py
 git commit -m "phasec: report.md from metrics.json and findings.json with a number check (12)
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
@@ -6135,7 +6135,7 @@ Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
 ### Task 11: SLURM job C1 and the MMseqs2 wrapper
 
 **Files:**
-- Create: `analysis/step1_compare/phasec/09_cluster_and_split.sh`, `analysis/step1_compare/phasec/c1_evaluate.sh`
+- Create: `truth/step1_compare/phasec/09_cluster_and_split.sh`, `truth/step1_compare/phasec/c1_evaluate.sh`
 - Test: `tests/step1_compare/test_phasec_jobs.py`
 
 **Interfaces:**
@@ -6311,7 +6311,7 @@ def test_c1_keeps_the_wall_times_after_a_failed_step(tmp_path):
 Run: `PYTHONPATH=src $ENV_PY -m pytest tests/step1_compare/test_phasec_jobs.py -q`
 Expected: `6 failed, 1 passed, 1 skipped`: `test_two_shell_scripts_exist` (`[] == ['09_cluster_and_split.sh', 'c1_evaluate.sh']`), `test_c1_requests_cpu_on_an_avx2_partition_with_a_time_limit` (no file), `test_avx2_tools_have_a_cpu_constraint` (the two scripts are not flagged because they do not exist) and the three C1 runs (bash exit 127); `test_shell_script_conventions` is skipped (empty parameter set). `test_avx2_check_flags_a_planted_script` passes: it tests the checker on planted text, not the scripts.
 
-- [ ] **Step 3: Write `analysis/step1_compare/phasec/09_cluster_and_split.sh`**
+- [ ] **Step 3: Write `truth/step1_compare/phasec/09_cluster_and_split.sh`**
 
 ```bash
 #!/bin/bash -l
@@ -6334,7 +6334,7 @@ set -euo pipefail
 : "${STEP1_WORKDIR:?export STEP1_WORKDIR}"
 TMP="${SCRATCH:?SCRATCH is not set; run this inside a SLURM job}/phasec_09"
 ENV_PY="${STEP1_ENV_PY:-/rhome/jstajich/.conda/envs/adhesionPred/bin/python}"
-S1="$PROJ_ROOT/analysis/step1_compare"
+S1="$PROJ_ROOT/truth/step1_compare"
 export PYTHONPATH="$PROJ_ROOT/src:$S1:$S1/phasec"
 if [ -z "${STEP1_MMSEQS:-}" ]; then
   module load "${PHASEC_MMSEQS_MODULE:-MMseqs2/17-b804f}"
@@ -6345,7 +6345,7 @@ fi
   --tmp-dir "$TMP" --threads "${SLURM_CPUS_PER_TASK:-4}"
 ```
 
-- [ ] **Step 4: Write `analysis/step1_compare/phasec/c1_evaluate.sh`**
+- [ ] **Step 4: Write `truth/step1_compare/phasec/c1_evaluate.sh`**
 
 ```bash
 #!/bin/bash -l
@@ -6377,7 +6377,7 @@ set -euo pipefail
 : "${STEP1_WORKDIR:?export STEP1_WORKDIR before sbatch}"
 TMP="${SCRATCH:?SCRATCH is not set; run this as a SLURM job}/step1_c1"
 ENV_PY="${STEP1_ENV_PY:-/rhome/jstajich/.conda/envs/adhesionPred/bin/python}"
-S1="$PROJ_ROOT/analysis/step1_compare"
+S1="$PROJ_ROOT/truth/step1_compare"
 export PYTHONPATH="$PROJ_ROOT/src:$S1:$S1/phasec"
 # one BLAS thread per process: 10 runs one process per CPU
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
@@ -6421,7 +6421,7 @@ Expected: `18 passed` (9 + 9; `test_no_shell_script_uses_bash_source` in `test_p
 
 ```bash
 pre-commit run --all-files
-git add analysis/step1_compare/phasec/09_cluster_and_split.sh analysis/step1_compare/phasec/c1_evaluate.sh \
+git add truth/step1_compare/phasec/09_cluster_and_split.sh truth/step1_compare/phasec/c1_evaluate.sh \
   tests/step1_compare/test_phasec_jobs.py
 git commit -m "phasec: SLURM job C1 (09, 10, 11 on epyc) and the MMseqs2 wrapper
 
@@ -6431,7 +6431,7 @@ Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
 ### Task 12: Documentation of the Phase C outputs
 
 **Files:**
-- Modify: `analysis/step1_compare/COLUMNS.md` (append), `analysis/step1_compare/README.md` (append)
+- Modify: `truth/step1_compare/COLUMNS.md` (append), `truth/step1_compare/README.md` (append)
 - Test: `tests/step1_compare/test_phasec_docs.py`
 
 **Interfaces:**
@@ -6591,7 +6591,7 @@ def test_grids_in_columns_md_equal_the_code():
 Run: `PYTHONPATH=src $ENV_PY -m pytest tests/step1_compare/test_phasec_docs.py -q`
 Expected: `7 failed`, for example `COLUMNS.md has no heading for ['phasec/eval_table.tsv.gz', ...]` and `'phasec/08_build_eval_tables.py' in README`.
 
-- [ ] **Step 3: Append the Phase C section to `analysis/step1_compare/COLUMNS.md`**
+- [ ] **Step 3: Append the Phase C section to `truth/step1_compare/COLUMNS.md`**
 
 Append this text at the end of the file:
 
@@ -6903,7 +6903,7 @@ The owner's report. Every number in it is a value of `metrics.json` or `findings
 One line `C1 step <step> wall_seconds=<seconds>` per finished step of job C1.
 ````
 
-- [ ] **Step 4: Append the Phase C section to `analysis/step1_compare/README.md`**
+- [ ] **Step 4: Append the Phase C section to `truth/step1_compare/README.md`**
 
 Append this text at the end of the file:
 
@@ -6925,7 +6925,7 @@ Phase C output. All Phase C outputs go to `$STEP1_WORKDIR/phasec/`.
 export PROJ_ROOT=/bigdata/stajichlab/jstajich/projects/adhesionPred
 export STEP1_WORKDIR=/bigdata/stajichlab/jstajich/projects/adhesionPred/_workdir/step1_compare
 ENV_PY=/rhome/jstajich/.conda/envs/adhesionPred/bin/python
-S1=$PROJ_ROOT/analysis/step1_compare
+S1=$PROJ_ROOT/truth/step1_compare
 export PYTHONPATH=$PROJ_ROOT/src:$S1:$S1/phasec
 $ENV_PY "$S1/phasec/08_build_eval_tables.py"
 sbatch --export=ALL,PROJ_ROOT="$PROJ_ROOT",STEP1_WORKDIR="$STEP1_WORKDIR" \
@@ -6934,7 +6934,7 @@ $ENV_PY "$S1/phasec/12_report.py"
 ```
 
 - The `phasec/` scripts run with the conda env Python and
-  `PYTHONPATH=$PROJ_ROOT/src:$PROJ_ROOT/analysis/step1_compare:$PROJ_ROOT/analysis/step1_compare/phasec`.
+  `PYTHONPATH=$PROJ_ROOT/src:$PROJ_ROOT/truth/step1_compare:$PROJ_ROOT/truth/step1_compare/phasec`.
   They may import numpy, scipy and scikit-learn; `test_phasec_imports_only_allowed` checks
   this. The top-level modules stay standard library only.
 - 08 checks the Phase B hash chain: `features_run.json`
@@ -6970,7 +6970,7 @@ Expected: `484 passed, 1 failed, 8 skipped` (prototype after the plan-review fix
 
 ```bash
 pre-commit run --all-files
-git add analysis/step1_compare/COLUMNS.md analysis/step1_compare/README.md \
+git add truth/step1_compare/COLUMNS.md truth/step1_compare/README.md \
   tests/step1_compare/test_phasec_docs.py
 git commit -m "step1_compare: document the Phase C outputs and the run order
 
@@ -6987,7 +6987,7 @@ Run these steps in this order. The plan author ran none of them on the real work
 export PROJ_ROOT=/bigdata/stajichlab/jstajich/projects/adhesionPred-eval   # checkout of the reviewed commit
 export STEP1_WORKDIR=/bigdata/stajichlab/jstajich/projects/adhesionPred/_workdir/step1_compare
 ENV_PY=/rhome/jstajich/.conda/envs/adhesionPred/bin/python
-S1=$PROJ_ROOT/analysis/step1_compare
+S1=$PROJ_ROOT/truth/step1_compare
 export PYTHONPATH=$PROJ_ROOT/src:$S1:$S1/phasec
 LOG=$STEP1_WORKDIR/logs
 cd "$S1"
@@ -7112,7 +7112,7 @@ A prototype of every file was built in a scratch copy of the worktree (all track
 8. **`in_sample` cannot occur.** Every hash of a FULL training table is in an S1 fold (T-c rows are assigned by cluster), so `score_source` is `oof` or `final`. The rule stays as a guard; R2 checks that `in_sample` does not appear.
 9. **Rule b in S1 removes nothing.** S1 folds are formed by cluster, so no T-c training row can share a cluster with the test fold. The code still applies rule b and logs 0.
 10. **Counts.** "About 23,400 (reviewer 23,413)" sequences to cluster: measured 23,351 (23,338 table rows and 13 literature-only sequences). V-go training pool: 308 pos and 6,842 neg unique sequences (spec: 313 and 6,951 members before dedupe). Direct-evidence *C. albicans* positives in the test set: 153 (spec table: 154; one positive merged into an excluded row, item 7). **Resolved (ruling C-14):** the spec explains 308 / 6,842 against 313 / 6,951: positives 313 - 2 made excluded - 3 merged; negatives 6,951 - 75 without a feature row (`Calb_CGD` 72, `Scer_SGD` 3) - 34 merged (counts from the prototype `build_run.json` and `eval_dedupe_log.tsv`).
-11. **Environment (not a spec defect).** Spec 3.4 item 3 names `module MMseqs2/17-b804f`. Its build needs AVX2 and dies on the abu_dhabi nodes; C1 requests partition `epyc`. **Resolved (ruling C-15):** both phasec shell scripts request `-p epyc --constraint=ryzen`; `test_avx2_tools_have_a_cpu_constraint` scans every shell script of `analysis/step1_compare/`.
+11. **Environment (not a spec defect).** Spec 3.4 item 3 names `module MMseqs2/17-b804f`. Its build needs AVX2 and dies on the abu_dhabi nodes; C1 requests partition `epyc`. **Resolved (ruling C-15):** both phasec shell scripts request `-p epyc --constraint=ryzen`; `test_avx2_tools_have_a_cpu_constraint` scans every shell script of `truth/step1_compare/`.
 12. **Output location (deviation).** Parent spec 6 says `results/step1_compare/metrics.json`. `results/*` is git-ignored and the Phase A README says data never go into the repository, so the plan writes every Phase C output to `$STEP1_WORKDIR/phasec/`, as Phase B did for its outputs. The owner can copy `metrics.json` and `report.md` where D7 needs them.
 13. **Observation for the owner (one unit only).** On S1 fold 0 the Youden fit gave R2 t = 0.10, the lowest grid value; then R2 is close to "SP and Ser+Thr at least 10%", which most SP proteins meet. This is a property of Youden's J (ruling C-3), not a code error; the R0-to-R2 rows of the report show the effect. **Resolved (owner, 2026-10-01):** the `t` grid is 0.20 to 0.40; the plan review measured that 96.7% of the SP proteins have `ser_thr_frac` >= 0.10, so R2 at t = 0.10 equals R0 on the real data.
 

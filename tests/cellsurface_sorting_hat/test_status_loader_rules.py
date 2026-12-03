@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-CALL_STATUS_DIR = ROOT / "docs" / "reports" / "data" / "sorting_hat" / "call_status"
+CALL_STATUS_DIR = ROOT / "report_data" / "sorting_hat" / "call_status"
 
 
 def rate(value, half):

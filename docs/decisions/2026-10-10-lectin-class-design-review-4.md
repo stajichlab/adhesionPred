@@ -1,6 +1,6 @@
 # Lectin class design: review 4
 
-*2026-10-10. Independent review of `docs/decisions/2026-10-10-lectin-class-design.md`, revision 4 (commit `730fab2`, branch `lectin-class-spec-r4`). Reviewer: Claude Code (claude-opus-5-5). The spec is not edited. Scope: the four required changes of review 3 (H1, H2, M1, M2), a PMID and data spot check, and readiness for the owner. Login-node runs only. No SLURM jobs. New review files are in `analysis/lectin_class_spec/review4/`.*
+*2026-10-10. Independent review of `docs/decisions/2026-10-10-lectin-class-design.md`, revision 4 (commit `730fab2`, branch `lectin-class-spec-r4`). Reviewer: Claude Code (claude-opus-5-5). The spec is not edited. Scope: the four required changes of review 3 (H1, H2, M1, M2), a PMID and data spot check, and readiness for the owner. Login-node runs only. No SLURM jobs. New review files are in `truth/lectin_class_spec/review4/`.*
 
 ## Verdict
 
@@ -87,7 +87,7 @@ No high-severity finding.
 - Header: "Revision 4 ... has no fourth review." Update to name this review.
 - D6 says (a) and (a2) are gated by definition and asks whether an ungated (b) call should exist "beside them". Under a single-option answer to D1, D6 has nothing to decide. Say "only if the owner wants both a gated and an ungated call".
 - 3.3 table: "pool U loses the M1 proteins (PF07938 only: 31 of 422,071)" is the option (a) number. Under (a2) it is 6.
-- (c-ii) plan, two items not stated: (1) `scripts/sorting_hat/pfam_hmmsearch.sbatch` fetches every model named in the family table, active or not, so new rows need a new `hmmsearch` run on every proteome; (2) a new score column does not change module identity (`COLUMNS` is not hashed), so old and new tables of a module would share an identity. Neither matters for the recommended (c-i).
+- (c-ii) plan, two items not stated: (1) `pipelines/sorting_hat/pfam_hmmsearch.sbatch` fetches every model named in the family table, active or not, so new rows need a new `hmmsearch` run on every proteome; (2) a new score column does not change module identity (`COLUMNS` is not hashed), so old and new tables of a module would share an identity. Neither matters for the recommended (c-i).
 
 ## 3. Answers to the review questions
 
@@ -129,4 +129,4 @@ No high-severity finding.
 - I did not re-run `hmmsearch` or SignalP. I used committed hit tables and the local pool tables.
 - I did not check orthology of the 6 Onygenales proteins, their seed identity, or their signal peptides.
 - I did not read the tests of the Pfam module beyond `grep` for module names (`tests/cellsurface_sorting_hat/test_data_and_scripts.py` line 57 lists the module names; a new module name needs a test change, as the spec says).
-- Scratch MMseqs2 files are in `/tmp/r4clu_review4/` and are not committed. The new script and its output are in `analysis/lectin_class_spec/review4/`.
+- Scratch MMseqs2 files are in `/tmp/r4clu_review4/` and are not committed. The new script and its output are in `truth/lectin_class_spec/review4/`.

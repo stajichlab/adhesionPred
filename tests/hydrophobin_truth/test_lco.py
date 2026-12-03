@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-SCRIPT = Path(__file__).resolve().parents[2] / "analysis/hydrophobin_truth/lco.py"
+SCRIPT = Path(__file__).resolve().parents[2] / "truth/hydrophobin_truth/lco.py"
 spec = importlib.util.spec_from_file_location("lco", SCRIPT)
 m = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(m)

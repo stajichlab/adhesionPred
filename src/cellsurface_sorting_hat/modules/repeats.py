@@ -103,13 +103,13 @@ COLUMNS = ["call", "period", "copies", "coverage"]
 
 
 def run_detector(repo_root, module, fasta, out_tsv, python=sys.executable, extra=()):
-    """Run an existing detector script from ``analysis/cocci_repeats`` on one FASTA.
+    """Run an existing detector script from ``pipelines/cocci_repeats`` on one FASTA.
 
     ``--min-len`` is passed from ``DETECTOR_MIN_LEN`` so the wrapper and the detector agree.
     """
     if module not in SCRIPTS:
         raise ValueError(f"unknown repeat module {module!r}; expected one of {sorted(SCRIPTS)}")
-    script = Path(repo_root) / "analysis" / "cocci_repeats" / SCRIPTS[module]
+    script = Path(repo_root) / "pipelines" / "cocci_repeats" / SCRIPTS[module]
     cmd = [
         python,
         str(script),

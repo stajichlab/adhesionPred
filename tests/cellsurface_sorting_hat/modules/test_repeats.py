@@ -65,7 +65,7 @@ def test_run_detector_builds_the_command(tmp_path, monkeypatch):
     )
     assert [(c, ch) for c, ch, _ in calls] == [(cmd, True)]
     assert calls[0][2].get("shell") is not True
-    assert cmd[0] == "py" and cmd[1].endswith("analysis/cocci_repeats/14_repeat_detect_general.py")
+    assert cmd[0] == "py" and cmd[1].endswith("pipelines/cocci_repeats/14_repeat_detect_general.py")
     assert cmd[2:] == [
         "in.faa",
         "--out",

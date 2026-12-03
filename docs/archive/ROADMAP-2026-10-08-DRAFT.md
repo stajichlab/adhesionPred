@@ -6,7 +6,7 @@ command. "Unverified" means I did not check it myself.*
 
 Survey basis: branch `hydrophobin-validation` at `1201bc4` (it moved from `75a6c47` during the survey:
 a second session committed task L6a at 22:08 and has untracked L7a job files in
-`analysis/hydrophobin_truth/run/`). `origin/main` is `484247e` (PR #74).
+`truth/hydrophobin_truth/run/`). `origin/main` is `484247e` (PR #74).
 
 ## 0. Headline
 
@@ -19,7 +19,7 @@ a second session committed task L6a at 22:08 and has untracked L7a job files in
 4. No call has any status in *Coccidioides*. R0 is `unvalidated` in *C. immitis* RS (no Onygenales truth).
 5. SOWgp itself is flagged in RS today (`tandem_repeat_protein`, `cell_wall_adhesion_candidate[R0]`,
    `cocci_specificity_rank_top15`; `_workdir/sorting_hat/Cimm_RS/out/calls.long.tsv.gz`, protein
-   `XP_001245172.2`). SOWgp tuned these modules, so this is not a test (panel row, `data/sorting_hat/panel.tsv`).
+   `XP_001245172.2`). SOWgp tuned these modules, so this is not a test (panel row, `resources/sorting_hat/panel.tsv`).
    The tool has no call that says "this looks like SOWgp" in another species.
 6. About 57 commits of work (per-call status, hydrophobin, CFEM activation) exist only on a local,
    unpushed branch (`git rev-list --count origin/main..hydrophobin-validation` = 57 at `1201bc4`).
@@ -32,7 +32,7 @@ Commands: `git branch -a -vv`, `git rev-list --left-right --count origin/main...
 |---|---|---|---|
 | `hydrophobin-validation` (checked out) | 0 / 57 | none | local only, not pushed. Contains `per-call-status` (merge `f005e20`) and 3 of the 4 commits of `signoff-cfem-hydrophobin` |
 | `per-call-status` | 2 / 20 | #76 OPEN | CI green (`gh pr checks 76`). Contains `repeat-truth-curation` (merge `ddc9cbc`) |
-| `signoff-cfem-hydrophobin` | 0 / 4 | #75 OPEN | CI green. Commit `1466f90` (PF01185 note fix) is not in `hydrophobin-validation` and conflicts with it in `data/sorting_hat/family_table.tsv` (`git merge-tree --write-tree hydrophobin-validation signoff-cfem-hydrophobin`) |
+| `signoff-cfem-hydrophobin` | 0 / 4 | #75 OPEN | CI green. Commit `1466f90` (PF01185 note fix) is not in `hydrophobin-validation` and conflicts with it in `resources/sorting_hat/family_table.tsv` (`git merge-tree --write-tree hydrophobin-validation signoff-cfem-hydrophobin`) |
 | `repeat-truth-curation` | 2 / 2 | none | in worktree `../adhesionPred-curation`; already merged into `per-call-status` |
 | `main` (local) | 23 behind | | stale; fast-forward only |
 | `pfam-proposals-and-curation-leads`, `sorting-hat-classifier-runs`, `sorting-hat-run-report`, `verify-literature-claims` | 0 ahead | #71-#74 merged | can be deleted |
@@ -46,7 +46,7 @@ The five categories of version 1 are: surface glycoprotein, cell wall and adhesi
 allergen, other (`docs/decisions/2026-10-04-orchestrator-design.md` §1, decision D2).
 The calls are in `src/cellsurface_sorting_hat/categories.yaml`. Command:
 `cellsurface_sorting_hat --fasta P.faa --taxon <id> --taxdump <dir> --workdir W --out O`. Module tables come
-from `cellsurface_sorting_hat_module <name>` and the SLURM scripts in `scripts/sorting_hat/`
+from `cellsurface_sorting_hat_module <name>` and the SLURM scripts in `pipelines/sorting_hat/`
 (`submit_modules.sh` submits SignalP, TMHMM, Pfam, repeats, allergen BLAST).
 
 Outputs: `calls.long.tsv.gz`, `calls.wide.tsv.gz`, `evidence.tsv.gz`, `proteins.tsv.gz`, `report.md`,
@@ -60,7 +60,7 @@ Where = merged to `main` or branch only. "9 proteomes" = Af293 UniProt, Af293 Fu
 |---|---|---|---|---|---|---|---|---|---|
 | 0 | Read FASTA, check IDs and residues, taxon | core `cli.py` | (`na_invalid`) | all | yes | yes | 9 | n/a (software) | main |
 | 1 | Signal peptide | SignalP 6 GPU, `step1_rule@R0` (`modules/signalp.py`) | `signal_peptide_protein[R0]` | surface glycoprotein | yes | yes | 9 | `estimated` *A. nidulans* sens 0.688 [0.592, 0.779], spec 0.988; `smoke` S288C 0.848, *C. albicans* 0.477, *A. fumigatus* 0.947 (19 pos), *C. neoformans* 0.857 (7), *U. maydis* 1.000 (9). Leakage: SignalP 6 training overlap not measured. `unvalidated` for RS, A1163, W72310, Fungi_5k, *B. dermatitidis* | main |
-| 1b | R1, R2, ML step 1 | `analysis/step1_compare/` | `[R1]`, `[R2]`, `[ML]` variants | surface glycoprotein | analysis only | yes (637 collected in `tests/step1_compare`) | Phase C | `unavailable` in the tool. Owner decision 2026-10-07: R0 only, ML deferred | main (analysis) |
+| 1b | R1, R2, ML step 1 | `truth/step1_compare/` | `[R1]`, `[R2]`, `[ML]` variants | surface glycoprotein | analysis only | yes (637 collected in `tests/step1_compare`) | Phase C | `unavailable` in the tool. Owner decision 2026-10-07: R0 only, ML deferred | main (analysis) |
 | 2 | TM helices | TMHMM 2.0c, `tm` (`modules/lookups.py`) | none (evidence; `no_tm` condition for CFEM) | evidence | yes | yes | 9 | `unvalidated` | main |
 | 3 | Wall family domains | `hmmsearch --cut_ga`, Pfam 38.2, `pfam_adhesion` + `family_table.tsv` | `wall_family_domain` | cell wall and adhesion | yes | yes | 9 | `unvalidated`. Active on main: PA14 only. Active on branch: PA14, CFEM (`no_tm`) | main (CFEM: PR #75 and branch) |
 | 4 | Hydrophobin domain | same search, `pfam_hydrophobin` (7 models) | `hydrophobin_domain` | cell wall (not part of `cell_wall_adhesion_candidate`; only in the `other_*` mechanism list) | yes | yes | 9 + 5 | `smoke` in 8 proteomes: sens 1.00 (Af293 7 pos, A1163 6, W72310 5, *B. bassiana* 7, *P. ostreatus* 3), 0.80 *P. expansum*, 0.60 *F. graminearum*, 0.25 *F. fulva*; spec 0.9994-1.0000 on assumed negatives; leakage `partial` | branch only |
@@ -70,12 +70,12 @@ Where = merged to `main` or branch only. "9 proteomes" = Af293 UniProt, Af293 Fu
 | 8 | Tandem repeats | `02_repeat_profile.py` and `14_repeat_detect_general.py` via `repeat02`, `repeat14` | `tandem_repeat_protein` | cell wall and adhesion | yes | yes | 9 | `smoke` (owner definition, 2026-10-08): S288C sens 0.435 [0.067, 0.667], spec 0.987 (23 pos / 16 clusters); *C. albicans* 0.462 [0.000, 0.788], 0.976 (13 / 6). Leakage `tuned_on_truth`. Negatives assumed. No measurement in filamentous fungi | PR #76 and branch |
 | 9 | Composite | engine | `cell_wall_adhesion_candidate[R0]` = (repeat OR wall domain) AND R0 | cell wall and adhesion | yes | yes | 9 | derived (weakest deciding status), not a measurement (`docs/design/paper/04` §2) | main |
 | 10 | Allergen similarity | BLASTP vs 111 WHO/IUIS sequences, `allergen_homology` | `iuis_allergen_similarity` (35% / 80 aa), `iuis_allergen_homolog` (70% / 80% cov or allergen Pfam) | allergen | yes | yes | 9 | `unvalidated`. Leave-species-out recall 65/111 and 41/111; no negatives. `pfam_allergen` families inactive | main |
-| 11 | Antigen ranking lookup | precomputed `analysis/cocci_antigens/cocci_antigen_ranking.tsv`, `antigen_lookup` | `cocci_specificity_rank_top15`, `serodiagnostic_marker_candidate[R0]` | antigen | yes | yes | RS only | `unvalidated`; ranking prints NOT CALIBRATED (3 of 4 anchors). Calls 1,376 RS proteins (15%); 143 with R0 | main |
+| 11 | Antigen ranking lookup | precomputed `pipelines/cocci_antigens/cocci_antigen_ranking.tsv`, `antigen_lookup` | `cocci_specificity_rank_top15`, `serodiagnostic_marker_candidate[R0]` | antigen | yes | yes | RS only | `unvalidated`; ranking prints NOT CALIBRATED (3 of 4 anchors). Calls 1,376 RS proteins (15%); 143 with R0 | main |
 | 12 | Cys-rich tier, spherule expression | lookups `cys_rich`, `expression` | none (evidence columns) | evidence | yes | yes | RS only | no accuracy claim | main |
 | 13 | Other | engine | `other_not_surface[R0]`, `other_surface_no_mechanism[R0]` | other | yes | yes | 9 | derived | main |
 
 Not in the tool (checked in `src/cellsurface_sorting_hat/modules/`): GPI anchor calls (PredGPI was run only
-in `analysis/step1_compare/jobs/j1_features.sh`), Phobius, any ESM model, a Bys1 call (PF04681 inactive), ALS,
+in `truth/step1_compare/jobs/j1_features.sh`), Phobius, any ESM model, a Bys1 call (PF04681 inactive), ALS,
 Flo11, GLEYA, Hyr/Iff, PIR and flocculin families (inactive rows), any SOWgp-type call, enzyme classes.
 
 Tests (collect-only, `PYTHONPATH=$PWD/src /usr/bin/python3.12 -m pytest --collect-only -q`, on `1201bc4`):
@@ -106,8 +106,8 @@ With the branch config (CFEM active), RS has 14 candidates instead of 7, and Ag2
 
 | Item | Location | Key numbers |
 |---|---|---|
-| Antigen ranking (genus specificity) | `analysis/cocci_antigens/`, `cocci_antigen_ranking.tsv` (9,139 rows) | Tier 1: 14, Tier 2: 45. Acceptance 3 of 4 anchors (PRA2 fails) -> NOT CALIBRATED. SOWgp prevalence 0.92, 0% confounder identity; excluded from Tiers 1 and 2 (no Fungi_5k SignalP match) |
-| SOWgp repeat structure | `analysis/cocci_repeats/REPORT_2026-09-29_sowgp_repeat_structure.md` | 47 aa unit from anchor PTDCYGDC; length = base + 47 x units; immitis 2-5 units, posadasii 2-6 |
+| Antigen ranking (genus specificity) | `pipelines/cocci_antigens/`, `cocci_antigen_ranking.tsv` (9,139 rows) | Tier 1: 14, Tier 2: 45. Acceptance 3 of 4 anchors (PRA2 fails) -> NOT CALIBRATED. SOWgp prevalence 0.92, 0% confounder identity; excluded from Tiers 1 and 2 (no Fungi_5k SignalP match) |
+| SOWgp repeat structure | `pipelines/cocci_repeats/REPORT_2026-09-29_sowgp_repeat_structure.md` | 47 aa unit from anchor PTDCYGDC; length = base + 47 x units; immitis 2-5 units, posadasii 2-6 |
 | Anchored family search | `REPORT_2026-09-30_anchored_family_search.md` | present in 92.3% of 493 proteomes (union); 81% of member hits are short alleles with whole-unit deletions |
 | Presence/absence by read depth (PR #43) | `REPORT_2026-10-01_sowgp_depth_vs_repeats.md`, `CIMG_04613_coverage_summary.md` | 39 of 488 strains with no gene model have normal depth (0.92-1.43): gene-model gap. 7 strains with depth ratio < 0.5 at >= 10x: not tested at read level |
 | Depth audit (PR #60) | `REPORT_2026-10-04_sowgp_depth_audit.md` | reproduces tables; low array-depth slope is not a pipeline artefact (0.110 immitis, 0.016 posadasii). Cause of the low slope: not investigated (`docs/handoffs/HANDOFF-2026-10-07.md` §5) |
@@ -115,13 +115,13 @@ With the branch config (CFEM active), RS has 14 candidates instead of 7, and Ag2
 | SOWgp unit HMM, relatives | `sowgp_unit.hmm`, `34_sowgp_unit_hmm.py`, `REPORT_2026-09-30_sowgp_architecture_relatives.md` | 6,313 proteomes: all 1,293 hits with score >= 26 are *Coccidioides*; best other hit 19.7. 74 Onygenales Pro+Cys-rich look-alikes (none with a 47 aa period). No ortholog outside *Coccidioides* at unit level |
 | Repeat surface proteins (class 2a curation) | `docs/reports/2026-09-27-cocci-repeat-surface-proteins.md`, `class2a_candidates.tsv` (41), `class2a_candidates_general.tsv` (58) | 20 Pro/Cys-rich, 10 Ser/Thr-rich, 11 other. Only CIMG_04613 of the Pro/Cys-rich RS loci is spherule-induced. Unidentified Ser/Thr period-17 family; a Pro-rich family with no RS gene model |
 | BAD1 control | `38_unit_bad1_control.py`; BAD1 ortholog in *B. dermatitidis* called by both detectors (classifier-runs report §4) | Whether script 38 was run: unverified |
-| Spherule table | `analysis/cocci_spherule/spherule_surface_table.tsv.gz` (9,757 genes); report `2026-10-03-cocci-spherule-surface-table.md` | 564 up at 48 h; SOWgp +9.09 log2FC (top); only 23 of 564 with SignalP; 41 Cys-rich; no CFEM among the 564 |
+| Spherule table | `pipelines/cocci_spherule/spherule_surface_table.tsv.gz` (9,757 genes); report `2026-10-03-cocci-spherule-surface-table.md` | 564 up at 48 h; SOWgp +9.09 log2FC (top); only 23 of 564 with SignalP; 41 Cys-rich; no CFEM among the 564 |
 | Spherule follow-up | `2026-10-03-cocci-spherule-followup.md`, `followup_genes.tsv` (45) | 19 genes with no hit outside *Coccidioides*; first leads CIMG_12808, CIMG_03569, CIMG_13082; gene models weak |
 | Exon support (STAR) | `20_star_align.sh`, `21_exon_support.py` | STAR job 29386162 FAILED (BAM sort memory; log `_workdir/cocci_spherule/logs/star.29386162.log`). `21_exon_support.py` never run |
-| Cys-rich (PRA3-like) finder | `analysis/cys_candidates/` (PR #36) | RS: 21 `cys_rich_sp_unassigned`. SOWgp fails its length and window rules by design |
+| Cys-rich (PRA3-like) finder | `pipelines/cys_candidates/` (PR #36) | RS: 21 `cys_rich_sp_unassigned`. SOWgp fails its length and window rules by design |
 | PRA3 structure, PF28404 | `docs/reports/2026-10-02-pra3-fulllength-structure.md`, `2026-10-02-pf28404-family.md` | PRA3 core 67 aa, no fold match; PF28404 in 283 of 831 proteomes, not genus-specific |
 | CFEM (Ag2/PRA, PRA2) | `docs/reports/2026-09-29-class2b-structure.md` | CFEM hemophore fold (TM 0.807 to 4Y7S). 7 CFEM in RS |
-| Truth/controls | `data/sorting_hat/panel.tsv` (SOWgp rows, `tuned`); `data/curated/antigens/antigens.tsv` (86 rows); `docs/agent-tasks/06-serodiagnostic-antigen-controls.md` | No independent truth for the antigen calls. Task 06 not started |
+| Truth/controls | `resources/sorting_hat/panel.tsv` (SOWgp rows, `tuned`); `truth/curated/antigens/antigens.tsv` (86 rows); `docs/agent-tasks/06-serodiagnostic-antigen-controls.md` | No independent truth for the antigen calls. Task 06 not started |
 
 ### B3. Where it stands
 
@@ -148,7 +148,7 @@ Missing pieces:
 | Gap | What exists to build from | Size |
 |---|---|---|
 | A definition: SOWgp ortholog, SOWgp-architecture (secreted Pro/Cys-rich tandem array), or spherule-surface protein | `docs/design/TOOL-ARCHITECTURE.md` §2-3 property table | owner decision |
-| Ortholog call: `sowgp_unit.hmm` as a module (score >= 26 separates *Coccidioides* in 6,313 proteomes) | `analysis/cocci_repeats/34_sowgp_unit_hmm.py` | small |
+| Ortholog call: `sowgp_unit.hmm` as a module (score >= 26 separates *Coccidioides* in 6,313 proteomes) | `pipelines/cocci_repeats/34_sowgp_unit_hmm.py` | small |
 | Architecture call: repeat call AND composition (Pro+Cys, Cys fraction) AND R0 | repeat module output already has the region; the 74 look-alikes list | medium (spec, freeze, review) |
 | Truth for the architecture call | SOWgp alleles (tuned), BAD1 (tuned), 74 Onygenales look-alikes (unreviewed) | medium-large; best status `smoke` |
 | R0 status in Onygenales | task 01 | large (curation) |
@@ -328,7 +328,7 @@ Curation took longer than planned in the Basidiomycota pilots (`HANDOFF-2026-10-
 | M | Deliverable | Acceptance check | Owner decisions | Size |
 |---|---|---|---|---|
 | M0 | Clean base: #76 merged; #75 closed or merged; hydrophobin branch pushed and in a PR; merged branches deleted; STATUS.md and spec header refreshed | `git rev-list --count origin/main..per-call-status` = 0; `gh pr list --state open` shows only the hydrophobin PR; `pytest tests/cellsurface_sorting_hat -q` passes on main | merge order; fate of #75 | 1 |
-| M1 | Hydrophobin class finished: L7a to L9; `hydrophobin_extended` shipped or rejected by the ship rule | `analysis/hydrophobin_truth/ship_decision.json` exists; L6b repeat numbers reproduce (0.435 / 0.462) | stop 2 (HMM), stop 3 (sheets), HsbA truth, whether hydrophobins count in the cell wall composite | 2-3 |
+| M1 | Hydrophobin class finished: L7a to L9; `hydrophobin_extended` shipped or rejected by the ship rule | `truth/hydrophobin_truth/ship_decision.json` exists; L6b repeat numbers reproduce (0.435 / 0.462) | stop 2 (HMM), stop 3 (sheets), HsbA truth, whether hydrophobins count in the cell wall composite | 2-3 |
 | M2 | Class list fixed for v1: which calls form the "cell wall breakdown" (repeat, CFEM, PA14, hydrophobin, HsbA, Bys1, ALS, SOWgp-like) and how they combine | a spec revision of `categories.yaml` design with independent review | the class list; whether `cell_wall_adhesion_candidate` is renamed (e.g. to a neutral "wall mechanism evidence") | 1 |
 | M3 | Shared hard negatives (task 07, #14) | `counts.md` in the task PR; owner accepted | accept the set | 2 |
 | M4 | Pfam families: Bys1, ALS, Flo11, GLEYA, Hyr/Iff, PIR reviewed and signed off or left out; reviewed member lists; truth tables for CFEM and PA14 | `family_table.tsv` rows with `active_by`; `calibrate truth --module pfam_adhesion` status files in two or more species | each family sign-off | 3-5 |

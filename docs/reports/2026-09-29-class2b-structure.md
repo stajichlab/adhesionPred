@@ -5,7 +5,7 @@ that Ag2/PRA's only folded part is a CFEM domain, and flagged that it had **no s
 confirmation** because Foldseek was not installed. This report installs Foldseek, runs the
 structural comparison, and extends it to the other class 2b members.
 
-Reproduce with `analysis/class2b_structure/run.sh`.
+Reproduce with `explorations/class2b_structure/run.sh`.
 
 ## Summary
 
@@ -31,7 +31,7 @@ invasins" describes a residual bucket, not a mechanism class. It should be split
 
 ## 1. How many class 2b positives exist
 
-Counted from `data/curated/adhesins/adhesins.tsv` (110 rows labelled `adhesin`):
+Counted from `truth/curated/adhesins/adhesins.tsv` (110 rows labelled `adhesin`):
 
 | filter | count |
 |---|---|
@@ -232,7 +232,7 @@ compositionally plausible for a 38-aa 7-cysteine core but is not evidence at E =
   accession, so they have no AlphaFold DB model and would need prediction
   (`alphafold/3.0.2` or `boltz/2.2.1` are available as modules). That is the obvious extension
   and is a GPU job, not a login-node job.
-- **CalA's accession is not independently verified.** `data/curated/adhesins/README.md`
+- **CalA's accession is not independently verified.** `truth/curated/adhesins/README.md`
   already flags that the CalA accession was assigned from a locus tag recalled from memory.
   `Q4WXJ1` is `AFUA_3G09690`, 177 aa, annotated "Extracellular thaumatin domain protein,
   putative" — consistent with the curated description, but I did not resolve the locus tag

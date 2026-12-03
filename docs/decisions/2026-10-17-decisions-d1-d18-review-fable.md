@@ -12,10 +12,10 @@ branch `sorting-hat-review-spec` in `/Users/jstajich/projects/adhesionPred-spec`
 **Verified (read or ran).** Spec and plan of 2026-10-17 and both input reviews; `engine.py`,
 `logic.py`, `status.py`, `call_status.py`, `categories.yaml`, `modules/pfam.py`, `cli.py`
 (`required_columns`, `load_modules`), `modules/cli.py` (pfam command, `_family_digest`),
-`calibration/{cli,measure,phasec}.py`, `outputs.py:270-300`; `data/sorting_hat/family_table.tsv`;
-`docs/reports/2026-10-09-family-tests.md` + `docs/reports/data/sorting_hat/family_tests/family_tests.tsv`
-+ `analysis/family_tests/README.md`; all 20 files under `docs/reports/data/sorting_hat/call_status/`
-(parsed with a throwaway python3 -I one-liner, no files written); `data/controls/hard-negatives-shared/controls.tsv`
+`calibration/{cli,measure,phasec}.py`, `outputs.py:270-300`; `resources/sorting_hat/family_table.tsv`;
+`docs/reports/2026-10-09-family-tests.md` + `report_data/sorting_hat/family_tests/family_tests.tsv`
++ `explorations/family_tests/README.md`; all 20 files under `report_data/sorting_hat/call_status/`
+(parsed with a throwaway python3 -I one-liner, no files written); `truth/controls/hard-negatives-shared/controls.tsv`
 (161 rows); `docs/reports/cell-wall-fusion/06-kiss2019-hypha-genes.tsv` (counted with python3 -I);
 `.github/workflows/build_and_test.yml:46-68`; `docs/design/CLASSES.md`; `docs/design/paper/03-status-and-validation-rules.md`;
 `docs/agent-tasks/COMMON-RULES.md`; PR #88 file list via `gh`.
@@ -85,7 +85,7 @@ table into the spec before Task 3.2 starts.
   20-cluster floor **only for keys that are present**: `for key in ("n_clusters_pos","n_clusters_neg"):
   if key in measure and measure[key] < min_clusters` (`status.py:128-130`). A measure that omits
   `n_clusters_pos` keeps `enough = True`.
-- The E1 positives are **not clustered** (`analysis/family_tests/README.md`, Limits; report
+- The E1 positives are **not clustered** (`explorations/family_tests/README.md`, Limits; report
   `docs/reports/2026-10-09-family-tests.md:62`). So the natural measurement row has `n_pos = 54`,
   `n_neg = 137`, `n_clusters_neg = 76`, and **no** `n_clusters_pos`.
 - With 54 positives and 137 negatives, a family such as GLEYA (12/54, 0 N1 hits) has specificity 1.0
@@ -230,7 +230,7 @@ owner decision, not an implementation detail. Either way the owner must state it
   the repo's own reconciliation notes the 23-family set is "42% yeast plus Candida genes"
   (`docs/decisions/2026-10-17-wall-fusion-products-review.md:76`, citing 06 row 17). Measuring *Pfam*
   recall on it is not circular in the training sense (Pfam models were not built from this list), but
-  the **seed-like / seed-independent split D8 borrows from `analysis/lectin_validation` is the only
+  the **seed-like / seed-independent split D8 borrows from `explorations/lectin_validation` is the only
   thing that separates "the model knows this protein family" from "the model generalises"** — and with
   19 of 26 single-organism adhesion clusters, the seed-independent fold will be small. Report it with
   its n; do not pool.
@@ -283,7 +283,7 @@ it); (4) reconcile 45/23 against 51/26.
 - D15 says the new guards "live in the already-blocking core suites". Two of them do not, as planned:
   the **L1 control-set validator test** is planned at `tests/controls/test_validate_controls.py`
   (plan Task 4.1) — a new directory in neither job — and the **tier check** imports a script under
-  `analysis/family_tests/` from a test in `tests/cellsurface_sorting_hat/` (plan Task 3.5), crossing
+  `explorations/family_tests/` from a test in `tests/cellsurface_sorting_hat/` (plan Task 3.5), crossing
   the conftest/sys.path boundary that the workflow comment at `:55-56` exists to avoid.
 - Sequencing: D15 says these checks block merges, but D10 puts them in **PR 4**, after the engine
   changes land in PR 3. For the duration of PR 3 the new rules are unguarded, and the golden files are
@@ -361,7 +361,7 @@ the case to the mutation list of Task 3.2.
 (`...design.md:270`) says the same. Minor, but it is the kind of drift that gets implemented from the
 plan rather than from the decision.
 
-I verified D17's factual premise: **all 20 files under `docs/reports/data/sorting_hat/call_status/`
+I verified D17's factual premise: **all 20 files under `report_data/sorting_hat/call_status/`
 carry a `measure` on every entry**, and every entry's status is `smoke`. So D17 breaks no committed
 file. `measure.py:79-81` currently allows a measure-less entry at `smoke` — D17 tightens it; that is a
 one-line change in `_check_entries` plus the loader.
@@ -434,7 +434,7 @@ requires), so `narrow_ok` is auditable rather than a remembered judgement.
   measure.
 - **D17's premise is true** — all 20 committed call-status entries carry a measure (verified).
 - **D9's staging** (Pfam baseline before custom HMMs, leave-clade-out before any tier above `smoke`,
-  no ESM) is the right order and has repo precedent (`analysis/hydrophobin_truth/lco.py`). The
+  no ESM) is the right order and has repo precedent (`truth/hydrophobin_truth/lco.py`). The
   constraint is data, not method (A8).
 - **D10's PR order** is sound apart from the tests-after-engine inversion called out in A10.
 - **D6's snapshot check** addresses a real gap: `pfam` records only the R0 module's `params_hash` and

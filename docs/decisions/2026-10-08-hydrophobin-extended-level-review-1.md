@@ -12,10 +12,10 @@ sample) computed before the freeze commit. The author will read them before the 
 
 - Code read: `modules/base.py` (`ModuleSpec`, `invalid_row`, `write_module`), `modules/pfam.py` (`parse_domtblout`),
   `modules/cli.py` (`_condition_table`, `pfam`, `cys8`), `modules/cys8.py`, `engine.py` (`call_eligible`), `categories.yaml`,
-  `outputs.py` (`_known_limits`), `calibration/cli.py` (`_check_call_run`), `scripts/sorting_hat/*.sbatch`, `submit_modules.sh`,
+  `outputs.py` (`_known_limits`), `calibration/cli.py` (`_check_call_run`), `pipelines/sorting_hat/*.sbatch`, `submit_modules.sh`,
   `tests/cellsurface_sorting_hat/test_data_and_scripts.py`, `test_engine.py`, `test_cli.py`, `test_outputs.py`.
 - Test command of global constraint 1, run as written: **838 passed, 7 skipped** (the 7 are `shellcheck` skips). Matches the plan.
-- Scratch copy of `src`, `tests`, `data/sorting_hat`, `scripts/sorting_hat`: `hydrophobin_extended` added after `hsba_domain` and to
+- Scratch copy of `src`, `tests`, `resources/sorting_hat`, `pipelines/sorting_hat`: `hydrophobin_extended` added after `hsba_domain` and to
   both `other_*` mechanism lists, then `pytest tests/cellsurface_sorting_hat`.
 - HMMER 3.4. The seven hydrophobin-class models fetched with `hmmfetch -f` from
   `/bigdata/operations/pkgadmin/srv/projects/db/pfam/current/Pfam-A.hmm` (resolves to `.../2026-01-27-Pfam38.2`).
@@ -290,15 +290,15 @@ No positive is an input, and the tuning negatives are the same in every fold. So
 shipped cutoff. The relaxed leave-one-cluster-out numbers are then the shipped-cutoff numbers on the training proteins. Fix: state
 this in L5 and in the report.
 
-### m11. MINOR. Drivers in `analysis/hydrophobin_truth/run/` are not linted
+### m11. MINOR. Drivers in `truth/hydrophobin_truth/run/` are not linted
 
-The lint tests read `scripts/sorting_hat/` only. Fix: run the same checks (`SCRATCH:?`, no `BASH_SOURCE`, `set -euo pipefail`,
+The lint tests read `pipelines/sorting_hat/` only. Fix: run the same checks (`SCRATCH:?`, no `BASH_SOURCE`, `set -euo pipefail`,
 no `/tmp`, `/usr/bin/python3.12`) on the new drivers, or add the directory to a test.
 
 ## 4. Compliance with the plan's constraints and the owner's rules
 
-- SLURM, `${SCRATCH:?}`, no `BASH_SOURCE[0]`, absolute paths: stated in constraint 2. The `scripts/sorting_hat` lint tests enforce it
-  there. Not enforced for `analysis/hydrophobin_truth/run/` (m11).
+- SLURM, `${SCRATCH:?}`, no `BASH_SOURCE[0]`, absolute paths: stated in constraint 2. The `pipelines/sorting_hat` lint tests enforce it
+  there. Not enforced for `truth/hydrophobin_truth/run/` (m11).
 - 2-hour partitions: true. The L4 step 1 searches are small (24 proteome searches in one short call on 2 CPUs; 368 KB output). One
   job is enough.
 - Compression: the score tables are small. `negatives_fixed.tsv.gz` and `hard_negatives.tsv.gz` are compressed. No issue.

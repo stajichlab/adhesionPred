@@ -5,7 +5,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-REC = ROOT / "docs/reports/data/pr6_pfam_scan_2026-10-22"
+REC = ROOT / "report_data/pr6_pfam_scan_2026-10-22"
 PIN = "ebb29a9a4ceaee9caf0453f74ed411b2508cce82"
 NO_HIT = {"KS0017", "KS0080", "KS0107", "KS0086"}
 

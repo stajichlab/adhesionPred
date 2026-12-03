@@ -1,12 +1,12 @@
 # AGA1-class prediction step: SignalP 6 and PredGPI results (2026-10-24)
 
-Data and provenance: `docs/reports/data/aga1_prediction_step_2026-10-24/` (README with job ids, code commit `424f5e8`, hashes).
+Data and provenance: `report_data/aga1_prediction_step_2026-10-24/` (README with job ids, code commit `424f5e8`, hashes).
 Plan: `docs/reports/2026-10-24-aga1-prediction-step-plan.md`. The AIUPred disorder job had not finished; it is not part of this report.
 
 ## What ran
 
 Two tools, on the same 850 proteins (class positives tier A and B, Kiss rows, hard negatives, background, other-mechanism and
-excluded proteins; see `docs/reports/data/aga1_class_scoping/proteins.tsv`).
+excluded proteins; see `report_data/aga1_class_scoping/proteins.tsv`).
 
 * SignalP 6 (job 30451696; the path is the 6.0i install, the tool prints 6.0h), eukarya, fast mode. For each protein it says SP
   (a signal peptide for secretion is predicted, with a cleavage site) or OTHER. 850 rows: 619 SP, 231 OTHER.
@@ -77,12 +77,12 @@ on no, 74 are PredGPI-only and 11 are UniProt-only.
   calls, and the background group (25% predicted) shows the order of magnitude of how many proteins are called.
 * Omega site accuracy is unknown.
 * No check of PredGPI on Candida or other clades was made; the 850 proteins are the scoping set only (clade counts are in
-  `docs/reports/data/aga1_class_scoping/`).
+  `report_data/aga1_class_scoping/`).
 * Whether SignalP truncated proteins over 1,022 aa is not known; only that all 74 got a call.
 * The SignalP version string (6.0h) and the install path (6.0i) disagree; the tool output is kept as printed.
 
 ## Housekeeping
 
 The plan note was said to claim that `sha256sum -c` works on the `.sha256` file. No sentence like that was found in the plan note
-or in `analysis/aga1_class/README.md` (searched for `sha256sum`); the `.sha256` file holds the hash only. The README now says so
+or in `pipelines/aga1_class/README.md` (searched for `sha256sum`); the `.sha256` file holds the hash only. The README now says so
 and gives the hand comparison (the sbatch pin checks already compare the hash this way).

@@ -1,6 +1,6 @@
 # Pfam specificity notes: draft for sign-off
 
-*2026-10-07. Draft. `data/sorting_hat/family_table.tsv` is **not** changed and no family is `active`. The notes below are in the patch `docs/reports/data/sorting_hat/specificity/family_table_notes.patch` (3 lines changed; `git apply --check` passes; the package loader reads the patched table: 15 families, none active). Counts come from `pfam_proposals.tsv` and the owner-reviewed sheet `review_sheet_first_signoff.tsv`. They describe 8 proteomes and unreviewed draft member lists. They are not measures of sensitivity or specificity.*
+*2026-10-07. Draft. `resources/sorting_hat/family_table.tsv` is **not** changed and no family is `active`. The notes below are in the patch `report_data/sorting_hat/specificity/family_table_notes.patch` (3 lines changed; `git apply --check` passes; the package loader reads the patched table: 15 families, none active). Counts come from `pfam_proposals.tsv` and the owner-reviewed sheet `review_sheet_first_signoff.tsv`. They describe 8 proteomes and unreviewed draft member lists. They are not measures of sensitivity or specificity.*
 
 ## What the classes rest on
 

@@ -1,7 +1,7 @@
 import importlib.util
 from pathlib import Path
 
-SCRIPT = Path(__file__).resolve().parents[2] / "analysis/secretome_discovery/pathogen_contrast.py"
+SCRIPT = Path(__file__).resolve().parents[2] / "explorations/secretome_discovery/pathogen_contrast.py"
 spec = importlib.util.spec_from_file_location("pathogen_contrast", SCRIPT)
 m = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(m)
@@ -33,13 +33,13 @@ def test_the_shipped_group_file_covers_every_onygenales_genus():
     have = {
         r["genus"]
         for r in csv.DictReader(
-            open(root / "analysis/secretome_discovery/onygenales_host_groups.tsv"), delimiter="\t"
+            open(root / "explorations/secretome_discovery/onygenales_host_groups.tsv"), delimiter="\t"
         )
     }
     sel = {
         r["genus"]
         for r in csv.DictReader(
-            open(root / "analysis/fungi_scan/selection_discovery.tsv"), delimiter="\t"
+            open(root / "explorations/fungi_scan/selection_discovery.tsv"), delimiter="\t"
         )
         if r["group"] == "onygenales"
     }

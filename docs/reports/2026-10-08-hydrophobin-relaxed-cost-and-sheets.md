@@ -1,7 +1,7 @@
 # Hydrophobin relaxed level: proteome cost (L7a) and evidence sheets (L8)
 
 *2026-10-08. Branch `hydrophobin-validation` (local, not pushed). Module `hydrophobin_relaxed` (L6a, commit `1201bc4`) run on the 12 proteomes. Freeze commit `f1986e2`.
-Tables: `docs/reports/data/sorting_hat/hydrophobin_ext/relaxed_cost.tsv`, `analysis/hydrophobin_truth/extra_calls.tsv`, `analysis/hydrophobin_truth/evidence_sheets.tsv`.*
+Tables: `report_data/sorting_hat/hydrophobin_ext/relaxed_cost.tsv`, `truth/hydrophobin_truth/extra_calls.tsv`, `truth/hydrophobin_truth/evidence_sheets.tsv`.*
 
 ## 1. Cost on the test proteomes (limit 5 unlabelled extra calls per 10,000 proteins, frozen)
 

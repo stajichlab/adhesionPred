@@ -1,6 +1,6 @@
 # PR 6 hyd1_like build: held-out recall of a custom hyd1_like model
 
-*2026-10-23. Author: Claude Code (claude-sonnet-5-5). Run record: `docs/reports/data/pr6_hyd1_like_2026-10-23/` (README there lists the jobs and files). Freeze: `analysis/wall_fusion_truth/pr6_hyd1_freeze.json` (signed 2026-10-23, #132). Spec: `docs/decisions/2026-10-22-pr6-custom-hmms-design.md`. Earlier ecm33 record: `2026-10-23-pr6-ecm33-build.md`.*
+*2026-10-23. Author: Claude Code (claude-sonnet-5-5). Run record: `report_data/pr6_hyd1_like_2026-10-23/` (README there lists the jobs and files). Freeze: `truth/wall_fusion_truth/pr6_hyd1_freeze.json` (signed 2026-10-23, #132). Spec: `docs/decisions/2026-10-22-pr6-custom-hmms-design.md`. Earlier ecm33 record: `2026-10-23-pr6-ecm33-build.md`.*
 
 Status: every cell is `descriptive`. A custom model is report-only. No call, tier, panel, status or `narrow_ok` changes with this record.
 
@@ -28,7 +28,7 @@ Settings: held-out searches start only after `cutoff.json` exists; the cutoff ta
 
 ## 4. Result per unit and mode
 
-Columns: held out n; training size; excluded 30 percent neighbours; hits of the custom model (score at or above the cutoff), Pfam GA, relaxed hydrophobin panel (`data/sorting_hat/hydrophobin_relaxed.hmm`), seed-only phmmer, jackhmmer ceiling; u_indep (held-out members missed by every independent comparator); recovered of u; cutoff; extra calls over the four proteomes at that cutoff (panel_ignored ids left out; in brackets the calls at the same cutoff with them counted); the cutoff that would apply if the panel_ignored ids were counted.
+Columns: held out n; training size; excluded 30 percent neighbours; hits of the custom model (score at or above the cutoff), Pfam GA, relaxed hydrophobin panel (`resources/sorting_hat/hydrophobin_relaxed.hmm`), seed-only phmmer, jackhmmer ceiling; u_indep (held-out members missed by every independent comparator); recovered of u; cutoff; extra calls over the four proteomes at that cutoff (panel_ignored ids left out; in brackets the calls at the same cutoff with them counted); the cutoff that would apply if the panel_ignored ids were counted.
 
 | Unit | Mode | Held out | Train | Excl. | Custom | Pfam GA | Panel | phmmer seed | jackhmmer | u_indep | Rec. of u | Cutoff | Extra calls (counted) | Cutoff if counted |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|

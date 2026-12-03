@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-SCRIPT = ROOT / "analysis/wall_fusion_truth/map_kiss.py"
+SCRIPT = ROOT / "truth/wall_fusion_truth/map_kiss.py"
 spec = importlib.util.spec_from_file_location("map_kiss_jgi", SCRIPT)
 mk = importlib.util.module_from_spec(spec)
 sys.modules["map_kiss_jgi"] = mk

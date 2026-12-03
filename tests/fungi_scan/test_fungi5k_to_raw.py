@@ -1,7 +1,7 @@
 import importlib.util
 from pathlib import Path
 
-SCRIPT = Path(__file__).resolve().parents[2] / "analysis/fungi_scan/run/fungi5k_to_raw.py"
+SCRIPT = Path(__file__).resolve().parents[2] / "explorations/fungi_scan/run/fungi5k_to_raw.py"
 spec = importlib.util.spec_from_file_location("fungi5k_to_raw", SCRIPT)
 m = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(m)

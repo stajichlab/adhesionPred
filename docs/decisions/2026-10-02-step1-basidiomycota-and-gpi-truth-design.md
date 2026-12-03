@@ -9,7 +9,7 @@ section 10.*
 Inputs: the step 1 spec `docs/decisions/2026-09-30-surface-glycoprotein-model-design.md`
 (cited "step 1 spec", with decisions Q1 to Q10 and rulings R-A to R-C); the Phase C spec
 `docs/decisions/2026-10-01-step1-phase-c-evaluation-design.md` (rulings C-4, C-8);
-`docs/design/model-review/STATUS.md`; `docs/handoffs/HANDOFF-2026-10-02.md`; `analysis/step1_compare/` (README,
+`docs/design/model-review/STATUS.md`; `docs/handoffs/HANDOFF-2026-10-02.md`; `truth/step1_compare/` (README,
 `species.tsv`, `curated_gpi.tsv`, `COLUMNS.md`, `gaf.py`, `labels.py`, `truth_table.py`,
 `02_attach_sequences.py`, `03_triage_pm.py`, `d8_triage.py`, `07_build_features.py`, `phasec/`); the run
 outputs in `_workdir/step1_compare/` (2026-10-02 run).
@@ -22,7 +22,7 @@ secreted). Two parts of its validation are weak or missing:
 1. **Basidiomycota.** The Phase C Basidiomycota clade block has 16 direct-evidence positives
    (*Cryptococcus* H99 7, *Ustilago* 9) and 60 negatives (`metrics.json`, `S3-Basidiomycota:clade`). It
    is a smoke test. Decision Q8 says: curate Basidiomycota truth before the first release.
-2. **GPI-anchored proteins.** `analysis/step1_compare/curated_gpi.tsv` has a header and no rows. The
+2. **GPI-anchored proteins.** `truth/step1_compare/curated_gpi.tsv` has a header and no rows. The
    P-gpi label is a list, not a scored stratum (ruling R-B).
 
 This spec defines how to add curated truth for both, and how that truth enters the pipeline.
@@ -498,7 +498,7 @@ Basidiomycota. Counts come from the files named below. They are not pipeline out
 (pass 1, then pass 2) and *U. maydis*. The candidate list was hashed before rows were written. Each row has a
 PMID, a verbatim quote that was machine-checked against the retrieved text, a retrieval date and a strain
 statement. Saved publisher texts are git-ignored. Their sha256 lists are tracked
-(`analysis/step1_compare/curation/*/texts.sha256`).
+(`truth/step1_compare/curation/*/texts.sha256`).
 
 | Pass | Time | Rows drafted | Genes | Rows rejected by review | P-ext genes, direct |
 |---|---|---|---|---|---|
@@ -545,5 +545,5 @@ exclusions, so they are upper bounds. The pipeline gives the real count after pl
 - Not verified: the BIM1 parent strain, the Pdi1 S1 Table, supplementary tables of several papers, and the
   full text of PMID 17947228.
 
-Files: `analysis/step1_compare/curation/{h99_pilot,h99_pass2,umay_pilot,consolidated,spot_check}/` and
-`analysis/step1_compare/curated_basidiomycota.tsv` (branch `curation-50-data`).
+Files: `truth/step1_compare/curation/{h99_pilot,h99_pass2,umay_pilot,consolidated,spot_check}/` and
+`truth/step1_compare/curated_basidiomycota.tsv` (branch `curation-50-data`).

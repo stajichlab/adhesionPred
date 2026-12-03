@@ -7,7 +7,7 @@
 | Part | Verdict |
 |---|---|
 | A. L3b edits to the spec and the L3b report | **Pass with changes.** The quotes I checked are in the sources. Two places say more than the sources (A1, A2). Some text is stale (A3). |
-| B. Report script `analysis/lectin_class_report/lectin_report.py` | **Pass with changes.** The counts are correct on real data. Two must-fix items: a note text that the L3b result made false (B1), and silent misreading of signal peptide files in other formats (B2). |
+| B. Report script `explorations/lectin_class_report/lectin_report.py` | **Pass with changes.** The counts are correct on real data. Two must-fix items: a note text that the L3b result made false (B1), and silent misreading of signal peptide files in other formats (B2). |
 
 ## What I ran
 
@@ -20,7 +20,7 @@
 | BLASTP (ncbi-blast 2.17.0+) of `six.faa` against `fleA_Q4WW81.faa` | Identical to `blastp_six_vs_FleA.tsv` (identity 38.39 to 44.70%, aligned 311 to 323 aa, E 4.49e-64 to 7.84e-79). One extra HSP for *O. corvina* (24.3%, 214 aa, E 8.4e-9) is not in the table. This does not change F27. |
 | The six sequences against their source FASTA (`six.tsv` paths); FleA against current UniProt Q4WW81 | All six identical (lengths 327 to 356). FleA identical (MD5 of the sequence). |
 | Script on *C. neoformans* H99, *C. immitis* RS, *A. fumigatus* Af293 (`_workdir/sorting_hat/*.faa`) | The method note "RicinB_lectin_2 in C. neoformans H99" is true: 3 proteins at sequence GA, 1 at domain GA. |
-| Archive hashes `docs/reports/data/lectin_l3b/archive_sha256.txt` | 39 of 39 files OK. |
+| Archive hashes `report_data/lectin_l3b/archive_sha256.txt` | 39 of 39 files OK. |
 | `bash -n` on the sbatch file; `set -euo pipefail` with `module load hmmer/3.4` | Both OK. No `BASH_SOURCE`, no path from the script location. |
 
 ## A. L3b report and spec edits
@@ -118,7 +118,7 @@ The failure is silent and it flips the (a2) section. Two cheap fixes: accept onl
 
 **B8 (low). Lowercase and CRLF FASTA.** Both work (HMMER handles them). Scores are the same as for the uppercase, LF version in my tests.
 
-**B9 (low). No `README` or run record in `analysis/lectin_class_report/`.** The committed example report (`f27_six/example_report_six_proteomes.md`) does not say which six proteomes were used or give the command. Add the command line and input list, as the other `analysis/` folders do.
+**B9 (low). No `README` or run record in `explorations/lectin_class_report/`.** The committed example report (`f27_six/example_report_six_proteomes.md`) does not say which six proteomes were used or give the command. Add the command line and input list, as the other `analysis/` folders do.
 
 **B10 (information).** `blastp_six_vs_FleA.tsv` keeps one HSP per query. My re-run gives a second, weak HSP for *O. corvina* (24.3%, E 8.4e-9). State the filter in the file header.
 

@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-SH = ROOT / "analysis/wall_fusion_truth/cluster_split.sh"
+SH = ROOT / "truth/wall_fusion_truth/cluster_split.sh"
 
 
 def test_script_parses_and_follows_the_job_conventions():
@@ -38,7 +38,7 @@ def test_script_follows_the_owner_decisions_on_negatives_and_seed_classes():
 
 def load_fetch():
     spec = importlib.util.spec_from_file_location(
-        "fetch_seeds_models", ROOT / "analysis/wall_fusion_truth/fetch_seeds_models.py"
+        "fetch_seeds_models", ROOT / "truth/wall_fusion_truth/fetch_seeds_models.py"
     )
     mod = importlib.util.module_from_spec(spec)
     sys.modules["fetch_seeds_models"] = mod

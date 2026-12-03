@@ -5,7 +5,7 @@
 ## 0. What I ran
 
 - `sha256sum src/cellsurface_sorting_hat/categories.yaml` gives `8c32064a…`.
-- I read all status files under `_workdir/sorting_hat/*/status/` and `docs/reports/data/sorting_hat/call_status/` (Python, `json`).
+- I read all status files under `_workdir/sorting_hat/*/status/` and `report_data/sorting_hat/call_status/` (Python, `json`).
 - I read the latest stored runs: `_workdir/sorting_hat/Scer_S288C/out_attach/` (config `8c32064a…`) and `_workdir/sorting_hat/Cimm_RS/out_hyd/` (config `fd397b94…`).
 - I ran a synthetic engine check (scratchpad `rule3.py`, `/usr/bin/python3.12`). It calls `engine.call_eligible`, `engine.evaluate` with status hooks, and `engine.collect_evidence` with `pfam_adhesion.families` added.
 - `PYTHONPATH=src /usr/bin/python3.12 -m pytest tests/cellsurface_sorting_hat -q`: 818 passed, 7 skipped. The run left `git status` unchanged.
@@ -16,12 +16,12 @@
 ### Section 3: the call table and its status column
 
 **1. MAJOR. The table describes an unmerged local branch. No status has a source.**
-- Evidence: the branch is 51 commits ahead of `origin/main`, with no upstream. On `origin/main`, `categories.yaml` has 10 calls. It has no `hydrophobin_domain`, `hsba_domain` or `surface_attachment_candidate` (`git show origin/main:src/cellsurface_sorting_hat/categories.yaml`). On `main` only PA14 is active (`git show origin/main:data/sorting_hat/family_table.tsv`).
+- Evidence: the branch is 51 commits ahead of `origin/main`, with no upstream. On `origin/main`, `categories.yaml` has 10 calls. It has no `hydrophobin_domain`, `hsba_domain` or `surface_attachment_candidate` (`git show origin/main:src/cellsurface_sorting_hat/categories.yaml`). On `main` only PA14 is active (`git show origin/main:resources/sorting_hat/family_table.tsv`).
 - No cell of the "Status today" column cites a file.
 - Fix: add a line that names the branch and commit the table describes. Add a source column. The sources are:
   - R0: `_workdir/sorting_hat/*/status/step1_rule@R0.json`. *A. nidulans* (taxon 162425) is `estimated`. Taxa 4932, 5476, 746128, 5207 and 5270 are `smoke`.
-  - Repeat: `docs/reports/data/sorting_hat/call_status/{Scer_S288C,Calb_SC5314}/tandem_repeat_protein.owner_definition.config-with-surface-attachment.json`.
-  - Hydrophobin: `docs/reports/data/sorting_hat/call_status/hydrophobin/pfam_hydrophobin.*.json` (8 files).
+  - Repeat: `report_data/sorting_hat/call_status/{Scer_S288C,Calb_SC5314}/tandem_repeat_protein.owner_definition.config-with-surface-attachment.json`.
+  - Hydrophobin: `report_data/sorting_hat/call_status/hydrophobin/pfam_hydrophobin.*.json` (8 files).
 - The values in the table match these files. I checked 0.435 / 0.987 and 0.462 / 0.976, and the 8 hydrophobin proteomes.
 
 **2. MINOR. A status holds for each work directory and taxon, not for each call. The latest stored S288C run shows the repeat call as `unvalidated`.**
@@ -62,7 +62,7 @@
 | C4 | yes | `docs/handoffs/HANDOFF-2026-10-08.md` line 42 |
 | C5 | yes against the data | `family_table.tsv` has 24 rows and 10 active: PF05730, PF07691, PF01185, PF06766, PF28987, PF22354, PF29785, PF29802, PF29465 (7 hydrophobin) and PF12296. Cerato-platanin is absent. Its only source is the roadmap line 168 ("PR #75 body"). I found no owner document |
 | C6, C7 | yes | `docs/design/paper/02-training-and-testing-ledger.md` line 143 (H9). H9 says the narrow call is "unchanged". It does not say "not renamed" in words |
-| C8 | yes | ledger line 142 (H8); `analysis/hydrophobin_truth/ship_decision.json` |
+| C8 | yes | ledger line 142 (H8); `truth/hydrophobin_truth/ship_decision.json` |
 | C9 | yes | `docs/handoffs/HANDOFF-2026-10-08-hydrophobin.md` line 27; M5 spec line 3 |
 
 - Conflict with C6: the PF12296 row in `family_table.tsv` has class "2c hydrophobin (HsbA)" and the note "owner 2026-10-08: include as hydrophobins". Known limit 4 says HsbA "may not be a hydrophobin". C6 calls HsbA a separate surface-active call.
@@ -93,7 +93,7 @@
 - Fix:
   - State the reason in M2d.
   - Run M2d right after M2a.
-  - Copy the new files to `docs/reports/data/sorting_hat/call_status/*/` with a new suffix.
+  - Copy the new files to `report_data/sorting_hat/call_status/*/` with a new suffix.
   - Forbid edits to `categories.yaml` in M2b and M2c. The header comment on lines 1-2 points to the stale §3.4 and is tempting to edit.
   - Note that O1 (b) or (c), and M5, will require the re-measurement again.
 
@@ -104,7 +104,7 @@
 - But "measured where" in a static yaml repeats the status files. Those files sit in git-ignored work directories, so CI cannot check them.
 - After M2b there are three texts that state meanings: the orchestrator §3.4 table, `_known_limits`, and `docs/design/CLASSES.md`.
 - Fix:
-  - "Measured where" should cite committed files, for example `docs/reports/data/sorting_hat/call_status/...`. The test should check that each cited path exists.
+  - "Measured where" should cite committed files, for example `report_data/sorting_hat/call_status/...`. The test should check that each cited path exists.
   - Name where the generator lives and confirm that CI runs the test.
   - Make the §3.4 table point to `docs/design/CLASSES.md`. Keep the "Known limits, printed in the report header" block and its 9 items, because `test_outputs.py` parses that block up to the next `### `.
 

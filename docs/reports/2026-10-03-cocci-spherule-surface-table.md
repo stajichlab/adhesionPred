@@ -1,7 +1,7 @@
 # C. immitis spherule table: expression, surface features and specificity
 
-*2026-10-03. Branch `cocci-spherule-table`. Scripts and README: `analysis/cocci_spherule/`. All counts
-below are computed from the gene table by `analysis/cocci_spherule/03_build_report.py`.*
+*2026-10-03. Branch `cocci-spherule-table`. Scripts and README: `pipelines/cocci_spherule/`. All counts
+below are computed from the gene table by `pipelines/cocci_spherule/03_build_report.py`.*
 
 ## 1. Question and answer in short
 
@@ -40,7 +40,7 @@ Three annotations of the RS genome exist in the inputs. I checked them on 2026-1
 | `Coccidioides_immitis_RS.mrna-transcripts.fa.gz`, "RS2" | `CIMG2_######-T#` | 8,846 | Different annotation. 625 of 9,861 transcripts match an RS1 sequence exactly |
 | Pangenome RS proteome | `C3CED3A_######-T1` | 8,645 | A third annotation |
 
-The antigen ranking (`analysis/cocci_antigens`) uses RS1 IDs. The RS1 counts are therefore the right
+The antigen ranking (`pipelines/cocci_antigens`) uses RS1 IDs. The RS1 counts are therefore the right
 counts for `CIMG_` IDs, and I did not re-run kallisto. RS2 is not used.
 
 ## 3. Method
@@ -48,7 +48,7 @@ counts for `CIMG_` IDs, and I did not re-run kallisto. RS2 is not used.
 | Step | Tool | Input |
 |---|---|---|
 | Expression | DESeq2 1.50.2 on the RS1 kallisto counts. Transcript counts summed per gene, rounded. 48 h and 8 d spherule against mycelia | `RS1_kallisto.counts.csv` (6 samples, 2 per condition) |
-| Signal peptide | SignalP 6, fast mode, eukarya (GPU build, `analysis/step1_compare/jobs/j1_features.sh`) | 9,910 RefSeq proteins |
+| Signal peptide | SignalP 6, fast mode, eukarya (GPU build, `truth/step1_compare/jobs/j1_features.sh`) | 9,910 RefSeq proteins |
 | GPI anchor | PredGPI (same job) | same |
 | TM helices | TMHMM 2.0c | same |
 | Specificity | `cocci_antigen_ranking.tsv`: prevalence in 488 *Coccidioides* proteomes, highest identity to a confounder fungus, number of confounder genera, human homology. Not recomputed | pangenome |
@@ -74,7 +74,7 @@ Five characterized proteins are in the ranking as anchors. This is a sanity chec
 
 SOWgp is up and the PRA family is down. All five have a signal peptide. The RefSeq SOWgp protein is
 324 aa. This is a collapsed gene model, so repeat
-counts from this annotation are not meaningful (see `analysis/cocci_repeats`).
+counts from this annotation are not meaningful (see `pipelines/cocci_repeats`).
 
 ## 5. Spherule-up genes with a signal peptide (23)
 
@@ -200,8 +200,8 @@ yet.
 | [CIMG_12854](https://fungidb.org/gene/CIMG_12854) | uncharacterized protein CIMG_12854 | 253 | 0 | 8.61 | 6.02 | 0.00026 | OTHER | none | 0 | 0.028 | 0.998 | yes |
 | [CIMG_12625](https://fungidb.org/gene/CIMG_12625) | uncharacterized protein CIMG_12625 | 121 | 1.26 | 161 | 6 | 2.5e-11 | OTHER | none | 0 | 0.017 | 0.0615 | yes |
 
-The full list of 564 spherule-up genes is `analysis/cocci_spherule/shortlist_spherule_up.tsv`. The
-full table with 9757 genes is `analysis/cocci_spherule/spherule_surface_table.tsv.gz`.
+The full list of 564 spherule-up genes is `pipelines/cocci_spherule/shortlist_spherule_up.tsv`. The
+full table with 9757 genes is `pipelines/cocci_spherule/spherule_surface_table.tsv.gz`.
 
 ## 8. Limits
 
@@ -223,12 +223,12 @@ full table with 9757 genes is `analysis/cocci_spherule/spherule_surface_table.ts
 ## 9. Reproduce
 
 ```
-python analysis/cocci_spherule/00_prepare_refseq_proteins.py _workdir/cocci_spherule/ref _workdir/cocci_spherule/s1
-Rscript analysis/cocci_spherule/01_deseq2_rs1.R <RS1_kallisto.counts.csv> _workdir/cocci_spherule/deseq2
-sbatch --export=ALL,PROJ_ROOT=$PWD,STEP1_WORKDIR=$PWD/_workdir/cocci_spherule/s1 analysis/step1_compare/jobs/j1_features.sh
-sbatch analysis/cocci_spherule/01b_tmhmm.sh _workdir/cocci_spherule/s1 $PWD/_workdir/cocci_spherule/tmhmm.tsv
-python analysis/cocci_spherule/02_build_table.py --work _workdir/cocci_spherule --out spherule_surface_table.tsv
-python analysis/cocci_spherule/03_build_report.py --table spherule_surface_table.tsv --out docs/reports/2026-10-03-cocci-spherule-surface-table.md
+python pipelines/cocci_spherule/00_prepare_refseq_proteins.py _workdir/cocci_spherule/ref _workdir/cocci_spherule/s1
+Rscript pipelines/cocci_spherule/01_deseq2_rs1.R <RS1_kallisto.counts.csv> _workdir/cocci_spherule/deseq2
+sbatch --export=ALL,PROJ_ROOT=$PWD,STEP1_WORKDIR=$PWD/_workdir/cocci_spherule/s1 truth/step1_compare/jobs/j1_features.sh
+sbatch pipelines/cocci_spherule/01b_tmhmm.sh _workdir/cocci_spherule/s1 $PWD/_workdir/cocci_spherule/tmhmm.tsv
+python pipelines/cocci_spherule/02_build_table.py --work _workdir/cocci_spherule --out spherule_surface_table.tsv
+python pipelines/cocci_spherule/03_build_report.py --table spherule_surface_table.tsv --out docs/reports/2026-10-03-cocci-spherule-surface-table.md
 ```
 
 The RefSeq files come from `ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/149/335/GCF_000149335.2_ASM14933v2`.

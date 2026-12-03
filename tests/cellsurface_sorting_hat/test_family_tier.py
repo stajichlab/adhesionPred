@@ -11,8 +11,8 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-TABLE = ROOT / "data" / "sorting_hat" / "family_table.tsv"
-MEASURE = ROOT / "data" / "sorting_hat" / "family_measure.tsv"
+TABLE = ROOT / "resources" / "sorting_hat" / "family_table.tsv"
+MEASURE = ROOT / "resources" / "sorting_hat" / "family_measure.tsv"
 
 
 def row(**over):
@@ -209,7 +209,7 @@ def test_the_measurement_file_is_what_the_converter_makes_from_the_family_test(t
     from cellsurface_sorting_hat.family_tier import main
 
     source = (
-        ROOT / "docs" / "reports" / "data" / "sorting_hat" / "family_tests" / "family_tests.tsv"
+        ROOT / "report_data" / "sorting_hat" / "family_tests" / "family_tests.tsv"
     )
     out = tmp_path / "family_measure.tsv"
     assert main(["--convert", str(source), "--out", str(out)]) == 0
@@ -220,11 +220,11 @@ def test_the_measurement_file_is_what_the_converter_makes_from_the_family_test(t
 
 
 ANALYSIS_IMPORT = re.compile(
-    r"^\s*(from|import)\s+analysis\b"  # import analysis...
-    r"|sys\.path[^\n]*analysis"  # sys.path tricks
+    r"^\s*(from|import)\s+(?:analysis|pipelines|truth|explorations)\b"  # import analysis...
+    r"|sys\.path[^\n]*(?:analysis|pipelines|truth|explorations)"  # sys.path tricks
     # importlib loads by path, also over several lines: spec_from_file_location(..., "analysis/...")
-    r"|spec_from_file_location\([^)]*analysis"
-    r"|importlib[^\n]*analysis",
+    r"|spec_from_file_location\([^)]*(?:analysis|pipelines|truth|explorations)"
+    r"|importlib[^\n]*(?:analysis|pipelines|truth|explorations)",
     re.MULTILINE,
 )
 
@@ -245,7 +245,7 @@ def test_no_test_of_the_blocking_suite_imports_from_analysis():
         "from analysis.x import y",
         "sys.path.insert(0, str(ROOT / 'analysis'))",
         "spec = importlib.util.spec_from_file_location('m', ROOT / 'analysis' / 'g.py')",
-        "spec_from_file_location('m', 'analysis/class_table/make.py')",
+        "spec_from_file_location('m', 'pipelines/class_table/make.py')",
         "spec_from_file_location(\n    'm',\n    ROOT / 'analysis' / 'g.py',\n)",
     ],
 )
@@ -255,8 +255,8 @@ def test_the_analysis_import_guard_catches_each_way_of_loading(line):
 
 def test_the_analysis_import_guard_ignores_a_path_in_a_string_compare():
     """A plain path string is not a load (test_repeats.py checks a command line)."""
-    assert not ANALYSIS_IMPORT.search('assert cmd[1].endswith("analysis/cocci_repeats/x.py")')
+    assert not ANALYSIS_IMPORT.search('assert cmd[1].endswith("pipelines/cocci_repeats/x.py")')
 
 
 def test_the_tier_code_is_in_src_not_in_analysis():
-    assert not (ROOT / "analysis" / "family_tests" / "derive_tier.py").exists()
+    assert not (ROOT / "explorations" / "family_tests" / "derive_tier.py").exists()

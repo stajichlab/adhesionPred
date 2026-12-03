@@ -2,7 +2,7 @@ import gzip
 import importlib.util
 from pathlib import Path
 
-SCRIPT = Path(__file__).resolve().parents[2] / "analysis/secretome_discovery/run_discovery.py"
+SCRIPT = Path(__file__).resolve().parents[2] / "explorations/secretome_discovery/run_discovery.py"
 spec = importlib.util.spec_from_file_location("run_discovery", SCRIPT)
 m = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(m)

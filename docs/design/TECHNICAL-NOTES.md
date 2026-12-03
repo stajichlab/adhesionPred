@@ -22,7 +22,7 @@ pytest tests/cellsurface_sorting_hat tests/aga1_class
   `PYTHONPATH=src uv run --no-project --with pytest --with pandas --with numpy --with scikit-learn --with matplotlib python -m pytest tests/aga1_class`.
   `tests/surface_glyco/test_config_paths.py` needs the `esm` package.
 * **Generated files.** `docs/design/CLASSES.md` is generated from `docs/design/class_descriptions.yaml` and
-  `src/cellsurface_sorting_hat/categories.yaml` by `analysis/class_table/make_classes_md.py`; a test checks that it is current.
+  `src/cellsurface_sorting_hat/categories.yaml` by `pipelines/class_table/make_classes_md.py`; a test checks that it is current.
   `AGENTS.md` records AI-assisted contributions.
 
 ## 2. Conventions the scripts follow
@@ -44,7 +44,7 @@ pytest tests/cellsurface_sorting_hat tests/aga1_class
 
 ## 3. Cluster notes
 
-The SLURM scripts in `scripts/sorting_hat/` and `analysis/aga1_class/*.sbatch` were written for the UCR HPCC and use its module names
+The SLURM scripts in `pipelines/sorting_hat/` and `pipelines/aga1_class/*.sbatch` were written for the UCR HPCC and use its module names
 (`signalp/6`, `predgpi/202001`, `aiupred/2.x`) and partitions (a 2-hour `short` CPU partition; a GPU partition named on the command
 line for AIUPred). Change them for another cluster.
 
@@ -79,7 +79,7 @@ Everything here is research-grade and comes with the limits stated in the cited 
 
 ### Sorting hat
 Per-call and per-family statuses (`unvalidated`, `smoke`, `estimated`) and the species they hold for are in `docs/design/CLASSES.md` and
-`data/sorting_hat/family_table.tsv`. Family specificity screens: `docs/reports/2026-10-24-pr6-family-specificity-results.md`.
+`resources/sorting_hat/family_table.tsv`. Family specificity screens: `docs/reports/2026-10-24-pr6-family-specificity-results.md`.
 
 ### AGA1-class tools (labelled set of 850 proteins)
 Reports: `docs/reports/2026-10-24-aga1-class-scoping.md`, `...-aga1-signalp-predgpi-results.md`, `...-aga1-disorder-results.md`,
@@ -148,12 +148,12 @@ each run at the default gate variant (`R0`), one taxon per run, and refuses mixe
 Status of a (proteome, call) cell is the weakest status among the called records, else `not_called`. A cell with fewer than half of its
 proteins assessable is flagged `low_assessable` and left out of the group rate summaries (an OR with an unassessable input makes the rate
 1,000 per 1,000 by construction). Figures are deterministic PNGs. First report on 10 proteomes:
-`docs/reports/data/aga1_aggregate_2026-10-26/` (limits in its README). Not yet done: orthogroups, diversity and duplication, genome
+`report_data/aga1_aggregate_2026-10-26/` (limits in its README). Not yet done: orthogroups, diversity and duplication, genome
 context, phylogenetic statistics, a scale-out runner, an interactive page.
 
-Second report with the Pfam, TMHMM and repeat02 modules added (`analysis/sorting_hat_run/aga1_domain_modules.py`):
-`docs/reports/data/aga1_aggregate_domains_2026-10-26/`. Remaining NA calls: those that need the allergen BLAST and antigen lookup.
+Second report with the Pfam, TMHMM and repeat02 modules added (`pipelines/sorting_hat_run/aga1_domain_modules.py`):
+`report_data/aga1_aggregate_domains_2026-10-26/`. Remaining NA calls: those that need the allergen BLAST and antigen lookup.
 
-Third report with the allergen and antigen modules (`analysis/sorting_hat_run/aga1_allergen_antigen_modules.py`, local BLASTP, no HPCC):
-`docs/reports/data/aga1_aggregate_allergen_antigen_2026-10-26/`. `iuis_allergen_homolog` stays not assessable (no active allergen Pfam family).
+Third report with the allergen and antigen modules (`pipelines/sorting_hat_run/aga1_allergen_antigen_modules.py`, local BLASTP, no HPCC):
+`report_data/aga1_aggregate_allergen_antigen_2026-10-26/`. `iuis_allergen_homolog` stays not assessable (no active allergen Pfam family).
 

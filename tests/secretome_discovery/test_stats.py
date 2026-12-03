@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-SCRIPT = Path(__file__).resolve().parents[2] / "analysis/secretome_discovery/stats.py"
+SCRIPT = Path(__file__).resolve().parents[2] / "explorations/secretome_discovery/stats.py"
 spec = importlib.util.spec_from_file_location("sd_stats", SCRIPT)
 m = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(m)

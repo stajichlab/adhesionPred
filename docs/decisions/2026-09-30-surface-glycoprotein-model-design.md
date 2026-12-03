@@ -42,10 +42,10 @@ report and the model card must state that the score predicts location, not glyco
 
 | Fact | Value | Source |
 |---|---|---|
-| `surface.tsv` rows | 3,573 (3,540 `uniprot_surface_kw`, 33 `curated_literature`) | `data/curated/surface/surface.tsv` |
-| Negatives in `surface.tsv` | 0 | same; `data/curated/surface/README.md` |
+| `surface.tsv` rows | 3,573 (3,540 `uniprot_surface_kw`, 33 `curated_literature`) | `truth/curated/surface/surface.tsv` |
+| Negatives in `surface.tsv` | 0 | same; `truth/curated/surface/README.md` |
 | Rows longer than 1,022 aa | 164 | same, `length` column |
-| Eurotiomycetes literature rows | 21: 10 Onygenales, 11 Eurotiales. YPS3 has no accession. HSP60 is `moonlighting` | `data/curated/adhesins/eurotiomycetes_seeds.tsv` |
+| Eurotiomycetes literature rows | 21: 10 Onygenales, 11 Eurotiales. YPS3 has no accession. HSP60 is `moonlighting` | `truth/curated/adhesins/eurotiomycetes_seeds.tsv` |
 | GPI anchoring in GO | no current cellular-component term. GO:0031225, GO:0046658, GO:0031362 are obsolete | `go-basic.obo` releases/2026-07-26 (HTTP Last-Modified 2026-08-08) |
 | Glycosylation in GO cellular component | no term | same |
 
@@ -245,7 +245,7 @@ skew between GAF and FASTA is checked in D1 (unmatched IDs are counted and repor
    classes (plan default 4; existing test `test_dedupe_drops_sequences_present_in_both_classes`).
 5. **Overlap removal** for V-kw (D10, section 2.3).
 6. **Cluster** all labelled proteins from all species together with MMseqs2 `easy-cluster
-   --min-seq-id 0.3 -c 0.5 --cov-mode 0` (as in `analysis/model_review/run.sh`).
+   --min-seq-id 0.3 -c 0.5 --cov-mode 0` (as in `explorations/model_review/run.sh`).
 7. **Class balance.** Class weights. Training ratio (P-ext 384, negatives 6,926 before dedupe and
    triage) is not genomic prevalence, which is not measured. Report precision on the truth set and
    re-weighted to a prior estimated on whole proteomes.
@@ -285,7 +285,7 @@ not a merged score (Q10). The >1,022 aa subset is reported on its own.
 
 **SignalP coverage in Onygenales.** A direct SignalP 6 run calls 460 of 9,910 (4.6%) *C. immitis* RS
 proteins, and calls SOWgp (CIMG_04613) as a signal peptide with probability 0.9998
-(`docs/design/TOOL-ARCHITECTURE.md`, known-gap row; `analysis/cocci_repeats/signalp_summary.tsv`). No truth
+(`docs/design/TOOL-ARCHITECTURE.md`, known-gap row; `pipelines/cocci_repeats/signalp_summary.tsv`). No truth
 data show whether 4.6% is an under-call. The SignalP run must come from a tracked script (D2).
 
 **Why the old CV is useless.** On the old task B1 reached ROC-AUC 0.995 under leave-family-out (review
@@ -293,7 +293,7 @@ data show whether 4.6% is an under-call. The SignalP run must come from a tracke
 difference outside the bootstrap CI; (c) this holds under S2. If ML does not beat B1, the report says so.
 
 **Rule threshold.** No step 1 Ser+Thr cut-off exists. The 25% in
-`analysis/cocci_repeats/03_repeat_surface_candidates.py` is for class 2a. The cut-off is fitted in the
+`pipelines/cocci_repeats/03_repeat_surface_candidates.py` is for class 2a. The cut-off is fitted in the
 inner loop.
 
 ## 6. Evaluation
@@ -380,7 +380,7 @@ The C-terminal variants (Q10) double J2 for proteins longer than 1,022 aa only.
 | J3 evaluate | CPU | MMseqs2, CV, 2 variants, bootstrap, metrics JSON | not measured |
 
 Jobs write to `${SCRATCH:?}`, compress large tables with `zstd`, and copy results to
-`analysis/step1_compare/` before exit. Scripts take `PROJ_ROOT` from the environment, not from
+`truth/step1_compare/` before exit. Scripts take `PROJ_ROOT` from the environment, not from
 `BASH_SOURCE`. This spec submits no job.
 
 ## 9. Risks and unknowns
@@ -414,7 +414,7 @@ Jobs write to `${SCRATCH:?}`, compress large tables with `zstd`, and copy result
 
 | ID | Deliverable |
 |---|---|
-| D1 | `analysis/step1_compare/01_extract_go_truth.py` implementing 3.1; `truth_set.tsv.gz` (gene, species, label, subset, tier, stratum, evidence codes, homology-code flag `homology_only`, `internal_evidence_htp_only`, file hash). The `cluster` column is added by the later dataset plan, not by D1 |
+| D1 | `truth/step1_compare/01_extract_go_truth.py` implementing 3.1; `truth_set.tsv.gz` (gene, species, label, subset, tier, stratum, evidence codes, homology-code flag `homology_only`, `internal_evidence_htp_only`, file hash). The `cluster` column is added by the later dataset plan, not by D1 |
 | D2 | tracked SignalP 6 and PredGPI job and feature table for all truth species and *C. immitis* RS |
 | D3 | embedding job (8M, 35M, C-terminal windows) with throughput JSON |
 | D4 | evaluation script writing `metrics.json` (both variants) and the agreement matrix with IDs |

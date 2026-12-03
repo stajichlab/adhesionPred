@@ -1,6 +1,6 @@
 # 05 Pfam and CAZy family ID verification
 
-Date: 2026-10-17. Scope: every PF\d{5} in reports 01 to 04 in this directory plus `data/sorting_hat/family_table.tsv` (all 24 rows, taken in full; every row is an adhesion, wall, hydrophobin or allergen row; the two allergen rows PF16541 and PF25312 are included). 53 distinct Pfam IDs.
+Date: 2026-10-17. Scope: every PF\d{5} in reports 01 to 04 in this directory plus `resources/sorting_hat/family_table.tsv` (all 24 rows, taken in full; every row is an adhesion, wall, hydrophobin or allergen row; the two allergen rows PF16541 and PF25312 are included). 53 distinct Pfam IDs.
 
 ## Method and source
 

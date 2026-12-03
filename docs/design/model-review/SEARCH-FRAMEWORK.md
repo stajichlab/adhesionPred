@@ -58,7 +58,7 @@ merges them.
 
 The honest problem with goals 1 and 2 is that **neither has enough labels to validate a
 prediction**. *Rhodotorula* has **zero** named adhesin proteins in the literature
-(`analysis/curation/BASIDIOMYCETE_NOTES.md`); *Coccidioides* had zero curated adhesins until
+(`truth/curation/BASIDIOMYCETE_NOTES.md`); *Coccidioides* had zero curated adhesins until
 today and has 5 IEDB antigens. Any ranked candidate list will therefore look plausible and be
 unfalsifiable — the same trap already documented for the 27 *Coccidioides* calls in
 `STATUS.md` §3.
@@ -112,7 +112,7 @@ assemblies — those need their own annotation.
    variation correlates with SBF across the 11 phenotyped strains.
 
 ### Goal 2 — *Coccidioides* antigen candidates
-Extend `data/curated/antigens/coccidioides_candidates.tsv` (1,069 surface proteins already
+Extend `truth/curated/antigens/coccidioides_candidates.tsv` (1,069 surface proteins already
 ranked, and it independently recovered Ag2/PRA, Gel1, CFEM and subtilisins). Additions needed:
 - the full PRA family as anchors: Ag2/PRA `Q12295`, PRA2 `Q6K1L8`, PRA3 `Q2TVJ9`, plus SOWgp
   `Q8NK60/Q8NK61/Q96V71`. Note UniProt already holds many short (69–77 aa) `pra` entries from

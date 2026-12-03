@@ -114,7 +114,7 @@ any plan or code.
 
 ## 5. What was measured (step 1 job 29301182, 8M model)
 
-Records: `analysis/model_review/results/step1/`, issue #25.
+Records: `explorations/model_review/results/step1/`, issue #25.
 
 - The shipped pickles (committed 2026-02-14) were trained on pooling that averaged padding tokens.
   `predict` has used residue-only pooling since 2026-09-27. "Legacy pooling" in the job is an
@@ -173,7 +173,7 @@ JSON the model card reads. Accuracy results enter a card only through that harne
 | Steps and names (implemented, unreleased) | `docs/design/TOOL-ARCHITECTURE.md` section 2.0 |
 | #9 plan, with Opus review (section 7) | `docs/decisions/2026-09-30-model-bundle-issue-9.md` (branch `issue-9-plan`) |
 | Independent design and test review (Fable) | `docs/decisions/2026-09-30-design-review-fable.md` (branch `issue-9-plan`) |
-| Step 1 measurement records | `analysis/model_review/results/step1/` (branch `issue-9-plan`) |
+| Step 1 measurement records | `explorations/model_review/results/step1/` (branch `issue-9-plan`) |
 | Pooling issue | #25 |
 | Repo hygiene | #26 |
 | CI and release workflow fixes | PR #27 |

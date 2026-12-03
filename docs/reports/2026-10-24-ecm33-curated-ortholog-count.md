@@ -1,6 +1,6 @@
 # How many curated Ecm33 orthologs could make an independent test?
 
-*2026-10-24. Author: Claude Code (claude-sonnet-5-5). Counting only: no model was run, no HPCC or SLURM step, no call, tier, panel or `narrow_ok` changed. Ids-only table and the exact API calls: `docs/reports/data/ecm33_curated_orthologs/`. Context: `2026-10-23-ecm33-independent-set-scoping.md` (section 2, row 1, said 13 Swiss-Prot entries) and `2026-10-24-pr6-ecm33-independent-eval.md`.*
+*2026-10-24. Author: Claude Code (claude-sonnet-5-5). Counting only: no model was run, no HPCC or SLURM step, no call, tier, panel or `narrow_ok` changed. Ids-only table and the exact API calls: `report_data/ecm33_curated_orthologs/`. Context: `2026-10-23-ecm33-independent-set-scoping.md` (section 2, row 1, said 13 Swiss-Prot entries) and `2026-10-24-pr6-ecm33-independent-eval.md`.*
 
 ## 1. Answer in short
 
@@ -21,7 +21,7 @@
 
 ## 3. Swiss-Prot reviewed entries of PTHR31018 (13)
 
-Re-verified: UniProt `reviewed:true AND xref:panther-PTHR31018`, fungi (taxonomy 4751), 2026-10-24: 13 results; the accessions equal the 13 `T1_swissprot` rows of `docs/reports/data/ecm33_independent_set_candidates/candidates.tsv` (checked by the test). A wider name/Pfam query returns 15, the 13 plus two namesakes that are not family (Q09750, a SIN3 homolog, and A0A1D8PHR5, a quinone oxidoreductase).
+Re-verified: UniProt `reviewed:true AND xref:panther-PTHR31018`, fungi (taxonomy 4751), 2026-10-24: 13 results; the accessions equal the 13 `T1_swissprot` rows of `report_data/ecm33_independent_set_candidates/candidates.tsv` (checked by the test). A wider name/Pfam query returns 15, the 13 plus two namesakes that are not family (Q09750, a SIN3 homolog, and A0A1D8PHR5, a quinone oxidoreductase).
 
 | Accession | Organism | Clade | Name | UniRef50 cluster | In training? |
 |---|---|---|---|---|---|

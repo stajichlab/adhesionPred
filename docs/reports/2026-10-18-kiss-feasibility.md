@@ -2,7 +2,7 @@
 
 Date: 2026-10-18. Branch: `kiss2019-feasibility`. Plan: `docs/decisions/2026-10-17-sorting-hat-review-fixes-and-wall-fusion-testing.md`, PR 5, Task 5.1. Spec points: D8, D9 (step 0), D20; finding FD-A8 in `docs/decisions/2026-10-17-decisions-d1-d18-review-fable.md`.
 
-No model was run. No row was added to a truth file. All numbers come from files in `analysis/wall_fusion_truth/results/` (made by `analysis/wall_fusion_truth/map_kiss.py`) or from the queries named below.
+No model was run. No row was added to a truth file. All numbers come from files in `truth/wall_fusion_truth/results/` (made by `truth/wall_fusion_truth/map_kiss.py`) or from the queries named below.
 
 **Update 2026-10-22.** The owner downloaded the MycoCosm gene-catalog protein files of 14 of the 16 genomes (they are archived outside git). The rows with a JGI ID were then mapped by exact ID against these files (section 4b). Sections 1, 3 and 4 to 6 keep the numbers of the first, UniProt-only stage as measured; section 4b and the added scenarios in section 6 give the result with the files; section 4c (a second update of the same day) adds a UniProt lookup by the locus tag of the JGI header; sections 8 to 10 are revised.
 
@@ -449,7 +449,7 @@ With the JGI files (strict plus JGI file, which is the scenario that stands on i
 
 ## 7. Second source (step 6)
 
-For Basidiomycota and the non-hyphal clades the second source is **UniProt reviewed (Swiss-Prot) entries of the wall and fusion Pfam families**, plus literature rows (not counted here: I ran no literature search and cannot give a number). I used the 23 wall and fusion models of `analysis/wall_fusion_report/wall_fusion_models.tsv` (21 wall models and 2 fusion models).
+For Basidiomycota and the non-hyphal clades the second source is **UniProt reviewed (Swiss-Prot) entries of the wall and fusion Pfam families**, plus literature rows (not counted here: I ran no literature search and cannot give a number). I used the 23 wall and fusion models of `explorations/wall_fusion_report/wall_fusion_models.tsv` (21 wall models and 2 fusion models).
 
 Query for each model and clade (public UniProt REST, `rest.uniprot.org/uniprotkb/search`):
 
@@ -492,7 +492,7 @@ Distinct reviewed entries per model set (an entry that matches two models counts
 
 ## 9. Files
 
-All in `analysis/wall_fusion_truth/` (README there). Tests: `tests/wall_fusion_truth/test_map_kiss.py` (3-row fixture, no network) and `test_map_kiss_jgi.py` (fixture FASTA files, no JGI data). The script runs offline from `results/query_cache.json`; the JGI step needs `--jgi-dir` (the committed results were made with it; a run without it writes the UniProt-only columns). New tables: `results/jgi_files.tsv`, `results/jgi_portal_summary.tsv`, `results/name_conflict_review.tsv`, `results/family_rep_clusters.tsv`. Hash of `results/row_mapping.tsv` (with the JGI columns and the locus-tag lookup): b4459f3a3d877dea9a817c916df5dc5209e0654fb82af5aee3c2227c3ad38b0d. The cache `results/query_cache.json` holds the 25 added answers (14 UniProt: 10 locus-tag queries and the 4 Hisca1 queries with the species taxon; 11 NCBI Taxonomy queries for the strain terms), so an offline rerun gives the same bytes. The UniProt-only run gave bc35a684d65495e1e132e6444dba5c705543b88607765137ff51228250ffbc14. Hash of `results/mapped_sequences.faa` (unchanged): 9a261a58b54307c01b1d3db2ba6924b0e30bf95403cee9752d10597082fee19a.
+All in `truth/wall_fusion_truth/` (README there). Tests: `tests/wall_fusion_truth/test_map_kiss.py` (3-row fixture, no network) and `test_map_kiss_jgi.py` (fixture FASTA files, no JGI data). The script runs offline from `results/query_cache.json`; the JGI step needs `--jgi-dir` (the committed results were made with it; a run without it writes the UniProt-only columns). New tables: `results/jgi_files.tsv`, `results/jgi_portal_summary.tsv`, `results/name_conflict_review.tsv`, `results/family_rep_clusters.tsv`. Hash of `results/row_mapping.tsv` (with the JGI columns and the locus-tag lookup): b4459f3a3d877dea9a817c916df5dc5209e0654fb82af5aee3c2227c3ad38b0d. The cache `results/query_cache.json` holds the 25 added answers (14 UniProt: 10 locus-tag queries and the 4 Hisca1 queries with the species taxon; 11 NCBI Taxonomy queries for the strain terms), so an offline rerun gives the same bytes. The UniProt-only run gave bc35a684d65495e1e132e6444dba5c705543b88607765137ff51228250ffbc14. Hash of `results/mapped_sequences.faa` (unchanged): 9a261a58b54307c01b1d3db2ba6924b0e30bf95403cee9752d10597082fee19a.
 
 ## 10. Owner decisions (final, 2026-10-22)
 
