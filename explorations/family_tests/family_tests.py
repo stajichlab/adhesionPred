@@ -35,7 +35,9 @@ def main():
     work, out = Path(a.work), Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     fam = list(
-        csv.DictReader(open(ROOT / "resources/sorting_hat/family_table.tsv", newline=""), delimiter="\t")
+        csv.DictReader(
+            open(ROOT / "resources/sorting_hat/family_table.tsv", newline=""), delimiter="\t"
+        )
     )
     ev = {}
     for r in csv.DictReader(

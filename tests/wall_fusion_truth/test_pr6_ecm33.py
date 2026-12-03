@@ -776,7 +776,9 @@ def test_build_job_orders_cutoff_before_the_held_out_searches():
     assert 'UDIR="$OUT/$UNIT/$MODE"' in s and "printf 'all\\tnone\\n'" in s
     assert s.count("$BUILD manifest") == 2 and "--mode" in s
     assert "/tmp" not in code_lines(s).replace("$TMP", "")
-    assert "family_measure" not in s and "family_table" not in s.replace("resources/sorting_hat", "")
+    assert "family_measure" not in s and "family_table" not in s.replace(
+        "resources/sorting_hat", ""
+    )
 
 
 def test_sbatch_files_are_valid_bash():

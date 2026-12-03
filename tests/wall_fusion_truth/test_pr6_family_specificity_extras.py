@@ -369,7 +369,9 @@ def test_the_pinned_counts_match_the_committed_tables():
     }
     assert n["N_FAM_EXP"] == len(tsv(COMMITTED / "candidate_families.tsv")) == 3
     assert (
-        n["N_NEG_EXP"] == len(tsv(ROOT / "truth/controls/hard-negatives-shared/controls.tsv")) == 161
+        n["N_NEG_EXP"]
+        == len(tsv(ROOT / "truth/controls/hard-negatives-shared/controls.tsv"))
+        == 161
     )
     split = tsv(fs.MEMBERS_SPLIT)
     assert n["N_POS_EXP"] == len([r for r in split if r["class"] == "positive"]) == 132

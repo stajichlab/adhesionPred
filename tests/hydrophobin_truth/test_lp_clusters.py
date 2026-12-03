@@ -1,9 +1,7 @@
 import importlib.util
 from pathlib import Path
 
-SCRIPT = (
-    Path(__file__).resolve().parents[2] / "truth/hydrophobin_truth/literature/lp_clusters.py"
-)
+SCRIPT = Path(__file__).resolve().parents[2] / "truth/hydrophobin_truth/literature/lp_clusters.py"
 spec = importlib.util.spec_from_file_location("lp_clusters", SCRIPT)
 m = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(m)
