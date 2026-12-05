@@ -1,0 +1,12 @@
+fold	level	members	n_positive	n_hard_negative	scored
+Saccharomycetes	class	Saccharomycetes	17	38	yes
+Sordariomycetes	class	Sordariomycetes	13	5	yes
+Microsporidia	group	Microsporidia	7	3	no
+Schizosaccharomycetes	class	Schizosaccharomycetes	7	8	yes
+Eurotiomycetes	class	Eurotiomycetes	6	12	yes
+Agaricomycotina	group	Agaricomycetes,Tremellomycetes	5	5	yes
+Ustilaginomycotina	group	Ustilaginomycetes	2	3	no
+Mucoromycota	group	Mucoromycetes	1	2	no
+Chytridiomycota	group	Chytridiomycetes	0	1	no
+Pezizomycotina	group	Dothideomycetes,Leotiomycetes	0	3	no
+Taphrinomycotina	group	Pneumocystidomycetes	0	1	no
