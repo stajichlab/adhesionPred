@@ -85,18 +85,36 @@ def locus_prefix(protein_id):
     return protein_id.split("_")[0]
 
 
-def run(bfd, out, n_species, seed):
-    names = [p.name for p in (Path(bfd) / "input" / "pep").iterdir() if p.name.endswith(SUFFIX)]
+SCOPES = ("sample", "all-species", "all-proteomes")
+
+
+def choose_proteomes(names, scope, n_species=50, seed=1):
+    """Proteome file names to embed.
+
+    sample: the pilot, n_species genera drawn at random, one species each.
+    all-species: one proteome per species (the first in sorted order), every species.
+    all-proteomes: every proteome file (strains included).
+    """
+    if scope not in SCOPES:
+        raise ValueError(f"scope must be one of {SCOPES}, got {scope!r}")
     per = pick_one_per_species(names)
-    chosen = sample_species(per, n_species, seed)
+    if scope == "sample":
+        return [per[sp] for sp in sample_species(per, n_species, seed)]
+    if scope == "all-species":
+        return [per[sp] for sp in sorted(per)]
+    return sorted(names)
+
+
+def run(bfd, out, n_species, seed, scope="sample"):
+    names = [p.name for p in (Path(bfd) / "input" / "pep").iterdir() if p.name.endswith(SUFFIX)]
+    todo = choose_proteomes(names, scope, n_species, seed)
     index = signalp_index(bfd)
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     rows = []
     with open(out / "secreted.faa", "w") as fa, open(out / "cleavage.tsv", "w") as cl:
         cl.write("id\tcleavage\n")
-        for sp in chosen:
-            name = per[sp]
+        for name in todo:
             stem = name[: -len(SUFFIX)]
             records = list(read_fasta_gz(Path(bfd) / "input" / "pep" / name))
             sp_path = index.get(locus_prefix(records[0][0])) if records else None
@@ -128,10 +146,16 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--bfd", required=True)
     ap.add_argument("--out", required=True)
-    ap.add_argument("--n-species", type=int, default=50)
+    ap.add_argument("--n-species", type=int, default=50, help="sample scope only")
     ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument(
+        "--scope",
+        choices=SCOPES,
+        default="sample",
+        help="sample (pilot), all-species (one proteome per species), all-proteomes",
+    )
     a = ap.parse_args(argv)
-    rows = run(a.bfd, a.out, a.n_species, a.seed)
+    rows = run(a.bfd, a.out, a.n_species, a.seed, a.scope)
     ok = [r for r in rows if r[3] == "ok"]
     print(
         f"{len(ok)} proteomes, {sum(r[2] for r in ok)} secreted of {sum(r[1] for r in ok)} proteins; {len(rows) - len(ok)} skipped"
