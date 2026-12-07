@@ -1,5 +1,6 @@
 import gzip
 
+import pytest
 import select_secreted as ss
 
 
@@ -44,3 +45,14 @@ def test_extracts_secreted_with_cleavage_and_marks_missing_signalp(tmp_path):
         out / "secreted.faa"
     ).read_text() == ">Aa_bb_S1|AAAA1111_1\n" + "M" * 80 + "\n" + "M" * 20 + "\n"
     assert (out / "cleavage.tsv").read_text() == "id\tcleavage\nAa_bb_S1|AAAA1111_1\t3\n"
+
+
+def test_list_scope_takes_exactly_the_listed_proteomes():
+    names = ["Aa_bb_S1.proteins.fa.gz", "Aa_bb_S2.proteins.fa.gz", "Cc_dd_S1.proteins.fa.gz"]
+    assert ss.choose_proteomes(names, "list", listed=["Aa_bb_S2.proteins.fa.gz"]) == [
+        "Aa_bb_S2.proteins.fa.gz"
+    ]
+    with pytest.raises(ValueError, match="not in input/pep"):
+        ss.choose_proteomes(names, "list", listed=["Zz_yy_S1.proteins.fa.gz"])
+    with pytest.raises(ValueError, match="needs proteome"):
+        ss.choose_proteomes(names, "list", listed=[])

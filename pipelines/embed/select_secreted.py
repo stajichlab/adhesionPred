@@ -85,18 +85,26 @@ def locus_prefix(protein_id):
     return protein_id.split("_")[0]
 
 
-SCOPES = ("sample", "all-species", "all-proteomes")
+SCOPES = ("sample", "all-species", "all-proteomes", "list")
 
 
-def choose_proteomes(names, scope, n_species=50, seed=1):
+def choose_proteomes(names, scope, n_species=50, seed=1, listed=None):
     """Proteome file names to embed.
 
     sample: the pilot, n_species genera drawn at random, one species each.
     all-species: one proteome per species (the first in sorted order), every species.
     all-proteomes: every proteome file (strains included).
+    list: exactly the file names in listed (must all exist in names).
     """
     if scope not in SCOPES:
         raise ValueError(f"scope must be one of {SCOPES}, got {scope!r}")
+    if scope == "list":
+        if not listed:
+            raise ValueError("scope list needs proteome file names")
+        missing = sorted(set(listed) - set(names))
+        if missing:
+            raise ValueError(f"not in input/pep: {missing[:5]}")
+        return sorted(set(listed))
     per = pick_one_per_species(names)
     if scope == "sample":
         return [per[sp] for sp in sample_species(per, n_species, seed)]
@@ -105,9 +113,9 @@ def choose_proteomes(names, scope, n_species=50, seed=1):
     return sorted(names)
 
 
-def run(bfd, out, n_species, seed, scope="sample"):
+def run(bfd, out, n_species, seed, scope="sample", listed=None):
     names = [p.name for p in (Path(bfd) / "input" / "pep").iterdir() if p.name.endswith(SUFFIX)]
-    todo = choose_proteomes(names, scope, n_species, seed)
+    todo = choose_proteomes(names, scope, n_species, seed, listed)
     index = signalp_index(bfd)
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
@@ -152,10 +160,18 @@ def main(argv=None):
         "--scope",
         choices=SCOPES,
         default="sample",
-        help="sample (pilot), all-species (one proteome per species), all-proteomes",
+        help="sample (pilot), all-species (one proteome per species), all-proteomes, list (with --proteomes)",
+    )
+    ap.add_argument(
+        "--proteomes", help="file of proteome file names, one per line (sets scope to list)"
     )
     a = ap.parse_args(argv)
-    rows = run(a.bfd, a.out, a.n_species, a.seed, a.scope)
+    listed = None
+    scope = a.scope
+    if a.proteomes:
+        listed = [line.strip() for line in open(a.proteomes) if line.strip()]
+        scope = "list"
+    rows = run(a.bfd, a.out, a.n_species, a.seed, scope, listed)
     ok = [r for r in rows if r[3] == "ok"]
     print(
         f"{len(ok)} proteomes, {sum(r[2] for r in ok)} secreted of {sum(r[1] for r in ok)} proteins; {len(rows) - len(ok)} skipped"
