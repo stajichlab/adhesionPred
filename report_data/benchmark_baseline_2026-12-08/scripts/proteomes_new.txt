@@ -1,0 +1,2 @@
+Metarhizium_anisopliae_NE.proteins.fa.gz
+Aspergillus_fumigatus_SCHI0323.S.2.proteins.fa.gz

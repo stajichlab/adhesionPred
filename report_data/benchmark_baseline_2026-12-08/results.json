@@ -1,51 +1,51 @@
 {
   "results": {
     "comp": {
-      "n": 134,
-      "n_pos": 53,
-      "pooled_auc": 0.7985092010249244,
-      "ci_lo": 0.7219703223270441,
-      "ci_hi": 0.8772895625973861,
-      "pr_auc": 0.7027841974114891,
-      "mean_fold_auc": 0.7127124183006537,
+      "n": 136,
+      "n_pos": 54,
+      "pooled_auc": 0.781616982836495,
+      "ci_lo": 0.6975838517951748,
+      "ci_hi": 0.855826988056501,
+      "pr_auc": 0.6778562528770763,
+      "mean_fold_auc": 0.7041295306001188,
       "per_fold_auc": {
         "Agaricomycotina": 0.6500000000000001,
-        "Eurotiomycetes": 0.5,
-        "Saccharomycetes": 0.863562091503268,
-        "Schizosaccharomycetes": 0.925,
-        "Sordariomycetes": 0.625
+        "Eurotiomycetes": 0.4772727272727273,
+        "Saccharomycetes": 0.8464052287581699,
+        "Schizosaccharomycetes": 0.9333333333333333,
+        "Sordariomycetes": 0.6136363636363635
       }
     },
     "mean": {
-      "n": 134,
-      "n_pos": 53,
-      "pooled_auc": 0.8162124388539482,
-      "ci_lo": 0.7368559746643978,
-      "ci_hi": 0.8886641571533055,
-      "pr_auc": 0.7576352829200218,
-      "mean_fold_auc": 0.770718954248366,
+      "n": 136,
+      "n_pos": 54,
+      "pooled_auc": 0.808717253839205,
+      "ci_lo": 0.7341867897727272,
+      "ci_hi": 0.8785564444520337,
+      "pr_auc": 0.7490946850772076,
+      "mean_fold_auc": 0.7723380867498515,
       "per_fold_auc": {
         "Agaricomycotina": 0.6500000000000001,
-        "Eurotiomycetes": 0.6499999999999999,
-        "Saccharomycetes": 0.90359477124183,
+        "Eurotiomycetes": 0.6136363636363636,
+        "Saccharomycetes": 0.900326797385621,
         "Schizosaccharomycetes": 0.9249999999999999,
-        "Sordariomycetes": 0.725
+        "Sordariomycetes": 0.7727272727272727
       }
     },
     "full": {
-      "n": 134,
-      "n_pos": 53,
-      "pooled_auc": 0.7940833915676684,
-      "ci_lo": 0.7096648550724638,
-      "ci_hi": 0.868335194250787,
-      "pr_auc": 0.7337034051248881,
-      "mean_fold_auc": 0.7548366013071895,
+      "n": 136,
+      "n_pos": 54,
+      "pooled_auc": 0.7913279132791328,
+      "ci_lo": 0.7125991896874952,
+      "ci_hi": 0.8609327816684286,
+      "pr_auc": 0.7282309922607667,
+      "mean_fold_auc": 0.7517112299465241,
       "per_fold_auc": {
         "Agaricomycotina": 0.6500000000000001,
-        "Eurotiomycetes": 0.6,
-        "Saccharomycetes": 0.8741830065359477,
+        "Eurotiomycetes": 0.5681818181818181,
+        "Saccharomycetes": 0.8676470588235293,
         "Schizosaccharomycetes": 0.9,
-        "Sordariomycetes": 0.75
+        "Sordariomycetes": 0.7727272727272727
       }
     }
   },
@@ -88,8 +88,5 @@
     "XP_016591958",
     "XP_040617537"
   ],
-  "copy_not_embedded": [
-    "Q2LC47",
-    "Q4WZB4"
-  ]
+  "copy_not_embedded": []
 }
