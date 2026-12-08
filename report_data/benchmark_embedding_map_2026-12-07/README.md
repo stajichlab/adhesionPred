@@ -38,3 +38,14 @@ Per-protein details: `mapping.tsv` (accession, status, best hit, identity, query
 - Mapping rule, to be used from now on: a hit counts only if query coverage AND subject coverage are both >= 90% and identity >= 90%. The earlier 103 mapped proteins all have subject coverage 100% (none below 80%), so they are unaffected.
 
 Excluded in total: 22 non-secreted, 16 unsearched, 3 no full-length copy = 41. Mapped with embedded copies: 148 of 189.
+
+## Correction (2026-12-08): SignalP recheck
+
+Rechecked the 22 non-secreted copies and all 75 signal-peptide copies against the current SignalP store (both the gff3 calls and the results probabilities):
+- All 75 signal-peptide calls agree in both sources. They are embedded in the extra run.
+- Two rows were wrong in the earlier table: C4R2D7 (Komagataella phaffii F3677CFD_004384-T1, SP probability 0.998, cleavage 22) and J9VVN7 (Cryptococcus neoformans Y576 FE3297E2_001584-T1, SP probability 0.9997, cleavage 23). Both are positives. They are signal-peptide copies that are NOT embedded, so they are the next candidates for embedding (2 proteomes, not yet run).
+- Two of the earlier "no SignalP file" copies now have no SignalP file at all (Metarhizium anisopliae NE FFD6D399_010551-T1 and Aspergillus fumigatus SCHI0323 F53C8FB1_002218-T1). They need SignalP run on their proteomes before they can be called.
+- The other 18 non-secreted copies are SignalP-negative. The highest non-SP probabilities are 0.37 (Nosema F5B75129_001336), 0.31 (Cryptococcus 125.91) and 0.21 (S. cerevisiae F5BF8999_003612); none is above 0.5.
+
+Counts now: embedded 148 of 189. Not embedded: 2 signal-peptide positives (embedding candidates), 18 SignalP-negative, 2 with no SignalP file, 3 no hit, 16 unsearched (sum 41).
+Not run: the embedding of the two proteomes and the SignalP run on the two proteomes (both need a job approval).
