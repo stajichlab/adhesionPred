@@ -1,0 +1,19 @@
+## A0A2H1A5L3 hits 1123
+  Candidozyma_auris_25SCPH029174|F8C65A1D_001850-T1	id=100	qcov=96.8	scov=22.5	e=3.27e-37	not_embedded	SP_end_17
+  Candidozyma_auris_LACPHL-CAUR-2025-00001|FCF37EC4_004722-T1	id=100	qcov=96.8	scov=22.5	e=3.27e-37	not_embedded	SP_end_17
+  Candidozyma_auris_LACPHL-CAUR-2025-00002|F79EC886_004797-T1	id=100	qcov=96.8	scov=22.5	e=3.27e-37	not_embedded	SP_end_17
+  Candidozyma_auris_LACPHL-CAUR-2025-00003|F1E927F3_003261-T1	id=100	qcov=96.8	scov=22.5	e=3.27e-37	not_embedded	SP_end_17
+  Candidozyma_auris_LACPHL-CAUR-2025-00005|F21DAF1D_005517-T1	id=100	qcov=96.8	scov=22.5	e=3.27e-37	not_embedded	SP_end_17
+## C1G842 hits 7
+  Paracoccidioides_brasiliensis_Pb03|FFBFC014_000929-T1	id=100	qcov=96.8	scov=31.4	e=7.13e-32	not_embedded	SP_end_22
+  Paracoccidioides_brasiliensis_Pb60855|F1D9E61F_005071-T1	id=100	qcov=96.8	scov=31.4	e=7.13e-32	not_embedded	no_SignalP_file
+  Paracoccidioides_brasiliensis_Pb300|FDD5C932_007393-T1	id=100	qcov=96.8	scov=16.4	e=2.91e-30	not_embedded	SP_end_22
+  Paracoccidioides_brasiliensis_CNH|F9451F37_005080-T1	id=100	qcov=96.8	scov=16.3	e=3.04e-30	embedded	-
+  Paracoccidioides_brasiliensis_Pb18|F1A56572_000943-T1	id=100	qcov=96.8	scov=16.3	e=3.04e-30	not_embedded	no_SignalP_file
+## Q96WV6 hits 55
+  Schizosaccharomyces_pombe_972h|FD3AB542_001241-T1	id=100	qcov=100	scov=24.6	e=2.20e-29	embedded	-
+  Schizosaccharomyces_pombe_DY38761|F27D4EFC_004860-T1	id=100	qcov=100	scov=24.6	e=2.20e-29	not_embedded	SP_end_23
+  Schizosaccharomyces_pombe_DY42581|F67FFE0A_000929-T1	id=100	qcov=100	scov=24.6	e=2.20e-29	not_embedded	SP_end_23
+  Schizosaccharomyces_pombe_DY43661|FEBC3AF4_000044-T1	id=100	qcov=100	scov=24.6	e=2.20e-29	not_embedded	SP_end_23
+  Schizosaccharomyces_pombe_DY43882|FC50F594_003307-T1	id=100	qcov=100	scov=24.6	e=2.20e-29	not_embedded	SP_end_23
+queries with no alignment: []

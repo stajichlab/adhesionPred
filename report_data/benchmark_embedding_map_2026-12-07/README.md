@@ -28,3 +28,13 @@ Per-protein details: `mapping.tsv` (accession, status, best hit, identity, query
 - 4 copies whose proteome has no SignalP file: their signal-peptide status is unknown.
 - Multi-copy best hits: some queries have hundreds of identical copies (e.g. 1,284 for P32329). The choice of "best" copy is arbitrary among identical sequences and does not change the sequence, but it does change which proteome is named.
 - The 16 unsearched proteins need their species embedded before they can be searched.
+
+## Lower-threshold check (2026-12-07/08): decision 1, the three no-hit proteins are excluded
+
+- Search: job 32797363 (highclock, DIAMOND, --sensitive --id 30 -e 1e-3, all alignments). Summary: `scripts/lowid_summary.txt`.
+- Benchmark lengths match UniProt exactly (A0A2H1A5L3 2,608 aa; C1G842 218 aa; Q96WV6 3,971 aa), so the sequences are complete.
+- Every hit is 100% identical over 97–100% of the benchmark sequence, but covers only 16–31% of the BFD copy (or 25% for Q96WV6). The BFD copies are longer multi-domain proteins that share the domain. There is no full-length copy in the embedded species.
+- Decision (owner, 2026-12-08): excluded from the embedding analysis, as the other no-match and non-secreted proteins. Recorded here; the frozen v3 is unchanged.
+- Mapping rule, to be used from now on: a hit counts only if query coverage AND subject coverage are both >= 90% and identity >= 90%. The earlier 103 mapped proteins all have subject coverage 100% (none below 80%), so they are unaffected.
+
+Excluded in total: 22 non-secreted, 16 unsearched, 3 no full-length copy = 41. Mapped with embedded copies: 148 of 189.
