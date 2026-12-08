@@ -113,10 +113,17 @@ def choose_proteomes(names, scope, n_species=50, seed=1, listed=None):
     return sorted(names)
 
 
-def run(bfd, out, n_species, seed, scope="sample", listed=None):
+def signalp_index_dir(path):
+    """{locus-tag prefix: gff3 path} for SignalP gff3 files in one folder (outside the shared store)."""
+    return {p.name.split(".")[0]: p for p in Path(path).glob("*.signalp.gff3.gz")}
+
+
+def run(bfd, out, n_species, seed, scope="sample", listed=None, signalp_extra=None):
     names = [p.name for p in (Path(bfd) / "input" / "pep").iterdir() if p.name.endswith(SUFFIX)]
     todo = choose_proteomes(names, scope, n_species, seed, listed)
     index = signalp_index(bfd)
+    if signalp_extra:
+        index.update(signalp_index_dir(signalp_extra))
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     rows = []
@@ -165,13 +172,17 @@ def main(argv=None):
     ap.add_argument(
         "--proteomes", help="file of proteome file names, one per line (sets scope to list)"
     )
+    ap.add_argument(
+        "--signalp-extra",
+        help="folder of extra SignalP gff3 files (<prefix>.signalp.gff3.gz), used with the shared store",
+    )
     a = ap.parse_args(argv)
     listed = None
     scope = a.scope
     if a.proteomes:
         listed = [line.strip() for line in open(a.proteomes) if line.strip()]
         scope = "list"
-    rows = run(a.bfd, a.out, a.n_species, a.seed, scope, listed)
+    rows = run(a.bfd, a.out, a.n_species, a.seed, scope, listed, a.signalp_extra)
     ok = [r for r in rows if r[3] == "ok"]
     print(
         f"{len(ok)} proteomes, {sum(r[2] for r in ok)} secreted of {sum(r[1] for r in ok)} proteins; {len(rows) - len(ok)} skipped"

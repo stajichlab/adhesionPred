@@ -56,3 +56,21 @@ def test_list_scope_takes_exactly_the_listed_proteomes():
         ss.choose_proteomes(names, "list", listed=["Zz_yy_S1.proteins.fa.gz"])
     with pytest.raises(ValueError, match="needs proteome"):
         ss.choose_proteomes(names, "list", listed=[])
+
+
+def test_extra_signalp_folder_supplies_missing_proteome(tmp_path):
+    bfd = _bfd(tmp_path)
+    _gz(bfd / "input" / "pep" / "Dd_ee_S1.proteins.fa.gz", ">DDDD4444_1\n" + "M" * 40 + "\n")
+    extra = tmp_path / "extra"
+    extra.mkdir()
+    _gz(
+        extra / "DDDD4444.signalp.gff3.gz",
+        "## gff-version 3\nDDDD4444_1 g\tSignalP-6.0\tsignal_peptide\t1\t5\t0.99\t.\t.\t.\n",
+    )
+    out = tmp_path / "out"
+    rows = ss.run(bfd, out, 1, 1, "list", ["Dd_ee_S1.proteins.fa.gz"], signalp_extra=extra)
+    assert rows == [("Dd_ee_S1", 1, 1, "ok")]
+    assert (out / "cleavage.tsv").read_text() == "id\tcleavage\nDd_ee_S1|DDDD4444_1\t5\n"
+    # without the extra folder the same proteome has no SignalP file
+    rows2 = ss.run(bfd, tmp_path / "out2", 1, 1, "list", ["Dd_ee_S1.proteins.fa.gz"])
+    assert rows2 == [("Dd_ee_S1", 1, 0, "no_signalp")]
