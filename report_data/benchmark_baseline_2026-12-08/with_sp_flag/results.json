@@ -1,0 +1,223 @@
+{
+  "results": {
+    "comp": {
+      "n": 145,
+      "n_pos": 59,
+      "pooled_auc": 0.6957035869136775,
+      "ci_lo": 0.602181072299971,
+      "ci_hi": 0.7835406140691799,
+      "pr_auc": 0.6363122215487895,
+      "mean_fold_auc": 0.6743566433566434,
+      "per_fold_auc": {
+        "Agaricomycotina": 0.7,
+        "Eurotiomycetes": 0.4090909090909091,
+        "Saccharomycetes": 0.7776923076923077,
+        "Schizosaccharomycetes": 0.925,
+        "Sordariomycetes": 0.56
+      },
+      "strata": {
+        "sp_positive": {
+          "n": 136,
+          "n_pos": 54,
+          "auc": 0.7389340560072266
+        },
+        "sp_negative": {
+          "n": 9,
+          "n_pos": 5,
+          "auc": 0.15000000000000002
+        }
+      }
+    },
+    "mean": {
+      "n": 145,
+      "n_pos": 59,
+      "pooled_auc": 0.7897122585731179,
+      "ci_lo": 0.7144304559527906,
+      "ci_hi": 0.8603203932261768,
+      "pr_auc": 0.6756345195258147,
+      "mean_fold_auc": 0.7532960372960373,
+      "per_fold_auc": {
+        "Agaricomycotina": 0.5666666666666668,
+        "Eurotiomycetes": 0.5454545454545454,
+        "Saccharomycetes": 0.8976923076923077,
+        "Schizosaccharomycetes": 0.9166666666666666,
+        "Sordariomycetes": 0.8400000000000001
+      },
+      "strata": {
+        "sp_positive": {
+          "n": 136,
+          "n_pos": 54,
+          "auc": 0.8005871725383921
+        },
+        "sp_negative": {
+          "n": 9,
+          "n_pos": 5,
+          "auc": 0.75
+        }
+      }
+    },
+    "full": {
+      "n": 145,
+      "n_pos": 59,
+      "pooled_auc": 0.7826172644856129,
+      "ci_lo": 0.7052339362674677,
+      "ci_hi": 0.8540612373737373,
+      "pr_auc": 0.6674078163649674,
+      "mean_fold_auc": 0.7334685314685314,
+      "per_fold_auc": {
+        "Agaricomycotina": 0.6333333333333333,
+        "Eurotiomycetes": 0.5227272727272727,
+        "Saccharomycetes": 0.8646153846153846,
+        "Schizosaccharomycetes": 0.8333333333333334,
+        "Sordariomycetes": 0.8133333333333332
+      },
+      "strata": {
+        "sp_positive": {
+          "n": 136,
+          "n_pos": 54,
+          "auc": 0.783423667570009
+        },
+        "sp_negative": {
+          "n": 9,
+          "n_pos": 5,
+          "auc": 0.75
+        }
+      }
+    },
+    "sp": {
+      "n": 145,
+      "n_pos": 59,
+      "pooled_auc": 0.44688608592826173,
+      "ci_lo": 0.365851366797996,
+      "ci_hi": 0.5428844051974857,
+      "pr_auc": 0.3873980965488636,
+      "mean_fold_auc": 0.47125641025641024,
+      "per_fold_auc": {
+        "Agaricomycotina": 0.33333333333333337,
+        "Eurotiomycetes": 0.5,
+        "Saccharomycetes": 0.4896153846153846,
+        "Schizosaccharomycetes": 0.5,
+        "Sordariomycetes": 0.5333333333333333
+      },
+      "strata": {
+        "sp_positive": {
+          "n": 136,
+          "n_pos": 54,
+          "auc": 0.42253839205058713
+        },
+        "sp_negative": {
+          "n": 9,
+          "n_pos": 5,
+          "auc": 0.325
+        }
+      }
+    },
+    "comp+sp": {
+      "n": 145,
+      "n_pos": 59,
+      "pooled_auc": 0.7130469057942451,
+      "ci_lo": 0.6211090900962059,
+      "ci_hi": 0.7975560366823271,
+      "pr_auc": 0.640018657662789,
+      "mean_fold_auc": 0.6752610722610722,
+      "per_fold_auc": {
+        "Agaricomycotina": 0.6333333333333333,
+        "Eurotiomycetes": 0.4318181818181818,
+        "Saccharomycetes": 0.8061538461538462,
+        "Schizosaccharomycetes": 0.9583333333333334,
+        "Sordariomycetes": 0.5466666666666666
+      },
+      "strata": {
+        "sp_positive": {
+          "n": 136,
+          "n_pos": 54,
+          "auc": 0.7540650406504067
+        },
+        "sp_negative": {
+          "n": 9,
+          "n_pos": 5,
+          "auc": 0.1
+        }
+      }
+    },
+    "mean+sp": {
+      "n": 145,
+      "n_pos": 59,
+      "pooled_auc": 0.7956247536460386,
+      "ci_lo": 0.7210704893113932,
+      "ci_hi": 0.8650090277058472,
+      "pr_auc": 0.6828449316222979,
+      "mean_fold_auc": 0.7482703962703963,
+      "per_fold_auc": {
+        "Agaricomycotina": 0.5666666666666668,
+        "Eurotiomycetes": 0.5454545454545454,
+        "Saccharomycetes": 0.8992307692307693,
+        "Schizosaccharomycetes": 0.9166666666666666,
+        "Sordariomycetes": 0.8133333333333334
+      },
+      "strata": {
+        "sp_positive": {
+          "n": 136,
+          "n_pos": 54,
+          "auc": 0.8037488708220415
+        },
+        "sp_negative": {
+          "n": 9,
+          "n_pos": 5,
+          "auc": 0.75
+        }
+      }
+    },
+    "full+sp": {
+      "n": 145,
+      "n_pos": 59,
+      "pooled_auc": 0.785376428852976,
+      "ci_lo": 0.708424171682873,
+      "ci_hi": 0.855976843344263,
+      "pr_auc": 0.6710158061562221,
+      "mean_fold_auc": 0.7339300699300699,
+      "per_fold_auc": {
+        "Agaricomycotina": 0.6333333333333333,
+        "Eurotiomycetes": 0.5227272727272727,
+        "Saccharomycetes": 0.8669230769230769,
+        "Schizosaccharomycetes": 0.8333333333333334,
+        "Sordariomycetes": 0.8133333333333332
+      },
+      "strata": {
+        "sp_positive": {
+          "n": 136,
+          "n_pos": 54,
+          "auc": 0.7854561878952122
+        },
+        "sp_negative": {
+          "n": 9,
+          "n_pos": 5,
+          "auc": 0.75
+        }
+      }
+    }
+  },
+  "missing_from_copies": [
+    "A0A097F7X9",
+    "A0A2H1A5L3",
+    "A0A2R3U967",
+    "A4D962",
+    "C1G842",
+    "G8BJ61",
+    "I1RXJ5",
+    "Q5AXD9",
+    "Q6DTM6",
+    "Q6FNG1",
+    "Q6FRC8",
+    "Q6FRC9",
+    "Q6FRS0",
+    "Q6FUQ9",
+    "Q6FUW3",
+    "Q6FUW5",
+    "Q6FX55",
+    "Q6FY32",
+    "Q96WV6"
+  ],
+  "copy_not_embedded": [],
+  "n_nonsecreted": 18
+}
