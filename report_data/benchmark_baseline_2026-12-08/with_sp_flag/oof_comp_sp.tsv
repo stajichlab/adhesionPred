@@ -1,0 +1,171 @@
+accession	label	fold	signalp	p
+A0A0D1BZL3	0	Ustilaginomycotina	1	
+A0A0D1C5X6	1	Ustilaginomycotina	1	
+A0A0D1CKI0	0	Ustilaginomycotina	1	
+A0A0D1EAR7	0	Ustilaginomycotina	1	
+A0A1D8PCY4	0	Saccharomycetes	1	0.296385
+A0A1D8PMH9	0	Saccharomycetes	1	0.145272
+A0A1D8PQ86	1	Saccharomycetes	1	0.575351
+A0A1D8PQB9	1	Saccharomycetes	1	0.803757
+A0A2H1A319	1	Saccharomycetes	1	0.950867
+A0A2T3ZSN5	1	Sordariomycetes	0	0.038421
+A0A384JKR5	0	Pezizomycotina	1	
+A0A6V8R0V1	1	Sordariomycetes	1	0.718738
+A0AAW0V9R8	1	Saccharomycetes	1	0.914817
+A7TZU4	1	Microsporidia	1	
+ABV48899.1	1	Microsporidia	0	
+B3STP1	1	Microsporidia	0	
+B3STP6	0	Microsporidia	0	
+B6QUR1	0	Eurotiomycetes	1	0.609822
+B9UJ97	1	Microsporidia	0	
+B9VHW3	1	Sordariomycetes	1	0.006197
+C4R2D7	1	Saccharomycetes	1	0.589267
+C4XZ24	1	Saccharomycetes	1	0.498852
+D3W9Z7	0	Eurotiomycetes	1	0.491245
+E9FDE9	1	Sordariomycetes	1	0.283771
+E9P9G2	1	Saccharomycetes	1	0.844695
+E9RBR0	0	Eurotiomycetes	1	0.781066
+G0Z414	0	Microsporidia	1	
+G1UBC2	1	Saccharomycetes	1	0.954106
+G4MZV6	0	Sordariomycetes	1	0.012978
+G4NJ17	0	Sordariomycetes	0	0.847139
+G5EHM3	1	Sordariomycetes	1	0.276358
+I1BJN3	1	Mucoromycota	1	
+I1BRD6	0	Mucoromycota	0	
+I1C083	0	Mucoromycota	0	
+I1C4E4	1	Mucoromycota	1	
+I1CFE1	1	Mucoromycota	1	
+J4KPV6	1	Sordariomycetes	1	0.257614
+J4US13	1	Sordariomycetes	1	0.185134
+J4W2A8	1	Sordariomycetes	1	0.890995
+J9VHS9	1	Agaricomycotina	1	0.893695
+J9VND2	0	Agaricomycotina	1	0.218969
+J9VPD7	0	Agaricomycotina	1	0.146682
+J9VUB8	0	Agaricomycotina	0	0.768557
+J9VVN7	1	Agaricomycotina	1	0.926483
+M2UQJ0	0	Pezizomycotina	1	
+M7P6G5	0	Taphrinomycotina	0	
+O13692	0	Schizosaccharomycetes	1	0.217522
+O13716	0	Schizosaccharomycetes	1	0.065265
+O42720	0	Eurotiomycetes	1	0.005316
+O59852	0	Schizosaccharomycetes	1	0.450632
+O74346	1	Schizosaccharomycetes	1	0.62352
+O74567	1	Sordariomycetes	1	0.811516
+O74922	0	Schizosaccharomycetes	1	0.163089
+P08091	0	Schizosaccharomycetes	1	0.726332
+P08640	1	Saccharomycetes	1	0.958891
+P0C7S9	0	Eurotiomycetes	1	0.22724
+P0CU05	1	Schizosaccharomycetes	1	0.769666
+P0CY27	0	Saccharomycetes	1	0.540812
+P0CY29	0	Saccharomycetes	1	0.375055
+P0DJ06	0	Saccharomycetes	1	0.619594
+P10863	0	Saccharomycetes	1	0.012811
+P16933	1	Agaricomycotina	1	0.976058
+P16934	0	Agaricomycotina	1	0.958677
+P20840	1	Saccharomycetes	1	0.320192
+P22146	0	Saccharomycetes	1	0.254655
+P23776	0	Saccharomycetes	1	0.071762
+P28319	0	Saccharomycetes	1	0.286842
+P28346	1	Eurotiomycetes	1	0.189133
+P29029	0	Saccharomycetes	1	0.338747
+P29717	0	Saccharomycetes	1	0.070075
+P32323	1	Saccharomycetes	1	0.842292
+P32329	0	Saccharomycetes	0	0.68094
+P32334	0	Saccharomycetes	1	0.134966
+P32478	0	Saccharomycetes	1	0.202617
+P32623	0	Saccharomycetes	1	0.378943
+P32768	1	Saccharomycetes	1	0.728462
+P32781	1	Saccharomycetes	1	0.857912
+P32825	0	Schizosaccharomycetes	1	0.304571
+P36027	0	Saccharomycetes	1	0.38612
+P36170	1	Saccharomycetes	1	0.47088
+P38248	0	Saccharomycetes	1	0.114727
+P38894	1	Saccharomycetes	1	0.619105
+P38993	0	Saccharomycetes	1	0.510075
+P39005	0	Saccharomycetes	1	0.764449
+P39712	1	Saccharomycetes	1	0.685438
+P40552	0	Saccharomycetes	1	0.002734
+P41809	0	Saccharomycetes	1	0.270214
+P42835	0	Saccharomycetes	1	0.544521
+P43076	0	Saccharomycetes	1	0.247193
+P43497	0	Saccharomycetes	1	0.019596
+P46593	1	Saccharomycetes	1	0.585424
+P47001	0	Saccharomycetes	1	0.175253
+P47178	0	Saccharomycetes	1	0.120374
+P47179	0	Saccharomycetes	1	0.898112
+P52750	1	Eurotiomycetes	1	0.058196
+P53301	0	Saccharomycetes	1	0.377931
+P53616	0	Saccharomycetes	1	0.367137
+P53832	0	Saccharomycetes	1	0.834485
+P54867	0	Saccharomycetes	1	0.583536
+P82476	1	Agaricomycotina	1	0.139404
+P87020	0	Saccharomycetes	1	0.824599
+Q01589	0	Saccharomycetes	1	0.997114
+Q03178	0	Saccharomycetes	1	0.099783
+Q04433	0	Saccharomycetes	1	0.233934
+Q04571	0	Sordariomycetes	1	0.520451
+Q0R411	0	Sordariomycetes	1	0.013119
+Q12127	0	Saccharomycetes	1	0.804419
+Q12218	0	Saccharomycetes	1	0.129777
+Q1E3R8	0	Eurotiomycetes	1	0.19334
+Q2LC47	1	Sordariomycetes	1	0.923253
+Q2LC49	1	Sordariomycetes	1	0.941112
+Q307M9	0	Sordariomycetes	1	0.791041
+Q4WLB9	0	Eurotiomycetes	1	0.144304
+Q4WNE1	0	Eurotiomycetes	1	0.378626
+Q4WNS8	0	Eurotiomycetes	1	0.289325
+Q4WX15	0	Eurotiomycetes	1	0.218197
+Q4WXJ1	1	Eurotiomycetes	1	0.271355
+Q4WZB4	0	Eurotiomycetes	1	0.929477
+Q59L12	1	Saccharomycetes	1	0.830858
+Q59NP5	0	Saccharomycetes	1	0.451197
+Q59PF9	1	Saccharomycetes	1	0.991454
+Q59SU1	0	Saccharomycetes	1	0.490112
+Q59UT4	0	Saccharomycetes	1	0.015154
+Q59WG7	0	Saccharomycetes	1	0.39197
+Q59XX2	0	Saccharomycetes	1	0.167004
+Q59Y31	0	Saccharomycetes	1	0.725381
+Q5A2Z7	1	Saccharomycetes	0	0.661767
+Q5A312	1	Saccharomycetes	1	0.207229
+Q5A4X3	0	Saccharomycetes	1	0.256495
+Q5A651	0	Saccharomycetes	1	0.228119
+Q5A8T4	1	Saccharomycetes	1	0.84948
+Q5A8T7	1	Saccharomycetes	1	0.399211
+Q5AAL9	1	Saccharomycetes	1	0.094228
+Q5AAN7	0	Saccharomycetes	1	0.518898
+Q5AIR7	0	Saccharomycetes	1	0.37617
+Q5AJC0	0	Saccharomycetes	1	0.356211
+Q5AL03	1	Saccharomycetes	1	0.427985
+Q5AMT2	0	Saccharomycetes	1	0.096816
+Q6E6F1	0	Microsporidia	1	
+Q6FKZ0	0	Saccharomycetes	1	0.070879
+Q6FUQ8	0	Saccharomycetes	1	0.626138
+Q6FWQ0	0	Saccharomycetes	1	0.00517
+Q6YNJ4	0	Agaricomycotina	0	0.285097
+Q7Z9I1	1	Schizosaccharomycetes	1	0.814917
+Q874R4	1	Schizosaccharomycetes	1	0.948307
+Q8J0E3	0	Pezizomycotina	0	
+Q8NK60	1	Eurotiomycetes	1	0.993612
+Q8SWL3	1	Microsporidia	1	
+Q8TFG9	1	Schizosaccharomycetes	1	0.734747
+Q92344	1	Schizosaccharomycetes	1	0.491209
+Q99109	1	Ustilaginomycotina	1	
+Q9HDU9	0	Schizosaccharomycetes	1	0.451948
+Q9P378	0	Schizosaccharomycetes	1	0.222874
+Q9P5N1	1	Schizosaccharomycetes	1	0.613937
+Q9P6S0	1	Schizosaccharomycetes	1	0.984835
+Q9P7Q2	1	Schizosaccharomycetes	1	0.577344
+Q9P8P2	0	Agaricomycotina	1	0.138656
+Q9URU4	1	Schizosaccharomycetes	1	0.882924
+Q9US39	0	Schizosaccharomycetes	1	0.558092
+Q9USU5	0	Schizosaccharomycetes	1	0.259051
+Q9UT45	0	Schizosaccharomycetes	1	0.306587
+Q9Y7S9	0	Schizosaccharomycetes	1	0.322205
+R0MLT0	1	Microsporidia	0	
+R0MN98	1	Microsporidia	1	
+XP_003031925.1	1	Agaricomycotina	1	0.176962
+XP_003887615.1	1	Microsporidia	1	
+XP_016584510	1	Sordariomycetes	0	0.137818
+XP_016591958	1	Sordariomycetes	0	0.370315
+XP_024771705	1	Sordariomycetes	1	0.646269
+XP_040617537	1	Sordariomycetes	0	0.148245

@@ -1,0 +1,92 @@
+{
+  "results": {
+    "comp": {
+      "n": 136,
+      "n_pos": 54,
+      "pooled_auc": 0.781616982836495,
+      "ci_lo": 0.6975838517951748,
+      "ci_hi": 0.855826988056501,
+      "pr_auc": 0.6778562528770763,
+      "mean_fold_auc": 0.7041295306001188,
+      "per_fold_auc": {
+        "Agaricomycotina": 0.6500000000000001,
+        "Eurotiomycetes": 0.4772727272727273,
+        "Saccharomycetes": 0.8464052287581699,
+        "Schizosaccharomycetes": 0.9333333333333333,
+        "Sordariomycetes": 0.6136363636363635
+      }
+    },
+    "mean": {
+      "n": 136,
+      "n_pos": 54,
+      "pooled_auc": 0.808717253839205,
+      "ci_lo": 0.7341867897727272,
+      "ci_hi": 0.8785564444520337,
+      "pr_auc": 0.7490946850772076,
+      "mean_fold_auc": 0.7723380867498515,
+      "per_fold_auc": {
+        "Agaricomycotina": 0.6500000000000001,
+        "Eurotiomycetes": 0.6136363636363636,
+        "Saccharomycetes": 0.900326797385621,
+        "Schizosaccharomycetes": 0.9249999999999999,
+        "Sordariomycetes": 0.7727272727272727
+      }
+    },
+    "full": {
+      "n": 136,
+      "n_pos": 54,
+      "pooled_auc": 0.7913279132791328,
+      "ci_lo": 0.7125991896874952,
+      "ci_hi": 0.8609327816684286,
+      "pr_auc": 0.7282309922607667,
+      "mean_fold_auc": 0.7517112299465241,
+      "per_fold_auc": {
+        "Agaricomycotina": 0.6500000000000001,
+        "Eurotiomycetes": 0.5681818181818181,
+        "Saccharomycetes": 0.8676470588235293,
+        "Schizosaccharomycetes": 0.9,
+        "Sordariomycetes": 0.7727272727272727
+      }
+    }
+  },
+  "missing_from_copies": [
+    "A0A097F7X9",
+    "A0A2H1A5L3",
+    "A0A2R3U967",
+    "A0A2T3ZSN5",
+    "A4D962",
+    "ABV48899.1",
+    "B3STP1",
+    "B3STP6",
+    "B9UJ97",
+    "C1G842",
+    "G4NJ17",
+    "G8BJ61",
+    "I1BRD6",
+    "I1C083",
+    "I1RXJ5",
+    "J9VUB8",
+    "M7P6G5",
+    "P32329",
+    "Q5A2Z7",
+    "Q5AXD9",
+    "Q6DTM6",
+    "Q6FNG1",
+    "Q6FRC8",
+    "Q6FRC9",
+    "Q6FRS0",
+    "Q6FUQ9",
+    "Q6FUW3",
+    "Q6FUW5",
+    "Q6FX55",
+    "Q6FY32",
+    "Q6YNJ4",
+    "Q8J0E3",
+    "Q96WV6",
+    "R0MLT0",
+    "XP_016584510",
+    "XP_016591958",
+    "XP_040617537"
+  ],
+  "copy_not_embedded": []
+}
