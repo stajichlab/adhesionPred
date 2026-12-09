@@ -110,4 +110,4 @@ jobs:
         with:
           path: ~/.cache/torch/hub/checkpoints
           key: esm2-t6-8M-UR50D-v1
-      - run: pytest tests/step1_compare
+      - run: pytest tests/step1_compare tests/embed
